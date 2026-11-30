@@ -146,7 +146,8 @@ REVIEW v13 已 PASS v13，Muse 同时下 INBOX v14：把各 SKU 自己的 taglin
 - 其余 SKU 的价格产品页没有对应条目，无从对比，按指令不动。
 
 **红线自查**
-- `$64.99` 5 处（`page.tsx` 卡片、`products.ts` 价格行、`products.ts` FAQ、catalog 的 `boboli-garden-harness`、`polyester-harness-leash` — 后两条是各自单品的原有标价，不是套装价）；`cm` 0；星形 0；冻干仍不在商品列表。
+- `$64.99` **5 处**（`page.tsx` 卡片、`products.ts` 价格行、`products.ts` FAQ、catalog 的 `boboli-garden-harness`、`polyester-harness-leash` — 后两条是各自单品的原有标价，不是套装价）。
+- 全库脚本扫描 **51 个文本文件**（ts/tsx/html/css/js/json/md，逐个拉取原文）：`\$64.99` 命中 2 个文件（`page.tsx`、`products.ts`，FAQ 那处是同一行的第二句）；`cm` **0**；星形 **0**；`freeze/frozen` **0**。
 - 未碰 main、未部署、未改 PLAN / REVIEW / INBOX、未动 workflow。
 - 类型检查：`tsc --noEmit products.ts catalog.ts` 通过 0 错误（改完在 Node 里实际跑了 CATALOG 数组，41 条全部可解析）。
 
