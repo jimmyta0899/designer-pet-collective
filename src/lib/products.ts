@@ -30,6 +30,9 @@ export type Product = {
 // originals and log each in IMAGE-PROVENANCE.csv before claiming rights.
 import { asset } from "./assets";
 
+/** A real photograph from the brand's own store library (colour as shot). */
+const photo = (file: string, alt: string) => ({ src: asset(`/products/${file}.webp`), alt });
+/** Neutral SVG placeholder — only where no verified photograph exists yet. */
 const img = (slug: string, alt: string) => ({ src: asset(`/products/${slug}.svg`), alt });
 
 export const PRODUCTS: Product[] = [
@@ -48,17 +51,19 @@ export const PRODUCTS: Product[] = [
       "Magnetic base snaps onto any Landform base — one base, multiple replaceable bowls",
       "Food-grade PP, tested by CTT (MA / CNAS); buyers note a water bowl is included",
     ],
-    colorName: "Black",
+    colorName: "Black / Yellow",
     colorHex: "#262626",
     collections: ["designer-cat-bowls", "magnetic-modular-bowls"],
     builder: true,
     keyword: "magnetic modular cat bowl",
     question: "cat whisker fatigue",
     specs: [
-      { label: "Material", value: "Food-grade PP" },
+      { label: "Material", value: "Food-grade PP bowl, ABS base" },
       { label: "Shape", value: "Wide, shallow, whisker-friendly" },
       { label: "Base", value: "Magnetic — fits all Landform bases" },
-      { label: "Care", value: "Care instructions to be confirmed" },
+      { label: "Colour", value: "Black, Yellow" },
+      { label: "Capacity", value: "To be confirmed" },
+      { label: "Dimensions", value: "To be confirmed" },
       { label: "For", value: "Cats" },
     ],
     faq: [
@@ -66,7 +71,12 @@ export const PRODUCTS: Product[] = [
       { q: "Does it fit the other Landform bowls?", a: "Yes. Every Landform bowl shares one magnetic base. Swap Wind Erosion for Giant Rock, Volcano or Lake without buying a new base." },
       { q: "Is the bowl replaceable?", a: "Yes. One magnetic base takes multiple bowls — snap on the food bowl, or swap in a water bowl. Buyers note a water bowl is included." },
     ],
-    images: [img("wind-erosion", "Wide shallow magnetic modular food-grade PP cat bowl in black")],
+    images: [
+      photo("wind-erosion-1", "Wind Erosion cat bowl in yellow, wide shallow bowl on its square magnetic base"),
+      photo("wind-erosion-4", "Wind Erosion yellow bowl on its base beside a black bowl"),
+      photo("wind-erosion-2", "Wind Erosion cone bowl on its base, three-quarter view"),
+      photo("wind-erosion-3", "Wind Erosion base from above, marked ABS"),
+    ],
   },
   {
     slug: "giant-rock-cat-bowl",
@@ -82,7 +92,7 @@ export const PRODUCTS: Product[] = [
       "Part of the magnetic, modular feeding system; base compatibility to be confirmed",
       "Designed by Wang Yuan; the Landform Series was shown at Pentawards",
     ],
-    colorName: "To be confirmed",
+    colorName: "Grey, Black",
     colorHex: "To be confirmed",
     collections: [],
     builder: true,
@@ -90,8 +100,9 @@ export const PRODUCTS: Product[] = [
     question: "designer pet bowl",
     specs: [
       { label: "Type", value: "Magnetic modular feeding piece" },
-      { label: "Material", value: "To be confirmed" },
-      { label: "Colour", value: "To be confirmed" },
+      { label: "Material", value: "PP bowl, ABS base" },
+      { label: "Colour", value: "Grey, Black" },
+      { label: "Capacity", value: "≥ 10 fl oz (300 ml)" },
       { label: "Dimensions", value: "To be confirmed" },
       { label: "Slow feeder?", value: "To be confirmed" },
       { label: "For", value: "To be confirmed" },
@@ -100,7 +111,12 @@ export const PRODUCTS: Product[] = [
       { q: "What is Giant Rock?", a: "A piece of the RowRowland Landform Series — a magnetic, modular feeding system by designer Wang Yuan." },
       { q: "Is it a slow feeder / for cats or dogs?", a: "To be confirmed from the verified source. We won't state a compatibility or function we can't verify." },
     ],
-    images: [img("giant-rock", "Magnetic modular feeding piece from the Landform Series, colour to be confirmed")],
+    images: [
+      photo("giant-rock-1", "Giant Rock grey bowl, front view on its base"),
+      photo("giant-rock-2", "Giant Rock bowls in grey and black, side by side"),
+      photo("giant-rock-3", "Giant Rock bowl in grey, oval bowl on its rectangular magnetic base"),
+      photo("giant-rock-4", "Giant Rock base from above, marked ABS"),
+    ],
   },
   {
     slug: "volcano-dog-bowl",
@@ -116,7 +132,7 @@ export const PRODUCTS: Product[] = [
       "Part of the magnetic, modular feeding system; base compatibility to be confirmed",
       "Designed by Wang Yuan; the Landform Series was shown at Pentawards",
     ],
-    colorName: "To be confirmed",
+    colorName: "Green, Black",
     colorHex: "To be confirmed",
     collections: [],
     builder: true,
@@ -124,8 +140,9 @@ export const PRODUCTS: Product[] = [
     question: "designer pet bowl",
     specs: [
       { label: "Type", value: "Magnetic modular feeding piece" },
-      { label: "Material", value: "To be confirmed" },
-      { label: "Colour", value: "To be confirmed" },
+      { label: "Material", value: "PP bowl, ABS base" },
+      { label: "Colour", value: "Green, Black" },
+      { label: "Capacity", value: "≥ 20 fl oz (600 ml)" },
       { label: "Dimensions", value: "To be confirmed" },
       { label: "Slow feeder?", value: "To be confirmed" },
       { label: "For", value: "To be confirmed" },
@@ -134,7 +151,12 @@ export const PRODUCTS: Product[] = [
       { q: "What is Volcano?", a: "A piece of the RowRowland Landform Series — a magnetic, modular feeding system by designer Wang Yuan." },
       { q: "Is it a slow feeder / for cats or dogs?", a: "To be confirmed from the verified source. We won't state a compatibility or function we can't verify." },
     ],
-    images: [img("volcano", "Magnetic modular feeding piece from the Landform Series, colour to be confirmed")],
+    images: [
+      photo("volcano-1", "Volcano bowl in green, round bowl on its square magnetic base"),
+      photo("volcano-2", "Volcano green bowl, front view"),
+      photo("volcano-3", "Volcano bowls in green and black, side by side"),
+      photo("volcano-4", "Volcano green bowl with the RowRowland Landform banner"),
+    ],
   },
   {
     slug: "lake-slow-feeder-cat-bowl",
@@ -150,7 +172,7 @@ export const PRODUCTS: Product[] = [
       "For cats and dogs, per the RowRowland store listing",
       "One magnetic base fits the Landform plates; swap pieces without buying a new base",
     ],
-    colorName: "To be confirmed",
+    colorName: "Purple, Black",
     colorHex: "To be confirmed",
     collections: ["slow-feeder-bowls"],
     builder: true,
@@ -158,15 +180,22 @@ export const PRODUCTS: Product[] = [
     question: "cat eats too fast",
     specs: [
       { label: "Type", value: "Magnetic modular slow-feeder plate" },
-      { label: "Material", value: "To be confirmed" },
+      { label: "Material", value: "Silicone bowl, ABS base" },
       { label: "Base", value: "Magnetic — Landform Series" },
+      { label: "Colour", value: "Purple, Black" },
+      { label: "Dimensions", value: "To be confirmed" },
       { label: "For", value: "Cats and dogs" },
     ],
     faq: [
       { q: "What is Lake?", a: "A magnetic modular slow-feeder plate in the RowRowland Landform Series, made for cats and dogs." },
       { q: "Does it work for dogs too?", a: "Yes — the store listing describes it as a cat-and-dog magnetic modular slow-feeder plate." },
     ],
-    images: [img("lake", "Magnetic modular slow-feeder plate in the Landform Series, colour to be confirmed")],
+    images: [
+      photo("lake-1", "Lake slow-feeder plate in purple, ridged surface on its base"),
+      photo("lake-2", "Lake purple slow-feeder plate holding food"),
+      photo("lake-3", "Lake plates in black and purple, side by side"),
+      photo("lake-4", "Lake base in purple from above, marked ABS"),
+    ],
   },
   {
     slug: "landform-magnetic-bowl-set",
@@ -198,6 +227,7 @@ export const PRODUCTS: Product[] = [
       { q: "What's included in the set?", a: "To be confirmed from the Taobao title and detail page. We won't claim a base or a bowl count we can't verify." },
       { q: "Is a magnetic base included?", a: "To be confirmed. The verified source does not state the set contents." },
     ],
+    // No verified set photo exists in this batch — gift-box stacks only. Placeholder stays.
     images: [img("magnetic-set", "Magnetic modular combo set, placeholder — contents to be confirmed")],
   },
   {
@@ -210,23 +240,27 @@ export const PRODUCTS: Product[] = [
     role: "Add-on · not advertised solo",
     tagline: "The bowl's little companion.",
     bullets: [
-      "Natural-material felt cleaning sponge in the signature RRL letter form",
-      "Gentle on ceramic, safe around paws and bowls",
+      "Coconut-fibre cleaning sponge in the signature RRL letter form",
+      "Soft enough for everyday bowl and counter cleaning",
       "A small piece of the brand for your counter",
     ],
-    colorName: "Cream",
-    colorHex: "#F3EEE6",
+    colorName: "Blue, Yellow, Brown",
+    colorHex: "To be confirmed",
     collections: ["designer-dog-bowls"],
     keyword: "pet bowl cleaning sponge",
     question: "how to clean a ceramic dog bowl",
     specs: [
-      { label: "Material", value: "Natural felt" },
+      { label: "Material", value: "Coconut fibre" },
+      { label: "Standard", value: "Q/3200 ZYH2020-2003 (hang tag)" },
       { label: "Use", value: "Bowl and counter cleaning" },
     ],
     faq: [
-      { q: "Is it safe on ceramic?", a: "Yes — the soft felt cleans without scratching glaze or ceramic." },
+      { q: "Is it safe on the bowl?", a: "Yes — the coconut fibre is soft enough for everyday cleaning of the bowl and counter." },
     ],
-    images: [img("felt-sponge", "Natural felt RRL letter-shaped cleaning sponge")],
+    images: [
+      photo("felt-sponge-1", "RRL letter-shaped coconut-fibre sponges in blue, yellow and brown"),
+      photo("felt-sponge-2", "RRL sponges stacked, showing the letter forms and colours"),
+    ],
   },
 
   // ── MMCHOKK · Pet Fashion ────────────────────────────────────────────────
