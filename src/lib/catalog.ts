@@ -19,6 +19,8 @@ export type NewProduct = {
   category: string;
   keyword: string;
   image: string;
+  /** Optional per-SKU override — e.g. a piece with no published size chart. */
+  sizeGuide?: boolean;
 };
 
 const T = "https://item.taobao.com/item.htm?id=";
@@ -314,7 +316,7 @@ export const CATALOG: NewProduct[] = [
     name: "Matching Owner & Pet Tee",
     brand: "MMCHOKK",
     series: "Matching Set",
-    price: 53.99,
+    price: 49.99,
     taobaoPrice: "¥138",
     sourceId: "1084794173424",
     sourceUrl: T + "1084794173424",
@@ -434,27 +436,28 @@ export const CATALOG: NewProduct[] = [
     name: "Hooded Dog Hoodie",
     brand: "MMCHOKK",
     series: "Knitwear",
-    price: 53.99,
+    price: 59.99,
     taobaoPrice: "¥168",
     sourceId: "1083781222289",
     sourceUrl: T + "1083781222289",
-    tagline: "A hood, because it's funny. Warmth, because it's needed.",
+    tagline: "A hood, because it's funny.",
     bullets: [
-      "Lined hoodie with a real hood and warm interior",
-      "Fits cats and dogs, small to large",
-      "Machine washable",
+      "Fabric and lining — to be confirmed",
+      "Sizes — to be confirmed",
+      "Care — to be confirmed",
     ],
     collections: ["designer-dog-clothes"],
     category: "Clothing",
     keyword: "dog hoodie",
     image: "/products/1083781222289.webp",
+    sizeGuide: false,
   },
   {
     slug: "striped-knit-sweater",
     name: "Striped Knit Sweater",
     brand: "MMCHOKK",
     series: "Knitwear",
-    price: 53.99,
+    price: 59.99,
     taobaoPrice: "¥168",
     sourceId: "1083782938538",
     sourceUrl: T + "1083782938538",

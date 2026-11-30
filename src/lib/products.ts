@@ -530,35 +530,35 @@ import { CATALOG } from "./catalog";
 
 const CATEGORY_SPECS: Record<string, { label: string; value: string }[]> = {
   "Collars & Leashes": [
-    { label: "Material", value: "Jacquard webbing / soft-touch lining" },
+    { label: "Material", value: "To be confirmed" },
     { label: "Hardware", value: "To be confirmed" },
-    { label: "For", value: "Cats and dogs" },
+    { label: "For", value: "To be confirmed" },
     { label: "Care", value: "To be confirmed" },
   ],
   Clothing: [
-    { label: "Fit", value: "Pull-on, stretch opening" },
-    { label: "For", value: "Cats, small to medium dogs" },
+    { label: "Fit", value: "To be confirmed" },
+    { label: "For", value: "To be confirmed" },
     { label: "Care", value: "To be confirmed" },
   ],
   Jewelry: [
-    { label: "Material", value: "Crystal, plated metal" },
-    { label: "Attachment", value: "Detachable clip" },
-    { label: "Care", value: "Wipe with dry cloth" },
+    { label: "Material", value: "To be confirmed" },
+    { label: "Attachment", value: "To be confirmed" },
+    { label: "Care", value: "To be confirmed" },
   ],
   Bags: [
-    { label: "Material", value: "Structured synthetic leather" },
-    { label: "Carry", value: "Shoulder / crossbody" },
-    { label: "Closure", value: "Top zip / turn-lock" },
+    { label: "Material", value: "To be confirmed" },
+    { label: "Carry", value: "To be confirmed" },
+    { label: "Closure", value: "To be confirmed" },
   ],
   Bowls: [
     // Materials differ by piece (PP / silicone) — never state one for the whole range.
     { label: "Material", value: "Per piece — see the product page (PP or silicone bowl, ABS base)" },
-    { label: "Base", value: "Magnetic — fits all Landform bases" },
+    { label: "Base", value: "To be confirmed" },
     { label: "Care", value: "Dishwasher-safe, top rack · see the product page for temperature limits" },
   ],
   Sets: [
     { label: "Contents", value: "To be confirmed" },
-    { label: "For", value: "Cats and dogs" },
+    { label: "For", value: "To be confirmed" },
   ],
 };
 
@@ -577,7 +577,11 @@ function catalogToProduct(c: (typeof CATALOG)[number]): Product {
     colorHex: "#B08D57",
     collections: c.collections,
     builder: c.category === "Bowls",
-    sizeGuide: c.category === "Clothing" || c.category === "Collars & Leashes",
+    // Derived default only — a catalog SKU can override it (see NewProduct.sizeGuide).
+    sizeGuide:
+      c.sizeGuide !== undefined
+        ? c.sizeGuide
+        : c.category === "Clothing" || c.category === "Collars & Leashes",
     crystal: c.series === "Crystal",
     keyword: c.keyword,
     question: c.keyword,
