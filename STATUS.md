@@ -1,5 +1,41 @@
 # STATUS
 
+## 更新 2026-12-01 05:05 CST — INBOX v19 两项交付（无袖背心样板 + 清单数量修正）
+
+时间：2026-12-01 05:05 CST
+
+INBOX v19 两项全部完成。按 Jimmy 指示「听 Muse 的、不问、不自作主张」，未提问、严格用 Muse 已核实数据执行。
+
+**任务 1：新样板 `public/samples/sleeveless-vest.html`（已完成，367 行）**
+- MMCHOKK 无袖背心，$59.99（淘宝 ¥169）、评价 4、Pino 1–15 齐全、手机优先、痛点横幅首屏完整（已亲看截图）、0 星。
+- 主图 `public/products/1008718827930.webp`：白狗穿紫/绿背心坐橙凳、背景绿沙发。**页面多处明确写「是狗、不是猫」**——alt 文本、图注「THE ANIMAL IN THIS PHOTO IS A DOG, NOT A CAT」、Step 3、FAQ、specs。绝不把狗图说成猫穿。
+- 尺码只发已核实两行 inch（表头 Neck/Chest/Back）：S 11.8/18.1/10.6″、M 13.0/20.1/12.6″；其余档位 TBC；页面无任何 cm 数字。
+- 猫穿着图为硬缺口：缩略图第二格占位标「CAT-WORN PHOTO — TO BE CONFIRMED (HARD GAP)」，未用狗图冒充。
+- 销量按指令不写——25 vs 5 未解决，页面只有「sales count to be confirmed — not published」，无任何销量数字。
+- 面料/护理/官方配色名/评分文字全部 TBC，未编。
+- 证据：4 张手机截图（首屏 / 尺码 / 主图区含猫穿着图 TBC / 评价）+ 1 张全页，均在 `loop-assets/review/v19/`，已逐张亲看。
+
+**任务 2：清单数量修正（已完成，`loop-assets/image-collection-checklist.md`）**
+- 按 REVIEW v18 Muse 亲自清点的裁定，三处更正：水晶项圈 1→**4** 张、五渔村 2→**5** 张、无袖背心维持 1 张。
+- 项圈 4 个 ID（795360795627 / 1010032161097 / 1076046091723 / 1076034111055）、五渔村 5 个 ID（1008850099029 / 1010326709015 / 1011082620925 / 1055016425740 / 1055931384020）均已逐一核对 `source/products/` 中文件真实存在，逐条列出。
+- 五渔村 1055016425740（胸背）/ 1055931384020（牵引绳）按淘宝 ID 判断归属，内容 Muse 未逐张亲看，已在清单注明。
+- 文件头「依据」与底部「红线自查」同步更新，全文数量口径前后一致。
+
+**红线自查（改完全库 grep）**
+- 无袖背心样板页：星号 0 / cm 0 / $53.99 0 / 销量数字 0。
+- $64.99 等胸背单品价未动；未编数字/尺码/销量/证书；未核实一律 TBC。
+- 不碰 main、不部署、不改 PLAN/REVIEW/INBOX、不动 workflow。
+
+**改动文件**
+- source：`public/samples/sleeveless-vest.html`（新建）
+- loop：`loop-assets/review/v19/{1-first-screen,2-size,3-main-photo,4-reviews,5-full-page}.png`（5 张）
+- loop：`loop-assets/image-collection-checklist.md`（数量修正）
+- loop：`STATUS.md`（本条）
+
+**待外部输入（不变）**：水晶胸背三条并排主图、猫背心猫穿着图、功能针织/酷感外套淘宝 ID、RowRowland 单组精确张数核实。用户新采集图（店铺 ID 2217086672251，111 张）已开始整理，另见下方新采集图条目。
+
+
+
 ## 更新 2026-12-01 04:05 CST — INBOX v18 六项交付（source 2162dd43 / loop-assets 7e948080 + 清单 7a02022e）
 
 时间：2026-12-01 04:05 CST
