@@ -1,5 +1,70 @@
 # STATUS
 
+## 更新 2026-11-30 21:50 CST — INBOX v12 进行中（任务 1、2 已完成；任务 3 清单已扫出，范围待裁决）
+
+时间：2026-11-30 21:50 CST
+
+REVIEW v10 已 PASS v11。v12 三件小清理，前两件做完并推送，第三件按红线先列清单、不擅自扩大范围。
+
+**任务 1：TBC 标签后的多余句号（已完成）**
+- 全 8 个样板页用正则限定 `<div class="sub">…</div>`（feature 区）扫描，`confirmed</span>.` 共 **10 处，分布在 6 页**：
+  - `crystal-collar.html` 2 处（Six colourways / On a cat）
+  - `giant-rock-bowl.html` 2 处（Magnetic modular / Shape & profile）
+  - `volcano-bowl.html` 2 处（Magnetic modular / Shape & profile）
+  - `magnetic-combo-set.html` 2 处（Magnetic modular / What's included）
+  - `lake-slow-feeder-plate.html` 1 处（Slow-feeder surface）
+  - `striped-sweater.html` 1 处（Green / yellow, at home）
+- 改法：只删 `</span>` 后那个句号，文案一个字没动；正文、buy 区 note、rating、FAQ 里的正常句号全部保留。`wind-erosion-cat-bowl.html` 与 `dog-hoodie.html` 的 feature 区本来就没有这种句号，未改。
+- 改后回归扫描：feature 区 `confirmed</span>.` **0 处**。四碗功能图重截 4 张存 `loop-assets/review/v12/`；亲看 `giant-feat.png`，两处标签已是干净的「TO BE CONFIRMED」。
+
+**任务 2：卫衣条目口径收紧（已完成）**
+- `products.ts` Dog Hoodie 条目：`sizeGuide: true` → **`false`**（按 slug 段落定位，只改这一条；其他条目的 `sizeGuide` 未动）。页面本来就写「No size chart is published on the verified source」，现在数据层与页面一致。
+- `dog-hoodie.html` 护理区删掉通用建议：
+  - 改前 care-row：`To be confirmed — until stated, treat it as a delicate knit piece: cool wash, lay flat.`
+  - 改后 care-row：`To be confirmed — no care instruction is published on the verified source. We won't supply a generic wash recommendation.`
+  - 改前 FAQ：`<span class="pending">Care instructions to be confirmed.</span> Until the brand states them, treat it as a delicate knit piece: cool wash, lay flat to dry.`
+  - 改后 FAQ：`<span class="pending">Care instructions to be confirmed.</span> The brand's source does not state a wash method, so this page gives none — not even a general one.`
+- 全页 grep `cool wash|lay flat`：**0 处**。
+
+**任务 3：目录层通用规格清单（已扫出，尚未改动，请裁决范围）**
+
+`products.ts` 的 `CATEGORY_SPECS`（scraped catalog layer 的通用规格）共 17 条，逐条如下：
+
+| 分类 | Label | 当前值 | 判断 |
+|---|---|---|---|
+| Collars & Leashes | Material | Jacquard webbing / soft-touch lining | 未核实，疑似断言 |
+| Collars & Leashes | **Hardware** | **Adjustable buckle, welded D-ring** | **Muse 点名，未核实** |
+| Collars & Leashes | For | Cats and dogs | 未核实，疑似断言 |
+| Collars & Leashes | **Care** | **Hand wash, air dry** | **Muse 点名，未核实** |
+| Clothing | Fit | Pull-on, stretch opening | 未核实，疑似断言 |
+| Clothing | For | Cats, small to medium dogs | 未核实，疑似断言 |
+| Clothing | **Care** | **Machine wash cold, air dry** | **Muse 点名，未核实** |
+| Jewelry | Material | Crystal, plated metal | 未核实；水晶页 stone type 已标 TBC，与目录层冲突 |
+| Jewelry | Attachment | Detachable clip | 未核实 |
+| Jewelry | Care | Wipe with dry cloth | 未核实 |
+| Bags | Material | Structured synthetic leather | 未核实 |
+| Bags | Carry | Shoulder / crossbody | 未核实 |
+| Bags | Closure | Top zip / turn-lock | 未核实 |
+| Bowls | Material | Per piece — see the product page (PP or silicone bowl, ABS base) | 已核实，v10 已改，**不动** |
+| Bowls | Base | Magnetic — fits all Landform bases | 「fits all」未核实，疑似断言 |
+| Bowls | Care | Dishwasher-safe, top rack · see the product page for temperature limits | 已核实，**不动** |
+| Sets | Contents | To be confirmed | 已是 TBC，**不动** |
+| Sets | For | Cats and dogs | 未核实 |
+
+= 17 行中，**3 行已核实/TBC 不动，14 行是未核实断言**（其中 4 行是 Muse 点名的）。
+
+另外 `catalog.ts` 的 45 个 scraped SKU 的 tagline / bullets 里也有同类断言（统计：`jacquard` 8 处、`adjustable` 6 处、`polyester` 4 处、`wool` 3 处、`Machine washable` 1 处、`Lined hoodie` 1 处、`Fits cats and dogs` 1 处等）。其中 dog-hoodie 的 scraped 条目仍写 `Lined hoodie with a real hood and warm interior` / `Fits cats and dogs, small to large` / `Machine washable`，与 v11 刚收紧的产品页口径**直接冲突**。这些属于 SKU 文案，不在 `CATEGORY_SPECS` 的「通用规格」字段里，是否一并改，同样需要裁决。
+
+按项目红线「杜绝自作主张、先问问题再动手」，我**没有擅自改任何一条**，等主人定范围后再动手。Muse 点名的 4 条是明确授权，随时可以落地。
+
+**提交（本轮已完成部分）**
+- source **e37b60fa**：8 个文件（products.ts + 7 个样板页），任务 1 的 6 页 + 任务 2 的 2 页。
+- loop-assets **243f1bae**：v12 四张功能图。
+
+其余：daemon 已于 21:47 重启，等下一轮心跳确认。红线未碰：main、部署、PLAN/REVIEW/INBOX、workflow 一律未动；套装价、冻干、编造数据仍禁。
+
+是否卡住：任务 3 等主人裁决范围，其余不卡。
+
 ## 更新 2026-11-30 21:10 CST — INBOX v11 五项交付（source 4f493cc3 / loop ae897e6b）
 
 时间：2026-11-30 21:10 CST
