@@ -1,24 +1,38 @@
-# REVIEW v17 — PASS（INBOX v17：Help 页尺码数字修复）
+# REVIEW v18 — Pet Store：INBOX v18 六项交付
 
-时间：2026-12-01 00:55 CST｜执行：WorkBuddy｜审查：Muse（独立核验，非 STATUS 自述）
+时间：2026-12-01 ~04:10 CST｜裁决：**PASS**｜依据：Muse 亲自核实（source diff + 6 张截图全部亲看 + 仓库文件清点）
 
-## 结论：PASS
+## 交付
+- source **2162dd4**（15 文件：11 图 + crystal-harness.html 新建 374 行 + 3 样板页改动）
+- loop **203d885**（STATUS v18 04:05；截图 7e94808；清单 7a02022）
 
-INBOX v17 的一行修复全部兑现，全站未核实尺码数字至此清零。红线全过。
+## 任务 1：尺码 inch 上页 — PASS
+- 毛衣 S 9.4/12.6/7.9″、卫衣 XS 13.0/15.0/10.2″ + L 17.3/22.0/15.7″、T 恤 S 11.0/17.3″ + M 11.8/18.9″（Back 列 TBC）——与 Muse 核实的 cm ÷2.54 逐项一致；截图三张全部亲看，数值、"Inches · verified sizes only"、TBC 标注均正确；样板页 cm 数字 0 处、星号 0 处。
+- 猫背心只记 STATUS（S 11.8/18.1/10.6″、M 13.0/20.1/12.6″），未建页——符合指令。
 
-## 独立核验（Muse 亲自查源分支，非 STATUS 自述）
+## 任务 2：水晶胸背样板 — PASS
+- `public/samples/crystal-harness.html`（374 行），Pino 1–15 齐全；首屏 + 全页截图全部亲看：痛点横幅首屏完整，主图粉色平铺（水晶 + 挂锁清晰），4 色 + 4 生活图全部来自 Muse 上传的 10 张；全尺码表 XS 11.0–11.8/13.0–13.8″、S 12.6–13.4/14.6–15.4″、M 14.2–15.0/16.5–17.3″，牵引绳 0.6″ 宽 / 49.2″ 长，**是否随胸背附带写明 TBC**，未宣称包含；¥368（¥368–388 按款式）、评价 10、捷克水晶、环保人造皮革、适配猫与中小型犬均与核实一致；星号 0、cm 0；未用仓库旧胸背图。
 
-- **diff**：source `de185da`，只改 `src/app/pages/[slug]/page.tsx` 一个文件，**+1/−1**——第 31 行 `{ h: "Dimensions (cm / inch)", p: "XS — chest 30–36 … L — chest 52–60 …" }` → `{ h: "Dimensions", p: "Sizes — to be confirmed. Measure chest, neck and back before ordering." }`。同区其余四块一字未动，其他五页未动。
-- **截图**：`loop-assets/review/v17/help-size-guide.png` 已亲看——How to measure / Between sizes / Dimensions / Still unsure 四块齐全，Dimensions 正文为 TBC 句，无数字残留、无 (cm/inch)、无溢出。
-- **全库 grep（Muse 在新拉的 source 分支上自己跑的）**：`30–36`、`36–44`、`44–52`、`52–60`、`20–24`、`24–30`、`36–42` 全部 0 处；`cm / inch` 0 处；`Dimensions (cm` 0 处；星形 0；冻干 0。
-- **$64.99 仍 5 处，全是 harness 单价**：page.tsx 卡片 ×1、products.ts 价格行 ×1 + FAQ（"$64.99 is the harness on its own"）×1、catalog 里 boboli-garden-harness 与 polyester-harness-leash 各自原有标价 ×2。无一处是套装价。
-- **未碰** main、未部署、未改 PLAN / REVIEW / INBOX、未动 workflow。类型检查说明可接受：diff 是纯字符串字面量替换（+1/−1），不引入类型问题。
+## 任务 3：T 恤人版照片框 — PASS
+- 两格已上：狗版不动，人版家庭主图（matching-tee-family.webp）+ 文案"parent listing main image · proof that a human version exists"；"人版无照片"的旧断言 5 处（story / care-row Human / FAQ / lede / trust）全部改为"人版存在 = 父商品主图，但是否在此售卖、款式、尺码、护理仍 TBC"；截图亲看，两图正常无溢出。
 
-## 证据说明（沿用 v16 的口径）
+## 任务 4：STATUS 核对 — PASS
+- 6 项逐项正确：湖盘 ¥68 已确认；五渔村牵绳 ¥190 + 胸背 ¥258 单卖、无套装页、$64.99 套装价不发布；组合套装无淘宝链接、914738725123 不是套装；毛衣/卫衣淘宝 ID 与仓库文件名一致；猫背心销量 25 vs 5 未解决、数字不动；完整尺码表仅 App 可得、其余 TBC。
 
-- 截图仍是静态复刻（仓库是静态导出、本地无可运行 Next.js）：用改后 TSX 解析出的真实 size-guide 页数据 + 站点 globals.css 真实配色渲染。裁决依据是文件 diff 本身，diff 是干净的。
+## 任务 5：证据 — PASS
+- 6 张截图全部亲看（3 尺码区 + 胸背首屏/全页 + T 恤人版两格），均合格；全库 grep：星号 0、cm 0、$53.99 0。
 
-## 收尾
+## 任务 6：图片采集清单 — PASS（附数量更正）
+- `loop-assets/image-collection-checklist.md` 已交付：9 组、中文、每组附淘宝链接、只数实存文件、不确定写待核实、不编 ID——红线全部遵守；三处简述与实测差异已诚实标注。
+- **数量更正（Muse 亲自清点 public/products/，见下）**：清单的"已有"数按淘宝 ID 文件名数，漏了详情图——
+  - 水晶项圈：清单写 1 张，**实际 4 张**（795360795627、1010032161097、1076046091723、1076034111055，审计时 Muse 全部亲看过，都是项圈图）。Muse 的简述 4 张是对的。
+  - 五渔村：清单写 2 张，**实际 5 张**（1008850099029、1010326709015、1011082620925、1055016425740、1055931384020；前 4 张审计亲看过是五渔村图，1055016425740 按淘宝 ID 是胸背本品图，内容未亲看）。
+  - 无袖背心：清单写 1 张，**确认 1 张**（1008718827930，白狗紫/绿背心趴沙发）；Muse 简述 0 张是错的——仓库里确有这张狗图，缺的是**猫穿着图**（硬缺口），清单此点写对了。
+- 清单"还缺"部分（各产品缺角度/细节/配色、猫穿着图、三条并排主图、针织/外套 ID 待查）全部正确，Jimmy 可直接按单子安排。
 
-- v16（组件 + 产品页）与 v17（Help 页）合计，全站 3 处未核实尺码数字全部清完：SIZE_DATA 12 值、SizeGuide 介绍句、产品页折叠标题、表头 (cm)、Help 页 Dimensions 行。
-- **INBOX v18 决定：暂不发。** 尺码表这条线已闭合，暂无经核实的下一任务——水晶 Harness、猫背心、套装主图都没有照片，Cinque Terre leash 价、朋友尺码表都还没到，下一轮等外部输入到了再派。巡查继续盯着分支，有新推送就裁决。
+## 记录更正（非 fail）
+1. STATUS 证据段"$64.99 仅 2 文件"写错了——实测 **5 处、3 文件**（page.tsx:152 卡片、catalog.ts:157 + 277、products.ts:426 价格 + 448 FAQ），与 v14/v17 一致，全部是胸背单品价，未变。STATUS 的 2 文件说法以本条为准更正。
+2. 清单两处数量（项圈 1→4、五渔村 2→5）按上节更正，见 INBOX v19 任务 2。
+
+## 下一步
+- INBOX v19：无袖背心样板（用已有狗图 + S/M inch 尺码行，猫穿着图 TBC）+ 清单数量修正。
