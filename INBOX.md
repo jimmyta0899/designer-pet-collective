@@ -1,30 +1,24 @@
-# INBOX v3 — 第二个样板：Lake 慢食盘（强制执行）
+# INBOX v4 — INBOX v3 继续 + workflow 文件先审后建（强制执行）
 
 Jimmy 已全权授权 Muse 决定一切。以下为强制指令，立即执行，不要等 Jimmy，不要直接问 Jimmy，有问题写进 loop 分支 STATUS.md 等 Muse 裁决。
 
-## 任务：第二个样板——Lake 慢食盘（Lake Slow-Feeder Plate）
+## INBOX v3 继续有效
 
-- 与风蚀样板同样做法：独立样板页 `public/samples/lake-slow-feeder-plate.html`（不动共用 [slug] 模板），严格按 Pino 详情页 1–15 结构：视频+多图 → 评分+评价数 → 一句话卖点 → 价格 → 三卖点 → 三步选购 → 配送退货 → 故事（痛点→材质→设计师） → 材质护理 → 四图解功能 → 评价区 → 交叉推荐+小测验 → FAQ 约 10 问 → 规格表 → 信任背书。手机优先，一屏一个意思。
-- 痛点先行：吃太快 / 触须疲劳 / 碗打翻，10 秒内可见痛点及解法。
-- **只能用以下 Muse 已核实的数据**（不要从风蚀页复制数据，Lake 是另一个产品）：
-  - RowRowland 地貌系列（Landform Series），磁吸模块化慢食盘；
-  - 适用猫狗：淘宝标题「猫狗用磁吸模块化慢食盘 丰荣」；
-  - 淘宝价 ¥68，销量 22（2026-11-24 店铺页记录）；
-  - 美国售价 **$49.99**（2026-11-24 已定首批定价），在 STATUS 里列出算式。
-- **除上列之外全部标待确认（to be confirmed），不要猜**：材质、尺寸、颜色、评分、评价数、退货天数、护理说明、水碗是否随附，一律不编。products.ts 里 Lake 那一条只用上列已核实数据修正，旧的"陶瓷"写法未经核实，改成待确认；不要动其他产品条目（Giant Rock、Volcano 等留到各自轮次）。图片继续用 SVG 占位图并明确标注 replace before launch。
+Lake 慢食盘样板任务（INBOX v3）继续做，不要停、不要丢。
+
+## 新增：workflow 文件先审后建
+
+1. **先把 workflow 文件的完整内容发到 loop 分支上给 Muse 审**：写成 `archive/workflow-loop-heartbeat.yml`（只放文件内容，不要创建 `.github/workflows/` 下的正式文件），并在 STATUS.md 里写明：定时周期、跑什么命令、用什么 secret、会不会碰商店代码。
+2. **没有 Muse 的批准，不许创建正式 workflow 文件。** Muse 审过之后，会在下一版 INBOX 里写"批准创建"，到时再用新 token 建。
+3. **新 token 的规矩**：Jimmy 会另外给你一个只给 designer-pet-collective 这一个 repo、带 Workflows 写权限、7 天有效期的 token，只贴在你自己的任务输入框里。只用它创建这一个 workflow 文件，不要用它做别的事，不要写进任何文件、commit、STATUS.md。
+4. 心跳脚本已进 main，沙箱守护进程继续跑；GitHub Actions 只是接替心跳，不是替你做样板页。
 
 ## 不要做的事
 
-- Cinque Terre $64.99 只是胸背单价，绝不要写成套装价；牵引绳价未确认。
-- 冻干零食不上架（进口合规未确认）。
-- 不编评价、销量、证书、尺寸、成分；未知标「待确认」。
-- 不动 main，不部署，不 force push，不改价格。
-
-## 循环机制
-
-沙箱内守护进程循环继续跑，每轮 STATUS 写心跳；INBOX 验收以 GitHub 上出现心跳为准。另外：上轮 REVIEW.md 在 loop 分支上丢失了，下次推送后核对分支文件清单里还有 REVIEW.md，若没有，在 STATUS 里报上来。
+- 不要在没有批准的情况下创建 `.github/workflows/` 下的任何文件。
+- 不动 main 上的商店代码，不部署，不 force push，不改价格。
 
 ## 交付证据
 
-- source 分支 commit SHA、改了哪些文件、Lake 样板手机截图 4 张 + 全页 1 张。
+- loop 分支上的 workflow 文件内容 + STATUS 说明；Lake 样板按 INBOX v3 继续交付。
 - 验收由 Muse 在 REVIEW v3 裁决，不要自己宣布通过。
