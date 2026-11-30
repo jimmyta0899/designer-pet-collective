@@ -1,0 +1,60 @@
+"use client";
+
+import Link from "next/link";
+import { useCart, resolveLine } from "./CartProvider";
+import { SITE } from "@/lib/site";
+
+export default function CartDrawer() {
+  const { lines, subtotal, setQty, remove, open, setOpen } = useCart();
+  if (!open) return null;
+  const remaining = Math.max(0, SITE.freeShippingThreshold - subtotal);
+
+  return (
+    <div className="fixed inset-0 z-[60] flex justify-end" role="dialog" aria-label="Shopping bag">
+      <button className="absolute inset-0 bg-ink/30" onClick={() => setOpen(false)} aria-label="Close bag" />
+      <aside className="relative h-full w-full max-w-md flex flex-col shy-shadow" style={{ background: "var(--paper)" }}>
+        <div className="flex items-center justify-between px-6 py-6 border-b hairline">
+          <span className="display text-2xl">Your Bag</span>
+          <button onClick={() => setOpen(false)} className="text-xs tracking-widest">CLOSE</button>
+        </div>
+        <div className="px-6 py-4 text-sm" style={{ color: "var(--stone)" }}>
+          {remaining > 0 ? `You're $${remaining.toFixed(2)} away from free shipping.` : "You've unlocked free shipping."}
+        </div>
+        <div className="flex-1 overflow-auto px-6">
+          {lines.length === 0 && (
+            <p className="py-16 text-center" style={{ color: "var(--stone)" }}>Your bag is empty.</p>
+          )}
+          {lines.map((line) => {
+            const p = resolveLine(line);
+            if (!p) return null;
+            return (
+              <div key={line.slug} className="flex gap-4 py-5 border-b hairline">
+                <Link href={`/products/${p.slug}`} onClick={() => setOpen(false)}>
+                  <img src={p.images[0].src} alt={p.images[0].alt} className="w-20 h-24 object-cover" style={{ background: "var(--sand)" }} />
+                </Link>
+                <div className="flex-1">
+                  <Link href={`/products/${p.slug}`} onClick={() => setOpen(false)} className="display text-lg">{p.name}</Link>
+                  <div className="text-sm mt-1" style={{ color: "var(--stone)" }}>${p.price.toFixed(2)}</div>
+                  <div className="flex items-center gap-3 mt-3">
+                    <button onClick={() => setQty(line.slug, line.qty - 1)} className="w-7 h-7 border hairline" aria-label="Decrease">−</button>
+                    <span className="text-sm w-5 text-center">{line.qty}</span>
+                    <button onClick={() => setQty(line.slug, line.qty + 1)} className="w-7 h-7 border hairline" aria-label="Increase">+</button>
+                    <button onClick={() => remove(line.slug)} className="ml-auto text-xs underline" style={{ color: "var(--stone)" }}>Remove</button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="p-6 border-t hairline">
+          <div className="flex justify-between mb-5">
+            <span>Subtotal</span><span className="display text-xl">${subtotal.toFixed(2)}</span>
+          </div>
+          <Link href="/checkout" onClick={() => setOpen(false)}
+            className="btn-ink w-full">Checkout</Link>
+          <p className="text-xs mt-3 text-center" style={{ color: "var(--stone)" }}>{SITE.shipsFrom} · Taxes calculated at checkout</p>
+        </div>
+      </aside>
+    </div>
+  );
+}

@@ -1,0 +1,32 @@
+import type { MetadataRoute } from "next";
+import { ALL_PRODUCTS } from "@/lib/products";
+import { COLLECTIONS } from "@/lib/site";
+import { POSTS } from "@/lib/blog";
+
+export const dynamic = "force-static";
+
+/** Must stay in sync with the static params in brands/[slug]/page.tsx and pages/[slug]/page.tsx */
+const BRAND_SLUGS = ["rowrowland", "mmchokk"];
+const PAGE_SLUGS = ["shipping", "returns", "about", "contact", "privacy", "terms"];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const base = "https://jimmyta0899.github.io/designer-pet-collective";
+  const now = new Date();
+
+  const entry = (path: string, priority: number) => ({
+    url: `${base}${path}`,
+    lastModified: now,
+    priority,
+  });
+
+  return [
+    entry("/", 1.0),
+    entry("/cart/", 0.3),
+    entry("/blogs/guides/", 0.6),
+    ...ALL_PRODUCTS.map((p) => entry(`/products/${p.slug}/`, 0.8)),
+    ...COLLECTIONS.map((c) => entry(`/collections/${c.slug}/`, 0.7)),
+    ...BRAND_SLUGS.map((b) => entry(`/brands/${b}/`, 0.7)),
+    ...POSTS.map((p) => entry(`/blogs/guides/${p.slug}/`, 0.5)),
+    ...PAGE_SLUGS.map((p) => entry(`/pages/${p}/`, 0.4)),
+  ];
+}

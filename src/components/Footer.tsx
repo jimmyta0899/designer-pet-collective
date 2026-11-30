@@ -1,0 +1,54 @@
+import Link from "next/link";
+import { SITE } from "@/lib/site";
+
+export default function Footer() {
+  return (
+    <footer className="mt-24 pt-16 pb-10" style={{ background: "var(--espresso)", color: "var(--cream)" }}>
+      <div className="content-wrap">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-12 pb-14">
+          <div className="col-span-2 md:col-span-1">
+            <div className="display text-3xl mb-4">The Collected</div>
+            <p className="text-sm leading-relaxed opacity-70 max-w-xs">{SITE.tagline}</p>
+          </div>
+          <div>
+            <div className="micro-label mb-5" style={{ color: "var(--brass)" }}>Shop</div>
+            <ul className="space-y-3 text-sm opacity-80">
+              <li><Link href="/brands/rowrowland" className="hover:opacity-60">RowRowland</Link></li>
+              <li><Link href="/brands/mmchokk" className="hover:opacity-60">MMCHOKK</Link></li>
+              <li><Link href="/collections/designer-dog-bowls" className="hover:opacity-60">Dog Bowls</Link></li>
+              <li><Link href="/collections/designer-dog-clothes" className="hover:opacity-60">Dog Clothes</Link></li>
+              <li><Link href="/collections/crystal-dog-collars" className="hover:opacity-60">Crystal Collars</Link></li>
+            </ul>
+          </div>
+          <div>
+            <div className="micro-label mb-5" style={{ color: "var(--brass)" }}>Help</div>
+            <ul className="space-y-3 text-sm opacity-80">
+              <li><Link href="/pages/shipping" className="hover:opacity-60">Shipping</Link></li>
+              <li><Link href="/pages/returns" className="hover:opacity-60">Returns</Link></li>
+              <li><Link href="/pages/size-guide" className="hover:opacity-60">Size Guide</Link></li>
+              <li><Link href="/pages/about" className="hover:opacity-60">About</Link></li>
+              <li><Link href="/pages/contact" className="hover:opacity-60">Contact</Link></li>
+            </ul>
+          </div>
+          <div>
+            <div className="micro-label mb-5" style={{ color: "var(--brass)" }}>Stay close</div>
+            <p className="text-sm opacity-70 mb-4">New drops, design notes, nothing loud.</p>
+            <form className="flex border-b" style={{ borderColor: "var(--stone)" }}>
+              <input type="email" required placeholder="Email address"
+                className="bg-transparent outline-none text-sm py-2 flex-1 placeholder:opacity-50" />
+              <button type="submit" className="text-xs tracking-widest py-2">JOIN</button>
+            </form>
+          </div>
+        </div>
+        <div className="border-t pt-6 flex flex-col md:flex-row justify-between gap-3 text-xs opacity-50"
+          style={{ borderColor: "rgba(243,238,230,0.15)" }}>
+          <span>© {new Date().getFullYear()} The Collected. Two Chinese designer brands, now in the US.</span>
+          <div className="flex gap-5">
+            <Link href="/pages/privacy">Privacy</Link>
+            <Link href="/pages/terms">Terms</Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

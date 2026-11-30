@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wind Erosion Cat Bowl — Landform Series | RowRowland</title>
+<style>
+:root{
+  --bone:#F7F3EC;--paper:#FFFEFA;--ink:#1C1A17;--stone:#6E675C;--line:#E3DACB;
+  --sand:#F1EBDF;--espresso:#1E1B18;--cream:#F3EEE6;--brass:#B9975B;
+  --font-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.display{font-family:var(--font-display);font-weight:400;letter-spacing:-.01em;line-height:1.05}
+.micro{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--stone)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.hair{border-bottom:1px solid var(--line)}
+.pending{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8a6c4a;border:1px dashed #c9b48f;padding:2px 7px;border-radius:2px;background:#faf5ea}
+.ph{position:relative;background:var(--sand);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:contain;opacity:.9}
+.ph-tag{position:absolute;left:12px;bottom:12px;background:rgba(28,26,23,.82);color:#f7f3ec;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;max-width:88%;line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 32px;background:var(--ink);color:var(--bone);font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:none;border-radius:2px;width:100%}
+
+/* top bar */
+.topbar{background:var(--ink);color:#e9e3d8;text-align:center;font-size:9px;letter-spacing:.06em;text-transform:uppercase;padding:9px 10px;white-space:nowrap;overflow:hidden}
+.topbar span{margin:0 4px}
+header{position:sticky;top:0;z-index:30;background:rgba(247,243,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{height:60px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--font-display);font-size:22px;letter-spacing:.04em}
+nav{display:none;gap:22px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone)}
+.cart{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+
+/* pain banner — first screen */
+.pain{background:var(--espresso);color:var(--cream);padding:26px 0 28px}
+.pain .wrap{display:grid;grid-template-columns:1fr;gap:14px}
+.pain .k{color:var(--brass)}
+.pain h2{font-size:clamp(26px,7vw,40px);max-width:760px}
+.pain .pains{display:flex;flex-wrap:wrap;gap:8px}
+.pain .pains span{font-size:11px;letter-spacing:.06em;border:1px solid rgba(243,238,230,.35);padding:5px 10px;text-transform:uppercase}
+.pain p{font-size:14px;color:#cfc7b8;max-width:720px}
+.pain p b{color:#fff;font-weight:600}
+
+/* hero */
+.hero{padding:30px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:28px}
+.gallery-main{aspect-ratio:4/5}
+.gallery-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.gallery-thumbs .ph{aspect-ratio:1/1}
+.video-ph{aspect-ratio:16/9;margin-top:8px;display:flex;align-items:center;justify-content:center;background:var(--espresso);color:#cdc5b6}
+.video-ph div{text-align:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;line-height:1.9}
+.video-ph .play{font-size:30px;color:var(--brass);display:block;margin-bottom:6px}
+
+/* purchase box */
+.buy .row-title{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.buy h1{font-size:clamp(34px,9vw,52px)}
+.buy .line{font-family:var(--font-display);font-size:clamp(18px,5vw,24px);color:var(--stone)}
+.rating{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--stone);margin:14px 0}
+.rating .stars{color:var(--brass);letter-spacing:.1em}
+.price{font-size:26px;margin:6px 0 18px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bullets{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.bullets li{display:flex;gap:12px;font-size:14px;line-height:1.6}
+.bullets .n{font-family:var(--font-display);color:var(--brass);font-size:18px;flex:none;width:18px}
+
+/* 3-step selector */
+.step{border-top:1px solid var(--line);padding:16px 0}
+.step-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.step-h .lbl{font-size:12px;font-weight:600;letter-spacing:.02em}
+.step-h .guide{font-size:11px;color:var(--stone)}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:1px solid var(--line);background:var(--paper);padding:9px 13px;font-size:12px;min-height:42px;display:flex;align-items:center;gap:8px}
+.opt.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);flex:none}
+.step .note{font-size:11px;color:var(--stone);margin-top:8px}
+.addwrap{margin:22px 0 12px}
+.ship-mini{font-size:11px;color:var(--stone);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* generic section */
+.sec{padding:64px 0;border-top:1px solid var(--line)}
+.sec .kicker{margin-bottom:14px}
+.sec h2{font-size:clamp(30px,8vw,46px);margin-bottom:16px;max-width:720px}
+.sec .lede{font-size:15px;color:var(--stone);max-width:680px;line-height:1.9}
+.sec .lede b{color:var(--ink)}
+
+/* story blocks */
+.story{padding:64px 0;background:var(--sand)}
+.story .wrap{display:grid;grid-template-columns:1fr;gap:30px}
+.story figure{aspect-ratio:16/10}
+.story p{font-size:15px;color:var(--stone);margin-top:12px;line-height:1.9}
+.story p b{color:var(--ink)}
+.proofline{font-size:12px;color:var(--brass);letter-spacing:.1em;text-transform:uppercase;margin-top:16px}
+
+/* 4 features */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.feat figure{aspect-ratio:1/1}
+.feat .cap{font-size:13px;font-weight:600;margin-top:8px}
+.feat .sub{font-size:12px;color:var(--stone);line-height:1.6}
+
+/* reviews */
+.scorebox{display:flex;gap:26px;align-items:center;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);padding:20px;margin-bottom:20px}
+.scorebox .big{font-size:44px;line-height:1;font-family:var(--font-display)}
+.scorebox .meta{font-size:12px;color:var(--stone)}
+.review{border:1px solid var(--line);background:var(--paper);padding:18px;margin-bottom:10px}
+.review .stars{color:var(--brass);font-size:12px;letter-spacing:.08em}
+.review p{font-size:14px;margin:10px 0;line-height:1.7}
+.review .who{font-size:11px;color:var(--stone);border-top:1px dashed var(--line);padding-top:10px}
+.reviews-note{font-size:12px;color:var(--stone);line-height:1.8;margin-top:14px}
+
+/* quiz + cross-sell */
+.cross{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:34px}
+.card{border:1px solid var(--line);background:var(--paper)}
+.card .ph{aspect-ratio:1/1}
+.card .bd{padding:14px}
+.card h4{font-family:var(--font-display);font-size:20px;font-weight:400}
+.card .t{font-size:11px;color:var(--stone);margin-top:4px}
+.quiz{background:var(--paper);border:1px solid var(--line);padding:22px}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:none}
+.q .qt{font-size:14px;font-weight:600}
+.q .qa{font-size:12px;color:var(--stone);margin-top:6px}
+.q .qa b{color:var(--brass)}
+
+/* faq */
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--brass);font-weight:400;flex:none}
+details[open] summary::after{content:"−"}
+details p{font-size:14px;color:var(--stone);padding:0 0 18px;line-height:1.9}
+details p b{color:var(--ink)}
+
+/* spec table */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);width:38%}
+
+/* trust */
+.trust{background:var(--espresso);color:var(--cream);padding:56px 0}
+.trust .wrap{display:grid;grid-template-columns:1fr;gap:20px}
+.trust h2{font-size:clamp(28px,7vw,40px);margin-bottom:8px}
+.trust .items{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
+.trust .it{border-top:1px solid rgba(243,238,230,.25);padding-top:14px}
+.trust .it b{display:block;font-family:var(--font-display);font-size:20px;font-weight:400;color:#fff}
+.trust .it span{font-size:12px;color:#bfb6a7}
+footer{padding:26px 0;text-align:center;font-size:11px;color:var(--stone);letter-spacing:.06em}
+
+@media(min-width:800px){
+  nav{display:flex}
+  .pain .wrap{grid-template-columns:1.2fr .8fr;align-items:end}
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:60px}
+  .story .wrap{grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .scorebox{flex-direction:row}
+  .cross{grid-template-columns:repeat(4,1fr)}
+  .trust .wrap{grid-template-columns:1fr 1fr;align-items:start}
+  .trust .items{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><span>Free shipping over $50</span><span>·</span><span>Ships from China, 5–11 days</span></div>
+<header><div class="wrap hd">
+  <div class="logo">RowRowland</div>
+  <nav><a href="#">Landform Series</a><a href="#">About</a><a href="#">Journal</a></nav>
+  <div class="cart">Bag (0)</div>
+</div></header>
+
+<!-- 1 (cont.) / PAIN HOOK — first screen, 10-second test -->
+<section class="pain">
+  <div class="wrap">
+    <div>
+      <div class="micro k">The problem, solved</div>
+      <h2 class="display">Made for the cat who won't use a normal bowl.</h2>
+    </div>
+    <div>
+      <div class="pains"><span>Whisker fatigue</span><span>Bowls that tip</span><span>Cats that barely drink</span></div>
+      <p>A deep, narrow bowl presses a cat's whiskers against the sides; a light bowl slides across the floor. <b>Wind Erosion is a wide, shallow magnetic bowl</b> — whiskers stay clear, the base holds, and a water bowl snaps right beside it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 1 / video + images · 2 rating · 3 hook · 4 price · 5 bullets · 6 steps · 7 shipping -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="ph gallery-main">
+        <img src="../products/wind-erosion.svg" alt="Wind Erosion cat bowl, placeholder">
+        <span class="ph-tag">Image placeholder · replace with brand-authorised original before launch. Colour shown is illustrative only — black is the only confirmed colour. No rights claimed.</span>
+      </div>
+      <div class="gallery-thumbs">
+        <div class="ph"><img src="../products/wind-erosion.svg" alt="view 1"></div>
+        <div class="ph"><img src="../products/wind-erosion.svg" alt="view 2"></div>
+        <div class="ph"><img src="../products/wind-erosion.svg" alt="view 3"></div>
+        <div class="ph"><img src="../products/wind-erosion.svg" alt="view 4"></div>
+      </div>
+      <div class="video-ph"><div><span class="play">▶</span>Product video — to be supplied<br><span class="pending">Placeholder</span></div></div>
+    </div>
+
+    <div class="buy">
+      <div class="row-title">
+        <div class="micro">RowRowland · Landform Series</div>
+        <h1 class="display">Wind Erosion Cat Bowl</h1>
+        <div class="line">Magnetic modular food bowl, wide and shallow for whisker comfort.</div>
+      </div>
+
+      <!-- 2 -->
+      <div class="rating"><span>Rating to be confirmed</span><span>·</span><span>100+ purchased <span class="pending">Taobao store data</span></span></div>
+
+      <!-- 4 -->
+      <div class="price">$44.99</div>
+
+      <!-- 5 -->
+      <ul class="bullets">
+        <li><span class="n">01</span><span><b>Magnetic and modular.</b> One base, multiple bowls — snap on a food bowl, swap in the water bowl, rearrange anytime.</span></li>
+        <li><span class="n">02</span><span><b>Whisker-friendly.</b> Wide and shallow, so a cat's whiskers never press against the sides.</span></li>
+        <li><span class="n">03</span><span><b>Food-grade PP.</b> Tested by CTT (MA / CNAS), with a water bowl buyers say is included.</span></li>
+      </ul>
+
+      <!-- 6 -->
+      <div class="step">
+        <div class="step-h"><span class="lbl">Step 1 · Size</span><span class="guide">One size fits this bowl</span></div>
+        <div class="opts"><div class="opt sel">One size</div></div>
+        <div class="note">Dimensions not verified on the source page — <span class="pending">to be confirmed</span>. We won't guess a number.</div>
+      </div>
+      <div class="step">
+        <div class="step-h"><span class="lbl">Step 2 · Colour</span><span class="guide">Only one colour is confirmed</span></div>
+        <div class="opts"><div class="opt sel"><span class="dot" style="background:#1C1A17"></span>Black</div></div>
+        <div class="note">Other colours <span class="pending">not verified — to be confirmed</span>.</div>
+      </div>
+      <div class="step">
+        <div class="step-h"><span class="lbl">Step 3 · Set</span><span class="guide">Build your magnetic combination</span></div>
+        <div class="opts"><div class="opt sel">Bowl only</div><div class="opt">Base + bowl</div><div class="opt">Food + water set</div></div>
+        <div class="note">One magnetic base fits every Landform bowl — add bowls later without buying a new base.</div>
+      </div>
+
+      <div class="addwrap"><button class="btn">Add to bag — $44.99</button></div>
+      <!-- 7 -->
+      <div class="ship-mini"><span>Ships from China, 5–11 days</span><span>Free over $50</span><span>Returns <span class="pending">policy to be confirmed</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 / story: problem → material → designer -->
+<div class="story">
+  <div class="wrap">
+    <figure class="ph"><img src="../products/wind-erosion.svg" alt="Wind Erosion detail, placeholder"><span class="ph-tag">Image placeholder · to be replaced</span></figure>
+    <div>
+      <div class="micro kicker">The idea</div>
+      <h2 class="display">A landscape on your counter, built around how cats actually eat.</h2>
+      <p><b>It starts with the problem.</b> A deep, narrow bowl presses a cat's whiskers flat against the sides — "whisker fatigue" — and a light bowl slides and tips at the first bite. Some cats drink so little from a corner water bowl that it worries their owner.</p>
+      <p><b>Then the material.</b> The bowl is food-grade PP with a CTT test report (MA / CNAS) — light enough to handle, stable on its magnetic base.</p>
+      <p><b>Then the hand behind it.</b> Wind Erosion is part of the Landform Series by designer <b>Wang Yuan</b> — four terrains, one magnetic system — exhibited at <b>Pentawards</b>. It's a designed object for your home, not a pet dish hidden in a corner.</p>
+      <div class="proofline">Magnetic · Landform · Wang Yuan · Pentawards</div>
+    </div>
+  </div>
+</div>
+
+<!-- 9 / material & care -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Material & care</div>
+  <h2 class="display">Food-grade PP, tested.</h2>
+  <p class="lede">Body: food-grade PP, tested by CTT with an MA / CNAS report. Base: magnetic, shared across the Landform Series. Washing instructions and temperature limits are not stated on the source page — <b><span class="pending">care instructions to be confirmed</span></b>; we won't invent them.</p>
+</div></section>
+
+<!-- 10 / four illustrated features -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Four details that matter</div>
+  <h2 class="display">Designed, not decorated.</h2>
+  <div class="feat">
+    <div><figure class="ph"><img src="../products/wind-erosion.svg" alt="magnetic base"><span class="ph-tag">Diagram placeholder</span></figure><div class="cap">Magnetic snap base</div><div class="sub">One base holds every Landform bowl. Swap without buying again.</div></div>
+    <div><figure class="ph"><img src="../products/wind-erosion.svg" alt="replaceable bowl"><span class="ph-tag">Diagram placeholder</span></figure><div class="cap">Replaceable bowl</div><div class="sub">Lift off, snap on — food bowl or water bowl, in seconds.</div></div>
+    <div><figure class="ph"><img src="../products/wind-erosion.svg" alt="wide shallow bowl"><span class="ph-tag">Diagram placeholder</span></figure><div class="cap">Wide and shallow</div><div class="sub">A low profile keeps whiskers clear of the sides during a meal.</div></div>
+    <div><figure class="ph"><img src="../products/wind-erosion.svg" alt="included water bowl"><span class="ph-tag">Diagram placeholder</span></figure><div class="cap">Water bowl — buyers note one included</div><div class="sub">Buyers note a water bowl comes with it — drink and eat in one place. <span class="pending">To be confirmed.</span></div></div>
+  </div>
+</div></section>
+
+<!-- 11 / reviews -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Reviews</div>
+  <h2 class="display">What people are saying.</h2>
+  <div class="scorebox">
+    <div class="big">—</div>
+    <div class="meta">Star rating and review count <span class="pending">to be confirmed</span>.<br>Verified Taobao store data: <b>100+ purchased</b>.</div>
+  </div>
+  <div class="review">
+    <div class="stars">Buyer feedback · translated from Taobao</div>
+    <p>"Comes with a bowl you can fill with water." — a verified observation from a store buyer; the product is a magnetic modular food bowl with a replaceable water bowl.</p>
+    <div class="who">Source: Taobao buyer review, translated · no review text invented</div>
+  </div>
+  <p class="reviews-note">Full written reviews will be added after launch. None are fabricated here — if a rating, quote or number isn't verified, it stays blank and marked to be confirmed.</p>
+</div></section>
+
+<!-- 12 / cross-sell + quiz -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Complete the set</div>
+  <h2 class="display">One base. The whole landscape.</h2>
+  <div class="cross">
+    <a class="card" href="#"><div class="ph"><img src="../products/giant-rock.svg" alt="Giant Rock"><span class="ph-tag">Placeholder</span></div><div class="bd"><h4>Giant Rock</h4><div class="t">Wide cat bowl · Landform Series</div></div></a>
+    <a class="card" href="#"><div class="ph"><img src="../products/magnetic-set.svg" alt="Magnetic set"><span class="ph-tag">Placeholder</span></div><div class="bd"><h4>Magnetic Combo Set</h4><div class="t">One base, many bowls</div></div></a>
+    <a class="card" href="#"><div class="ph"><img src="../products/volcano.svg" alt="Volcano"><span class="ph-tag">Placeholder</span></div><div class="bd"><h4>Volcano</h4><div class="t">Landform Series</div></div></a>
+    <a class="card" href="#"><div class="ph"><img src="../products/felt-sponge.svg" alt="Felt sponge"><span class="ph-tag">Placeholder</span></div><div class="bd"><h4>Felt Sponge</h4><div class="t">Care companion</div></div></a>
+  </div>
+  <div class="quiz">
+    <div class="micro kicker">A 30-second quiz</div>
+    <h2 class="display" style="font-size:32px;margin-bottom:8px">Which Landform bowl is right for your cat?</h2>
+    <div class="q"><div class="qt">1 · Whiskers press against the bowl?</div><div class="qa">Go wide and shallow → <b>Wind Erosion</b>.</div></div>
+    <div class="q"><div class="qt">2 · One bowl, or a rotate-and-swap set?</div><div class="qa">Swap often → <b>Magnetic Combo Set</b>, one base for all.</div></div>
+    <div class="q"><div class="qt">3 · Food only, or food and water together?</div><div class="qa">Both → add the <b>water bowl</b> on the same magnetic base.</div></div>
+  </div>
+</div></section>
+
+<!-- 13 / FAQ -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Questions</div>
+  <h2 class="display">Good to know.</h2>
+  <details><summary>Is this a slow feeder?</summary><p>No. Wind Erosion is a <b>magnetic modular food bowl</b>. Slow feeding is a separate product in the Landform Series — don't confuse the two.</p></details>
+  <details><summary>Is it for cats or dogs?</summary><p>Cats. It's the Wind Erosion <b>cat</b> magnetic modular food bowl.</p></details>
+  <details><summary>What is it made of?</summary><p>Food-grade PP, tested by CTT with an MA / CNAS report.</p></details>
+  <details><summary>Does it help with whisker fatigue?</summary><p>Yes — the bowl is wide and shallow, so a cat's whiskers stay clear of the sides while eating.</p></details>
+  <details><summary>Can I swap bowls on the base?</summary><p>Yes. One magnetic base fits every Landform bowl, so you can replace or rearrange bowls without buying a new base.</p></details>
+  <details><summary>Does a water bowl come with it?</summary><p>Buyers note a water bowl is included. Exact set contents are <span class="pending">to be confirmed</span> before launch.</p></details>
+  <details><summary>What colours are available?</summary><p>Black is confirmed. Other colours are <span class="pending">not verified — to be confirmed</span>.</p></details>
+  <details><summary>What are the dimensions?</summary><p>Not shown on the source page — <span class="pending">to be confirmed</span>. We won't publish a number we can't verify.</p></details>
+  <details><summary>How long does shipping take?</summary><p>Ships from China, typically 5–11 days. Free shipping on orders over $50.</p></details>
+  <details><summary>What's the returns policy?</summary><p>Cross-border return terms are <span class="pending">to be confirmed</span>. See the returns policy once published — we won't copy another brand's numbers.</p></details>
+</div></section>
+
+<!-- 14 / specs -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Specifications</div>
+  <h2 class="display">The facts, plainly.</h2>
+  <table>
+    <tr><th>Product</th><td>Wind Erosion Cat Magnetic Modular Food Bowl</td></tr>
+    <tr><th>Brand / series</th><td>RowRowland · Landform Series</td></tr>
+    <tr><th>Material</th><td>Food-grade PP, CTT tested (MA / CNAS)</td></tr>
+    <tr><th>Base</th><td>Magnetic, modular — fits all Landform bowls</td></tr>
+    <tr><th>Colour</th><td>Black confirmed · others <span class="pending">to be confirmed</span></td></tr>
+    <tr><th>Dimensions</th><td><span class="pending">to be confirmed</span></td></tr>
+    <tr><th>For</th><td>Cats</td></tr>
+    <tr><th>Price</th><td>$44.99</td></tr>
+    <tr><th>Ships from</th><td>China, 5–11 days · free over $50</td></tr>
+    <tr><th>Design</th><td>Wang Yuan · Landform Series · Pentawards exhibited</td></tr>
+  </table>
+</div></section>
+
+<!-- 15 / trust -->
+<div class="trust"><div class="wrap">
+  <div><div class="micro kicker" style="color:var(--brass)">Why you can trust this</div><h2 class="display">Design first. Facts over fluff.</h2></div>
+  <div class="items">
+    <div class="it"><b>Wang Yuan</b><span>Landform Series designer, Pentawards exhibited</span></div>
+    <div class="it"><b>CTT tested</b><span>Food-grade PP, MA / CNAS report</span></div>
+    <div class="it"><b>RowRowland</b><span>茸茸岛 · enterprise store, Shanghai · 100+ purchased</span></div>
+    <div class="it"><b>Nothing invented</b><span>Anything unverified is marked to be confirmed</span></div>
+  </div>
+</div></div>
+
+<footer><div class="wrap">Sample page for Muse review · not published · no main-branch deploy</div></footer>
+
+</body>
+</html>

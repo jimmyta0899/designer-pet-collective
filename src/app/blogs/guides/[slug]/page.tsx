@@ -1,0 +1,207 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { POSTS } from "@/lib/blog";
+import { JOURNAL_POST } from "@/lib/brand-content";
+import { ALL_PRODUCTS } from "@/lib/products";
+import { asset } from "@/lib/assets";
+import ProductCard from "@/components/ProductCard";
+import Reveal from "@/components/Reveal";
+
+const FIELD_NOTE_SLUG = "energy-island-with-lululemon";
+const IMAGE_ALT = "Field note photograph from the collaboration";
+
+function imageOf(item: unknown): { src: string; alt: string } {
+  if (typeof item === "string") return { src: item, alt: IMAGE_ALT };
+  if (item && typeof item === "object") {
+    const o = item as { src?: unknown; alt?: unknown };
+    if (typeof o.src === "string") {
+      return { src: o.src, alt: typeof o.alt === "string" ? o.alt : IMAGE_ALT };
+    }
+  }
+  return { src: "", alt: "" };
+}
+
+function textOf(item: unknown): string {
+  if (typeof item === "string") return item;
+  if (item && typeof item === "object") {
+    const o = item as { p?: unknown; text?: unknown; body?: unknown };
+    for (const v of [o.p, o.text, o.body]) if (typeof v === "string") return v;
+  }
+  return "";
+}
+
+export function generateStaticParams() {
+  return Array.from(new Set([...POSTS.map((p) => p.slug), FIELD_NOTE_SLUG])).map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  if (slug === FIELD_NOTE_SLUG) {
+    return { title: JOURNAL_POST.title, description: JOURNAL_POST.excerpt };
+  }
+  const p = POSTS.find((x) => x.slug === slug);
+  return p ? { title: p.title, description: p.intro } : {};
+}
+
+function FieldNote() {
+  const images = (JOURNAL_POST.images as unknown[]).map(imageOf).filter((x) => x.src);
+  const paragraphs = (JOURNAL_POST.paragraphs as unknown[]).map(textOf).filter(Boolean);
+  const quote = textOf(JOURNAL_POST.pullQuote);
+  const more = POSTS.filter((p) => p.slug !== FIELD_NOTE_SLUG).slice(0, 3);
+  const featured = ALL_PRODUCTS.find((p) => p.slug === "landform-magnetic-bowl-set");
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: JOURNAL_POST.title,
+    description: JOURNAL_POST.excerpt,
+    datePublished: JOURNAL_POST.date,
+    author: { "@type": "Organization", name: "The Collected" },
+  };
+
+  return (
+    <>
+      <article className="content-wrap py-16 min-h-[70vh]">
+        <div className="max-w-3xl mx-auto">
+          <div className="flex flex-wrap items-center gap-3 mb-5">
+            <span className="micro-label" style={{ color: "var(--brass)" }}>{JOURNAL_POST.category}</span>
+            <span className="text-xs" style={{ color: "var(--stone)" }}>{JOURNAL_POST.date} · Field note</span>
+          </div>
+          <h1 className="display text-5xl sm:text-6xl leading-tight mb-8">{JOURNAL_POST.title}</h1>
+
+          <Reveal>
+            <p className="fn-lead display text-2xl sm:text-3xl mb-12">{JOURNAL_POST.lead}</p>
+          </Reveal>
+
+          {images[0] && (
+            <Reveal>
+              <figure className="fn-figure mb-12">
+                <img src={asset(images[0].src)} alt={images[0].alt} className="fn-image" />
+                <figcaption className="micro-label mt-3">Energy Island, 2026</figcaption>
+              </figure>
+            </Reveal>
+          )}
+
+          <div className="fn-body">
+            {paragraphs.map((p, i) => (
+              <Reveal key={i}>
+                <p className={`fn-paragraph ${i === 0 ? "fn-paragraph-lead" : ""}`}>{p}</p>
+                {i === 1 && quote && (
+                  <blockquote className="fn-quote">
+                    <span className="display text-3xl sm:text-4xl leading-tight">{quote}</span>
+                    <span className="micro-label mt-5 block">RowRowland × lululemon</span>
+                  </blockquote>
+                )}
+              </Reveal>
+            ))}
+          </div>
+
+          {images.slice(1).map((im, i) => (
+            <Reveal key={i}>
+              <figure className="fn-figure mt-12">
+                <img src={asset(im.src)} alt={im.alt} className="fn-image" />
+              </figure>
+            </Reveal>
+          ))}
+
+          <div className="mt-16 pt-10 border-t hairline flex flex-wrap items-end justify-between gap-8">
+            <div>
+              <div className="micro-label mb-3">The collection</div>
+              <p className="display text-3xl">Landform Series</p>
+            </div>
+            <Link href="/brands/rowrowland/" className="btn-ink">Back to RowRowland</Link>
+          </div>
+        </div>
+      </article>
+
+      {featured && (
+        <section className="content-wrap section-sm border-t hairline">
+          <div className="micro-label mb-6">Mentioned in this field note</div>
+          <div className="max-w-xs">
+            <ProductCard product={featured} index={0} />
+          </div>
+        </section>
+      )}
+
+      <section className="content-wrap section-sm border-t hairline">
+        <div className="micro-label mb-6">Keep reading</div>
+        <div className="grid md:grid-cols-3 gap-8">
+          {more.map((p) => (
+            <Link key={p.slug} href={`/blogs/guides/${p.slug}`} className="group">
+              <h2 className="display text-2xl mb-2 group-hover:underline">{p.title}</h2>
+              <p className="text-sm" style={{ color: "var(--stone)" }}>{p.intro}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+    </>
+  );
+}
+
+export default async function BlogPost({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const post = POSTS.find((x) => x.slug === slug);
+  if (!post) notFound();
+  if (slug === FIELD_NOTE_SLUG) return <FieldNote />;
+
+  const related = post.products.map((s) => ALL_PRODUCTS.find((p) => p.slug === s)).filter(Boolean) as typeof ALL_PRODUCTS;
+  const more = POSTS.filter((p) => p.slug !== slug).slice(0, 3);
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.intro,
+    datePublished: post.date,
+    author: { "@type": "Organization", name: "The Collected" },
+  };
+
+  return (
+    <>
+      <article className="content-wrap py-16 min-h-[70vh]">
+        <div className="max-w-3xl mx-auto">
+          <div className="flex items-center gap-3 mb-5">
+            <span className="micro-label" style={{ color: "var(--brass)" }}>{post.category}</span>
+            <span className="text-xs" style={{ color: "var(--stone)" }}>{post.readMin} min read · {post.date}</span>
+          </div>
+          <h1 className="display text-6xl leading-tight mb-7">{post.title}</h1>
+          <p className="text-xl leading-relaxed mb-12" style={{ color: "var(--stone)" }}>{post.intro}</p>
+
+          <div className="space-y-10">
+            {post.sections.map((s, i) => (
+              <section key={i}>
+                <h2 className="display text-3xl mb-4">{s.h}</h2>
+                <p className="leading-[1.8]" style={{ color: "var(--stone)" }}>{s.p}</p>
+              </section>
+            ))}
+          </div>
+
+          {related.length > 0 && (
+            <section className="mt-16 pt-10 border-t hairline">
+              <div className="micro-label mb-6">Mentioned in this guide</div>
+              <div className="grid grid-cols-2 gap-5">
+                {related.map((p, i) => <ProductCard key={p.slug} product={p} index={i} />)}
+              </div>
+            </section>
+          )}
+        </div>
+      </article>
+
+      <section className="content-wrap section-sm border-t hairline">
+        <div className="micro-label mb-6">Keep reading</div>
+        <div className="grid md:grid-cols-3 gap-8">
+          {more.map((p) => (
+            <Link key={p.slug} href={`/blogs/guides/${p.slug}`} className="group">
+              <h2 className="display text-2xl mb-2 group-hover:underline">{p.title}</h2>
+              <p className="text-sm" style={{ color: "var(--stone)" }}>{p.intro}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+    </>
+  );
+}

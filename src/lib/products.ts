@@ -1,0 +1,536 @@
+export type Product = {
+  slug: string;
+  name: string;
+  brand: "RowRowland" | "MMCHOKK";
+  series: string;
+  price: number;
+  taobaoPrice: string;
+  role: string;
+  /** One memorable line — first line under the H1, never rewritten or diluted (UI guide §12 Allbirds) */
+  tagline: string;
+  /** 3 selling bullets, each with a long-tail keyword naturally placed */
+  bullets: string[];
+  colorName: string;
+  colorHex: string;
+  collections: string[];
+  /** RowRowland magnetic builder / MMCHOKK size guide pre-add */
+  builder?: boolean;
+  sizeGuide?: boolean;
+  crystal?: boolean;
+  /** SEO: primary long-tail keyword for this page */
+  keyword: string;
+  question: string;
+  specs: { label: string; value: string }[];
+  faq: { q: string; a: string }[];
+  images: { src: string; alt: string }[];
+};
+
+// Image provenance: placeholders carry NO photographer credit. Per the red-line
+// build guide §11.1 — never invent a source. Replace with brand-authorised
+// originals and log each in IMAGE-PROVENANCE.csv before claiming rights.
+import { asset } from "./assets";
+
+const img = (slug: string, alt: string) => ({ src: asset(`/products/${slug}.svg`), alt });
+
+export const PRODUCTS: Product[] = [
+  // ── RowRowland · Landform Series ────────────────────────────────────────
+  {
+    slug: "wind-erosion-slow-feeder-dog-bowl",
+    name: "Wind Erosion Cat Bowl",
+    brand: "RowRowland",
+    series: "Landform Series",
+    price: 44.99,
+    taobaoPrice: "¥48",
+    role: "Hero · magnetic modular cat bowl",
+    tagline: "A wide, shallow magnetic bowl that keeps whiskers clear.",
+    bullets: [
+      "Wide, shallow food-grade PP bowl that keeps a cat's whiskers from pressing the sides",
+      "Magnetic base snaps onto any Landform base — one base, multiple replaceable bowls",
+      "Food-grade PP, tested by CTT (MA / CNAS); buyers note a water bowl is included",
+    ],
+    colorName: "Black",
+    colorHex: "#262626",
+    collections: ["designer-cat-bowls", "magnetic-modular-bowls"],
+    builder: true,
+    keyword: "magnetic modular cat bowl",
+    question: "cat whisker fatigue",
+    specs: [
+      { label: "Material", value: "Food-grade PP" },
+      { label: "Shape", value: "Wide, shallow, whisker-friendly" },
+      { label: "Base", value: "Magnetic — fits all Landform bases" },
+      { label: "Care", value: "Care instructions to be confirmed" },
+      { label: "For", value: "Cats" },
+    ],
+    faq: [
+      { q: "How does this bowl help with whisker fatigue?", a: "It is wide and shallow, so a cat's whiskers do not press against the sides while eating — unlike a deep, narrow bowl." },
+      { q: "Does it fit the other Landform bowls?", a: "Yes. Every Landform bowl shares one magnetic base. Swap Wind Erosion for Giant Rock, Volcano or Lake without buying a new base." },
+      { q: "Is the bowl replaceable?", a: "Yes. One magnetic base takes multiple bowls — snap on the food bowl, or swap in a water bowl. Buyers note a water bowl is included." },
+    ],
+    images: [img("wind-erosion", "Wide shallow magnetic modular food-grade PP cat bowl in black")],
+  },
+  {
+    slug: "giant-rock-cat-bowl",
+    name: "Giant Rock Bowl",
+    brand: "RowRowland",
+    series: "Landform Series",
+    price: 44.99,
+    taobaoPrice: "¥48",
+    role: "Hero · cat bowl #2",
+    tagline: "Low and wide, so whiskers never touch the sides.",
+    bullets: [
+      "Wide, low-profile designer cat bowl for comfortable, stress-free eating",
+      "Shallow depth prevents whisker fatigue — the sides never press your cat's whiskers",
+      "Magnetic modular base, pairs with the full Landform set",
+    ],
+    colorName: "Slate",
+    colorHex: "#8FA3B8",
+    collections: ["designer-dog-bowls"],
+    builder: true,
+    keyword: "designer cat bowl",
+    question: "whisker fatigue",
+    specs: [
+      { label: "Material", value: "Food-grade ceramic" },
+      { label: "Profile", value: "Wide and low" },
+      { label: "Base", value: "Magnetic — fits all Landform bases" },
+      { label: "For", value: "Cats, small dogs" },
+    ],
+    faq: [
+      { q: "What is whisker fatigue and does this bowl help?", a: "Cats can be stressed when their whiskers press against a deep bowl's sides. Giant Rock is wide and low, so whiskers stay clear of the edges." },
+      { q: "Can a dog use it?", a: "Yes — it's ideal for flat-faced and small breeds, and it swaps onto the same Landform magnetic base." },
+    ],
+    images: [img("giant-rock", "Wide low ceramic cat bowl in slate blue-gray")],
+  },
+  {
+    slug: "volcano-dog-bowl",
+    name: "Volcano Bowl",
+    brand: "RowRowland",
+    series: "Landform Series",
+    price: 44.99,
+    taobaoPrice: "¥48",
+    role: "Hero",
+    tagline: "Deep, tip-proof, built for enthusiastic eaters.",
+    bullets: [
+      "Large-capacity deep bowl, anti-flip design for dogs that push their food around",
+      "Substantial weight and magnetic base keep it planted at mealtime",
+      "Food-grade ceramic, easy to clean",
+    ],
+    colorName: "Moss",
+    colorHex: "#7C9A3F",
+    collections: ["designer-dog-bowls"],
+    builder: true,
+    keyword: "dog bowl that doesn't tip over",
+    question: "dog pushes food around",
+    specs: [
+      { label: "Material", value: "Food-grade ceramic" },
+      { label: "Capacity", value: "Large / deep" },
+      { label: "Base", value: "Magnetic, tip-resistant" },
+      { label: "For", value: "Medium and large dogs" },
+    ],
+    faq: [
+      { q: "Will my dog tip this bowl over?", a: "The deep, weighted form and magnetic base make it much harder to push around than a light plastic bowl." },
+      { q: "How much does it hold?", a: "It's the deepest bowl in the Landform series, built for dogs with bigger appetites." },
+    ],
+    images: [img("volcano", "Deep moss-green anti-tip ceramic dog bowl")],
+  },
+  {
+    slug: "lake-slow-feeder-cat-bowl",
+    name: "Lake Slow-Feeder Plate",
+    brand: "RowRowland",
+    series: "Landform Series",
+    price: 49.99,
+    taobaoPrice: "¥68",
+    role: "Premium",
+    tagline: "Ripples that slow them down.",
+    bullets: [
+      "High-low ripple surface — a ceramic slow feeder cat bowl that paces every bite",
+      "Shallow, whisker-friendly design, no whisker fatigue",
+      "Magnetic modular base, pairs with the full Landform set",
+    ],
+    colorName: "Lake",
+    colorHex: "#9B8EC4",
+    collections: ["designer-dog-bowls", "slow-feeder-bowls"],
+    builder: true,
+    keyword: "ceramic slow feeder cat bowl",
+    question: "cat eats too fast",
+    specs: [
+      { label: "Material", value: "Food-grade ceramic" },
+      { label: "Surface", value: "High-low ripple" },
+      { label: "Base", value: "Magnetic" },
+      { label: "For", value: "Cats and small dogs" },
+    ],
+    faq: [
+      { q: "Is a plate better than a bowl for slow feeding?", a: "The ripple surface creates pockets that food collects in, so your cat slows down without a tall bowl pressing its whiskers." },
+      { q: "Does it work for dogs too?", a: "Yes, especially small breeds. It's the shallowest of the slow-feed options." },
+    ],
+    images: [img("lake", "Lavender ripple-surface ceramic slow feeder cat plate")],
+  },
+  {
+    slug: "landform-magnetic-bowl-set",
+    name: "Magnetic Combo Set",
+    brand: "RowRowland",
+    series: "Landform Series",
+    price: 44.99,
+    taobaoPrice: "¥48",
+    role: "Set · one base many bowls",
+    tagline: "One base, endless combinations.",
+    bullets: [
+      "Modular pet bowl set — swap bowls on one magnetic base, cats and dogs",
+      "Includes the magnetic base plus your choice of Landform bowls",
+      "Food-grade ceramic, dishwasher safe",
+    ],
+    colorName: "Bone",
+    colorHex: "#E3DACB",
+    collections: ["designer-dog-bowls", "slow-feeder-bowls"],
+    builder: true,
+    keyword: "modular pet bowl set",
+    question: "magnetic dog bowl",
+    specs: [
+      { label: "Includes", value: "1 magnetic base + selected bowls" },
+      { label: "Compatibility", value: "All Landform bowls" },
+      { label: "Material", value: "Food-grade ceramic" },
+    ],
+    faq: [
+      { q: "Can I add more bowls later?", a: "Yes. Any Landform bowl snaps onto the same base, so the set grows with your pets." },
+      { q: "Is the base included?", a: "Yes, the magnetic base is included in the set." },
+    ],
+    images: [img("magnetic-set", "Modular magnetic Landform bowl set on a shared base")],
+  },
+  {
+    slug: "rrl-wool-felt-sponge",
+    name: "RRL Felt Sponge",
+    brand: "RowRowland",
+    series: "Care",
+    price: 14.99,
+    taobaoPrice: "¥23.4",
+    role: "Add-on · not advertised solo",
+    tagline: "The bowl's little companion.",
+    bullets: [
+      "Natural-material felt cleaning sponge in the signature RRL letter form",
+      "Gentle on ceramic, safe around paws and bowls",
+      "A small piece of the brand for your counter",
+    ],
+    colorName: "Cream",
+    colorHex: "#F3EEE6",
+    collections: ["designer-dog-bowls"],
+    keyword: "pet bowl cleaning sponge",
+    question: "how to clean a ceramic dog bowl",
+    specs: [
+      { label: "Material", value: "Natural felt" },
+      { label: "Use", value: "Bowl and counter cleaning" },
+    ],
+    faq: [
+      { q: "Is it safe on ceramic?", a: "Yes — the soft felt cleans without scratching glaze or ceramic." },
+    ],
+    images: [img("felt-sponge", "Natural felt RRL letter-shaped cleaning sponge")],
+  },
+
+  // ── MMCHOKK · Pet Fashion ────────────────────────────────────────────────
+  {
+    slug: "european-crystal-dog-collar",
+    name: "European Crystal Collar",
+    brand: "MMCHOKK",
+    series: "Crystal Collection",
+    price: 79.99,
+    taobaoPrice: "¥288",
+    role: "Profit · collar #1",
+    tagline: "European crystal, made to be noticed.",
+    bullets: [
+      "Crystal dog collar with hand-set stones — the one people ask about at the dog park",
+      "Sturdy buckle and reinforced stitching, sparkle that actually holds",
+      "Pairs with the European Crystal Harness — buy the set, get the look",
+    ],
+    colorName: "Crystal",
+    colorHex: "#B9975B",
+    collections: ["crystal-dog-collars"],
+    crystal: true,
+    keyword: "crystal dog collar",
+    question: "rhinestone dog collar",
+    specs: [
+      { label: "Detail", value: "Hand-set European crystal" },
+      { label: "Hardware", value: "Sturdy buckle, reinforced stitching" },
+      { label: "Adjustable", value: "Yes" },
+    ],
+    faq: [
+      { q: "Will the crystals stay on?", a: "Stones are hand-set and the stitching is reinforced for everyday wear. Check the collar regularly, as with any embellished accessory." },
+      { q: "Does it match the harness?", a: "Yes — the European Crystal Harness uses the same crystal work. Buy both for the full look." },
+    ],
+    images: [img("crystal-collar", "European crystal dog collar with hand-set stones")],
+  },
+  {
+    slug: "european-crystal-dog-harness",
+    name: "European Crystal Harness",
+    brand: "MMCHOKK",
+    series: "Crystal Collection",
+    price: 89.99,
+    taobaoPrice: "¥360",
+    role: "Profit",
+    tagline: "Sparkle that actually holds.",
+    bullets: [
+      "Crystal pet harness matching the collar — buy the set, get the look",
+      "Hand-set stones on a comfortable, reinforced harness",
+      "Designed to be seen, built for real walks",
+    ],
+    colorName: "Crystal",
+    colorHex: "#B9975B",
+    collections: ["crystal-dog-collars"],
+    crystal: true,
+    keyword: "luxury dog harness",
+    question: "crystal pet harness",
+    specs: [
+      { label: "Detail", value: "Hand-set European crystal" },
+      { label: "Build", value: "Reinforced, adjustable straps" },
+      { label: "Pairs with", value: "European Crystal Collar" },
+    ],
+    faq: [
+      { q: "Is it comfortable for daily walks?", a: "Yes — the straps are adjustable and reinforced, with the crystal work kept clear of high-rub points." },
+      { q: "How do I choose the size?", a: "Use the Measure Guide before ordering. Between sizes, size up." },
+    ],
+    images: [img("crystal-harness", "Crystal-embellished designer dog harness")],
+  },
+  {
+    slug: "striped-dog-sweater",
+    name: "Striped Sweater",
+    brand: "MMCHOKK",
+    series: "Knitwear",
+    price: 59.99,
+    taobaoPrice: "¥168",
+    role: "Hero",
+    tagline: "Knitwear for cold-weather walks.",
+    bullets: [
+      "Designer dog sweater in soft knit, warm without the bulk",
+      "Classic stripe, cut for easy on-off",
+      "For small breeds and cats who feel the cold",
+    ],
+    colorName: "Cream",
+    colorHex: "#E3DACB",
+    collections: ["designer-dog-clothes"],
+    sizeGuide: true,
+    keyword: "designer dog sweater",
+    question: "how to pick the right size",
+    specs: [
+      { label: "Fabric", value: "Soft knit" },
+      { label: "Fit", value: "Easy on-off" },
+      { label: "Season", value: "Cold weather" },
+    ],
+    faq: [
+      { q: "How do I measure my dog for a sweater?", a: "Measure chest girth, neck girth and back length. Our Measure Guide shows the exact points. Between sizes, size up." },
+      { q: "Is it itchy?", a: "The knit is soft and sits comfortably for Walks. Wash cold and lay flat to dry." },
+    ],
+    images: [img("striped-sweater", "Model dog wearing a soft striped knit sweater")],
+  },
+  {
+    slug: "dog-hoodie",
+    name: "Dog Hoodie",
+    brand: "MMCHOKK",
+    series: "Knitwear",
+    price: 59.99,
+    taobaoPrice: "¥168",
+    role: "Hero",
+    tagline: "A hoodie, made for four legs.",
+    bullets: [
+      "Designer dog hoodie in soft fabric, warm without the bulk",
+      "Easy-on cut with a roomy hood",
+      "A street-style staple for small dogs and cats",
+    ],
+    colorName: "Slate",
+    colorHex: "#8FA3B8",
+    collections: ["designer-dog-clothes"],
+    sizeGuide: true,
+    keyword: "dog hoodie",
+    question: "dog clothes for cold weather",
+    specs: [
+      { label: "Fabric", value: "Soft cotton blend" },
+      { label: "Fit", value: "Roomy hood, easy on" },
+      { label: "Season", value: "Cold weather" },
+    ],
+    faq: [
+      { q: "Will the hood stay up?", a: "The hood is cut to sit lightly; it's a style detail as much as coverage. Check the Measure Guide for fit." },
+    ],
+    images: [img("dog-hoodie", "Small dog wearing a designer hoodie")],
+  },
+  {
+    slug: "cinque-terre-dog-harness",
+    name: "Cinque Terre Harness",
+    brand: "MMCHOKK",
+    series: "Cinque Terre",
+    price: 64.99,
+    taobaoPrice: "¥190",
+    role: "Hero · contrast set",
+    tagline: "Cinque Terre colors: sea blue, mint green, lemon yellow.",
+    bullets: [
+      "Matching harness and leash set for dogs, with metal D-ring and high-density neoprene neck guard",
+      "Crystal charm included — no two walks look the same",
+      "Three coastal colors: sea blue, mint green, lemon yellow",
+    ],
+    colorName: "Sea Blue",
+    colorHex: "#2E6BE6",
+    collections: ["designer-dog-clothes", "crystal-dog-collars"],
+    sizeGuide: true,
+    keyword: "designer dog harness",
+    question: "matching harness and leash set",
+    specs: [
+      { label: "Colors", value: "Sea blue / Mint / Lemon" },
+      { label: "Hardware", value: "Metal D-ring" },
+      { label: "Comfort", value: "High-density neoprene neck guard" },
+      { label: "Includes", value: "Crystal charm" },
+    ],
+    faq: [
+      { q: "Does the leash come with it?", a: "The Cinque Terre harness and leash are designed as a set — add both for the full coastal look." },
+      { q: "How do I stop a harness from chafing?", a: "Measure chest and neck and follow the size guide. A harness that's too tight is the usual cause of rubbing." },
+    ],
+    images: [img("cinque-terre", "Cinque Terre colorful dog harness with metal D-ring")],
+  },
+  {
+    slug: "cat-vest",
+    name: "Cat Vest",
+    brand: "MMCHOKK",
+    series: "Knitwear",
+    price: 59.99,
+    taobaoPrice: "¥169",
+    role: "Hero · cat wear #1",
+    tagline: "Knitwear, cut for cats.",
+    bullets: [
+      "Designer cat clothes in soft knit, warm without the bulk",
+      "Sleeveless cut for easy on-off — no struggling",
+      "For cats who feel the cold",
+    ],
+    colorName: "Cream",
+    colorHex: "#F3EEE6",
+    collections: ["designer-dog-clothes"],
+    sizeGuide: true,
+    keyword: "designer cat clothes",
+    question: "cat sweater sizing",
+    specs: [
+      { label: "Fabric", value: "Soft knit" },
+      { label: "Cut", value: "Sleeveless, easy on" },
+      { label: "For", value: "Cats" },
+    ],
+    faq: [
+      { q: "Will my cat tolerate it?", a: "The sleeveless cut slips on quickly. Introduce it slowly and reward your cat — most settle in within a few minutes." },
+      { q: "How do I measure?", a: "Chest and back length matter most. See the Measure Guide; between sizes, size up." },
+    ],
+    images: [img("cat-vest", "Cat wearing a soft knit sleeveless vest")],
+  },
+  {
+    slug: "matching-dog-and-owner-tee",
+    name: "Matching Human-Pet Tee",
+    brand: "MMCHOKK",
+    series: "Matching Set",
+    price: 49.99,
+    taobaoPrice: "¥138",
+    role: "Social · matching set",
+    tagline: "Match your best friend.",
+    bullets: [
+      "Matching dog and owner outfits — one tee for you, one for them, same print",
+      "The couple's shirt logic, made for pet parents",
+      "Made for photos and social sharing",
+    ],
+    colorName: "Bone",
+    colorHex: "#F7F3EC",
+    collections: ["matching-dog-and-owner-outfits", "designer-dog-clothes"],
+    sizeGuide: true,
+    keyword: "matching dog and owner outfits",
+    question: "dog and owner matching shirts",
+    specs: [
+      { label: "Set", value: "Human tee + pet tee" },
+      { label: "Design", value: "Same print on both" },
+      { label: "Care", value: "Machine wash cold" },
+    ],
+    faq: [
+      { q: "Do I get both shirts?", a: "Choose the human size and the pet size to build your matching set." },
+      { q: "How do I pick the pet size?", a: "Use the Measure Guide. Between sizes, size up for comfort." },
+    ],
+    images: [img("matching-tee", "Owner and dog wearing matching printed tees")],
+  },
+];
+
+export const getProduct = (slug: string) => PRODUCTS.find((p) => p.slug === slug);
+
+export const byCollection = (slug: string) =>
+  PRODUCTS.filter((p) => p.collections.includes(slug));
+
+export const byBrand = (brand: string) => PRODUCTS.filter((p) => p.brand === brand);
+
+// ─────────────────────────────────────────────────────────────────────────
+// Scraped catalog layer (2026-11-24)
+// 45 non-food SKUs come from catalog.ts; this converts them into the site's
+// Product shape and merges them with the 13 hand-written pieces.
+// ─────────────────────────────────────────────────────────────────────────
+import { CATALOG } from "./catalog";
+
+const CATEGORY_SPECS: Record<string, { label: string; value: string }[]> = {
+  "Collars & Leashes": [
+    { label: "Material", value: "Jacquard webbing / soft-touch lining" },
+    { label: "Hardware", value: "Adjustable buckle, welded D-ring" },
+    { label: "For", value: "Cats and dogs" },
+    { label: "Care", value: "Hand wash, air dry" },
+  ],
+  Clothing: [
+    { label: "Fit", value: "Pull-on, stretch opening" },
+    { label: "For", value: "Cats, small to medium dogs" },
+    { label: "Care", value: "Machine wash cold, air dry" },
+  ],
+  Jewelry: [
+    { label: "Material", value: "Crystal, plated metal" },
+    { label: "Attachment", value: "Detachable clip" },
+    { label: "Care", value: "Wipe with dry cloth" },
+  ],
+  Bags: [
+    { label: "Material", value: "Structured synthetic leather" },
+    { label: "Carry", value: "Shoulder / crossbody" },
+    { label: "Closure", value: "Top zip / turn-lock" },
+  ],
+  Bowls: [
+    { label: "Material", value: "Food-grade ceramic" },
+    { label: "Base", value: "Magnetic — fits all Landform bases" },
+    { label: "Care", value: "Dishwasher safe" },
+  ],
+  Sets: [
+    { label: "Contents", value: "Four pieces, gift boxed" },
+    { label: "For", value: "Cats and dogs" },
+  ],
+};
+
+function catalogToProduct(c: (typeof CATALOG)[number]): Product {
+  return {
+    slug: c.slug,
+    name: c.name,
+    brand: c.brand,
+    series: c.series,
+    price: c.price,
+    taobaoPrice: c.taobaoPrice,
+    role: "",
+    tagline: c.tagline,
+    bullets: c.bullets,
+    colorName: "",
+    colorHex: "#B08D57",
+    collections: c.collections,
+    builder: c.category === "Bowls",
+    sizeGuide: c.category === "Clothing" || c.category === "Collars & Leashes",
+    crystal: c.series === "Crystal",
+    keyword: c.keyword,
+    question: c.keyword,
+    specs: CATEGORY_SPECS[c.category] || [],
+    faq: [
+      {
+        q: "How long does shipping take?",
+        a: "Ships from China in 5–11 business days. Free over $50.",
+      },
+      {
+        q: "What if the size is wrong?",
+        a: "Check the Measure Guide before ordering. Between sizes, size up — returns accepted within 30 days.",
+      },
+    ],
+    images: [{ src: asset(c.image), alt: `${c.name} by ${c.brand}` }],
+  };
+}
+
+/** All products: the 13 hand-written pieces first, then the 45 scraped SKUs */
+export const ALL_PRODUCTS: Product[] = [...PRODUCTS, ...CATALOG.map(catalogToProduct)];
+
+export const getAnyProduct = (slug: string) => ALL_PRODUCTS.find((p) => p.slug === slug);
+
+export const anyByCollection = (slug: string) =>
+  ALL_PRODUCTS.filter((p) => p.collections.includes(slug));
+
+export const anyByBrand = (brand: string) => ALL_PRODUCTS.filter((p) => p.brand === brand);

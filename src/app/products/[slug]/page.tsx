@@ -1,0 +1,211 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ALL_PRODUCTS, getAnyProduct } from "@/lib/products";
+import PurchaseArea from "@/components/PurchaseArea";
+import ProductCard from "@/components/ProductCard";
+import Reveal from "@/components/Reveal";
+import { SIZE_DATA } from "@/lib/sizes";
+
+export function generateStaticParams() {
+  return ALL_PRODUCTS.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const p = getAnyProduct(slug);
+  if (!p) return {};
+  return {
+    title: `${p.name} — ${p.brand}`,
+    description: `${p.tagline} ${p.bullets[0]}`,
+  };
+}
+
+export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const product = getAnyProduct(slug);
+  if (!product) notFound();
+
+  const related = ALL_PRODUCTS.filter((p) => p.slug !== slug && (
+    p.collections.some((c) => product.collections.includes(c))
+  )).slice(0, 3);
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: product.faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.tagline,
+    image: product.images[0].src,
+    brand: { "@type": "Brand", name: product.brand },
+    offers: { "@type": "Offer", price: product.price, priceCurrency: "USD", availability: "https://schema.org/InStock" },
+  };
+
+  return (
+    <>
+      {/* Upper half — first screen sells */}
+      <section className="content-wrap pt-10 md:pt-14">
+        <div className="grid md:grid-cols-2 gap-10 md:gap-16">
+          <div>
+            <div className="aspect-[4/5] overflow-hidden" style={{ background: "var(--sand)" }}>
+              <img src={product.images[0].src} alt={product.images[0].alt} className="w-full h-full object-cover" />
+            </div>
+            <div className="grid grid-cols-3 gap-3 mt-3">
+              {[0, 1, 2].map((i) => (
+                <div key={i} className="aspect-square overflow-hidden" style={{ background: "var(--sand)" }}>
+                  <img src={product.images[0].src} alt={`${product.name} detail view ${i + 1}`} loading="lazy"
+                    className="w-full h-full object-cover" />
+                </div>
+              ))}
+            </div>
+          </div>
+          <PurchaseArea product={product} />
+        </div>
+      </section>
+
+      {/* Lower half — seven narrative sections */}
+      <div className="mt-24">
+        {/* Dark feature for crystal line only — second of only two dark blocks site-wide */}
+        {product.crystal && (
+          <section className="on-dark py-20" style={{ background: "var(--espresso)", color: "var(--cream)" }}>
+            <div className="content-wrap grid md:grid-cols-2 items-center gap-12">
+              <div>
+                <div className="micro-label mb-4" style={{ color: "var(--brass)" }}>The crystal line</div>
+                <h2 className="display text-5xl mb-5">Reachable luxury.</h2>
+                <p className="opacity-75">Hand-set European crystal, the atmosphere of a luxury house — at a price
+                  you can actually reach. Sparkle that holds, made for real walks.</p>
+              </div>
+              <div className="aspect-[4/5] max-h-[480px]">
+                <img src={product.images[0].src} alt={`${product.name} crystal detail`} className="w-full h-full object-cover" style={{ background: "#2A2621" }} />
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Narrative segments 1–7 */}
+        <div className="content-wrap">
+          {/* 1 · one-line hook + big image */}
+          <Reveal><section className="section-sm text-center">
+            <div className="micro-label mb-4">The idea</div>
+            <h2 className="display text-5xl max-w-3xl mx-auto">{product.tagline}</h2>
+          </section></Reveal>
+
+          {/* 2 · pain point */}
+          <Reveal><section className="section-sm grid md:grid-cols-2 gap-12 items-center">
+            <div className="aspect-[16/10] overflow-hidden order-2 md:order-1" style={{ background: "var(--sand)" }}>
+              <img src={product.images[0].src} alt={`${product.name} in use`} loading="lazy" className="w-full h-full object-cover" />
+            </div>
+            <div className="order-1 md:order-2">
+              <div className="micro-label mb-4">The problem</div>
+              <h3 className="display text-4xl mb-4">Why it matters.</h3>
+              <p style={{ color: "var(--stone)" }}>{product.question? `Ever dealt with ${product.question}? You're not alone — and the right design makes a real difference.` : "The right design makes a real difference."}</p>
+            </div>
+          </section></Reveal>
+
+          {/* 3 · solution with 3 bullets */}
+          <section className="section-sm" style={{ background: "var(--paper)", maxWidth: "none", marginInline: "calc(50% - 50vw)", paddingInline: "max(24px, calc((100vw - 1280px)/2))" }}>
+            <Reveal>
+              <div className="micro-label mb-4">The solution</div>
+              <h3 className="display text-4xl mb-8">Designed to work.</h3>
+              <div className="grid md:grid-cols-3 gap-8">
+                {product.bullets.map((b, i) => (
+                  <div key={i}>
+                    <div className="display text-3xl mb-3" style={{ color: "var(--brass)" }}>0{i + 1}</div>
+                    <p style={{ color: "var(--stone)" }}>{b}</p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </section>
+
+          {/* 4 · design & provenance — the designer-brand proof */}
+          <Reveal><section className="section-sm grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <div className="micro-label mb-4">The design</div>
+              <h3 className="display text-4xl mb-4">A designer's hand.</h3>
+              <p style={{ color: "var(--stone)" }}>
+                {product.brand === "RowRowland"
+                  ? "Part of the Landform Series by designer Wang Yuan — four terrains, one magnetic system. Recognised by Pentawards. This is a designed object for your home, not a pet product hiding in a corner."
+                  : "MMCHOKK treats pets as a fashion muse. Each piece — the knitwear, the crystal, the Cinque Terre palette — is built to be seen and photographed, with the human-pet bond at its centre."}
+              </p>
+            </div>
+            <div className="aspect-[16/10] overflow-hidden" style={{ background: "var(--sand)" }}>
+              <img src={product.images[0].src} alt={`${product.name} design detail`} loading="lazy" className="w-full h-full object-cover" />
+            </div>
+          </section></Reveal>
+
+          {/* 5 · specs table (+ size chart for clothes) */}
+          <Reveal><section className="section-sm">
+            <div className="micro-label mb-6">Specifications</div>
+            <div className="max-w-3xl">
+              <table className="w-full text-sm border-collapse">
+                <tbody>
+                  {product.specs.map((s) => (
+                    <tr key={s.label} className="border-b hairline">
+                      <td className="py-4 w-1/3" style={{ color: "var(--stone)" }}>{s.label}</td>
+                      <td className="py-4">{s.value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {product.sizeGuide && (
+                <details className="mt-8">
+                  <summary className="display text-2xl cursor-pointer">Full size chart (cm / inch)</summary>
+                  <table className="w-full text-sm border-collapse mt-5">
+                    <thead><tr className="border-b hairline text-left"><th className="py-2">Size</th><th>Chest</th><th>Neck</th><th>Back</th></tr></thead>
+                    <tbody>
+                      {SIZE_DATA.map((s) => (
+                        <tr key={s.size} className="border-b hairline"><td className="py-3">{s.size}</td><td>{s.chest}</td><td>{s.neck}</td><td>{s.back}</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </details>
+              )}
+            </div>
+          </section></Reveal>
+
+          {/* 6 · trust — shipping written in the open */}
+          <Reveal><section className="section-sm" style={{ background: "var(--sand)", maxWidth: "none", marginInline: "calc(50% - 50vw)", paddingInline: "max(24px, calc((100vw - 1280px)/2))" }}>
+            <div className="micro-label mb-4">Good to know</div>
+            <div className="grid md:grid-cols-3 gap-8">
+              <div><h4 className="display text-2xl mb-2">Ships from China</h4><p className="text-sm" style={{ color: "var(--stone)" }}>Delivery typically 5–11 days. Tracking provided once shipped.</p></div>
+              <div><h4 className="display text-2xl mb-2">Free over $50</h4><p className="text-sm" style={{ color: "var(--stone)" }}>Flat shipping below the threshold. No surprise at checkout.</p></div>
+              <div><h4 className="display text-2xl mb-2">30-day returns</h4><p className="text-sm" style={{ color: "var(--stone)" }}>See our returns policy for cross-border details.</p></div>
+            </div>
+          </section></Reveal>
+
+          {/* 7 · FAQ + Complete the Look */}
+          <Reveal><section className="section">
+            <div className="micro-label mb-6">Questions</div>
+            <div className="max-w-3xl mb-16">
+              {product.faq.map((f) => (
+                <details key={f.q} className="border-b hairline py-5 group">
+                  <summary className="display text-xl cursor-pointer flex justify-between items-center">
+                    {f.q}<span className="transition-transform group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="mt-4" style={{ color: "var(--stone)" }}>{f.a}</p>
+                </details>
+              ))}
+            </div>
+
+            <div className="micro-label mb-6">Complete the look</div>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
+              {related.map((p, i) => <ProductCard key={p.slug} product={p} index={i} />)}
+            </div>
+          </section></Reveal>
+        </div>
+      </div>
+
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+    </>
+  );
+}

@@ -1,0 +1,250 @@
+import Link from "next/link";
+import Reveal from "@/components/Reveal";
+import ProductCard from "@/components/ProductCard";
+import { ALL_PRODUCTS } from "@/lib/products";
+import { asset } from "@/lib/assets";
+
+const bestsellers = [
+  "wind-erosion-slow-feeder-dog-bowl",
+  "european-crystal-dog-collar",
+  "cinque-terre-dog-harness",
+  "lake-slow-feeder-cat-bowl",
+  "matching-dog-and-owner-tee",
+].map((s) => ALL_PRODUCTS.find((p) => p.slug === s)!).filter(Boolean);
+
+const journal = [
+  { cat: "FEEDING", title: "How to Slow Down a Dog That Eats Too Fast", slug: "how-to-slow-down-a-dog-that-eats-too-fast" },
+  { cat: "FIT", title: "How to Measure Your Dog for Clothes", slug: "how-to-measure-your-dog-for-clothes" },
+  { cat: "STYLE", title: "Matching Dog and Owner Outfits, Without Looking Silly", slug: "matching-dog-and-owner-outfits" },
+];
+
+export default function Home() {
+  return (
+    <>
+      {/* 1 · HERO — one button only, no brand ultimatum */}
+      <section className="relative overflow-hidden" style={{ background: "var(--sand)" }}>
+        <div className="content-wrap grid md:grid-cols-2 items-center gap-12 py-24 md:py-32">
+          <div className="max-w-xl">
+            <div className="micro-label mb-6">Two Chinese designer brands · Now in the US</div>
+            <h1 className="display text-6xl md:text-7xl leading-[1.02] mb-6">
+              Feed well.<br />Dress well.<br /><em className="italic">Look like you.</em>
+            </h1>
+            <p className="text-base md:text-lg mb-9 max-w-md" style={{ color: "var(--stone)" }}>
+              RowRowland makes the bowl. MMCHOKK makes the look. One store for a cat or dog with taste.
+            </p>
+            <Link href="/collections/designer-dog-bowls" className="btn-ink">Shop the Collection</Link>
+            <p className="micro-label mt-6">Free shipping over $50 · Ships from China, 5–11 days</p>
+          </div>
+          <div className="relative aspect-[4/5] max-h-[620px]">
+            <img src={asset("/products/wind-erosion.svg")} alt="Landform ceramic slow feeder bowl, the store's signature piece"
+              className="w-full h-full object-cover" style={{ background: "var(--paper)" }} />
+          </div>
+        </div>
+      </section>
+
+      {/* 2 · Bento brand entries + bestseller */}
+      <section className="content-wrap py-16 md:py-24">
+        <div className="grid md:grid-cols-4 gap-4">
+          <Link href="/brands/rowrowland" className="group relative aspect-[4/3] md:aspect-[3/4] overflow-hidden md:col-span-1"
+            style={{ background: "var(--sand)" }}>
+            <img src={asset("/products/lake.svg")} alt="RowRowland landform bowls"
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div className="absolute inset-x-0 bottom-0 flex flex-col p-6" style={{ background: "rgba(28,26,23,.55)" }}>
+              <div className="text-[11px] uppercase tracking-[0.16em] text-white/80">Eat · LANDFORM SERIES</div>
+              <div className="display text-3xl text-white">RowRowland</div>
+            </div>
+          </Link>
+          <Link href="/brands/mmchokk" className="group relative aspect-[4/3] md:aspect-[3/4] overflow-hidden md:col-span-1"
+            style={{ background: "var(--sand)" }}>
+            <img src={asset("/products/crystal-collar.svg")} alt="MMCHOKK pet fashion"
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div className="absolute inset-x-0 bottom-0 flex flex-col p-6" style={{ background: "rgba(28,26,23,.55)" }}>
+              <div className="text-[11px] uppercase tracking-[0.16em] text-white/80">Wear · PET FASHION</div>
+              <div className="display text-3xl text-white">MMCHOKK</div>
+            </div>
+          </Link>
+          <div className="md:col-span-2 grid grid-rows-2 gap-4">
+            <Link href="/products/wind-erosion-slow-feeder-dog-bowl" className="group flex items-center gap-6 p-6 overflow-hidden"
+              style={{ background: "var(--paper)" }}>
+              <img src={asset("/products/wind-erosion.svg")} alt="Wind Erosion slow feeder bowl"
+                className="h-full w-32 object-cover transition-transform duration-500 group-hover:scale-105" />
+              <div>
+                <div className="micro-label mb-1">Bestseller</div>
+                <div className="display text-2xl">Wind Erosion Bowl</div>
+                <p className="text-sm mt-1" style={{ color: "var(--stone)" }}>The slow feeder that looks like art.</p>
+                <p className="mt-2">$44.99</p>
+              </div>
+            </Link>
+            <Link href="/brands/rowrowland" className="group flex items-center justify-between p-8"
+              style={{ background: "var(--sand)" }}>
+              <div>
+                <div className="micro-label mb-1">The idea</div>
+                <div className="display text-2xl">One base. Four landforms. Endless sets.</div>
+              </div>
+              <span className="display text-4xl transition-transform group-hover:translate-x-2">→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 3 · BESTSELLERS */}
+      <Reveal>
+        <section className="content-wrap section-sm">
+          <div className="flex items-end justify-between mb-8">
+            <div>
+              <div className="micro-label mb-2">Most loved</div>
+              <h2 className="display text-4xl">Bestsellers</h2>
+            </div>
+            <Link href="/collections/designer-dog-bowls" className="text-sm underline underline-offset-4">View all</Link>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-5">
+            {bestsellers.map((p, i) => <ProductCard key={p.slug} product={p} index={i} />)}
+          </div>
+        </section>
+      </Reveal>
+
+      {/* 4 · Brand story band — the store's reason for being */}
+      <section className="content-wrap section" style={{ background: "var(--paper)", maxWidth: "none", paddingInline: "max(24px, calc((100vw - 1280px)/2))" }}>
+        <Reveal>
+          <div className="grid md:grid-cols-2 items-center gap-14">
+            <div className="aspect-[4/3] overflow-hidden" style={{ background: "var(--sand)" }}>
+              <img src={asset("/products/cinque-terre.svg")} alt="Two designer brands, one home"
+                className="w-full h-full object-cover" />
+            </div>
+            <div>
+              <div className="micro-label mb-5">Why two brands in one store</div>
+              <h2 className="display text-4xl md:text-5xl mb-6 leading-tight">
+                One pet. A whole lifestyle, finally in one place.
+              </h2>
+              <p className="mb-5" style={{ color: "var(--stone)" }}>
+                RowRowland handles dinner — sculptural landform bowls designed by Chinese designer Wang Yuan,
+                recognised by Pentawards. MMCHOKK handles the wardrobe — pet fashion and European crystal,
+                built to be noticed and photographed.
+              </p>
+              <p className="mb-8" style={{ color: "var(--stone)" }}>
+                Two real designer brands with official stores and a point of view. This is their first time
+                together in the US. Not private label. Not cheap. Design first.
+              </p>
+              <Link href="/pages/about" className="btn-ink">Our Story</Link>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* 5 · DARK LOOKBOOK — the only dark block on the homepage */}
+      <Reveal>
+        <section className="on-dark section" style={{ background: "var(--espresso)", color: "var(--cream)" }}>
+          <div className="content-wrap">
+            <div className="flex flex-col md:flex-row justify-between items-start mb-10">
+              <div>
+                <div className="micro-label mb-2" style={{ color: "var(--brass)" }}>Lookbook · No. 01</div>
+                <h2 className="display text-5xl">Crystal &amp; Coast</h2>
+              </div>
+              <p className="max-w-sm mt-4 md:mt-0 text-sm opacity-70">
+                Hand-set European crystal and the three colours of Cinque Terre. Sparkle that holds,
+                at a price you can actually reach.
+              </p>
+            </div>
+            <div className="grid md:grid-cols-3 gap-5">
+              {[
+                { src: asset("/products/crystal-collar.svg"), name: "European Crystal Collar", price: "$79.99", slug: "european-crystal-dog-collar" },
+                { src: asset("/products/crystal-harness.svg"), name: "European Crystal Harness", price: "$89.99", slug: "european-crystal-dog-harness" },
+                { src: asset("/products/cinque-terre.svg"), name: "Cinque Terre Harness", price: "$64.99", slug: "cinque-terre-dog-harness" },
+              ].map((x) => (
+                <Link key={x.slug} href={`/products/${x.slug}`} className="group">
+                  <div className="aspect-[4/5] overflow-hidden" style={{ background: "#2A2621" }}>
+                    <img src={x.src} alt={x.name} loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  </div>
+                  <div className="flex justify-between items-baseline mt-4">
+                    <span className="display text-xl">{x.name}</span>
+                    <span className="text-sm" style={{ color: "var(--brass)" }}>{x.price}</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      </Reveal>
+
+      {/* 6 · COMPLETE THE LOOK */}
+      <Reveal>
+        <section className="content-wrap section">
+          <div className="micro-label mb-2">Complete the look</div>
+          <h2 className="display text-4xl mb-3">Better together.</h2>
+          <p className="mb-9 max-w-lg" style={{ color: "var(--stone)" }}>The sets we actually recommend — built to lift the card, not pad it.</p>
+          <div className="grid md:grid-cols-3 gap-5">
+            {[
+              { brand: "RowRowland", title: "The Landform Set", text: "One magnetic base, four landforms. Swap as you like.", src: asset("/products/magnetic-set.svg"), slug: "landform-magnetic-bowl-set" },
+              { brand: "MMCHOKK", title: "Crystal, Matched", text: "Collar and harness, one crystal language.", src: asset("/products/crystal-harness.svg"), slug: "european-crystal-dog-harness" },
+              { brand: "MMCHOKK", title: "You Two", text: "Matching tees for you and your best friend.", src: asset("/products/matching-tee.svg"), slug: "matching-dog-and-owner-tee" },
+            ].map((x) => (
+              <Link key={x.slug} href={`/products/${x.slug}`} className="block group" style={{ background: "var(--paper)" }}>
+                <div className="aspect-[16/10] overflow-hidden">
+                  <img src={x.src} alt={x.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                </div>
+                <div className="p-6">
+                  <div className="micro-label mb-2">{x.brand}</div>
+                  <div className="display text-2xl mb-2">{x.title}</div>
+                  <p className="text-sm" style={{ color: "var(--stone)" }}>{x.text}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      </Reveal>
+
+      {/* 7 · JOURNAL */}
+      <Reveal>
+        <section className="content-wrap section-sm" style={{ background: "var(--sand)", maxWidth: "none", paddingInline: "max(24px, calc((100vw - 1280px)/2))" }}>
+          <div className="flex items-end justify-between mb-8">
+            <div>
+              <div className="micro-label mb-2">Journal</div>
+              <h2 className="display text-4xl">Notes from the editors</h2>
+            </div>
+            <Link href="/blogs/guides" className="text-sm underline underline-offset-4">All guides</Link>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {journal.map((a) => (
+              <Link key={a.slug} href={`/blogs/guides/${a.slug}`} className="block group">
+                <div className="micro-label mb-3" style={{ color: "var(--brass)" }}>{a.cat}</div>
+                <h3 className="display text-2xl mb-3 group-hover:underline">{a.title}</h3>
+                <span className="text-sm underline underline-offset-4">Read →</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      </Reveal>
+
+      {/* 8 · Reviews / buyer wall */}
+      <Reveal>
+        <section className="content-wrap section">
+          <div className="micro-label mb-2">From the community</div>
+          <h2 className="display text-4xl mb-9">Loved in real homes.</h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              { q: "It genuinely slows my lab down — and it looks like a sculpture on the floor.", n: "Maya R." },
+              { q: "The crystal collar gets commented on every single walk. Quality is real.", n: "Dana K." },
+              { q: "The matching tee is the best photo we've ever taken of our dog.", n: "Chris T." },
+            ].map((r) => (
+              <blockquote key={r.n} className="p-8" style={{ background: "var(--paper)" }}>
+                <div className="display text-2xl mb-5">“{r.q}”</div>
+                <div className="micro-label">— {r.n}, verified buyer</div>
+              </blockquote>
+            ))}
+          </div>
+        </section>
+      </Reveal>
+
+      {/* 9 · Email subscribe + disclaimer */}
+      <section className="content-wrap section-sm border-t hairline text-center">
+        <div className="micro-label mb-3">Stay close</div>
+        <h2 className="display text-4xl mb-6">First to know. Never loud.</h2>
+        <form className="flex max-w-md mx-auto border-b" style={{ borderColor: "var(--ink)" }}>
+          <input type="email" required placeholder="Your email address" className="flex-1 bg-transparent outline-none py-3 text-sm" />
+          <button type="submit" className="text-xs tracking-widest px-4">JOIN</button>
+        </form>
+      </section>
+    </>
+  );
+}
