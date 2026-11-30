@@ -89,7 +89,7 @@ def main():
     msg = f"loop(actions): heartbeat {ts} - INBOX {'UPDATED' if is_new else 'no new instruction'}"
     commit = req("POST", "/git/commits",
                  {"message": msg, "tree": tree["sha"], "parents": [loop_ref]}, timeout=120).json()
-    req("PATCH", "/git/refs/heads/loop", {"sha": commit["sha"], "force": True})
+    req("PATCH", "/git/refs/heads/loop", {"sha": commit["sha"]})
 
     verified = ts in req("GET", "/contents/STATUS.md?ref=loop", raw=True).text
     print(json.dumps({"ts": ts, "inbox_sha": inbox_sha[:7], "new_inbox": is_new,
