@@ -23,7 +23,7 @@ export function SizeGuideButton() {
               <button onClick={() => setOpen(false)} className="text-xs tracking-widest">CLOSE</button>
             </div>
             <p className="text-sm mb-6" style={{ color: "var(--stone)" }}>
-              Measure chest girth, neck girth and back length. Compare against the table (cm / inch).
+              Measure chest girth, neck girth and back length. Compare against the table.
               <strong> Between sizes? Size up.</strong>
             </p>
             <div className="flex justify-center mb-8" style={{ background: "var(--sand)" }}>
@@ -33,7 +33,7 @@ export function SizeGuideButton() {
             <table className="w-full text-sm border-collapse">
               <thead>
                 <tr className="border-b hairline text-left">
-                  <th className="py-3">Size</th><th>Chest (cm)</th><th>Neck (cm)</th><th>Back (cm)</th>
+                  <th className="py-3">Size</th><th>Chest</th><th>Neck</th><th>Back</th>
                 </tr>
               </thead>
               <tbody>

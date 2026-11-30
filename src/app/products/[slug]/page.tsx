@@ -158,7 +158,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               </table>
               {product.sizeGuide && (
                 <details className="mt-8">
-                  <summary className="display text-2xl cursor-pointer">Full size chart (cm / inch)</summary>
+                  <summary className="display text-2xl cursor-pointer">Full size chart</summary>
                   <table className="w-full text-sm border-collapse mt-5">
                     <thead><tr className="border-b hairline text-left"><th className="py-2">Size</th><th>Chest</th><th>Neck</th><th>Back</th></tr></thead>
                     <tbody>
