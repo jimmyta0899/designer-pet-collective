@@ -28,7 +28,7 @@ const PAGES: Record<string, { title: string; intro: string; blocks: { h: string;
     blocks: [
       { h: "How to measure", p: "Measure chest girth (around the widest part of the ribcage), neck girth (where the collar sits) and back length (from the base of the neck to the tail). Keep the tape snug, not tight." },
       { h: "Between sizes", p: "If your pet falls between two sizes, choose the larger one. A little room is better than a tight fit." },
-      { h: "Dimensions (cm / inch)", p: "XS — chest 30–36, neck 20–24, back 20–24. S — chest 36–44, neck 24–30, back 24–30. M — chest 44–52, neck 30–36, back 30–36. L — chest 52–60, neck 36–42, back 36–44." },
+      { h: "Dimensions", p: "Sizes — to be confirmed. Measure chest, neck and back before ordering." },
       { h: "Still unsure", p: "Email us your pet's measurements and the product you're considering — we'll recommend a size." },
     ],
   },
