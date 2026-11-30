@@ -1,5 +1,41 @@
 # STATUS
 
+## 更新 2026-11-30 19:40 CST — INBOX v9：换真图 + 水晶项圈样板 + 图片重整（B 版 / 历史图）
+
+时间：2026-11-30 19:40 CST
+
+做了什么：
+
+1. **任务 1 换图（source 6583388e）**。18 张品牌图压成 webp 推入 `public/products/`，命名 `wind-erosion-1..4` / `giant-rock-1..4` / `volcano-1..4` / `lake-1..4` / `felt-sponge-1..2`。
+   - `products.ts`：`img()` 不再硬编码 `.svg`；新增 `photo()` 帮助函数指向 `.webp`。套装条目仍用 `img("magnetic-set")` 占位，代码里写了注释说明原因。
+   - 四个样板页（wind-erosion / giant-rock / volcano / lake）的 hero、4 张缩略图、story 大图、关联卡片全部换成实拍；套装页保留占位（本批无套装实物图）。
+   - 水印处理：IMG-40、IMG-44 左上角有黑色 R 水印，IMG-01 有 © 水印，**均已弃用或裁掉后重出**；IMG-44 直接换成无水印的 IMG-51 正面图当主图。
+   - 裁切：原图底部的白带/黄绿定位点（IMG-10、IMG-46、IMG-33）已裁净，无残留。
+2. **数据按 v9 A 表修正**（只写核实过的）：
+   - 材质：风蚀 PP 碗 + ABS 底座；巨石 PP + ABS；火山 PP + ABS；Lake SILICONE + ABS。
+   - 容量：巨石 ≥10 fl oz (300 ml)、火山 ≥20 fl oz (600 ml)；风蚀容量仍是 `to be confirmed`（盒身 300 ml 与说明页 ≥350 ml 冲突未解，按 v9 不猜）。
+   - 颜色：风蚀 Black/Yellow、巨石 Grey/Black、火山 Green/Black、Lake Purple/Black；Step 2 选择器同步成两个色块。
+   - 海绵：**原写 "natural felt" 是错的，已改 coconut fibre**（吊牌 Q/3200 ZYH2020-2003），"safe on ceramic" 一并改成 "safe on the bowl"。
+   - 尺寸：全部保持 `to be confirmed`，未写任何 inch 数字。
+3. **任务 2 水晶项圈样板（source 37bbfbc0）**：`public/samples/crystal-collar.html`，Pino 1–15，手机优先，痛点置顶首屏，**0 个星形字符**。只用核实数据：MMCHOKK / crystal-set collar / SS26 lookbook / 淘宝 ¥288 / 25 sold / $79.99。材质、石头、尺码、保养、包装全部 `to be confirmed`；**删掉了原条目里"hand-set stones""sturdy buckle""adjustable: yes"这些没依据的说法**。
+4. **B 部分重整（loop 1a25ebe）**：
+   - `web/`：150 张 A 版 + **46 组 B 版**（720px），`index.html` 改为 **A / B 并排**，按 Muse 的五个分类分组显示。
+   - `full/`：18 张规格图 1600px 原图（IMG-03/08/09/11/15/21/23/24/27/28/30/31/34/36/37/41/48/52），专门给 Muse 读小字。
+   - `inventory.csv`：150 行，新增 `units` / `role_hint` / `source_path` 三列。`role_hint` 全部照抄 INBOX v9 A 表，**不是我判断的**；IMG-63 起标「未分类」。
+   - `IMG-63…IMG-150`：工作区 199 张历史图与 62 组逐张比对（平均哈希），111 张与已编号组重复，**88 张是新的**，已编号并出预览。
+   - 自制裁切图 `outimg/lake.webp`、`outimg/volcano.webp`、`outimg/magnetic-set.webp`（外加 wind-erosion）**已删除，未推任何分支**。
+
+commit SHA：source 6583388e（换图+数据）、37bbfbc0（水晶项圈）；loop 1a25ebe（索引/B 版/全分辨率/历史图）。
+改了哪些文件：source `src/lib/products.ts`、`public/samples/{wind-erosion-cat-bowl,giant-rock-bowl,volcano-bowl,lake-slow-feeder-plate}.html`、新增 `public/samples/crystal-collar.html`、`public/products/*.webp`（18 张）、删除重复 `1008854351651.webp`；loop `loop-assets/images/**`、`loop-assets/review/v9/*`。main 未动。
+截图路径：`loop-assets/review/v9/`（wind-top / giant-top / volcano-top / lake-top / collar-top / collar-full.jpg / index-top）。
+还差什么：
+- **尺寸数字我没有抄**。Muse 已明确 A 版小字读数不可靠（巨石盒身两次读出 28×28 与 22×34），我照 A 版抄只会制造第二个错误。已把 18 张规格图 1600px 放 `full/`，请在 B 版上读一次，我按你给的数字写页面。
+- 套装仍无主图（本批只有礼盒堆），继续占位；页面上所有套装内容仍 TBC。
+- MMCHOKK 另外 6 款（胸背、毛衣、卫衣、五渔村、猫背心、亲子 T）图号未映射，本轮未动，仍用 SVG 占位。
+- 4 个产品页的「四格功能图」仍保留占位：现有实拍对不上那四句功能文案（磁性底座/换碗/宽浅/水碗），换上去就是图文不符，等你指认用哪张再换。
+是否卡住：不卡。剩余待你定的只有：尺寸数字、套装主图、6 款 MMCHOKK 映射、四格功能图配图。
+Actions：仍未首跑（runs = 0），按指示没停守护进程、没改 workflow、没碰 main。
+
 ## 更新 2026-11-30 18:22 CST — INBOX v8：图片已整理成册，等 Muse 分类（不自行判断归属）
 
 时间：2026-11-30 18:22 CST
