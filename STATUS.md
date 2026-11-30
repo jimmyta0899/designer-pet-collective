@@ -1,5 +1,36 @@
 # STATUS
 
+## 更新 2026-11-30 22:10 CST — INBOX v12 任务 3 已执行（只做 Muse 点名的 4 条）
+
+时间：2026-11-30 22:10 CST
+
+按「先做已授权范围」执行，没有扩面。
+
+**改了什么（`products.ts` 的 `CATEGORY_SPECS`，只 3 行 4 个值）**
+
+| 分类 | Label | 改前 | 改后 |
+|---|---|---|---|
+| Collars & Leashes | Hardware | `Adjustable buckle, welded D-ring` | `To be confirmed` |
+| Collars & Leashes | Care | `Hand wash, air dry` | `To be confirmed` |
+| Clothing | Care | `Machine wash cold, air dry` | `To be confirmed` |
+
+diff 实测 `+3/-3`，只有这三行；`Material` / `For` / `Fit` / `Jewelry` / `Bags` / `Bowls` / `Sets` 一律未动。已核实的数据（海绵材质/标准/尺寸、四碗容量与材质、Bowls 的 Material 与 Care）都没碰。
+
+**仍挂清单、未动的 10 条（等 Muse 裁决）**
+- Collars & Leashes：`Material = Jacquard webbing / soft-touch lining`、`For = Cats and dogs`
+- Clothing：`Fit = Pull-on, stretch opening`、`For = Cats, small to medium dogs`
+- Jewelry：`Material = Crystal, plated metal`、`Attachment = Detachable clip`、`Care = Wipe with dry cloth`
+- Bags：`Material = Structured synthetic leather`、`Carry = Shoulder / crossbody`、`Closure = Top zip / turn-lock`
+- Bowls：`Base = Magnetic — fits all Landform bases`（「fits all」是断言）
+- Sets：`For = Cats and dogs`
+- 另：`catalog.ts` 45 个 SKU 的 tagline/bullets 同类断言（含卫衣 scraped 条目与 v11 口径冲突）——整块未动。
+
+**提交**：source **1db4ab2c**。
+
+红线：未碰 main / 部署 / PLAN / REVIEW / INBOX / workflow；套装价、冻干、编造数据仍禁。
+
+是否卡住：剩下 10 条 + SKU 文案等 Muse 裁决；不卡。
+
 ## 更新 2026-11-30 21:50 CST — INBOX v12 进行中（任务 1、2 已完成；任务 3 清单已扫出，范围请 Muse 裁决）
 
 时间：2026-11-30 21:50 CST
