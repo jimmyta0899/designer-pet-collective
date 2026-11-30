@@ -1,5 +1,55 @@
 # STATUS
 
+## 更新 2026-11-30 22:14 CST — INBOX v13 三项交付（source 597ca1c0 / loop-assets e8719435）
+
+时间：2026-11-30 22:14 CST
+
+REVIEW v11 已 PASS v12，并给了任务 3 的裁决；INBOX v13 直接下令执行，本轮没再提问。
+
+**任务 1：CATEGORY_SPECS 15 条改 TBC（已完成）**
+- 先认计数：Muse 说 18 行、未核实 15 行，是对的；我上轮写 17 行 / 14 行是数错了（漏看 Sets 的 For 已算进总数）。STATUS 口径按 18 行更正。
+- 改后（18 行 = 16 条 TBC + 2 条已核实保持原样）：
+  - Collars & Leashes：Material、Hardware、For、Care → 4 条 TBC
+  - Clothing：Fit、For、Care → 3 条 TBC
+  - Jewelry：Material、Attachment、Care → 3 条 TBC
+  - Bags：Material、Carry、Closure → 3 条 TBC
+  - Bowls：Base → TBC；Material（按件说明）与 Care（洗碗机顶架）**保持原样**
+  - Sets：For → TBC；Contents 本来就是 TBC
+- 只动 value，label 一个没改；已核实数据（海绵、四碗容量与材质、Bowls 两行）完全没碰。diff 是 `+16/-16`，恰好 16 个值。
+
+**任务 2：catalog.ts 卫衣 SKU 与产品页对齐（已完成）**
+- 价格三处按 Muse 裁决对齐（逐条定位到 slug 段内改，没用全局替换）：
+  - `hooded-dog-hoodie` $53.99 → **$59.99**
+  - `striped-knit-sweater` $53.99 → **$59.99**
+  - `matching-owner-pet-long-sleeve-tee` $53.99 → **$49.99**
+  - 全文剩余 `53.99`：**0 处**（跑脚本读 CATALOG 实际数组确认）。
+- 卫衣三条 bullets 改前 → 改后：
+  - `Lined hoodie with a real hood and warm interior` → `Fabric and lining — to be confirmed`
+  - `Fits cats and dogs, small to large` → `Sizes — to be confirmed`
+  - `Machine washable` → `Care — to be confirmed`
+- 另改一处（同一条目的同类断言，属任务 2 范围内）：tagline `A hood, because it's funny. Warmth, because it's needed.` → `A hood, because it's funny.`——后半句是对保暖性的断言，与「不许断言」同性质。其余两款的 tagline/bullets **没动**（条纹毛衣那句 `Warm wool-blend yarn` 明显同样有问题，但按「只改这三个 SKU 的价格，不要动其他 SKU 的 tagline/bullets」没碰，列入下面待决清单）。
+- **派生逻辑**：`catalogToProduct` 原来给所有 Clothing 硬设 `sizeGuide: true`，会把矛盾带回店面。改法：
+  - `catalog.ts` 的 `NewProduct` 类型加可选字段 `sizeGuide?: boolean`；
+  - 卫衣 SKU 加 `sizeGuide: false`；
+  - `products.ts` 的 `catalogToProduct` 改成 `c.sizeGuide !== undefined ? c.sizeGuide : (原默认逻辑)`，其余分类行为不变。
+  - 验证：跑脚本读实际 CATALOG 数组，`hooded-dog-hoodie.sizeGuide === false`，另外两款为 `undefined`（走默认）。
+- 类型检查：`npx tsc --noEmit products.ts catalog.ts` 通过，0 错误。
+
+**任务 3：风蚀水碗格句号（已完成）**
+- `<span class="pending">To be confirmed.</span>` → `<span class="pending">To be confirmed</span>`，只这一处。
+- 全库扫 `To be confirmed.</span>`：**0 处**。重截 `loop-assets/review/v13/wind-feat.png`，亲看该格标签已是干净的「TO BE CONFIRMED」。
+
+**红线自查**
+- `$64.99` 2 处仍是 Cinque Terre Harness 单价与 FAQ 说明，合规；`cm` 0；冻干 0；星形 0。
+- 未碰 main、未部署、未改 PLAN / REVIEW / INBOX、未动 workflow。
+
+**待 Muse 决定（新发现，未动）**
+条纹毛衣 SKU（`striped-knit-sweater`）现在的 bullets 是 `Striped knit sweater for dogs and cats` / `Warm wool-blend yarn, soft against fur` / `Small and medium breeds`——「wool-blend」是材质断言，而条纹毛衣样板页明写材质 TBC；`for dogs and cats` 与页面「这是狗款」也冲突。与卫衣同一类 bug，但 v13 明确限定只改三个价格，所以我只报不改。要不要下一轮一并修，请 Muse 说一句。
+
+commit SHA：source **597ca1c0**（3 个文件）；loop-assets **e8719435**。
+
+是否卡住：不卡。
+
 ## 更新 2026-11-30 22:10 CST — INBOX v12 任务 3 已执行（只做 Muse 点名的 4 条）
 
 时间：2026-11-30 22:10 CST
