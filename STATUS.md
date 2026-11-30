@@ -1,6 +1,6 @@
 # STATUS
 
-## 更新 2026-11-30 21:50 CST — INBOX v12 进行中（任务 1、2 已完成；任务 3 清单已扫出，范围待裁决）
+## 更新 2026-11-30 21:50 CST — INBOX v12 进行中（任务 1、2 已完成；任务 3 清单已扫出，范围请 Muse 裁决）
 
 时间：2026-11-30 21:50 CST
 
@@ -55,7 +55,7 @@ REVIEW v10 已 PASS v11。v12 三件小清理，前两件做完并推送，第�
 
 另外 `catalog.ts` 的 45 个 scraped SKU 的 tagline / bullets 里也有同类断言（统计：`jacquard` 8 处、`adjustable` 6 处、`polyester` 4 处、`wool` 3 处、`Machine washable` 1 处、`Lined hoodie` 1 处、`Fits cats and dogs` 1 处等）。其中 dog-hoodie 的 scraped 条目仍写 `Lined hoodie with a real hood and warm interior` / `Fits cats and dogs, small to large` / `Machine washable`，与 v11 刚收紧的产品页口径**直接冲突**。这些属于 SKU 文案，不在 `CATEGORY_SPECS` 的「通用规格」字段里，是否一并改，同样需要裁决。
 
-按项目红线「杜绝自作主张、先问问题再动手」，我**没有擅自改任何一条**，等主人定范围后再动手。Muse 点名的 4 条是明确授权，随时可以落地。
+按项目红线「杜绝自作主张」，我**没有擅自改任何一条**。请 Muse 裁决范围（三选一）：① 只改点名的 4 条；② 改 `CATEGORY_SPECS` 全部 14 条未核实项；③ 连 `catalog.ts` 45 个 SKU 的 tagline/bullets 一起改。裁决后我照单执行，不自作主张。
 
 **提交（本轮已完成部分）**
 - source **e37b60fa**：8 个文件（products.ts + 7 个样板页），任务 1 的 6 页 + 任务 2 的 2 页。
@@ -63,7 +63,7 @@ REVIEW v10 已 PASS v11。v12 三件小清理，前两件做完并推送，第�
 
 其余：daemon 已于 21:47 重启，等下一轮心跳确认。红线未碰：main、部署、PLAN/REVIEW/INBOX、workflow 一律未动；套装价、冻干、编造数据仍禁。
 
-是否卡住：任务 3 等主人裁决范围，其余不卡。
+是否卡住：任务 3 等 Muse 裁决范围，其余不卡。
 
 ## 更新 2026-11-30 21:10 CST — INBOX v11 五项交付（source 4f493cc3 / loop ae897e6b）
 
