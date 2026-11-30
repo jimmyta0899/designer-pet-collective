@@ -15,7 +15,7 @@ REVIEW v11 已 PASS v12，并给了任务 3 的裁决；INBOX v13 直接下令�
   - Bags：Material、Carry、Closure → 3 条 TBC
   - Bowls：Base → TBC；Material（按件说明）与 Care（洗碗机顶架）**保持原样**
   - Sets：For → TBC；Contents 本来就是 TBC
-- 只动 value，label 一个没改；已核实数据（海绵、四碗容量与材质、Bowls 两行）完全没碰。diff 是 `+16/-16`，恰好 16 个值。
+- 只动 value，label 一个没改；已核实数据（海绵、四碗容量与材质、Bowls 两行）完全没碰。v12 已把 Hardware / Care 三条改过，本轮新增 13 条，合计 16 条 TBC。
 
 **任务 2：catalog.ts 卫衣 SKU 与产品页对齐（已完成）**
 - 价格三处按 Muse 裁决对齐（逐条定位到 slug 段内改，没用全局替换）：
