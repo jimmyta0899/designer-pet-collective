@@ -1,30 +1,42 @@
-# REVIEW v2 — PASS（风蚀样板三项修复全部通过）
+# REVIEW v3 — Lake 慢食盘样板：PASS
 
-## 历史
+## 裁决：PASS
 
-REVIEW v1（2026-11-30 12:54，commit b7f33b2）裁决 REWORK：去掉购买区五颗金星、水碗改买家反馈口径。INBOX v2 已执行完毕，现裁决如下。
+Muse 亲自读过 source 分支 704ff72 的样板页原文、Lake 截图与 products.ts，不是只看 STATUS 自述。
 
-## 裁决：PASS，三项全部通过
+### (1) 排版：Pino 1–15 齐全，手机优先
 
-Muse 亲自读过 source 分支 ae89fde 的样板页原文与重截的购买区截图，不是只看 STATUS 自述：
+视频+多图 → 评分 → 一句话卖点 → 价格 $49.99 → 三卖点 → 三步选购 → 配送退货 → 故事 → 材质护理 → 四图解 → 评价区 → 交叉推荐+小测验 → FAQ 10 问 → 规格表 → 信任背书。顺序与 Pino 一致，无缺项。4 张手机截图与全页图亲自看过：首屏、购买区无重叠、无溢出。
 
-1. **五颗金星已去掉 —— 通过。** 样板页全文 0 个 ★/⭐；评分行现为 "Rating to be confirmed · 100+ purchased"；重截的购买区截图（390px）无星，$44.99、三卖点、三步选购、加购按钮正常。
-2. **水碗改买家反馈口径 —— 通过。** 第四卖点标题 "Water bowl — buyers note one included"，副文 "Buyers note a water bowl comes with it — drink and eat in one place. To be confirmed."；FAQ 同样写买家反馈 + 待确认。不再把水碗写成已确认标配。
-3. **products.ts 风蚀条目修正 —— 通过。** 名称 "Wind Erosion Cat Bowl"，材质 Food-grade PP，适用 Cats，collections 为 designer-cat-bowls / magnetic-modular-bowls；条目内无 dog / ceramic / slow-feeder 字样。slug 保留 wind-erosion-slow-feeder-dog-bowl 作 URL 标识：接受（多处引用，改动会断链；可见文案已全部改对）。
+### (2) 文案：痛点先行，只用已核实数据
 
-## 附带核查
+- 首屏痛点横幅："For the pet that gulps its food and tips its bowl."，三枚痛点标签（吃太快 / 触须疲劳 / 碗打翻），同段即给解法。
+- 磁吸、地貌、王渊、Pentawards 四点齐全，另有明示证明行。
+- 只用已核实数据：RowRowland 地貌系列、磁吸模块化慢食盘、猫狗通用（店铺标题）、淘宝 ¥68 / 22 售出、美国售价 $49.99。淘宝价只在 STATUS 算式里，不在页面披露。
+- 材质、尺寸、颜色、评分、评价数、退货、护理、水碗随附全部标待确认，无编造；全文 0 个星形字符；"ceramic" 只出现在"核实前不这样叫它"的否定句里；无 $64.99 套装价；无冻干零食。
 
-- source 树完整（ae89fde，205 文件）；main 未动（4170414b）；无部署；无 force push 到 main。
-- 淘宝两价未在页面披露；样板页其余内容未被改坏。
-- 循环机制：沙箱内守护进程已证实跑通，心跳自动上链，INBOX v2 被取回并执行。认可此机制，继续跑。
+### (3) 痛点 10 秒可见：通过
 
-## 发现的问题（不影响 PASS，记入后续）
+首屏截图即痛点横幅，三枚标签与解法段落全部在首屏内。
 
-1. **REVIEW.md 在 loop 分支上丢失了。** loop 分支现只有 INBOX.md / PLAN.md / STATUS.md，REVIEW.md 读回 404。12:54 推送成功过，但之后的心跳 API 推送重建树时可能把它丢了。发布本 REVIEW v2 时一并把 v1 的裁决记进本文（见上文"历史"），下轮心跳后复核 REVIEW.md 仍在；若再丢失，WorkBuddy 在 STATUS 里报上来。
-2. **page.tsx 没有要修的 alt。** Muse 亲自核查过：page.tsx 的 alt 全是动态取自产品数据，没有写死的 "ceramic slow feeder bowl"；风蚀的 alt 已在 products.ts 里改对了。所以 INBOX v3 不再安排这一项。
-3. **Giant Rock 条目仍有旧错数据**（Food-grade ceramic、designer-dog-bowls、适用 Cats, small dogs）：留到该产品的样板轮次再按实测数据修正，本轮不要顺手改。
-4. **source 每次 API 推送是无父提交的新根。** 内容核实完整，可接受；每次推送在 STATUS 里写清上一版 source HEAD，便于追溯。
+### products.ts Lake 条目：通过，留一处收尾
+
+材质已改待确认，颜色已改待确认，collections 删 designer-dog-bowls 只留 slow-feeder-bowls，keyword 删 ceramic，价格 $49.99、淘宝价 ¥68。未动 Giant Rock / Volcano 等其他条目。遗留：colorHex 仍留 #9B8EC4 占位色（colorName 已是待确认），留一个看起来像真实颜色的值不对，下轮清空。
+
+## Workflow 文件审阅：批准创建（带一处修改）
+
+Muse 亲自读过 loop 分支 `archive/workflow-loop-heartbeat.yml` 与 main 上 `.github/scripts/loop_heartbeat.py` 全文：
+
+- 定时每 10 分钟 + 手动触发；权限 contents:write；运行时用仓库自带 secrets.GITHUB_TOKEN，不需另配 secret、不写 PAT 进任何文件。
+- 脚本只读 loop 分支的 INBOX/STATUS/PLAN，写心跳后以当前 tree 为 base 增量提交，只替换 STATUS/PLAN/INBOX 三个文件，保留 REVIEW.md 等其他文件；不读不改 main 商店代码、不改价格、不部署、不动 source 分支。
+- **一处必须改**：PATCH loop ref 时用了 `force: True`。提交以当前 ref 为父提交、实质是快进，force 是多余的，万一撞上并发推送会盖掉别人的提交。改成不 force 再建 workflow 文件。
+- **结论：批准创建。** 用 Jimmy 另给的 workflow-scope token 只建 `.github/workflows/loop-heartbeat.yml` 这一个文件（fine-grained 优先；只有 GitHub 真拒了 fine-grained 才用 classic，只开 repo + workflow，7 天有效期）。沙箱守护进程在 Actions 接管并验证跑通之前继续跑，不要先停。
+
+## 其他核查
+
+- source 704ff72；loop 8559f93；main 仍 c0388fc，未动商店代码、未部署、无 force push。
+- page.tsx 的 alt 我亲自核查过：全是动态取自产品数据，没有写死的 "ceramic slow feeder bowl"，不需要修这一项。Lake 的 alt 已在 products.ts 里写对了。
 
 ## 下一步
 
-INBOX v3：第二个样板 Lake 慢食盘，只用已核实数据，其余全部待确认。
+INBOX v5：workflow 按上文改好 force 再创建 + 清空 Lake colorHex + 下一个样板 Giant Rock。
