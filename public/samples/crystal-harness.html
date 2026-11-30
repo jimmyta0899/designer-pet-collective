@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>European Crystal Harness — MMCHOKK | RowRowland</title>
+<style>
+:root{
+  --bone:#F7F3EC;--paper:#FFFEFA;--ink:#1C1A17;--stone:#6E675C;--line:#E3DACB;
+  --sand:#F1EBDF;--espresso:#1E1B18;--cream:#F3EEE6;--brass:#B9975B;
+  --font-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.display{font-family:var(--font-display);font-weight:400;letter-spacing:-.01em;line-height:1.05}
+.micro{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--stone)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.hair{border-bottom:1px solid var(--line)}
+.pending{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8a6c4a;border:1px dashed #c9b48f;padding:2px 7px;border-radius:2px;background:#faf5ea}
+.shot{position:relative;background:#fff;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:contain;display:block}
+.ph{position:relative;background:var(--sand);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:contain;opacity:.9}
+.ph-tag{position:absolute;left:12px;bottom:12px;background:rgba(28,26,23,.82);color:#f7f3ec;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;max-width:88%;line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 32px;background:var(--ink);color:var(--bone);font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:none;border-radius:2px;width:100%}
+
+/* top bar */
+.topbar{background:var(--ink);color:#e9e3d8;text-align:center;font-size:9px;letter-spacing:.06em;text-transform:uppercase;padding:9px 10px;white-space:nowrap;overflow:hidden}
+.topbar span{margin:0 4px}
+header{position:sticky;top:0;z-index:30;background:rgba(247,243,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{height:60px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--font-display);font-size:22px;letter-spacing:.04em}
+nav{display:none;gap:22px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone)}
+.cart{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+
+/* pain banner — first screen */
+.pain{background:var(--espresso);color:var(--cream);padding:26px 0 28px}
+.pain .wrap{display:grid;grid-template-columns:1fr;gap:14px}
+.pain .k{color:var(--brass)}
+.pain h2{font-size:clamp(26px,7vw,40px);max-width:760px}
+.pain .pains{display:flex;flex-wrap:wrap;gap:8px}
+.pain .pains span{font-size:11px;letter-spacing:.06em;border:1px solid rgba(243,238,230,.35);padding:5px 10px;text-transform:uppercase}
+.pain p{font-size:14px;color:#cfc7b8;max-width:720px}
+.pain p b{color:#fff;font-weight:600}
+
+/* hero */
+.hero{padding:30px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:28px}
+.gallery-main{aspect-ratio:1/1}
+.gallery-thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.gallery-thumbs .ph{aspect-ratio:1/1}
+.gallery-thumbs .shot img{object-fit:contain;background:#fff}
+.feat .shot{aspect-ratio:1/1;background:#f2efe9}
+.feat-2{grid-template-columns:1fr 1fr!important}
+.feat .shot img{width:100%;height:100%;object-fit:contain}
+.video-ph{aspect-ratio:16/9;margin-top:8px;display:flex;align-items:center;justify-content:center;background:var(--espresso);color:#cdc5b6}
+.video-ph div{text-align:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;line-height:1.9}
+.video-ph .play{font-size:30px;color:var(--brass);display:block;margin-bottom:6px}
+
+/* purchase box */
+.buy .row-title{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.buy h1{font-size:clamp(34px,9vw,52px)}
+.buy .line{font-family:var(--font-display);font-size:clamp(18px,5vw,24px);color:var(--stone)}
+.rating{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--stone);margin:14px 0}
+.price{font-size:26px;margin:6px 0 18px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bullets{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.bullets li{display:flex;gap:12px;font-size:14px;line-height:1.6}
+.bullets .n{font-family:var(--font-display);color:var(--brass);font-size:18px;flex:none;width:18px}
+
+/* 3-step selector */
+.step{border-top:1px solid var(--line);padding:16px 0}
+.step-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.step-h .lbl{font-size:12px;font-weight:600;letter-spacing:.02em}
+.step-h .guide{font-size:11px;color:var(--stone)}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:1px solid var(--line);background:var(--paper);padding:9px 13px;font-size:12px;min-height:42px;display:flex;align-items:center;gap:8px}
+.opt.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);flex:none}
+.step .note{font-size:11px;color:var(--stone);margin-top:8px}
+.addwrap{margin:22px 0 12px}
+.ship-mini{font-size:11px;color:var(--stone);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* generic section */
+.sec{padding:64px 0;border-top:1px solid var(--line)}
+.sec .kicker{margin-bottom:14px}
+.sec h2{font-size:clamp(30px,8vw,46px);margin-bottom:16px;max-width:720px}
+.sec .lede{font-size:15px;color:var(--stone);max-width:680px;line-height:1.9}
+.care{margin-top:22px;max-width:680px;border-top:1px solid var(--line)}
+.care-row{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.65;color:var(--ink)}
+.care-row b{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--stone);font-weight:600;padding-top:3px}
+.care-src{margin-top:10px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--stone)}
+.sec .lede b{color:var(--ink)}
+
+/* story blocks */
+.story{padding:64px 0;background:var(--sand)}
+.story .wrap{display:grid;grid-template-columns:1fr;gap:30px}
+.story figure{aspect-ratio:16/10}
+.story p{font-size:15px;color:var(--stone);margin-top:12px;line-height:1.9}
+.story p b{color:var(--ink)}
+.proofline{font-size:12px;color:var(--brass);letter-spacing:.1em;text-transform:uppercase;margin-top:16px}
+
+/* 4 features */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.feat figure{aspect-ratio:1/1}
+.feat .cap{font-size:13px;font-weight:600;margin-top:8px}
+.feat .sub{font-size:12px;color:var(--stone);line-height:1.6}
+.ph-note{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);margin-top:6px;line-height:1.4}
+
+/* reviews */
+.scorebox{display:flex;gap:26px;align-items:center;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);padding:20px;margin-bottom:20px}
+.scorebox .big{font-size:44px;line-height:1;font-family:var(--font-display)}
+.scorebox .meta{font-size:12px;color:var(--stone)}
+.review{border:1px solid var(--line);background:var(--paper);padding:18px;margin-bottom:10px}
+.review .stars{color:var(--brass);font-size:12px;letter-spacing:.08em}
+.review p{font-size:14px;margin:10px 0;line-height:1.7}
+.review .who{font-size:11px;color:var(--stone);border-top:1px dashed var(--line);padding-top:10px}
+.reviews-note{font-size:12px;color:var(--stone);line-height:1.8;margin-top:14px}
+
+/* quiz + cross-sell */
+.cross{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:34px}
+.card{border:1px solid var(--line);background:var(--paper)}
+.card .ph,.card .shot{aspect-ratio:1/1}
+.card .bd{padding:14px}
+.card h4{font-family:var(--font-display);font-size:20px;font-weight:400}
+.card .t{font-size:11px;color:var(--stone);margin-top:4px}
+.quiz{background:var(--paper);border:1px solid var(--line);padding:22px}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:none}
+.q .qt{font-size:14px;font-weight:600}
+.q .qa{font-size:12px;color:var(--stone);margin-top:6px}
+.q .qa b{color:var(--brass)}
+
+/* faq */
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--brass);font-weight:400;flex:none}
+details[open] summary::after{content:"−"}
+details p{font-size:14px;color:var(--stone);padding:0 0 18px;line-height:1.9}
+details p b{color:var(--ink)}
+
+/* spec table */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);width:38%}
+.sz{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0 4px}
+.sz th,.sz td{border:1px solid var(--line);padding:8px 6px;text-align:center;width:auto}
+.sz th{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone);width:auto}
+.sz tr:nth-child(odd){background:rgba(241,235,223,.25)}
+
+/* trust */
+.trust{background:var(--espresso);color:var(--cream);padding:56px 0}
+.trust .wrap{display:grid;grid-template-columns:1fr;gap:20px}
+.trust h2{font-size:clamp(28px,7vw,40px);margin-bottom:8px}
+.trust .items{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
+.trust .it{border-top:1px solid rgba(243,238,230,.25);padding-top:14px}
+.trust .it b{display:block;font-family:var(--font-display);font-size:20px;font-weight:400;color:#fff}
+.trust .it span{font-size:12px;color:#bfb6a7}
+footer{padding:26px 0;text-align:center;font-size:11px;color:var(--stone);letter-spacing:.06em}
+
+@media(min-width:800px){
+  nav{display:flex}
+  .pain .wrap{grid-template-columns:1.2fr .8fr;align-items:end}
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:60px}
+  .story .wrap{grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .scorebox{flex-direction:row}
+  .cross{grid-template-columns:repeat(4,1fr)}
+  .trust .wrap{grid-template-columns:1fr 1fr;align-items:start}
+  .trust .items{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><span>Free shipping over $50</span><span>·</span><span>Ships from China, 5–11 days</span></div>
+<header><div class="wrap hd">
+  <div class="logo">RowRowland</div>
+  <nav><a href="#">MMCHOKK</a><a href="#">About</a><a href="#">Journal</a></nav>
+  <div class="cart">Bag (0)</div>
+</div></header>
+
+<!-- 1 (cont.) / PAIN HOOK — first screen -->
+<section class="pain">
+  <div class="wrap">
+    <div>
+      <div class="micro k">The problem, solved</div>
+      <h2 class="display">A harness that looks like jewellery, sized for the small ones.</h2>
+    </div>
+    <div>
+      <div class="pains"><span>Harnesses look like hardware</span><span>Hard to find a true small size</span><span>Cat and toy-breed fit is rare</span></div>
+      <p>Most harnesses are built for large dogs and simply scaled down. <b>The MMCHOKK European Crystal Harness</b> is made for cats and small-to-medium dogs, with Czech crystal on the straps and a published size range from XS to M. <span class="pending">Colour names and care to be confirmed.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 1 / images · 2 rating · 3 hook · 4 price · 5 bullets · 6 steps · 7 shipping -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="shot gallery-main">
+        <img src="../products/crystal-harness-main.webp" alt="Pink crystal harness laid flat on white — one of the brand's verified product photos">
+      </div>
+      <div class="ph-note">Photo: MMCHOKK Taobao listing · no rights claimed</div>
+      <div class="gallery-thumbs">
+        <div class="shot"><img src="../products/crystal-harness-pink.webp" alt="Pink crystal harness, flat lay"></div>
+        <div class="shot"><img src="../products/crystal-harness-blue.webp" alt="Blue crystal harness, flat lay"></div>
+        <div class="shot"><img src="../products/crystal-harness-mint.webp" alt="Mint crystal harness, flat lay"></div>
+        <div class="shot"><img src="../products/crystal-harness-white.webp" alt="White crystal harness, flat lay"></div>
+        <div class="shot"><img src="../products/crystal-harness-dogs-pink.webp" alt="Two small white dogs wearing the pink crystal harness"></div>
+      </div>
+      <div class="video-ph"><div><span class="play">▶</span>Product video — to be supplied<br><span class="pending">Placeholder</span></div></div>
+    </div>
+
+    <div class="buy">
+      <div class="row-title">
+        <div class="micro">MMCHOKK · Crystal</div>
+        <h1 class="display">European Crystal Harness</h1>
+        <div class="line">Czech crystal, made for cat and small-dog sizes.</div>
+      </div>
+
+      <!-- 2 -->
+      <div class="rating"><span>Rating to be confirmed</span><span>·</span><span>10 reviews <span class="pending">Taobao store record</span></span></div>
+
+      <!-- 4 -->
+      <div class="price">$89.99 <span style="color:var(--stone);font-size:13px">(¥368 at source; ¥368–388 by style)</span></div>
+
+      <!-- 5 -->
+      <ul class="bullets">
+        <li><span class="n">01</span><span><b>Czech crystal on the straps.</b> The crystal detail is visible in the brand's own product photos.</span></li>
+        <li><span class="n">02</span><span><b>Made for the small ones.</b> Published sizes XS to M suit kittens / toy breeds through to small and medium dogs.</span></li>
+        <li><span class="n">03</span><span><b>Four colours shown.</b> Pink, blue, mint and white appear on the brand's listing — <span class="pending">official colour names to be confirmed.</span></span></li>
+      </ul>
+
+      <!-- 6 -->
+      <div class="step">
+        <div class="step-h"><span class="lbl">Step 1 · Size</span><span class="guide">Inches · verified sizes</span></div>
+        <table class="sz">
+          <tr><th>Size</th><th>Neck</th><th>Chest</th><th>Fits</th></tr>
+          <tr><td>XS</td><td>11.0–11.8&quot;</td><td>13.0–13.8&quot;</td><td>Kitten / toy breed</td></tr>
+          <tr><td>S</td><td>12.6–13.4&quot;</td><td>14.6–15.4&quot;</td><td>Adult cat / small dog</td></tr>
+          <tr><td>M</td><td>14.2–15.0&quot;</td><td>16.5–17.3&quot;</td><td>Small–medium dog</td></tr>
+        </table>
+        <div class="note">Converted to inches from the brand's published size table. Leash (listed separately): 0.6&quot; wide, 49.2&quot; long. Whether a leash is included with the harness is <span class="pending">to be confirmed</span>.</div>
+      </div>
+      <div class="step">
+        <div class="step-h"><span class="lbl">Step 2 · Colour</span><span class="guide">Four shown</span></div>
+        <div class="opts">
+          <div class="opt sel"><span class="dot" style="background:#F4A6B4"></span>Pink</div>
+          <div class="opt"><span class="dot" style="background:#6A9BE0"></span>Blue</div>
+          <div class="opt"><span class="dot" style="background:#9FD8C4"></span>Mint</div>
+          <div class="opt"><span class="dot" style="background:#F2F0EC"></span>White</div>
+        </div>
+        <div class="note">Four colours appear in the brand's imagery. Names above are plain colour descriptions — <span class="pending">official names to be confirmed</span>.</div>
+      </div>
+      <div class="step">
+        <div class="step-h"><span class="lbl">Step 3 · For</span><span class="guide">Cat &amp; small dog</span></div>
+        <div class="opts"><div class="opt sel">Cats &amp; small–medium dogs</div></div>
+        <div class="note">The brand's size table gives fit guidance for kittens, toy breeds, adult cats and small-to-medium dogs.</div>
+      </div>
+
+      <div class="addwrap"><button class="btn">Add to bag — $89.99</button></div>
+      <!-- 7 -->
+      <div class="ship-mini"><span>Ships from China, 5–11 days</span><span>Free over $50</span><span>Returns <span class="pending">policy to be confirmed</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 / story -->
+<div class="story">
+  <div class="wrap">
+    <figure class="shot"><img src="../products/crystal-harness-cat-blue.webp" alt="Abysinian cat wearing the blue crystal harness on a kitchen counter"><figcaption class="ph-note">Photo: MMCHOKK Taobao listing</figcaption></figure>
+    <div>
+      <div class="micro kicker">The idea</div>
+      <h2 class="display">Jewellery that happens to be a harness.</h2>
+      <p><b>It starts with the detail.</b> Czech crystal is set along the strap — this is a piece photographed as much for the look as for the walk. The brand shows it on cats and small dogs, not on a mannequin.</p>
+      <p><b>Then the fit.</b> The published table runs XS to M, with fit notes for kittens / toy breeds, adult cats and small-to-medium dogs. <b><span class="pending">Official colour names and care are to be confirmed</span></b> — we won't invent them.</p>
+      <p><b>Then the source.</b> MMCHOKK, listed from ¥368 on the brand's Taobao store with 10 reviews, offered here at <b>$89.99</b>.</p>
+      <div class="proofline">MMCHOKK · Crystal · 10 reviews · ¥368</div>
+    </div>
+  </div>
+</div>
+
+<!-- 9 / material & care -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Material &amp; care</div>
+  <h2 class="display">What we know — and what we won't guess.</h2>
+  <p class="lede">The verified source gives us the brand (<b>MMCHOKK</b>), the piece (<b>European Crystal Harness</b>), the Taobao price (<b>¥368</b>, ¥368–388 by style), the review count (<b>10</b>), the material claims (<b>Czech crystal</b>, <b>eco-friendly synthetic leather</b>) and the published size table (XS–M + leash). Official colour names and care instructions are <b><span class="pending">to be confirmed</span></b>. We publish only what the brand states.</p>
+</div></section>
+
+<!-- 10 / two details -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">On cats and small dogs</div>
+  <h2 class="display">Shot, not rendered.</h2>
+  <div class="feat feat-2">
+    <div><figure class="shot"><img src="../products/crystal-harness-cat-blue.webp" alt="Abyssinian cat wearing the blue crystal harness"></figure><div class="ph-note">Photo: MMCHOKK Taobao listing</div><div class="cap">On a cat, blue</div><div class="sub">Shown on an Abyssinian cat — the brand lists sizes for kittens and adult cats.</div></div>
+    <div><figure class="shot"><img src="../products/crystal-harness-schnauzer-blue.webp" alt="Schnauzer wearing the blue crystal harness with matching leash"></figure><div class="ph-note">Photo: MMCHOKK Taobao listing</div><div class="cap">On a dog, blue</div><div class="sub">Worn with the matching leash. Whether the leash ships with the harness is <span class="pending">to be confirmed</span>.</div></div>
+  </div>
+</div></section>
+
+<!-- 11 / reviews -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Reviews</div>
+  <h2 class="display">What people are saying.</h2>
+  <div class="scorebox">
+    <div class="big">—</div>
+    <div class="meta">Star rating and review text <span class="pending">to be confirmed</span>.<br>Verified Taobao store record: <b>10 reviews</b>.</div>
+  </div>
+  <p class="reviews-note">Review count is verified; the rating and written reviews are not. Nothing here is fabricated — if a number isn't verified, it stays blank and marked to be confirmed.</p>
+</div></section>
+
+<!-- 12 / cross-sell -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Also in the shop</div>
+  <h2 class="display">Two collections, one account.</h2>
+  <div class="cross">
+    <a class="card" href="#"><div class="shot"><img src="../products/795360795627.webp" alt="European Crystal Collar"></div><div class="bd"><h4>European Crystal Collar</h4><div class="t">MMCHOKK · Crystal · matching piece</div></div></a>
+    <a class="card" href="#"><div class="shot"><img src="../products/crystal-harness-pink.webp" alt="Pink crystal harness"></div><div class="bd"><h4>Crystal Harness, pink</h4><div class="t">MMCHOKK · Crystal · four colours</div></div></a>
+    <a class="card" href="#"><div class="shot"><img src="../products/wind-erosion-1.webp" alt="Wind Erosion bowl"></div><div class="bd"><h4>Wind Erosion</h4><div class="t">Cat bowl · Landform Series</div></div></a>
+    <a class="card" href="#"><div class="shot"><img src="../products/lake-1.webp" alt="Lake slow-feeder plate"></div><div class="bd"><h4>Lake</h4><div class="t">Slow-feeder plate · Landform Series</div></div></a>
+  </div>
+</div></section>
+
+<!-- 13 / FAQ -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Questions</div>
+  <h2 class="display">Good to know.</h2>
+  <details><summary>Is this for dogs or cats?</summary><p><b>Both.</b> The brand shows it on cats and small dogs, and its size table gives fit notes for kittens / toy breeds, adult cats and small-to-medium dogs.</p></details>
+  <details><summary>What is it made of?</summary><p>The brand states <b>Czech crystal</b> and <b>eco-friendly synthetic leather</b>. Further material detail is <span class="pending">to be confirmed</span>.</p></details>
+  <details><summary>How do I choose a size?</summary><p>The brand publishes neck and chest ranges for XS, S and M, converted to inches above. Measure the neck and chest and compare; a leash size is listed but whether one is included is <span class="pending">to be confirmed</span>.</p></details>
+  <details><summary>What colours are available?</summary><p>Pink, blue, mint and white appear in the brand's imagery. <span class="pending">Official colour names to be confirmed.</span></p></details>
+  <details><summary>How do I wash it?</summary><p><span class="pending">Care instructions to be confirmed.</span> The brand's source does not state a care method, so this page gives none.</p></details>
+  <details><summary>How long does shipping take?</summary><p>Ships from China, typically 5–11 days. Free shipping on orders over $50.</p></details>
+  <details><summary>What's the returns policy?</summary><p>Cross-border return terms are <span class="pending">to be confirmed</span>. See the returns policy once published — we won't copy another brand's numbers.</p></details>
+</div></section>
+
+<!-- 14 / specs -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Specifications</div>
+  <h2 class="display">The facts, plainly.</h2>
+  <table>
+    <tr><th>Product</th><td>European Crystal Harness</td></tr>
+    <tr><th>Brand</th><td>MMCHOKK · Crystal</td></tr>
+    <tr><th>For</th><td>Cats &amp; small–medium dogs</td></tr>
+    <tr><th>Material</th><td>Czech crystal, eco-friendly synthetic leather</td></tr>
+    <tr><th>Sizes</th><td>XS–M — see the size table above (inches)</td></tr>
+    <tr><th>Leash</th><td>0.6&quot; wide, 49.2&quot; long — inclusion with harness <span class="pending">to be confirmed</span></td></tr>
+    <tr><th>Colours</th><td>Four shown: pink, blue, mint, white — <span class="pending">names to be confirmed</span></td></tr>
+    <tr><th>Care</th><td><span class="pending">to be confirmed</span></td></tr>
+    <tr><th>Price</th><td>$89.99 <span style="color:var(--stone);font-size:12px">(Taobao ¥368, ¥368–388 by style)</span></td></tr>
+    <tr><th>Store record</th><td>10 reviews</td></tr>
+    <tr><th>Ships from</th><td>China, 5–11 days · free over $50</td></tr>
+  </table>
+</div></section>
+
+<!-- 15 / trust -->
+<div class="trust"><div class="wrap">
+  <div><div class="micro kicker" style="color:var(--brass)">Why you can trust this</div><h2 class="display">Design first. Facts over fluff.</h2></div>
+  <div class="items">
+    <div class="it"><b>MMCHOKK</b><span>Crystal</span></div>
+    <div class="it"><b>10 reviews</b><span>Taobao store record</span></div>
+    <div class="it"><b>$89.99</b><span>Listed here · ¥368 at source</span></div>
+    <div class="it"><b>Nothing invented</b><span>Anything unverified is marked to be confirmed</span></div>
+  </div>
+</div></div>
+
+<footer><div class="wrap">Sample page for Muse review · not published · no main-branch deploy</div></footer>
+
+</body>
+</html>
