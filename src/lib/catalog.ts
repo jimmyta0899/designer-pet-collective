@@ -146,7 +146,7 @@ export const CATALOG: NewProduct[] = [
     ],
     collections: ["designer-dog-collars"],
     category: "Collars & Leashes",
-    keyword: "colourful adjustable dog collar",
+    keyword: "colourful dog collar",
     image: "/products/834815540849.webp",
   },
   {
@@ -166,7 +166,7 @@ export const CATALOG: NewProduct[] = [
     ],
     collections: ["designer-dog-collars"],
     category: "Collars & Leashes",
-    keyword: "patterned dog harness adjustable",
+    keyword: "patterned dog harness",
     image: "/products/1008850099029.webp",
   },
   {
@@ -388,7 +388,7 @@ export const CATALOG: NewProduct[] = [
     ],
     collections: ["designer-dog-clothes"],
     category: "Clothing",
-    keyword: "dog winter sweater windproof",
+    keyword: "dog winter sweater",
     image: "/products/1009362202503.webp",
   },
   {
@@ -408,7 +408,7 @@ export const CATALOG: NewProduct[] = [
     ],
     collections: ["designer-dog-clothes"],
     category: "Clothing",
-    keyword: "waterproof dog jacket",
+    keyword: "dog jacket",
     image: "/products/1010934684362.webp",
   },
   {
