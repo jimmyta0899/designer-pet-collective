@@ -403,7 +403,7 @@ export const PRODUCTS: Product[] = [
     colorName: "To be confirmed",
     colorHex: "To be confirmed",
     collections: ["designer-dog-clothes"],
-    sizeGuide: true,
+    sizeGuide: false,
     keyword: "dog hoodie",
     question: "dog clothes for cold weather",
     specs: [
