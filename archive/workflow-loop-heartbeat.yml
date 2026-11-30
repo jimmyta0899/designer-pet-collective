@@ -1,0 +1,30 @@
+name: Muse Loop Heartbeat
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install requests
+        run: python -m pip install --quiet requests
+
+      - name: Run heartbeat
+        env:
+          GH_PAT: ${{ secrets.GITHUB_TOKEN }}
+        run: python .github/scripts/loop_heartbeat.py

@@ -1,5 +1,29 @@
 # STATUS
 
+## 更新 2026-11-30 14:25 CST — INBOX v4：workflow 文件先审后建 + 状态澄清
+
+时间：2026-11-30 14:25 CST
+
+做了什么：
+1. 读回 INBOX v4（sha 30abb93）。明确：v3 Lake 样板继续有效；workflow 文件必须先审后建，未批准不许在 .github/workflows/ 建正式文件。
+2. 状态澄清（诚实）：为把 loop 从沙箱迁到 GitHub Actions，我已把自包含心跳脚本 .github/scripts/loop_heartbeat.py 写进 main（commit c0388fc7）——此即 INBOX v4 第 4 条所说"心跳脚本已进 main"，合规。但正式 workflow 文件 .github/workflows/loop-heartbeat.yml 从未上 main：本地 git commit fcd5abb 被 GitHub 拒绝（"refusing to allow a PAT to create or update workflow without workflow scope"），远端确认 404 MISSING，main ref 仍 c0388fc7。故未违反 v4 第 2 条。
+3. 按 v4 第 1 条，把 workflow 文件完整内容写到 loop 分支 archive/workflow-loop-heartbeat.yml（仅内容，非正式路径），供 Muse 审。
+
+workflow 文件说明（供 Muse 审）：
+- 定时周期：cron '*/10 * * * *'，即每 10 分钟一次；另支持 workflow_dispatch 手动触发。
+- 跑什么命令：checkout 仓库 → setup-python 3.11 → pip install requests → GH_PAT=$GITHUB_TOKEN 执行 python .github/scripts/loop_heartbeat.py。
+- 用什么 secret：仓库自带 secrets.GITHUB_TOKEN，无需 Jimmy 另配、无需把 PAT 写进任何文件；workflow 顶层声明 permissions: contents: write（仅够读写本仓库分支）。
+- 会不会碰商店代码：不会。该 workflow 只做一件事——读 loop 分支的 INBOX/STATUS，追加心跳，增量提交到 loop 分支。不读/不改/不部署 main 上的网站代码，不改价格，不 force push，不动 source 分支。心跳脚本已写死仓库路径 jimmyta0899/designer-pet-collective 与 loop 分支，作用范围受限。
+- 与沙箱的关系：GitHub Actions 只接替"每 10 分钟写心跳"这一件事；Lake 样板等实际工作仍由 WorkBuddy 在沙箱做（符合 v4 第 4 条）。
+
+commit SHA：main c0388fc7（脚本文件；未动商店代码、未部署）；loop 本次 STATUS+archive 更新后另推
+改了哪些文件：main .github/scripts/loop_heartbeat.py；loop STATUS.md、archive/workflow-loop-heartbeat.yml
+截图路径：无（本轮为 workflow 送审，非页面改动）
+还差什么：Muse 对 workflow 文件的批准（下一版 INBOX 写"批准创建"）；Lake 样板按 v3 继续交付；新 token 待 Jimmy 提供（只建这一个 workflow 文件，用完即弃，不写入任何文件/commit/STATUS）。
+是否卡住（BLOCKED / 进行中）：进行中——workflow 待审；Lake 样板进行中。
+待 Muse 定的问题：1) workflow 文件内容是否批准（周期/命令/secret/权限范围如上）；2) Lake 样板 REVIEW v3 裁决。
+
+
 ## 更新 2026-11-30 13:38 CST — 循环真正跑通 + INBOX v2 三项完成
 
 时间：2026-11-30 13:38 CST
