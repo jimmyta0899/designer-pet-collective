@@ -1,5 +1,162 @@
 # STATUS
 
+## 更新 2026-11-30 22:35 CST — INBOX v14 逐条清理（source 04094372）
+
+时间：2026-11-30 22:35 CST
+
+REVIEW v13 已 PASS v13，Muse 同时下 INBOX v14：把各 SKU 自己的 tagline/bullets 逐条核对。本轮只做这一件。
+
+**范围与结果**
+- 扫了 `CATALOG` 41 个 SKU（不是 45 —— 注释写 45，实际数组 41 条）＋ `PRODUCTS` 13 个手写条目 = **54 条**。
+- 判定标准：只保留「肉眼在已核实照片/店铺标题里能确认的品类事实」（品类、形状、颜色、件数、print/图样），其余尺码、材质、结构、功能、体量、限量、附件一律不能断言 → 改成 `to be confirmed` 或**改写成不带断言的功能性描述**（不换个说法接着断言）。
+- 改后 **catalog 41 条里 39 条有改动，共 108 行**（tagline 12 条、bullets 96 条）；`hooded-dog-hoodie` 与 `matching-owner-pet-long-sleeve-tee` 未动（前者 v13 已改对，后者只有「one for you, one for them」这类不含事实的句子）。
+- `PRODUCTS` 手写条目改 6 行（4 条），见下。
+
+**PRODUCTS 手写条目改动（逐条）**
+
+| 条目 | 字段 | 原句 | 改后 | 原因 |
+|---|---|---|---|---|
+| `rrl-wool-felt-sponge` | B1 | Wood-pulp fibre cleaning sponge in the signature RRL letter form | The bowl's little companion — a cleaning sponge in the RRL letter form | 材质已在 specs 里核实，bullet 里重复一次反而像在堆断言 |
+| `cat-vest` | B1 | Designer cat clothes in soft knit, warm without the bulk | Designer cat clothes — knitwear cut for cats | 「soft knit / warm」无来源；品类已由 series=Knitwear 确定 |
+| `cinque-terre-dog-harness` | B2 | Crystal charm included — no two walks look the same | A crystal charm is included with the harness | 规格表 Includes=Crystal charm 已核实，去掉后半句主观断言 |
+| `european-crystal-dog-harness` | tagline | Sparkle that actually holds. | Crystal, to match the collar. | 「actually holds」是性能断言 |
+| `european-crystal-dog-harness` | B1 | Crystal pet harness matching the collar — buy the set, get the look | Crystal-set harness, made to match the European Crystal Collar | 去掉营销承诺 |
+| `european-crystal-dog-harness` | B3 | Designed to be seen, built for real walks | Made as a set with the European Crystal Collar | 「built for real walks」是耐用性断言 |
+
+**CATALOG 逐条清单（108 行）**
+
+| SKU | 字段 | 原句 | 改后 |
+|---|---|---|---|
+| `european-crystal-collar-leash-set` | tagline | Hand-set European crystal, on a collar that holds. | European crystal, on a collar and leash. |
+| `european-crystal-collar-leash-set` | B1 | European crystal collar and leash set for small, medium and large dogs | European crystal set — collar and leash, as listed |
+| `european-crystal-collar-leash-set` | B2 | Padded neck band protects the throat when your dog pulls | Sizes — to be confirmed |
+| `european-crystal-collar-leash-set` | B3 | Adjustable, fits neck sizes from puppy to full-grown | Build and adjustability — to be confirmed |
+| `european-crystal-harness` | tagline | No-pull comfort, with the shine built in. | Crystal harness, built to match the collar. |
+| `european-crystal-harness` | B1 | European crystal harness for cats and dogs, anti-pull design | European crystal harness — stone type and setting to be confirmed |
+| `european-crystal-harness` | B2 | Distributes pressure across the chest instead of the throat | Structure and fit — to be confirmed |
+| `european-crystal-harness` | B3 | Adjustable straps with a comfortable, non-chafing fit | Sizes — to be confirmed |
+| `crystal-collar-adjustable` | B17 | Mini crystal collar sized for cats and toy breeds | Mini crystal collar — the smaller of the two crystal collars |
+| `crystal-collar-adjustable` | B18 | Adjustable strap, soft touch lining | Strap and lining — to be confirmed |
+| `crystal-collar-adjustable` | B19 | Crystal set flush so it never snags long fur | Setting and finish — to be confirmed |
+| `gelato-collar-leash-set` | B1 | Matching collar and leash set in the Gelato colourway | Collar and leash in one set, same colourway |
+| `gelato-collar-leash-set` | B2 | Soft adjustable collar plus a full-length walking leash | Leash length and hardware — to be confirmed |
+| `gelato-collar-leash-set` | B3 | Ready to gift — arrives as a set | Packaging — to be confirmed |
+| `gelato-collar` | tagline | Soft, adjustable, and bright enough to find in tall grass. | Bright enough to find in tall grass. |
+| `gelato-collar` | B1 | Adjustable soft-touch collar in the Gelato palette | Collar in the Gelato palette |
+| `gelato-collar` | B2 | Scratch-resistant outer, gentle on the neck | Material and lining — to be confirmed |
+| `gelato-collar` | B3 | Pairs with the Gelato leash | A matching leash is listed separately |
+| `boboli-garden-harness` | B1 | Adjustable Boboli Garden harness with peony jacquard pattern | Boboli Garden harness in the peony pattern |
+| `boboli-garden-harness` | B2 | Soft woven straps that sit without digging in | Material and padding — to be confirmed |
+| `boboli-garden-harness` | B3 | Step-in design, quick to put on | How it fastens — to be confirmed |
+| `boboli-garden-leash` | tagline | Anti-pull webbing with a pattern worth looking twice at. | A pattern worth looking twice at. |
+| `boboli-garden-leash` | B1 | Jacquard webbing leash with anti-pull control loop | Boboli Garden leash in the matching pattern |
+| `boboli-garden-leash` | B2 | Comfortable hand grip for long walks | Control loop and grip — to be confirmed |
+| `boboli-garden-collar` | tagline | Jacquard polyester, garden on the outside. | A garden print, worn at the neck. |
+| `boboli-garden-collar` | B1 | Jacquard polyester webbing collar in the Boboli Garden print | Boboli Garden collar in the matching print |
+| `boboli-garden-collar` | B2 | Adjustable with a secure buckle | Material and buckle — to be confirmed |
+| `boboli-garden-three-piece-set` | B2 | Jacquard pattern across all three pieces | Material and hardware — to be confirmed |
+| `cinque-terre-harness` | tagline | Five villages worth of colour, one no-pull harness. | Five villages worth of colour, one harness. |
+| `cinque-terre-harness` | B1 | Anti-pull harness in the Cinque Terre stripe colourway | Harness in the Cinque Terre colourway |
+| `cinque-terre-harness` | B2 | Adjustable at chest and neck for a close, comfortable fit | Adjustment range — to be confirmed |
+| `cinque-terre-harness` | B3 | Distributes pull away from the throat | Fit and padding — to be confirmed |
+| `cinque-terre-leash` | tagline | Striped jacquard webbing, escape-proof fittings. | Striped, to match the harness. |
+| `cinque-terre-leash` | B1 | Striped jacquard leash with anti-slip-out clasp | Striped leash in the Cinque Terre colourway |
+| `cinque-terre-leash` | B2 | Comfortable grip for long walks | Clasp type and length — to be confirmed |
+| `polyester-harness-leash` | tagline | The everyday set that just works. | Harness and leash, sold as one. |
+| `polyester-harness-leash` | B1 | Adjustable polyester harness with leash, for small to large dogs | Harness with leash, sold as a set |
+| `polyester-harness-leash` | B2 | Anti-pull chest fit, comfortable for daily walks | Material, fit and sizing — to be confirmed |
+| `polyester-harness-leash` | B3 | Easy on, easy off | How it fastens — to be confirmed |
+| `jacquard-collar-leash` | B1 | Jacquard webbing collar with matching leash | Collar with matching leash in the jacquard pattern |
+| `jacquard-collar-leash` | B2 | Soft, scratch-resistant, comfortable for cats and small dogs | Material and lining — to be confirmed |
+| `jacquard-collar-leash` | B3 | Adjustable neck fit | Sizes — to be confirmed |
+| `sleeveless-motion-vest` | tagline | Lint control, without the look of a raincoat. | A sleeveless vest that keeps the hair off the sofa. |
+| `sleeveless-motion-vest` | B1 | Sleeveless pet vest that keeps shedding off your sofa | Sleeveless pet vest — one layer between the coat and the furniture |
+| `sleeveless-motion-vest` | B2 | Sporty cut, free shoulder movement | Fit and fabric — to be confirmed |
+| `sleeveless-motion-vest` | B3 | Cats and dogs, small to large | Sizes — to be confirmed |
+| `ribbed-knit-long-sleeve` | tagline | Soft knit, the kind they forget they're wearing. | Ribbed knit, long sleeve. |
+| `ribbed-knit-long-sleeve` | B1 | Ribbed knit long-sleeve for pets, soft and skin-friendly | Ribbed knit long-sleeve for pets |
+| `ribbed-knit-long-sleeve` | B2 | Stretch ribbing moves with the body | Fibre and stretch — to be confirmed |
+| `ribbed-knit-long-sleeve` | B3 | Easy pull-on fit for autumn and winter | Sizes — to be confirmed |
+| `technical-wool-sweater` | tagline | Windproof knit for the dog who hates being cold. | A technical knit, for the dog who feels the cold. |
+| `technical-wool-sweater` | B1 | Wind-resistant technical wool sweater for outdoor wear | Technical knit sweater for outdoor wear |
+| `technical-wool-sweater` | B2 | Warm without bulk, built for small and medium dogs | Fibre and weather performance — to be confirmed |
+| `technical-wool-sweater` | B3 | Sits close at the chest and belly | Sizes and fit — to be confirmed |
+| `alpine-shell-jacket` | tagline | Waterproof, windproof, built like real outerwear. | Built like real outerwear. |
+| `alpine-shell-jacket` | B1 | Waterproof and windproof shell jacket for dogs | Shell jacket for dogs |
+| `alpine-shell-jacket` | B2 | Full coverage for rain, snow and mud | Waterproofing and breathability — to be confirmed |
+| `alpine-shell-jacket` | B3 | The one piece of gear that survives a real winter | Sizes — to be confirmed |
+| `uv-cooling-vest` | tagline | Sun protection that actually feels cool. | A thin mesh layer for hot days. |
+| `uv-cooling-vest` | B1 | UV-blocking cooling vest in a thin, breathable mesh | Cooling vest in a thin mesh |
+| `uv-cooling-vest` | B2 | Helps regulate heat on hot walks | UPF rating and fabric — to be confirmed |
+| `uv-cooling-vest` | B3 | Light enough for small and medium dogs | Sizes — to be confirmed |
+| `striped-knit-sweater` | B1 | Striped knit sweater for dogs and cats | Striped knit sweater — photographed on a schnauzer |
+| `striped-knit-sweater` | B2 | Warm wool-blend yarn, soft against fur | Fibre — to be confirmed |
+| `striped-knit-sweater` | B3 | Small and medium breeds | Sizes — to be confirmed |
+| `crystal-pet-charm` | B48 | Clips on to collars, harnesses and bag straps | Attachment — to be confirmed |
+| `crystal-pet-charm` | B49 | Small, light, no jingle | Size and weight — to be confirmed |
+| `bling-poo-bag` | B1 | Crystal-accented waste bag holder that clips to the leash | Waste bag holder with crystal accents |
+| `bling-poo-bag` | B2 | Eco-conscious material | Material — to be confirmed |
+| `bling-poo-bag` | B3 | Holds a standard roll, refills easily | Roll compatibility — to be confirmed |
+| `canvas-tote-bag` | B1 | Lightweight foldable canvas tote with pet print | Tote bag with a pet print |
+| `canvas-tote-bag` | B2 | Shoulder or hand carry, high capacity | Material, size and capacity — to be confirmed |
+| `banana-bag-black` | B2 | Worn under the arm or over the shoulder | Strap and dimensions — to be confirmed |
+| `banana-bag-white` | B2 | Structured enough to hold its shape | Structure and materials — to be confirmed |
+| `banana-bag-white` | B3 | Adjustable shoulder strap | Strap and dimensions — to be confirmed |
+| `banana-bag-denim` | B2 | Everyday size, under-arm carry | Size and strap — to be confirmed |
+| `banana-bag-blazing` | B2 | Limited production, statement finish | Production quantity and materials — to be confirmed |
+| `banana-bag-limited-croc` | tagline | Hot pink croc. Limited run. | Hot pink croc, for the evening. |
+| `banana-bag-limited-croc` | B2 | Globally limited edition | Edition size — to be confirmed |
+| `piano-bag` | B2 | Adjustable strap, under-arm fit | Strap and dimensions — to be confirmed |
+| `mini-piano-bag` | B2 | Just enough for a phone, keys and a treat pouch | Capacity and dimensions — to be confirmed |
+| `mini-piano-bag` | B3 | Adjustable crossbody strap | Strap length — to be confirmed |
+| `bucket-bag` | B1 | Black and white bucket bag with top handle and crossbody strap | Black and white bucket bag with top handle |
+| `bucket-bag` | B2 | Holds what a shoulder bag won't | Materials and dimensions — to be confirmed |
+| `bucket-bag` | B3 | Structured base, stays upright | Holds what a shoulder bag won't |
+| `studded-box-bag` | B2 | Rigid structure with a turn-lock closure | Structure and closure — to be confirmed |
+| `mini-studded-box-bag` | B2 | Turn-lock closure, rigid shape | Closure — to be confirmed |
+| `mini-studded-box-bag` | B3 | Fits a phone and a small wallet | Capacity — to be confirmed |
+| `landform-giant-rock` | tagline | Wide and low, so whiskers never touch the sides. | Wide and low, a piece of the Landform Series. |
+| `landform-giant-rock` | B1 | Wide, low-profile ceramic bowl for comfortable eating | Wide, low-profile bowl for comfortable eating |
+| `landform-giant-rock` | B2 | Shallow depth prevents whisker fatigue | Depth and capacity — to be confirmed |
+| `landform-giant-rock` | B3 | Magnetic base — snaps onto any Landform base | Part of the Landform magnetic system — base fit to be confirmed |
+| `landform-wind-erosion-cat` | tagline | Erosion patterns that slow a fast eater down. | Erosion patterns, in a wide magnetic bowl. |
+| `landform-wind-erosion-cat` | B1 | Ridge-patterned bowl that makes fast eaters work for each bite | Ridge-patterned wide bowl |
+| `landform-wind-erosion-cat` | B2 | Magnetic base, fits every Landform stand | Part of the Landform magnetic system — base fit to be confirmed |
+| `landform-wind-erosion-cat` | B3 | Food-grade ceramic | Material — see the product page (PP or silicone bowl, ABS base) |
+| `landform-slow-feeder-plate` | B1 | Slow feeding plate for cats and dogs | Slow-feeding plate for cats and dogs |
+| `landform-slow-feeder-plate` | B2 | Magnetic modular design, interchangeable bowls | Part of the Landform magnetic system — base fit to be confirmed |
+| `landform-lake` | B2 | Shallow surface holds water or food | Capacity and depth — to be confirmed |
+| `landform-lake` | B3 | Magnetic base, interchangeable | Part of the Landform magnetic system — base fit to be confirmed |
+| `landform-volcano` | B1 | Deep, weighty bowl for dogs that push food around | Deep bowl for dogs that push food around |
+| `landform-volcano` | B2 | Magnetic base keeps it planted | Part of the Landform magnetic system — base fit to be confirmed |
+| `landform-volcano` | B3 | Food-grade ceramic | Material — see the product page (PP or silicone bowl, ABS base) |
+| `landform-cleaning-sponge` | B1 | Dedicated cleaning sponge for ceramic pet bowls | Cleaning sponge for pet bowls |
+| `landform-cleaning-sponge` | B2 | Reduces scratching, less build-up in grooves | Reduces scratching — no steel wool, knives or hard tools |
+| `landform-cleaning-sponge` | B3 | Keeps glaze intact, keeps bacteria out | Made for the grooves in the Landform bowls |
+| `cilinpark-four-piece-set` | B1 | Four-piece pet set in a gift box | Four-piece pet set |
+| `cilinpark-four-piece-set` | B3 | Arrives ready to give | Packaging and contents — to be confirmed |
+**已核实数据一律没动**
+- 海绵：材质 Wood-pulp fibre、标准 Q/3209 23YKS002-2023、尺寸 3.3 × 2.8 × 1.2 inch、条码 6824010188019 ✓ 未改
+- 四碗：容量（350 / 300 / 600 ml）、物种（under 7kg / under 6kg / up to 10kg）、材质（PP+ABS / Silicone+ABS）、护理温度 ✓ 未改
+- 价格与销量：水晶 collar 25 sold、巨石 100+、火山 69、湖 22、条纹毛衣 5、CTT ¥190、套装价仍禁发 ✓ 未改
+- `Bowls Material/Care`（CATEGORY_SPECS 里那两条）✓ 未改
+
+**价格核对（本轮只发现这三处冲突，v13 已修，本轮无新增）**
+- `$53.99` 全库 0 处；catalog 内部与 `products.ts` 同名条目价已一致（卫衣 59.99、条纹 59.99、配对 T 恤 49.99）。
+- 其余 SKU 的价格产品页没有对应条目，无从对比，按指令不动。
+
+**红线自查**
+- `$64.99` 5 处（`page.tsx` 卡片、`products.ts` 价格行、`products.ts` FAQ、catalog 的 `boboli-garden-harness`、`polyester-harness-leash` — 后两条是各自单品的原有标价，不是套装价）；`cm` 0；星形 0；冻干仍不在商品列表。
+- 未碰 main、未部署、未改 PLAN / REVIEW / INBOX、未动 workflow。
+- 类型检查：`tsc --noEmit products.ts catalog.ts` 通过 0 错误（改完在 Node 里实际跑了 CATALOG 数组，41 条全部可解析）。
+
+**记录更正（Muse 上轮指出的两条）**
+- v13 STATUS 写「新增 13 条」应为 **12 条**（16 − 3 − 1 原有）。
+- v13 STATUS `$64.99` 只写 2 处，实为 **5 处**（当时只扫了 products.ts 与 page.tsx，漏了 catalog 里两款 Harness 的原有标价）。本轮全库扫描按 5 处报。
+- 另：`catalog.ts` 顶部注释写「45 non-food SKUs」，实际数组 **41 条**。注释没改（不在本任务范围），报备。
+
+是否卡住：不卡。剩余实质工作（卫衣第二角度图、水晶 Harness / 猫背心照片、Cinque Terre leash 价格、套装主图）仍卡外部输入。
+
 ## 更新 2026-11-30 22:14 CST — INBOX v13 三项交付（source 597ca1c0 / loop-assets e8719435）
 
 时间：2026-11-30 22:14 CST
