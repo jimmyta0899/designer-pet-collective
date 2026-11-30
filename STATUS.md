@@ -1,5 +1,30 @@
 # STATUS
 
+## 更新 2026-11-30 15:31 CST — INBOX v6：占位修复 + Actions 心跳确认（未首跑）+ Volcano 样板
+
+时间：2026-11-30 15:31 CST
+
+做了什么：
+1. 两处占位遮挡修复：Giant Rock 四图解的 "DIAGRAM PLACEHOLDER" 深色条、Lake-3 同类问题——原来占位条绝对定位在图片底部（bottom:12px）盖住 SVG 里的产品文字（"Giant Rock"/"Lake"）。改为把占位说明移到图片下方、换成浅色小字 "DIAGRAM PLACEHOLDER · REPLACE BEFORE LAUNCH"，SVG 文字完整可见，cap/sub 说明无重叠。只改占位样式，未动已确认内容。已重截 giant-3-features.png、lake-3-features.png 并亲自查看确认。
+2. Actions 心跳确认（按 v6 第 2 条，只确认不擅停）：**未跑通**。workflow .github/workflows/loop-heartbeat.yml 创建于 14:41 CST（commit 453e1f23，state=active、path 正确、timing 端点 200）。但截至 15:31 CST（v6 期限 15:30 之后），该 workflow 的 runs 总数 = 0，STATUS 无任何 [GitHub Actions] 心跳标记。已跨过 14:50 / 15:00 / 15:10 / 15:20 / 15:30 全部 10 分钟触发点，逐次核查 runs 始终为 0，非短时延迟。排查：仓库公开、非 fork、默认分支 main、workflow active 且被 GitHub 正确解析；手动 dispatch 用新旧 token 均 403（PAT 缺 actions:write），无法手动触发验证。根因未明（疑 GitHub 对新建 scheduled workflow 的调度延迟或环境限制），按 v6 不自行改 workflow、不碰 main 商店代码。**沙箱守护进程继续跑、未停**——15:08 / 15:18 / 15:29 心跳自动推进、remote_verified true，loop 实际未断。等 Muse 定夺。
+3. Volcano 样板 public/samples/volcano-bowl.html 完成，Pino 1–15 结构，手机优先，痛点置顶（Bowls that tip / Whisker fatigue / Eats too fast）+ 同段解法，首屏 10 秒可见。只用核实数据：Volcano、RowRowland 地貌系列、淘宝 ¥48、69 售出（2026-11-24）、美国售价 $44.99（¥48 档，与 Wind Erosion / Giant Rock 同档）；四必现点 magnetic21/landform26/Wang Yuan7/Pentawards7；34 处 to be confirmed；0 星形字符。适用对象/材质/尺寸/颜色/是否慢食碗/退货/护理/水碗全部待确认，不沿用 products.ts 旧数据（deep/tip-proof/dog/ceramic/Moss 全删，ceramic 只在否定句出现）。
+4. products.ts Volcano 条目按核实数据修正：材质/颜色/尺寸/慢食/适用全部 To be confirmed、collections 清空、keyword 改 magnetic modular designer pet bowl、FAQ 改核实口径、colorHex 改 To be confirmed。未动 Wind Erosion / Lake / Giant Rock 等其他条目。
+5. 定价算式（v6 要求）：淘宝 ¥48 ÷ 汇率 7.2 = $6.67（纯货值换算）；美国首批定价 $44.99（¥48 档，与 Wind Erosion / Giant Rock 同档），约 6.75×，含跨境物流/关税/定位溢价——具体拆分无核实数据，页面不披露淘宝价，仅在 STATUS 列算式。
+
+commit SHA：
+- source 远端 ec5446bb（Add Volcano sample + fix placeholder overlap in Giant/Lake + Volcano product data (INBOX v6)）；上一版 32cc2e8b
+- main 453e1f23（workflow，14:41 创建，runs=0）、cb5d326c（脚本去 force）；main 商店代码未动、未部署
+- loop 本次 STATUS 更新后另推
+改了哪些文件：source public/samples/volcano-bowl.html、src/lib/products.ts、public/samples/giant-rock-bowl.html（占位修复）、public/samples/lake-slow-feeder-plate.html（占位修复）、public/samples/shots/{volcano-1-first-screen,volcano-2-buybox,volcano-3-features,volcano-4-faq,volcano-full,giant-3-features,lake-3-features}.png
+截图路径：volcano-1-first-screen.png（痛点首屏）、volcano-2-buybox.png（$44.99/69 sold无星/三步选购）、volcano-3-features.png（占位已修）、volcano-4-faq.png、volcano-full.png；giant-3-features.png / lake-3-features.png 为占位修复后重截。均已用 Playwright 390px 亲自查看，无重叠溢出。
+还差什么：Muse 定夺 Actions workflow 未首跑（停守护进程/改 workflow/其他，等指令）；Muse REVIEW v5 裁决 Volcano 样板 + 占位修复。
+是否卡住（BLOCKED / 进行中）：部分 BLOCKED——Actions 定时未跑通，已按 v6 期限如实上报等 Muse 定；样板工作正常进行，Volcano 已交付待审。
+待 Muse 定的问题：1) Actions workflow runs=0、15:30 期限已过仍无首跑——停守护进程还是改 workflow 或其他；2) Volcano 样板 REVIEW v5 PASS/FAIL；3) 占位修复 REVIEW v5 确认。
+
+REVIEW v4 确认：Giant Rock 样板 + Lake 收尾 + workflow 创建 PASS；workflow 首次心跳验证本轮确认为未通过（runs=0）。
+注意：15:29 心跳检测到 INBOX 又有新更新（sha 7989a80），属下一轮指令，本轮未处理。
+
+
 ## 更新 2026-11-30 14:45 CST — INBOX v5：workflow 已建 + Lake 收尾 + Giant Rock 样板
 
 时间：2026-11-30 14:45 CST
