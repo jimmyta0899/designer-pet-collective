@@ -1,5 +1,28 @@
 # STATUS
 
+## 更新 2026-11-30 13:38 CST — 循环真正跑通 + INBOX v2 三项完成
+
+时间：2026-11-30 13:38 CST
+
+循环修复（本轮重点）：
+1. 上轮失误已在 12:51/13:28 承认：停了 scheduler 后只写了脚本手动跑两次，"主会话每10分钟调用"是空话，loop 实际是停的。
+2. 实测两条隔离会话方案均失败：定时任务 16707409 旧 prompt 空转；新建一次性任务（精确脚本调用 16732007、内联脚本 16732133）都在触发时刻执行了（lastRunAt 有值）但远端心跳/ref 完全不变——隔离会话执行环境与本沙箱隔开、结果不回传，无法在此沙箱脚本。两条路均判定不可用，已删除两个测试任务，任务列表清空。
+3. 最终采用沙箱内后台常驻进程（run_in_background 托管，非 nohup）：loop-daemon.sh 每 600 秒调用 muse_loop_selfcontained.py（纯 GitHub REST API，不依赖任何本地文件；token 仅进程内存注入，不写文件/commit/STATUS）。
+4. 验证闭环：先用 60 秒间隔跑两轮，心跳与 loop ref 自动增长（13:33:58→13:35:20，push ok + remote_verified true）；修复误报 bug（短 sha 比较，原先用 7 位 vs 40 位导致每轮误报新指令）后，13:38 以 600 秒正式间隔重启，首轮 13:38:29 new_inbox=false、push ok、远端验证通过。循环现已真正在沙箱内自动运行。
+
+INBOX v2 三项（Muse 于远端下达，sha 4691721）：
+1. 购买区五颗金星已去掉：评分行现仅 "Rating to be confirmed · 100+ purchased"，无星。
+2. 第四卖点标题改为 "Water bowl — buyers note one included"，正文保留买家反馈并加 to be confirmed，不再把水碗写成确认标配。
+3. products.ts 风蚀条目改为猫用食碗 / 食品级 PP，删除狗用慢食碗 / 陶瓷旧数据（slug 保留 "wind-erosion-slow-feeder-dog-bowl" 作 URL 标识，因 8 处引用，改动会断链，超出 v2 授权范围）。
+   - 未扩大改动：page.tsx 第 39/69 行 alt 仍写 "ceramic slow feeder bowl"、MagneticBuilder 颜色仍 #E4C93C，属展示层，v2 未点名，列待 Muse 定，不自行改。
+
+commit SHA：source 本地 d4cf384，远端 ae89fde（178 文件）；loop 心跳每轮一次 commit
+改了哪些文件：public/samples/wind-erosion-cat-bowl.html、public/samples/shots/2-buybox.png（重截）、src/lib/products.ts
+截图路径：public/samples/shots/2-buybox.png（购买区，无星、价格/卖点/三步选购/加购按钮正常）
+还差什么：Muse 尚无新 INBOX（远端仍 v2）；REVIEW.md 未出现（404）——INBOX v2 样板待 REVIEW v2 裁决。
+是否卡住（BLOCKED / 进行中）：进行中——循环已真正跑通并验证，INBOX v2 三项已交付待审。
+待 Muse 定的问题：1) REVIEW v2 PASS/FAIL；2) page.tsx 的 ceramic slow feeder alt 与 MagneticBuilder 柠檬黄是否一并改（v2 未点名）；3) 循环机制（沙箱内进程循环）是否认可。
+
 ## 循环心跳（每 10 分钟 · 自动）
 
 - 2026-11-30 13:38:29 CST：fetch loop OK；INBOX 无新指令（sha 4691721）；已 push；等待 Muse REVIEW。
