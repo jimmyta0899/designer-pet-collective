@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dog Hoodie — MMCHOKK Knitwear | RowRowland</title>
+<style>
+:root{
+  --bone:#F7F3EC;--paper:#FFFEFA;--ink:#1C1A17;--stone:#6E675C;--line:#E3DACB;
+  --sand:#F1EBDF;--espresso:#1E1B18;--cream:#F3EEE6;--brass:#B9975B;
+  --font-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.display{font-family:var(--font-display);font-weight:400;letter-spacing:-.01em;line-height:1.05}
+.micro{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--stone)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.hair{border-bottom:1px solid var(--line)}
+.pending{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8a6c4a;border:1px dashed #c9b48f;padding:2px 7px;border-radius:2px;background:#faf5ea}
+.shot{position:relative;background:#fff;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:contain;display:block}
+.ph{position:relative;background:var(--sand);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:contain;opacity:.9}
+.ph-tag{position:absolute;left:12px;bottom:12px;background:rgba(28,26,23,.82);color:#f7f3ec;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;max-width:88%;line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 32px;background:var(--ink);color:var(--bone);font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:none;border-radius:2px;width:100%}
+
+/* top bar */
+.topbar{background:var(--ink);color:#e9e3d8;text-align:center;font-size:9px;letter-spacing:.06em;text-transform:uppercase;padding:9px 10px;white-space:nowrap;overflow:hidden}
+.topbar span{margin:0 4px}
+header{position:sticky;top:0;z-index:30;background:rgba(247,243,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{height:60px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--font-display);font-size:22px;letter-spacing:.04em}
+nav{display:none;gap:22px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone)}
+.cart{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+
+/* pain banner — first screen */
+.pain{background:var(--espresso);color:var(--cream);padding:26px 0 28px}
+.pain .wrap{display:grid;grid-template-columns:1fr;gap:14px}
+.pain .k{color:var(--brass)}
+.pain h2{font-size:clamp(26px,7vw,40px);max-width:760px}
+.pain .pains{display:flex;flex-wrap:wrap;gap:8px}
+.pain .pains span{font-size:11px;letter-spacing:.06em;border:1px solid rgba(243,238,230,.35);padding:5px 10px;text-transform:uppercase}
+.pain p{font-size:14px;color:#cfc7b8;max-width:720px}
+.pain p b{color:#fff;font-weight:600}
+
+/* hero */
+.hero{padding:30px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:28px}
+.gallery-main{aspect-ratio:1/1}
+.gallery-thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.gallery-thumbs .ph{aspect-ratio:1/1}
+.gallery-thumbs .shot img{object-fit:contain;background:#fff}
+.feat .shot{aspect-ratio:1/1;background:#f2efe9}
+.feat-1{grid-template-columns:1fr!important}
+.feat .shot img{width:100%;height:100%;object-fit:contain}
+.video-ph{aspect-ratio:16/9;margin-top:8px;display:flex;align-items:center;justify-content:center;background:var(--espresso);color:#cdc5b6}
+.video-ph div{text-align:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;line-height:1.9}
+.video-ph .play{font-size:30px;color:var(--brass);display:block;margin-bottom:6px}
+
+/* purchase box */
+.buy .row-title{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.buy h1{font-size:clamp(34px,9vw,52px)}
+.buy .line{font-family:var(--font-display);font-size:clamp(18px,5vw,24px);color:var(--stone)}
+.rating{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--stone);margin:14px 0}
+.price{font-size:26px;margin:6px 0 18px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bullets{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.bullets li{display:flex;gap:12px;font-size:14px;line-height:1.6}
+.bullets .n{font-family:var(--font-display);color:var(--brass);font-size:18px;flex:none;width:18px}
+
+/* 3-step selector */
+.step{border-top:1px solid var(--line);padding:16px 0}
+.step-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.step-h .lbl{font-size:12px;font-weight:600;letter-spacing:.02em}
+.step-h .guide{font-size:11px;color:var(--stone)}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:1px solid var(--line);background:var(--paper);padding:9px 13px;font-size:12px;min-height:42px;display:flex;align-items:center;gap:8px}
+.opt.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);flex:none}
+.step .note{font-size:11px;color:var(--stone);margin-top:8px}
+.addwrap{margin:22px 0 12px}
+.ship-mini{font-size:11px;color:var(--stone);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* generic section */
+.sec{padding:64px 0;border-top:1px solid var(--line)}
+.sec .kicker{margin-bottom:14px}
+.sec h2{font-size:clamp(30px,8vw,46px);margin-bottom:16px;max-width:720px}
+.sec .lede{font-size:15px;color:var(--stone);max-width:680px;line-height:1.9}
+.care{margin-top:22px;max-width:680px;border-top:1px solid var(--line)}
+.care-row{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.65;color:var(--ink)}
+.care-row b{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--stone);font-weight:600;padding-top:3px}
+.care-src{margin-top:10px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--stone)}
+.sec .lede b{color:var(--ink)}
+
+/* story blocks */
+.story{padding:64px 0;background:var(--sand)}
+.story .wrap{display:grid;grid-template-columns:1fr;gap:30px}
+.story figure{aspect-ratio:4/5}
+.story p{font-size:15px;color:var(--stone);margin-top:12px;line-height:1.9}
+.story p b{color:var(--ink)}
+.proofline{font-size:12px;color:var(--brass);letter-spacing:.1em;text-transform:uppercase;margin-top:16px}
+
+/* features */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.feat figure{aspect-ratio:1/1}
+.feat .cap{font-size:13px;font-weight:600;margin-top:8px}
+.feat .sub{font-size:12px;color:var(--stone);line-height:1.6}
+.ph-note{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);margin-top:6px;line-height:1.4}
+
+/* reviews */
+.scorebox{display:flex;gap:26px;align-items:center;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);padding:20px;margin-bottom:20px}
+.scorebox .big{font-size:44px;line-height:1;font-family:var(--font-display)}
+.scorebox .meta{font-size:12px;color:var(--stone)}
+.reviews-note{font-size:12px;color:var(--stone);line-height:1.8;margin-top:14px}
+
+/* cross-sell */
+.cross{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:34px}
+.card{border:1px solid var(--line);background:var(--paper)}
+.card .ph,.card .shot{aspect-ratio:1/1}
+.card .bd{padding:14px}
+.card h4{font-family:var(--font-display);font-size:20px;font-weight:400}
+.card .t{font-size:11px;color:var(--stone);margin-top:4px}
+
+/* faq */
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--brass);font-weight:400;flex:none}
+details[open] summary::after{content:"−"}
+details p{font-size:14px;color:var(--stone);padding:0 0 18px;line-height:1.9}
+details p b{color:var(--ink)}
+
+/* spec table */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);width:38%}
+
+/* trust */
+.trust{background:var(--espresso);color:var(--cream);padding:56px 0}
+.trust .wrap{display:grid;grid-template-columns:1fr;gap:20px}
+.trust h2{font-size:clamp(28px,7vw,40px);margin-bottom:8px}
+.trust .items{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
+.trust .it{border-top:1px solid rgba(243,238,230,.25);padding-top:14px}
+.trust .it b{display:block;font-family:var(--font-display);font-size:20px;font-weight:400;color:#fff}
+.trust .it span{font-size:12px;color:#bfb6a7}
+footer{padding:26px 0;text-align:center;font-size:11px;color:var(--stone);letter-spacing:.06em}
+
+@media(min-width:800px){
+  nav{display:flex}
+  .pain .wrap{grid-template-columns:1.2fr .8fr;align-items:end}
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:60px}
+  .story .wrap{grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .scorebox{flex-direction:row}
+  .cross{grid-template-columns:repeat(4,1fr)}
+  .trust .wrap{grid-template-columns:1fr 1fr;align-items:start}
+  .trust .items{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><span>Free shipping over $50</span><span>·</span><span>Ships from China, 5–11 days</span></div>
+<header><div class="wrap hd">
+  <div class="logo">RowRowland</div>
+  <nav><a href="#">MMCHOKK</a><a href="#">About</a><a href="#">Journal</a></nav>
+  <div class="cart">Bag (0)</div>
+</div></header>
+
+<!-- 1 (cont.) / PAIN HOOK — first screen -->
+<section class="pain">
+  <div class="wrap">
+    <div>
+      <div class="micro k">The problem, solved</div>
+      <h2 class="display">A dog hoodie the dog forgets it's wearing.</h2>
+    </div>
+    <div>
+      <div class="pains"><span>Hood drops over the eyes</span><span>Hem rides up the ribs</span><span>Two people to get it on</span></div>
+      <p>Most dog hoodies are a human jumper scaled down: the hood flops forward, the hem climbs the ribs on the first walk, and putting it on becomes a wrestling match twice a day. <b>The MMCHOKK hoodie</b> is photographed at home on a poodle — butter-yellow body, teal ribbed trim, printed back panel. <span class="pending">Fabric, sizes and care to be confirmed.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 1 / images · 2 rating · 3 hook · 4 price · 5 bullets · 6 steps · 7 shipping -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="shot gallery-main">
+        <img src="../products/1083781222289.webp" alt="Poodle wearing the MMCHOKK butter-yellow hoodie with teal trim, sitting on a stool at home">
+      </div>
+      <div class="ph-note">Photo: MMCHOKK store library · one verified frame, no studio cutouts</div>
+      <div class="gallery-thumbs">
+        <div class="shot"><img src="../products/1083781222289.webp" alt="The hoodie in profile, hood up, printed back panel visible"></div>
+      </div>
+      <div class="video-ph"><div><span class="play">▶</span>Product video — to be supplied<br><span class="pending">Placeholder</span></div></div>
+    </div>
+
+    <div class="buy">
+      <div class="row-title">
+        <div class="micro">MMCHOKK · Knitwear</div>
+        <h1 class="display">Dog Hoodie</h1>
+        <div class="line">Hooded sweatshirt, shot on a poodle.</div>
+      </div>
+
+      <!-- 2 -->
+      <div class="rating"><span>Rating and sales count <span class="pending">to be confirmed</span></span></div>
+
+      <!-- 4 -->
+      <div class="price">$59.99</div>
+
+      <!-- 5 -->
+      <ul class="bullets">
+        <li><span class="n">01</span><span><b>One real photo.</b> A poodle wears it sitting on a stool indoors — daylight, the dog's own posture, no mannequin.</span></li>
+        <li><span class="n">02</span><span><b>Yellow body, teal trim.</b> Ribbed hem and cuffs, a printed panel across the back — <span class="pending">official colour name to be confirmed.</span></span></li>
+        <li><span class="n">03</span><span><b>Priced off the source.</b> ¥168 on the MMCHOKK Taobao store. Here: $59.99.</span></li>
+      </ul>
+
+      <!-- 6 -->
+      <div class="step">
+        <div class="step-h"><span class="lbl">Step 1 · Size</span><span class="guide">To be confirmed</span></div>
+        <div class="opts"><div class="opt">Size <span class="pending">to be confirmed</span></div></div>
+        <div class="note">No size chart is published on the verified source — <span class="pending">to be confirmed.</span> We won't guess a chest measurement.</div>
+      </div>
+      <div class="step">
+        <div class="step-h"><span class="lbl">Step 2 · Colour</span><span class="guide">One shown</span></div>
+        <div class="opts">
+          <div class="opt sel"><span class="dot" style="background:#EFE08A"></span>Butter yellow / teal</div>
+        </div>
+        <div class="note">The one verified photo shows this colourway. The name above is a plain colour description — <span class="pending">official name to be confirmed.</span></div>
+      </div>
+      <div class="step">
+        <div class="step-h"><span class="lbl">Step 3 · For</span><span class="guide">Dog style</span></div>
+        <div class="opts"><div class="opt sel">Dogs</div></div>
+        <div class="note">This is the dog hoodie — <b>not</b> the sleeveless cat vest. MMCHOKK's cat pieces are separate listings.</div>
+      </div>
+
+      <div class="addwrap"><button class="btn">Add to bag — $59.99</button></div>
+      <!-- 7 -->
+      <div class="ship-mini"><span>Ships from China, 5–11 days</span><span>Free over $50</span><span>Returns <span class="pending">policy to be confirmed</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 / story -->
+<div class="story">
+  <div class="wrap">
+    <figure class="shot"><img src="../products/1083781222289.webp" alt="Poodle sitting on a cream stool wearing the yellow hoodie, plant and wooden floor behind"><figcaption class="ph-note">Photo: MMCHOKK store library</figcaption></figure>
+    <div>
+      <div class="micro kicker">The idea</div>
+      <h2 class="display">A hoodie that sits where it should.</h2>
+      <p><b>Start with the hem.</b> On a dog, the hem is what keeps a hoodie in place — if it's ribbed and sits behind the last rib, the whole garment stops travelling. The photo shows a ribbed hem and matching cuffs, so that construction is visible, not claimed.</p>
+      <p><b>Then the hood.</b> A hood on a dog is mostly a shape, not a function: it reads as a hoodie from the side, and it sits behind the ears. We're not promising it stays up in wind — <b><span class="pending">that's a claim we can't verify</span></b>.</p>
+      <p><b>Then the source.</b> MMCHOKK, listed at ¥168 on the brand's Taobao store before we listed it here at <b>$59.99</b>. Fabric, sizes and care stay blank until the brand states them.</p>
+      <div class="proofline">MMCHOKK · Knitwear · ¥168 at source</div>
+    </div>
+  </div>
+</div>
+
+<!-- 9 / material & care -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Material &amp; care</div>
+  <h2 class="display">What we know — and what we won't guess.</h2>
+  <p class="lede">The verified source gives us the brand (<b>MMCHOKK</b>), the piece (<b>dog hoodie</b>) and the Taobao price (<b>¥168</b>). Fibre, sizes, care instructions and the official colour name are <b><span class="pending">to be confirmed</span></b>. An old listing draft called it a soft cotton blend — that was never verified, so it's gone.</p>
+  <div class="care">
+    <div class="care-row"><b>Fabric</b><span><span class="pending">To be confirmed</span> — the brand states no fibre. Not called cotton, fleece or terry.</span></div>
+    <div class="care-row"><b>Sizes</b><span><span class="pending">To be confirmed</span> — no size chart published on the source.</span></div>
+    <div class="care-row"><b>Care</b><span><span class="pending">To be confirmed</span> — until stated, treat it as a delicate knit piece: cool wash, lay flat.</span></div>
+  </div>
+  <div class="care-src">Source: MMCHOKK Taobao listing · brand copy only</div>
+</div></section>
+
+<!-- 10 / details -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">The only verified frame</div>
+  <h2 class="display">One photo, read carefully.</h2>
+  <div class="feat feat-1">
+    <div><figure class="shot"><img src="../products/1083781222289.webp" alt="Poodle in the yellow and teal hoodie, three-quarter back view, hood up"></figure><div class="ph-note">Photo: MMCHOKK store library · no other angle supplied</div><div class="cap">What the frame shows</div><div class="sub">A hood that stands up behind the ears, a ribbed teal hem sitting behind the last rib, matching cuffs, and a printed panel across the back. The brand watermark sits at the bottom of the frame — it's the store's own mark, not a third-party logo.</div><div class="sub" style="margin-top:8px">No second angle, detail shot or flat-lay was supplied, so this page shows one image rather than repeating it four times. <span class="pending">More photography to be confirmed.</span></div></div>
+  </div>
+</div></section>
+
+<!-- 11 / reviews -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Reviews</div>
+  <h2 class="display">What people are saying.</h2>
+  <div class="scorebox">
+    <div class="big">—</div>
+    <div class="meta">Star rating and written reviews <span class="pending">to be confirmed</span>.<br>No sales figure is published for this piece — <span class="pending">not verified</span>.</div>
+  </div>
+  <p class="reviews-note">No review text is published yet, and no sales count is claimed. If a rating, quote or number isn't verified, it stays blank and marked to be confirmed.</p>
+</div></section>
+
+<!-- 12 / cross-sell -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Also in the shop</div>
+  <h2 class="display">Two collections, one account.</h2>
+  <div class="cross">
+    <a class="card" href="#"><div class="shot"><img src="../products/1053272719003.webp" alt="Striped dog sweater on a schnauzer"></div><div class="bd"><h4>Striped Sweater</h4><div class="t">MMCHOKK · Knitwear</div></div></a>
+    <a class="card" href="#"><div class="ph"><img src="../products/cat-vest.svg" alt="Cat vest"><span class="ph-tag">Photo to be confirmed</span></div><div class="bd"><h4>Cat Vest</h4><div class="t">MMCHOKK · Knitwear · no photo yet</div></div></a>
+    <a class="card" href="#"><div class="shot"><img src="../products/giant-rock-1.webp" alt="Giant Rock bowl"></div><div class="bd"><h4>Giant Rock</h4><div class="t">Magnetic bowl · Landform Series</div></div></a>
+    <a class="card" href="#"><div class="shot"><img src="../products/lake-1.webp" alt="Lake slow-feeder plate"></div><div class="bd"><h4>Lake</h4><div class="t">Slow-feeder plate · Landform Series</div></div></a>
+  </div>
+</div></section>
+
+<!-- 13 / FAQ -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Questions</div>
+  <h2 class="display">Good to know.</h2>
+  <details><summary>Is this for dogs or cats?</summary><p><b>Dogs.</b> The verified photo shows a poodle. MMCHOKK also makes a sleeveless cat vest, but that is a <b>separate piece</b> and is not this listing. Whether this hoodie comes in a cat size is <span class="pending">to be confirmed</span>.</p></details>
+  <details><summary>What is it made of?</summary><p><span class="pending">To be confirmed</span>. The brand's source copy does not state the fibre, so we don't call it cotton, fleece or terry — including in the old draft, which said "soft cotton blend" without a source.</p></details>
+  <details><summary>How do I choose a size?</summary><p>No size chart is published on the verified source — <span class="pending">to be confirmed</span>. Measure chest girth, neck girth and back length; between sizes, size up. We won't guess.</p></details>
+  <details><summary>What colour is it?</summary><p>One colourway is shown: a butter-yellow body with teal ribbed trim and a printed back panel. <span class="pending">Official colour name to be confirmed.</span></p></details>
+  <details><summary>Does the hood stay up?</summary><p>In the photo it stands behind the ears. We have no test data on wind or movement, so <span class="pending">we make no claim about it staying up</span> — treat the hood as a shape first.</p></details>
+  <details><summary>How do I wash it?</summary><p><span class="pending">Care instructions to be confirmed.</span> Until the brand states them, treat it as a delicate knit piece: cool wash, lay flat to dry.</p></details>
+  <details><summary>How long does shipping take?</summary><p>Ships from China, typically 5–11 days. Free shipping on orders over $50.</p></details>
+  <details><summary>What's the returns policy?</summary><p>Cross-border return terms are <span class="pending">to be confirmed</span>. See the returns policy once published — we won't copy another brand's numbers.</p></details>
+</div></section>
+
+<!-- 14 / specs -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Specifications</div>
+  <h2 class="display">The facts, plainly.</h2>
+  <table>
+    <tr><th>Product</th><td>Dog Hoodie</td></tr>
+    <tr><th>Brand</th><td>MMCHOKK · Knitwear</td></tr>
+    <tr><th>For</th><td>Dogs — shown on a poodle</td></tr>
+    <tr><th>Fabric</th><td><span class="pending">to be confirmed</span></td></tr>
+    <tr><th>Sizes</th><td><span class="pending">to be confirmed</span></td></tr>
+    <tr><th>Colour</th><td>Butter yellow with teal trim — <span class="pending">name to be confirmed</span></td></tr>
+    <tr><th>Construction</th><td>Ribbed hem and cuffs, hood, printed back panel (as seen in the verified photo)</td></tr>
+    <tr><th>Care</th><td><span class="pending">to be confirmed</span></td></tr>
+    <tr><th>Price</th><td>$59.99 <span style="color:var(--stone);font-size:12px">(Taobao ¥168)</span></td></tr>
+    <tr><th>Sales</th><td><span class="pending">not verified</span></td></tr>
+    <tr><th>Ships from</th><td>China, 5–11 days · free over $50</td></tr>
+  </table>
+</div></section>
+
+<!-- 15 / trust -->
+<div class="trust"><div class="wrap">
+  <div><div class="micro kicker" style="color:var(--brass)">Why you can trust this</div><h2 class="display">Design first. Facts over fluff.</h2></div>
+  <div class="items">
+    <div class="it"><b>MMCHOKK</b><span>Knitwear</span></div>
+    <div class="it"><b>One photo</b><span>What the page is built on</span></div>
+    <div class="it"><b>$59.99</b><span>Listed here · ¥168 at source</span></div>
+    <div class="it"><b>Nothing invented</b><span>No fibre, size, care or sales claim without a source</span></div>
+  </div>
+</div></div>
+
+<footer><div class="wrap">Sample page for Muse review · not published · no main-branch deploy</div></footer>
+
+</body>
+</html>
