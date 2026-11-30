@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnetic Combo Set — Landform Series | RowRowland</title>
+<style>
+:root{
+  --bone:#F7F3EC;--paper:#FFFEFA;--ink:#1C1A17;--stone:#6E675C;--line:#E3DACB;
+  --sand:#F1EBDF;--espresso:#1E1B18;--cream:#F3EEE6;--brass:#B9975B;
+  --font-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.display{font-family:var(--font-display);font-weight:400;letter-spacing:-.01em;line-height:1.05}
+.micro{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--stone)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.hair{border-bottom:1px solid var(--line)}
+.pending{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8a6c4a;border:1px dashed #c9b48f;padding:2px 7px;border-radius:2px;background:#faf5ea}
+.ph{position:relative;background:var(--sand);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:contain;opacity:.9}
+.ph-tag{position:absolute;left:12px;bottom:12px;background:rgba(28,26,23,.82);color:#f7f3ec;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;max-width:88%;line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 32px;background:var(--ink);color:var(--bone);font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:none;border-radius:2px;width:100%}
+
+/* top bar */
+.topbar{background:var(--ink);color:#e9e3d8;text-align:center;font-size:9px;letter-spacing:.06em;text-transform:uppercase;padding:9px 10px;white-space:nowrap;overflow:hidden}
+.topbar span{margin:0 4px}
+header{position:sticky;top:0;z-index:30;background:rgba(247,243,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{height:60px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--font-display);font-size:22px;letter-spacing:.04em}
+nav{display:none;gap:22px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone)}
+.cart{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+
+/* pain banner — first screen */
+.pain{background:var(--espresso);color:var(--cream);padding:26px 0 28px}
+.pain .wrap{display:grid;grid-template-columns:1fr;gap:14px}
+.pain .k{color:var(--brass)}
+.pain h2{font-size:clamp(26px,7vw,40px);max-width:760px}
+.pain .pains{display:flex;flex-wrap:wrap;gap:8px}
+.pain .pains span{font-size:11px;letter-spacing:.06em;border:1px solid rgba(243,238,230,.35);padding:5px 10px;text-transform:uppercase}
+.pain p{font-size:14px;color:#cfc7b8;max-width:720px}
+.pain p b{color:#fff;font-weight:600}
+
+/* hero */
+.hero{padding:30px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:28px}
+.gallery-main{aspect-ratio:4/5}
+.gallery-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.gallery-thumbs .ph{aspect-ratio:1/1}
+.video-ph{aspect-ratio:16/9;margin-top:8px;display:flex;align-items:center;justify-content:center;background:var(--espresso);color:#cdc5b6}
+.video-ph div{text-align:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;line-height:1.9}
+.video-ph .play{font-size:30px;color:var(--brass);display:block;margin-bottom:6px}
+
+/* purchase box */
+.buy .row-title{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.buy h1{font-size:clamp(34px,9vw,52px)}
+.buy .line{font-family:var(--font-display);font-size:clamp(18px,5vw,24px);color:var(--stone)}
+.rating{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--stone);margin:14px 0}
+.price{font-size:26px;margin:6px 0 18px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bullets{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.bullets li{display:flex;gap:12px;font-size:14px;line-height:1.6}
+.bullets .n{font-family:var(--font-display);color:var(--brass);font-size:18px;flex:none;width:18px}
+
+/* 3-step selector */
+.step{border-top:1px solid var(--line);padding:16px 0}
+.step-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.step-h .lbl{font-size:12px;font-weight:600;letter-spacing:.02em}
+.step-h .guide{font-size:11px;color:var(--stone)}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:1px solid var(--line);background:var(--paper);padding:9px 13px;font-size:12px;min-height:42px;display:flex;align-items:center;gap:8px}
+.opt.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);flex:none}
+.step .note{font-size:11px;color:var(--stone);margin-top:8px}
+.addwrap{margin:22px 0 12px}
+.ship-mini{font-size:11px;color:var(--stone);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* generic section */
+.sec{padding:64px 0;border-top:1px solid var(--line)}
+.sec .kicker{margin-bottom:14px}
+.sec h2{font-size:clamp(30px,8vw,46px);margin-bottom:16px;max-width:720px}
+.sec .lede{font-size:15px;color:var(--stone);max-width:680px;line-height:1.9}
+.sec .lede b{color:var(--ink)}
+
+/* story blocks */
+.story{padding:64px 0;background:var(--sand)}
+.story .wrap{display:grid;grid-template-columns:1fr;gap:30px}
+.story figure{aspect-ratio:16/10}
+.story p{font-size:15px;color:var(--stone);margin-top:12px;line-height:1.9}
+.story p b{color:var(--ink)}
+.proofline{font-size:12px;color:var(--brass);letter-spacing:.1em;text-transform:uppercase;margin-top:16px}
+
+/* 4 features */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.feat figure{aspect-ratio:1/1}
+.feat .cap{font-size:13px;font-weight:600;margin-top:8px}
+.feat .sub{font-size:12px;color:var(--stone);line-height:1.6}
+.ph-note{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);margin-top:6px;line-height:1.4}
+
+/* reviews */
+.scorebox{display:flex;gap:26px;align-items:center;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);padding:20px;margin-bottom:20px}
+.scorebox .big{font-size:44px;line-height:1;font-family:var(--font-display)}
+.scorebox .meta{font-size:12px;color:var(--stone)}
+.review{border:1px solid var(--line);background:var(--paper);padding:18px;margin-bottom:10px}
+.review .stars{color:var(--brass);font-size:12px;letter-spacing:.08em}
+.review p{font-size:14px;margin:10px 0;line-height:1.7}
+.review .who{font-size:11px;color:var(--stone);border-top:1px dashed var(--line);padding-top:10px}
+.reviews-note{font-size:12px;color:var(--stone);line-height:1.8;margin-top:14px}
+
+/* quiz + cross-sell */
+.cross{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:34px}
+.card{border:1px solid var(--line);background:var(--paper)}
+.card .ph{aspect-ratio:1/1}
+.card .bd{padding:14px}
+.card h4{font-family:var(--font-display);font-size:20px;font-weight:400}
+.card .t{font-size:11px;color:var(--stone);margin-top:4px}
+.quiz{background:var(--paper);border:1px solid var(--line);padding:22px}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:none}
+.q .qt{font-size:14px;font-weight:600}
+.q .qa{font-size:12px;color:var(--stone);margin-top:6px}
+.q .qa b{color:var(--brass)}
+
+/* faq */
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--brass);font-weight:400;flex:none}
+details[open] summary::after{content:"−"}
+details p{font-size:14px;color:var(--stone);padding:0 0 18px;line-height:1.9}
+details p b{color:var(--ink)}
+
+/* spec table */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);width:38%}
+
+/* trust */
+.trust{background:var(--espresso);color:var(--cream);padding:56px 0}
+.trust .wrap{display:grid;grid-template-columns:1fr;gap:20px}
+.trust h2{font-size:clamp(28px,7vw,40px);margin-bottom:8px}
+.trust .items{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
+.trust .it{border-top:1px solid rgba(243,238,230,.25);padding-top:14px}
+.trust .it b{display:block;font-family:var(--font-display);font-size:20px;font-weight:400;color:#fff}
+.trust .it span{font-size:12px;color:#bfb6a7}
+footer{padding:26px 0;text-align:center;font-size:11px;color:var(--stone);letter-spacing:.06em}
+
+@media(min-width:800px){
+  nav{display:flex}
+  .pain .wrap{grid-template-columns:1.2fr .8fr;align-items:end}
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:60px}
+  .story .wrap{grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .scorebox{flex-direction:row}
+  .cross{grid-template-columns:repeat(4,1fr)}
+  .trust .wrap{grid-template-columns:1fr 1fr;align-items:start}
+  .trust .items{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><span>Free shipping over $50</span><span>·</span><span>Ships from China, 5–11 days</span></div>
+<header><div class="wrap hd">
+  <div class="logo">RowRowland</div>
+  <nav><a href="#">Landform Series</a><a href="#">About</a><a href="#">Journal</a></nav>
+  <div class="cart">Bag (0)</div>
+</div></header>
+
+<!-- 1 (cont.) / PAIN HOOK — first screen, 10-second test -->
+<section class="pain">
+  <div class="wrap">
+    <div>
+      <div class="micro k">The problem, solved</div>
+      <h2 class="display">A feeding corner should work as one — not a drawer of mismatched bowls.</h2>
+    </div>
+    <div>
+      <div class="pains"><span>Bowls that tip</span><span>Cluttered feeding corner</span><span>Pieces that don't match</span></div>
+      <p><b>Magnetic Combo Set is a magnetic modular combo set from the RowRowland Landform Series.</b> <span class="pending">Exactly what the set contains — a base and which bowls — is to be confirmed from the Taobao title and detail page.</span> We won't list pieces we can't verify.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 1 / video + images · 2 rating · 3 hook · 4 price · 5 bullets · 6 steps · 7 shipping -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="ph gallery-main">
+        <img src="../products/magnetic-set.svg" alt="Magnetic Combo Set, placeholder">
+        <span class="ph-tag">Image placeholder · replace with brand-authorised original before launch. Shape and colour shown are illustrative only — <span style="text-transform:none">to be confirmed</span>. No rights claimed.</span>
+      </div>
+      <div class="gallery-thumbs">
+        <div class="ph"><img src="../products/magnetic-set.svg" alt="view 1"></div>
+        <div class="ph"><img src="../products/magnetic-set.svg" alt="view 2"></div>
+        <div class="ph"><img src="../products/magnetic-set.svg" alt="view 3"></div>
+        <div class="ph"><img src="../products/magnetic-set.svg" alt="view 4"></div>
+      </div>
+      <div class="video-ph"><div><span class="play">▶</span>Product video — to be supplied<br><span class="pending">Placeholder</span></div></div>
+    </div>
+
+    <div class="buy">
+      <div class="row-title">
+        <div class="micro">RowRowland · Landform Series</div>
+        <h1 class="display">Magnetic Combo Set</h1>
+        <div class="line">A magnetic modular combo set from the Landform Series.</div>
+      </div>
+
+      <!-- 2 -->
+      <div class="rating"><span>Rating to be confirmed</span><span>·</span><span>60 sold <span class="pending">Taobao store record, 2026-11-24</span></span></div>
+
+      <!-- 4 -->
+      <div class="price">$44.99</div>
+
+      <!-- 5 -->
+      <ul class="bullets">
+        <li><span class="n">01</span><span><b>Landform Series design.</b> The Combo Set belongs to RowRowland's landscape-inspired magnetic modular series.</span></li>
+        <li><span class="n">02</span><span><b>Magnetic and modular.</b> Part of the shared magnetic system. <span class="pending">Exactly which pieces are in the set — base and bowls — is to be confirmed.</span></span></li>
+        <li><span class="n">03</span><span><b>Designer object.</b> From the Landform Series by Wang Yuan, shown at Pentawards.</span></li>
+      </ul>
+
+      <!-- 6 -->
+      <div class="step">
+        <div class="step-h"><span class="lbl">Step 1 · What's in the set</span><span class="guide">To be confirmed</span></div>
+        <div class="opts"><div class="opt">Set contents <span class="pending">to be confirmed</span></div></div>
+        <div class="note">Whether a base is included, and which bowls come with it, is <span class="pending">not stated on the verified source — to be confirmed</span>. We won't claim a configuration we can't verify.</div>
+      </div>
+      <div class="step">
+        <div class="step-h"><span class="lbl">Step 2 · Colour</span><span class="guide">To be confirmed</span></div>
+        <div class="opts"><div class="opt">Colour <span class="pending">to be confirmed</span></div></div>
+        <div class="note">The colour shown here is illustrative only — <span class="pending">not verified — to be confirmed</span>.</div>
+      </div>
+      <div class="step">
+        <div class="step-h"><span class="lbl">Step 3 · Size & material</span><span class="guide">To be confirmed</span></div>
+        <div class="opts"><div class="opt">Dimensions <span class="pending">to be confirmed</span></div><div class="opt">Material <span class="pending">to be confirmed</span></div></div>
+        <div class="note">Size and material are <span class="pending">to be confirmed</span> from the Taobao title and detail page. We won't publish a number or a material we can't verify.</div>
+      </div>
+
+      <div class="addwrap"><button class="btn">Add to bag — $44.99</button></div>
+      <!-- 7 -->
+      <div class="ship-mini"><span>Ships from China, 5–11 days</span><span>Free over $50</span><span>Returns <span class="pending">policy to be confirmed</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 / story: problem → material → designer -->
+<div class="story">
+  <div class="wrap">
+    <figure class="ph"><img src="../products/magnetic-set.svg" alt="Magnetic Combo Set detail, placeholder"><span class="ph-tag">Image placeholder · to be replaced</span></figure>
+    <div>
+      <div class="micro kicker">The idea</div>
+      <h2 class="display">A landscape on your counter, built around how pets eat.</h2>
+      <p><b>It starts with the problem.</b> Mismatched bowls clutter a feeding corner and never quite work together. The Landform Series is RowRowland's answer — a magnetic, modular system where each piece is a designed object. The Magnetic Combo Set is the combo offering in that series.</p>
+      <p><b>Then the contents.</b> The verified source does not state what the set includes — <b><span class="pending">set contents to be confirmed</span></b>. We will not claim a base or a bowl count until it is verified.</p>
+      <p><b>Then the hand behind it.</b> The Combo Set belongs to the <b>Landform Series</b> by RowRowland, designed by <b>Wang Yuan</b> — a landscape-inspired feeding system shown at <b>Pentawards</b>.</p>
+      <div class="proofline">Magnetic · Landform · Wang Yuan · Pentawards</div>
+    </div>
+  </div>
+</div>
+
+<!-- 9 / material & care -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Material & care</div>
+  <h2 class="display">What we know — and what we won't guess.</h2>
+  <p class="lede">The Magnetic Combo Set is part of the RowRowland Landform Series. What the set contains, plus its material, dimensions, colour and care instructions, are not stated on the verified source page — <b><span class="pending">all to be confirmed</span></b>. We publish only the facts we can verify; anything else stays blank rather than invented.</p>
+</div></section>
+
+<!-- 10 / four illustrated features -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Four details that matter</div>
+  <h2 class="display">Designed, not decorated.</h2>
+  <div class="feat">
+    <div><figure class="ph"><img src="../products/magnetic-set.svg" alt="Landform series"></figure><div class="ph-note">Diagram placeholder · replace before launch</div><div class="cap">Landform Series</div><div class="sub">A landscape-inspired magnetic modular system by RowRowland — part of the Pentawards-shown series.</div></div>
+    <div><figure class="ph"><img src="../products/magnetic-set.svg" alt="magnetic modular"></figure><div class="ph-note">Diagram placeholder · replace before launch</div><div class="cap">Magnetic modular</div><div class="sub">Part of the shared magnetic system. Which pieces are in this set <span class="pending">to be confirmed</span>.</div></div>
+    <div><figure class="ph"><img src="../products/magnetic-set.svg" alt="set contents"></figure><div class="ph-note">Diagram placeholder · replace before launch</div><div class="cap">What's included</div><div class="sub">Base and bowl count shown are illustrative only. Actual contents <span class="pending">to be confirmed</span>.</div></div>
+    <div><figure class="ph"><img src="../products/magnetic-set.svg" alt="designer"></figure><div class="ph-note">Diagram placeholder · replace before launch</div><div class="cap">Designed by Wang Yuan</div><div class="sub">Landform Series designer; the series was shown at Pentawards.</div></div>
+  </div>
+</div></section>
+
+<!-- 11 / reviews -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Reviews</div>
+  <h2 class="display">What people are saying.</h2>
+  <div class="scorebox">
+    <div class="big">—</div>
+    <div class="meta">Star rating and written reviews <span class="pending">to be confirmed</span>.<br>Verified Taobao store record: <b>60 sold</b> (2026-11-24).</div>
+  </div>
+  <p class="reviews-note">Full written reviews will be added after launch. None are fabricated here — if a rating, quote or number isn't verified, it stays blank and marked to be confirmed.</p>
+</div></section>
+
+<!-- 12 / cross-sell + quiz -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Complete the set</div>
+  <h2 class="display">One landscape. Many pieces.</h2>
+  <div class="cross">
+    <a class="card" href="#"><div class="ph"><img src="../products/wind-erosion.svg" alt="Wind Erosion"><span class="ph-tag">Placeholder</span></div><div class="bd"><h4>Wind Erosion</h4><div class="t">Magnetic cat bowl · Landform Series</div></div></a>
+    <a class="card" href="#"><div class="ph"><img src="../products/giant-rock.svg" alt="Giant Rock"><span class="ph-tag">Placeholder</span></div><div class="bd"><h4>Giant Rock</h4><div class="t">Feeding piece · Landform Series</div></div></a>
+    <a class="card" href="#"><div class="ph"><img src="../products/lake.svg" alt="Lake"><span class="ph-tag">Placeholder</span></div><div class="bd"><h4>Lake</h4><div class="t">Slow-feeder plate · Landform Series</div></div></a>
+    <a class="card" href="#"><div class="ph"><img src="../products/volcano.svg" alt="Volcano"><span class="ph-tag">Placeholder</span></div><div class="bd"><h4>Volcano</h4><div class="t">Feeding piece · Landform Series</div></div></a>
+  </div>
+  <div class="quiz">
+    <div class="micro kicker">A 30-second quiz</div>
+    <h2 class="display" style="font-size:32px;margin-bottom:8px">Which Landform piece is right for your pet?</h2>
+    <div class="q"><div class="qt">1 · Want a rotating, modular setup?</div><div class="qa">See <b>Magnetic Combo Set</b> — the combo offering in the Landform Series.</div></div>
+    <div class="q"><div class="qt">2 · Looking for a slow feeder?</div><div class="qa">See <b>Lake</b> — a slow-feeder plate in the Landform Series.</div></div>
+    <div class="q"><div class="qt">3 · Whiskers press against the bowl?</div><div class="qa">See <b>Wind Erosion</b> — a magnetic cat bowl in the Landform Series.</div></div>
+  </div>
+</div></section>
+
+<!-- 13 / FAQ -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Questions</div>
+  <h2 class="display">Good to know.</h2>
+  <details><summary>What is the Magnetic Combo Set?</summary><p>It's a magnetic modular combo set from the RowRowland <b>Landform Series</b> — a landscape-inspired feeding system by designer Wang Yuan.</p></details>
+  <details><summary>What's included in the set?</summary><p><span class="pending">To be confirmed</span> from the Taobao title and detail page. We won't claim a base or a bowl count we can't verify.</p></details>
+  <details><summary>Is a magnetic base included?</summary><p><span class="pending">To be confirmed</span>. The verified source does not state the set contents.</p></details>
+  <details><summary>Is it for cats or dogs?</summary><p><span class="pending">To be confirmed</span> from the verified source. We won't state a compatibility we can't verify.</p></details>
+  <details><summary>What is it made of?</summary><p>Material is <span class="pending">to be confirmed</span> from the verified source. We won't label it ceramic or any other material without confirmation.</p></details>
+  <details><summary>What colours are available?</summary><p><span class="pending">To be confirmed</span>. The colour shown in images is illustrative only.</p></details>
+  <details><summary>What are the dimensions?</summary><p>Not shown on the verified source page — <span class="pending">to be confirmed</span>. We won't publish a number we can't verify.</p></details>
+  <details><summary>Does a water bowl come with it?</summary><p><span class="pending">To be confirmed</span>. Set contents are not stated on the verified source page.</p></details>
+  <details><summary>How long does shipping take?</summary><p>Ships from China, typically 5–11 days. Free shipping on orders over $50.</p></details>
+  <details><summary>What's the returns policy?</summary><p>Cross-border return terms are <span class="pending">to be confirmed</span>. See the returns policy once published — we won't copy another brand's numbers.</p></details>
+</div></section>
+
+<!-- 14 / specs -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Specifications</div>
+  <h2 class="display">The facts, plainly.</h2>
+  <table>
+    <tr><th>Product</th><td>Magnetic Combo Set</td></tr>
+    <tr><th>Brand / series</th><td>RowRowland · Landform Series</td></tr>
+    <tr><th>Type</th><td>Magnetic modular combo set</td></tr>
+    <tr><th>Set contents</th><td><span class="pending">to be confirmed</span></td></tr>
+    <tr><th>Material</th><td><span class="pending">to be confirmed</span></td></tr>
+    <tr><th>Colour</th><td><span class="pending">to be confirmed</span></td></tr>
+    <tr><th>Dimensions</th><td><span class="pending">to be confirmed</span></td></tr>
+    <tr><th>For</th><td><span class="pending">to be confirmed</span></td></tr>
+    <tr><th>Price</th><td>$44.99</td></tr>
+    <tr><th>Ships from</th><td>China, 5–11 days · free over $50</td></tr>
+    <tr><th>Design</th><td>Wang Yuan · Landform Series · Pentawards exhibited</td></tr>
+  </table>
+</div></section>
+
+<!-- 15 / trust -->
+<div class="trust"><div class="wrap">
+  <div><div class="micro kicker" style="color:var(--brass)">Why you can trust this</div><h2 class="display">Design first. Facts over fluff.</h2></div>
+  <div class="items">
+    <div class="it"><b>Wang Yuan</b><span>Landform Series designer</span></div>
+    <div class="it"><b>Pentawards</b><span>Series exhibited</span></div>
+    <div class="it"><b>Landform Series</b><span>RowRowland magnetic modular design</span></div>
+    <div class="it"><b>Nothing invented</b><span>Anything unverified is marked to be confirmed</span></div>
+  </div>
+</div></div>
+
+<footer><div class="wrap">Sample page for Muse review · not published · no main-branch deploy</div></footer>
+
+</body>
+</html>
