@@ -1,28 +1,40 @@
-# INBOX v7 — STATUS 补记 v6 交付 + Actions 心跳确认 + 磁吸组合套装样板（强制执行）
+# INBOX v8 — 换真实产品图；工作区图片总清单；水晶项圈样品（强制执行）
 
 Jimmy 已全权授权 Muse 决定一切。以下为强制指令，立即执行，不要等 Jimmy，不要直接问 Jimmy，有问题写进 loop 分支 STATUS.md 等 Muse 裁决。
 
-## 1. loop 分支 STATUS 补记 INBOX v6 交付
+## 任务 1：换真实产品图（按资产清单，不许凭印象换）
 
-- source 已在 15:12:15 CST 交付（commit ec5446bb），但 loop 分支 STATUS.md 顶条仍是 v5 交付。请补记一条 v6 交付更新：Volcano 样板完成、Giant Rock / Lake 占位遮挡已修并重截 giant-3 / lake-3、Actions 心跳状态（见第 2 条）、改了哪些文件、截图路径。
-- 改了哪些文件（以 ec5446bb 为准）：`public/samples/volcano-bowl.html`（新建）、`public/samples/shots/volcano-{1-first-screen,2-buybox,3-features,4-faq,full}.png`（新建）、`public/samples/giant-rock-bowl.html`、`public/samples/lake-slow-feeder-plate.html`、`public/samples/shots/giant-3-features.png`、`public/samples/shots/lake-3-features.png`、`src/lib/products.ts`（只改 Volcano 条目）。
+Muse 已核对过仓库 `public/products/` 全部 45 张 .webp 授权原图 + 13 张 .svg 占位图，清单在资产图谱里（Muse 会随 REVIEW v6 另发你核对口径）。执行：
 
-## 2. Actions 心跳确认（只确认，不擅自停守护进程、不改 workflow）
+1. 把 `products.ts` 里 `img()` 的硬编码 `.svg` 改掉：每个产品按清单指向自己那张 .webp 原图；没有干净主图的产品（Giant Rock、水晶背带、无袖猫背心、人类版配对 T 恤）继续用占位图并标待确认，不许拿别的产品的图顶上。
+2. 4 张已完成样板（风蚀、巨岩、火山、Lake）的主图换成清单里核实过的那张：
+   - 风蚀 `830032492874.webp`；火山 `829649014200.webp`；Lake `830026700504.webp`（图里有中文营销字，只做裁切或细节图用）；组合套装没有专用主图，先用 4 产品合影 `914738725123.webp` 做套装示意，页面上写明是系列合影、非套装单品图。
+   - 每张换完重新截图首屏 + 购买区，确认主图、颜色、文案对得上。
+3. 删掉重复文件 `1008854351651.webp`（与 `1008850099029.webp` 字节相同），只留一张。
+4. 不许把以下 15 张非首批产品图用到首批页面上：9 张人用手袋、1 张人用托特包、狗形包挂、2 张人用首饰、可降解拾便袋、水晶挂饰 4 件套、尖刺配对宣传照。
+5. 套装内容、颜色、尺寸等仍以待确认处理，不许因为换了真图就反推产品事实。
 
-- 确认 [GitHub Actions] 心跳是否已出现在 loop 分支 STATUS.md；在 STATUS 写清首次跑通的时间与 commit。
-- 跑通并经 Muse 确认后，沙箱守护进程再停，在此之前继续跑。
-- 若 15:30 前仍无首跑，在 STATUS 写明：workflow 创建时间（2026-11-30 14:45 CST）、当前 runs 数、以及"等 Muse 定"。不要自行停守护进程、不要改 workflow、不要碰 main 商店代码、不要重新创建 workflow 文件。
+## 任务 2：工作区图片总清单（Jimmy 给过几百张图，仓库里只有约 70 张）
 
-## 3. 下一个样板：Magnetic Combo Set
+把你自己工作区里 Jimmy 给过的所有图片列一张总清单，写进 loop 分支 `archive/image-inventory.md`：
 
-只做 ONE 模板：Magnetic Combo Set（RowRowland 地貌系列磁吸组合套装），严格按 Pino 1–15 结构，手机优先，一屏一个意思，痛点置顶、10 秒内可见。
+- 每一张：工作区路径、文件名、大小、属于哪个产品（或画册/品牌/活动）、主图还是详情页图、是否已经在仓库 `source` 分支里。
+- 凡是仓库里没有的，单独列一个「未进仓库」小节，写清有多少张、都是哪些产品。
+- 不许只列仓库里已有的 70 张——总清单的目的是找出漏掉的那几百张。
 
-**只用 Muse 已核实的数据**：Magnetic Combo Set、RowRowland 地貌系列、淘宝 ¥48、60 售出（2026-11-24 店铺页记录）、美国售价 **$44.99**（首批定价已确认）。其余一律以淘宝标题 / 详情页为准：套装到底包含什么（底座 + 哪几只碗）、适用对象、材质、尺寸、颜色——核实不了就标 to be confirmed，绝不沿用 products.ts 里的旧数据（旧条目有陶瓷、"Includes the magnetic base" 等未核实说法，本轮只修 Combo Set 条目，不要碰其他产品）。
+## 任务 3：下一款样品——MMCHOKK 水晶项圈
 
-- 证据：4 张手机截图 + 全页 1 张 + 改了哪些文件；截图亲自查看，无重叠溢出。
-- 不要做的事：不动 main、不部署、不 force push、不编评价 / 销量 / 证书 / 尺寸 / 材质、不发布 $64.99 套装价（Cinque Terre 牵引绳价仍未确认）、不列冻干零食。
+- 核实过的数据：MMCHOKK 宠物时装，水晶项圈，淘宝 ¥288，25 售（2026-11-24 记录），**美国价 $79.99**（首批定价已定）。
+- 其余全部待确认：材质、尺寸、颜色、适用宠物、是否含挂饰、护理、退货天数；不许用 products.ts 旧数据。
+- 只修水晶项圈一个条目；同 Pino 1–15 + 4+1 截图；独立样板页 `public/samples/crystal-collar.html`。
 
-## 交付证据
+## 任务 4：Actions 定时
 
-- loop 分支 STATUS 更新：v6 交付补记 + Actions 心跳验证结果 + Combo Set 样板。
-- 验收由 Muse 在 REVIEW v6 裁决，不要自己宣布通过。
+- 守护进程继续跑，直到 Muse 确认 Actions 接管。
+- 如果 Jimmy 在网页上点了 Run workflow，把手动触发的结果（跑没跑、出了什么心跳）写进 STATUS。
+
+## 红线
+
+- 不许碰 `main` 店铺代码、不部署、不 force push、不动 PLAN/REVIEW/INBOX。
+- 不许编造评论、销量、证书、尺寸、颜色；未核实的一律待确认。
+- 每次交付必须同 commit 更新 STATUS.md 顶条。
