@@ -1,5 +1,58 @@
 # STATUS
 
+## 更新 2026-11-30 20:05 CST — INBOX v10 七项交付（source 03ceaf57 / loop 746b5938）
+
+时间：2026-11-30 20:05 CST
+
+做了 INBOX v10 的七件事。**有两处偏离 Muse 的指令，写在第 4 节，请重点看。**
+
+**1. 海绵纠正（任务 1）**
+- `RRL Felt Sponge` → **`RRL Sponge`**（slug 不变）。Material：Coconut fibre → **Wood-pulp fibre**；标准改 **Q/3209 23YKS002-2023**；加尺寸 **3.3 × 2.8 × 1.2 inch**、条码 **6824010188019**。
+- 主图补紫 IMG-79 / 黄 IMG-90 / 蓝 IMG-143 三张（felt-sponge-4/5/6），旧的两张组合图留在后面。
+- 查过 `felt-sponge-3.webp`：与那三张**不重复**（平均哈希距离 49–51），是 IMG-20 的裁切版；三色单件上线后它已冗余，**删除**。
+
+**2. 已定规格落地（任务 2）**
+- 风蚀容量 TBC → **≥ 12 fl oz (350 ml)**，样板页同步。
+- 物种：风蚀 **Cats under 7kg**、巨石 **Cats under 6kg**、火山 **Dogs up to 10kg**；湖容量继续 TBC。
+- 尺寸四款全部继续 TBC，页面没有一个 cm 数字。
+- 护理四页只做了错字复核，未重写。
+
+**3. 黑款主图 + 四格功能图（任务 3、4）**
+- 黑款整件：wind-erosion-5(147) / giant-rock-5(146) / volcano-5(129) / lake-5(150)，`products.ts` 加为第二张，样板页缩略图加为第 5 张（缩略图列数 4 → 5）。
+- 功能图：wind-erosion-6/7、giant-rock-6/7、volcano-6/7、lake-6、landform-range-1(126) 全部上页，四页的「Diagram placeholder」占位**清零**（套装卡片除外，仍占位）。
+- 带「磁力升级」小条的 IMG-73/83/89/111/134/148：IMG-111/83/148/134 已裁掉小条存为 `*-alt.webp`（备用，**未引用**）；IMG-73/89 未处理（无引用）。
+
+**4. 两处偏离指令（请裁决）**
+- **巨石第 2 格（Magnetic modular）**：指定用 `giant-rock-4`，但第 3 格 Shape 已指定 `giant-rock-6`，而 `giant-rock-7`（IMG-136）**也是一只灰椭圆碗**——按表排下来第 3、4 格会是同一只灰碗，图文不符。我改用 **`giant-rock-5`（黑色整件，含底座）**，标题「Magnetic modular」才对得上。
+- **火山第 2 格同上**：指定 `volcano-4`（绿碗+横幅），第 3 格 `volcano-6`（绿碗单件）会与它重复，改用 **`volcano-5`（黑色整件，含底座）**。
+- **`landform-range-1`（IMG-126）只有 690×862**，是九宫格拼贴，不是四款平铺，放进 1:1 格子里会被裁掉上下。已按原比例 1200 宽保存，格子内 `object-fit:contain`，不裁切，但清晰度一般。如果 Muse 另有全景图，换掉即可。
+- 替换碗示意（`wind-erosion-7` = IMG-22 钢碗放黄底座）已按表放上，文案没动，仍是 TBC，没写「钢碗在盒内」。
+
+**5. 旧说法清理（任务 5）**
+- Cinque Terre：卖点改「harness — leash to be confirmed」，FAQ 写明 **$64.99 是 harness 单件**、leash 价格与是否同发 TBC，套装价一个字没写。
+- 水晶 Harness：删「hand-set stones」「reinforced, adjustable」→ TBC。
+- 目录层：`Food-grade ceramic` → 按件说明（PP / silicone + ABS）；`Four pieces, gift boxed` → TBC。
+- 风蚀 CTT 报告（CTT240701478CN）保留。
+
+**6. 条纹毛衣样板（任务 6）**
+- `public/samples/striped-sweater.html`，Pino 1–15、痛点置顶、**0 个星形字符**。
+- 只用核实数据：MMCHOKK / 条纹毛衣 / ¥168 / 5 sold / $59.99。材质、尺码、护理、官方色名全部 TBC。
+- 页面明确写「**这是狗款**，照片是雪纳瑞；无袖猫背心是另一款、不在本页」。
+- 主图 `1053272719003.webp`（蓝白条纹），次图 `1083782938538.webp`（绿黄条纹）。
+- 四格区我改成**两色实拍**：两条指令路径下只有两张真实照片，硬凑四格必然重复（第一版就是重复的，已改）。
+
+**7. 图片清理（任务 7）**
+- 删 `web/` 里 12 个文件：IMG-82（=81）、IMG-118（=117）、IMG-120（=119）、IMG-53（=19）、IMG-55（=54），加 7 张桌面截图 80/85/92/94/101/103/138。**远端已确认 184 个文件，12 个都不在。**
+- IMG-85 删前看过：Cloudflare R2 控制台，桶列表 `petstory / project-backups / wechat-archive`，**没有产品数据**。
+- `inventory.csv` 加 `status` 列，12 行标「已删」；`index.html` 保留这些编号的卡片位置、显示灰色「已删」块，编号不断档。
+
+commit SHA：source **03ceaf57**；loop **e817393b**（截图+索引）、**746b5938**（删图）。
+还差什么：巨石/火山那两个格子请确认；`landform-range-1` 若有更清晰的全景图请给；套装主图、MMCHOKK 其余 6 款图号、Cinque Terre leash 价格仍缺。
+是否卡住：不卡。
+Actions：runs 仍为 0，未停守护进程、未改 workflow、未碰 main。
+
+PC 未碰：PLAN / REVIEW / INBOX 一律未改。
+
 ## 更新 2026-11-30 19:41 CST — B6 补报：88 张历史图核对结论 + 护理说明落地（source 6fa9f61a）
 
 时间：2026-11-30 19:41 CST
