@@ -251,7 +251,7 @@ export const PRODUCTS: Product[] = [
     role: "Add-on · not advertised solo",
     tagline: "The bowl's little companion.",
     bullets: [
-      "Wood-pulp fibre cleaning sponge in the signature RRL letter form",
+      "The bowl's little companion — a cleaning sponge in the RRL letter form",
       "Soft enough for everyday bowl and counter cleaning",
       "A small piece of the brand for your counter",
     ],
@@ -327,11 +327,11 @@ export const PRODUCTS: Product[] = [
     price: 89.99,
     taobaoPrice: "¥360",
     role: "Profit",
-    tagline: "Sparkle that actually holds.",
+    tagline: "Crystal, to match the collar.",
     bullets: [
-      "Crystal pet harness matching the collar — buy the set, get the look",
+      "Crystal-set harness, made to match the European Crystal Collar",
       "Crystal-set harness — stone type and setting to be confirmed",
-      "Designed to be seen, built for real walks",
+      "Made as a set with the European Crystal Collar",
     ],
     colorName: "Crystal",
     colorHex: "#B9975B",
@@ -429,7 +429,7 @@ export const PRODUCTS: Product[] = [
     tagline: "Cinque Terre colors: sea blue, mint green, lemon yellow.",
     bullets: [
       "Harness for dogs, with metal D-ring and high-density neoprene neck guard — leash to be confirmed",
-      "Crystal charm included — no two walks look the same",
+      "A crystal charm is included with the harness",
       "Three coastal colors: sea blue, mint green, lemon yellow",
     ],
     colorName: "Sea Blue",
@@ -460,7 +460,7 @@ export const PRODUCTS: Product[] = [
     role: "Hero · cat wear #1",
     tagline: "Knitwear, cut for cats.",
     bullets: [
-      "Designer cat clothes in soft knit, warm without the bulk",
+      "Designer cat clothes — knitwear cut for cats",
       "Sleeveless cut for easy on-off — no struggling",
       "For cats who feel the cold",
     ],
