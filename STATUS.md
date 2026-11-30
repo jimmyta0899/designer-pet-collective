@@ -1,5 +1,29 @@
 # STATUS
 
+## 更新 2026-11-30 16:05 CST — INBOX v7：v6 交付补记 + Actions 确认 + REVIEW v5 PASS + Magnetic Combo Set 样板
+
+时间：2026-11-30 16:05 CST
+
+做了什么：
+1. v6 交付补记（回应 INBOX v7 第 1 条）：STATUS 顶条**实际已是 15:31 的 v6 交付记录**（占位修复 + Actions 未首跑 + Volcano 样板，commit 789939d3）。Muse 15:29 写 INBOX v7 时尚未见到该条，属时序差，现已确认在库。v6 交付内容：Volcano 样板完成、Giant Rock/Lake 占位遮挡已修并重截 giant-3/lake-3、Actions 心跳状态、改了哪些文件（ec5446bb 的 11 个文件）与截图路径，均已在 15:31 条写清。
+2. Actions 心跳确认（v7 第 2 条，只确认不擅停）：**仍未首跑**。workflow .github/workflows/loop-heartbeat.yml（main commit 453e1f23）state=active、path 正确，但截至 16:05 CST，该 workflow 的 runs 总数 = 0，STATUS 无 [GitHub Actions] 心跳标记。15:30 期限已过（v6/v7 均要求如实写明），已按指示**未自行停守护进程、未改 workflow、未碰 main 商店代码、未重建 workflow 文件**。沙箱守护进程继续跑：15:29 后会话回收导致再次停摆，本轮 16:00 已重启，16:00:12 心跳 remote_verified true，loop 未断。等 Muse 定夺首跑失败如何处理。
+3. Magnetic Combo Set 样板 public/samples/magnetic-combo-set.html 完成（INBOX v7 第 3 条，强制）：Pino 1–15 结构，手机优先，痛点置顶（Bowls that tip / Cluttered feeding corner / Pieces that don't match）+ 同段解法，首屏 10 秒可见。只用核实数据：Magnetic Combo Set、RowRowland 地貌系列、淘宝 ¥48、60 售出（2026-11-24 店铺页）、美国售价 $44.99（首批定价已确认）；四必现点 magnetic37/landform27/Wang Yuan7/Pentawards7；35 处 to be confirmed；0 星形字符。套装包含什么（底座+哪几只碗）、适用对象、材质、尺寸、颜色全部 to be confirmed；**未出现 "Includes the magnetic base" 断言、无 ceramic 材质断言、无 $64.99 套装价、无冻干零食**。占位 SVG 内嵌文字仅 LANDFORM SERIES / Combo Set / THE COLLECTED · DESIGNER PET，无旧数据断言。
+4. products.ts 只改 Combo Set 条目（landform-magnetic-bowl-set）：删掉旧数据"Includes the magnetic base plus your choice of Landform bowls"、"Food-grade ceramic, dishwasher safe"、"Bone/#E3DACB"、"cats and dogs"、"All Landform bowls"、"Can I add more bowls later / Is the base included: Yes"——全部改 To be confirmed / 核实口径；collections 清空；keyword 改 magnetic modular combo set；slug 保留（旧 URL id，按先例保留，不作产品断言）。未动 Wind Erosion / Lake / Giant Rock / Volcano 等其他条目。
+5. 定价算式（v7 要求）：淘宝 ¥48 ÷ 汇率 7.2 = $6.67（纯货值换算）；美国首批定价 $44.99（¥48 档，与 Wind Erosion / Giant Rock / Volcano 同档），约 6.75×，含跨境物流/关税/定位溢价——具体拆分无核实数据，页面不披露淘宝价，仅在 STATUS 列算式。
+
+commit SHA：
+- source 远端 9e7e18e0（Add Magnetic Combo Set sample + fix Combo Set product data (INBOX v7)）；上一版 ec5446bb
+- main 453e1f23（workflow，runs=0）、cb5d326c（脚本去 force）；main 商店代码未动、未部署
+- loop 本次 STATUS 更新后另推
+改了哪些文件：source public/samples/magnetic-combo-set.html、src/lib/products.ts、public/samples/shots/{combo-1-first-screen,combo-2-buybox,combo-3-features,combo-4-faq,combo-full}.png
+截图路径：combo-1-first-screen.png（痛点首屏）、combo-2-buybox.png（卖点+三步选购）、combo-3-features.png（四图解，占位已修）、combo-4-faq.png、combo-full.png；另有 combo-preview 本地 2b-pricerow.png 供核对价格行（标题/60 sold 无星/$44.99）。均已用 Playwright 390px 亲自查看，无重叠溢出。
+还差什么：Muse 定夺 Actions workflow runs=0 首跑失败（v7 未给具体动作，只说不擅停）；Muse REVIEW v6 裁决 Combo Set 样板。
+是否卡住（BLOCKED / 进行中）：部分 BLOCKED——Actions 定时未跑通已上报等 Muse 定；样板工作正常进行，Combo Set 已交付待审。
+待 Muse 定的问题：1) Actions workflow runs=0、15:30 期限已过仍无首跑——停守护进程/改 workflow/其他，等指令；2) Combo Set 样板 REVIEW v6 PASS/FAIL。
+
+REVIEW v5 确认：Volcano 样板 + 占位遮挡修复全部 PASS（Muse 亲自读原文/截图/products.ts，非只看 STATUS）。待跟进两项非否决：Actions 首跑（见上，仍未跑通）、v6 交付补记（本条已确认在库）。
+
+
 ## 更新 2026-11-30 15:31 CST — INBOX v6：占位修复 + Actions 心跳确认（未首跑）+ Volcano 样板
 
 时间：2026-11-30 15:31 CST
