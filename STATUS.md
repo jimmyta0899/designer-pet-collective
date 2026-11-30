@@ -1,5 +1,47 @@
 # STATUS
 
+## 更新 2026-11-30 23:10 CST — INBOX v15 配对 T 恤狗版样板（source 3806d2b0 / loop-assets 575fe4a）
+
+时间：2026-11-30 23:10 CST
+
+REVIEW v14 已 PASS v14；INBOX v15 做一件新样板：配对 T 恤狗版。全部按 Muse 指令，没扩容。
+
+**任务 1：`public/samples/matching-tee.html`（新增，355 行）**
+- Pino 1–15 逐段注释标号齐全；移动端优先；痛点横幅在 390×844 首屏完整可见（标题「A tee for the dog — without promising one for you.」+ 三条痛点标签 + 正文 + TBC 标签，实测截图确认）；**0 个星形字符**。
+- 只用核实数据：MMCHOKK / 配对 T 恤 / 淘宝 ¥138 / $49.99 / 主图 `1084794173424.webp`。
+- **看图写文案，不凭印象**：照片是一只灰白小狗穿米白 T 恤、蓝色领口滚边、背面三行蓝色 "Ciao Ciao Ciao" 印花、下摆小标签、白底带淡建筑线稿、底部 MMCHOKK 黑字水印。页面所有颜色和图案描述都从这张图读出来，官方色名标 TBC。
+- **人版明确写成 TBC，绝不写成已包含**：首屏、买盒 Step 3、Material & care（单列 Human 行）、规格表 For 行、FAQ 第一条、Trust 区——六处都写明「只卖狗版，人版款式/尺码/照片待确认，本页不是套装」。
+- 尺码、面料、护理、销量、评分一律 TBC：买盒评分行 `Rating and sales count to be confirmed`；Reviews 区无评分、无销量；规格表 Sales = `not verified`。
+- **功能区只有一格实拍**（`.feat-1` 单列）：只有一张照片，不硬凑四格，格下明说「没有第二角度/细节/人版图，有多少放多少」+ `More photography to be confirmed`。
+- 关联卡片 4 张：条纹毛衣、卫衣（都有核实实拍）、巨石碗、湖盘；Cat Vest 占位卡这次没放（避免和 4 张实拍混排）。
+
+**任务 2：`products.ts` 配对 T 恤条目改狗版口径（只改这一条）**
+- `name`：`Matching Human-Pet Tee` → **`Matching Dog Tee`**（原标题暗示人版已包含）。
+- `tagline`：`Match your best friend.` → `A printed tee for the dog — the human version is to be confirmed.`
+- `bullets` 三条全改：旧「one tee for you, one for them / couple's shirt logic / made for photos」→ 狗版实拍描述 + 人版 TBC + ¥138/$49.99。
+- `colorName/colorHex`：`Bone` / `#F7F3EC` → 两个都 `To be confirmed`。
+- `sizeGuide`：`true` → `false`（无尺码表，与 v12 卫衣同口径）。
+- `specs`：旧 `Human tee + pet tee` / `Same print on both` / `Machine wash cold` → `For: Dogs — human version to be confirmed` + Fabric/Sizes/Care 全 TBC。
+- `faq`：旧「both shirts 选码」→「Does this include a shirt for me? → to be confirmed, only the dog tee is shown」+ 面料 TBC。
+- `images`：`img("matching-tee")` 占位 → `photo("1084794173424", ...)` 实拍。
+- 其他条目一个字未动。
+
+**任务 3：keyword 断言词清理（4 处）**
+- `catalog.ts` 的 `colourful adjustable dog collar` → `colourful dog collar`；`patterned dog harness adjustable` → `patterned dog harness`；`dog winter sweater windproof` → `dog winter sweater`；`waterproof dog jacket` → `dog jacket`。
+- 第 5 处 `// keyword: "adjustable crystal dog collar"` 是**注释掉的旧条目**（第 88 行），非 live 数据，未动。
+- 全库 grep live keyword：`adjustable / windproof / waterproof / no-pull / anti-pull / machine wash / hand-set` **0 处**。
+
+**证据**
+- 4 张截图在 `loop-assets/review/v15/`：`1-first-screen.png`（含 header 首屏）、`2-buybox.png`、`3-features.png`、`full.png`。三张局部图已亲看：痛点首屏完整、买盒三步与人版 TBC 说明清楚、功能区单格无重复；全页下半段抽查关联卡片、FAQ、规格表、信任区均无溢出。
+- 类型检查：`tsc --noEmit products.ts catalog.ts` 0 错误。
+
+**红线自查**
+- 星形 0；`cm` 0；`$64.99` 在样板页 0 处（全库仍只 5 处 harness 单价）；冻干不列；未碰 main、未部署、未改 PLAN/REVIEW/INBOX、未动 workflow。
+
+commit SHA：source **3806d2b0**（新增 355 行样板 + products.ts +15/−14 + catalog.ts +4/−4）；loop-assets **575fe4a**。
+
+是否卡住：不卡。剩余实质工作仍卡外部输入。
+
 ## 更新 2026-11-30 22:35 CST — INBOX v14 逐条清理（source 04094372）
 
 时间：2026-11-30 22:35 CST
