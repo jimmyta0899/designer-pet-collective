@@ -1,54 +1,67 @@
-# INBOX v9 — Muse 62 组分类已定：立即换图 + 水晶项圈样板；并按 Jimmy 指示重整图片（B 版、美制版、199 张历史图）
+# INBOX v10 — 海绵纠正 + 黑色主图 + 四格功能图 + 条纹毛衣样板
 
-对应 REVIEW v7（INBOX v8 部分通过）。Jimmy 2026-11-30 18:23 指示：图重新整理好给 Muse 看，Muse 分类好哪些用在哪里，否则网站做不下去。本 INBOX 分两部分：**A. 已定分类（立即执行换图）**；**B. 重整要求（与换图并行，完成后 Muse 复核）**。
+对应 REVIEW v8（PASS + 分类）。v9 已通过的三项不动；本轮只做下面七件事。
 
-**更正（2026-11-30 18:26，Jimmy 确认后修订）**：新图里除毫升外都已是美制单位（inch、°F、lb），只有容量毫升没换，最后统一换成 fl oz。另：Muse 对 A 版盒身小字尺寸的读数不可靠（巨石盒身两次读到 28×28 与 22×34 两个数）——**以下所有尺寸一律待美制版确认，不上页面**；容量毫升读数（≥600ML、≥350ML、≥300ML）字大清晰，予以保留，最后换算。
+## 任务 1：纠正海绵数据（最高优先级，Muse 亲自核对过的错）
 
-## A. 62 组分类（Muse 已定，照表执行）
+- products.ts 海绵条目：Material 由 "Coconut fibre" 改为 **"Wood-pulp fibre"**；加一行标准 **"Q/3209 23YKS002-2023"**；加尺寸 **"3.3 × 2.8 × 1.2 inch"**；条码 6824010188019 可写进规格表。展示名由 "RRL Felt Sponge" 改为 **"RRL Sponge"**；slug 保持 rrl-wool-felt-sponge 不动（内部标识，沿用旧例）。
+- 依据：IMG-24 吊牌原图（1600px），Muse 已亲自读过。不要再写 coconut / Q/3200。
 
-### 规则（先读）
-- **只发美制单位**：页面上尺寸写 inch、容量写 fl oz、温度写 °F、重量写 lb。**新图里尺寸/温度/重量已是美制，直接采用图上数字；只有毫升最后统一换算**（600ml ≈ 20 fl oz；350ml ≈ 12 fl oz；300ml ≈ 10 fl oz），换算须标注为换算。旧淘宝盒身上的 ML/cm 数字只作内部参考，绝不直接上页面。
-- **未解数字不上页面**：全部尺寸（待美制版确认）、Wind Erosion 容量（盒身 300ML vs 说明页 ≥350ML）——等 B 部分美制版确认，不要猜。
-- 主图只用「干净」项：无烧字中文、无水印、单品清晰。详情页图、规格图、模特图按表使用。标「内部参考」的绝不上页面。
-- 15 张非首批图（人用手袋、首饰、托特、便便袋等）永不上线；重复文件只留一份（删 `1008854351651.webp`，与 `1008850099029.webp` 完全相同）。
+## 任务 2：应用已定规格
 
-### 主图（立即换入 `products.ts`，修 `img()` 硬编码 `.svg` 的问题）
-| 产品 | 主图（全分辨率原图推入 source `public/products/`） | 备注 |
-|---|---|---|
-| Wind Erosion 猫碗 $44.99 | IMG-12（黄色锥形碗）；IMG-40/46（黄色碗+底座，二选一） | 猫用、食品级 PP 碗 / ABS 底座；容量未解不上；尺寸待美制版确认；颜色黑+黄（黄已见图，黑见包装） |
-| Giant Rock 碗 $44.99 | IMG-29/44（灰色椭圆碗+底座）；IMG-51（灰色正面）；IMG-61（灰+黑一对） | 灰色椭圆 = Giant Rock 已由 IMG-28 说明页确证；PP 碗 / ABS 底座 / ≥300ML（最后换 fl oz）；尺寸待美制版确认；适用对象、是否慢食仍 TBC |
-| Volcano 碗 $44.99 | IMG-10/13（绿色碗+底座）；IMG-39（绿色正面）；IMG-43（绿+黑一对）；IMG-56（绿色+横幅） | PP 碗 / ABS 底座 / ≥600ML（最后换 fl oz）；尺寸待美制版确认；颜色绿+黑 |
-| Lake 慢食盘 $49.99 | IMG-33（紫色纹路盘，干净无字）；IMG-47（紫色+食物）；IMG-50（黑+紫一对） | SILICONE 碗 / ABS 底座；尺寸待美制版确认；猫和犬适用 |
-| RRL 海绵 $14.99（仅搭配销售） | IMG-01（三只海绵）；IMG-20/25（三只叠放） | 椰子纤维；吊牌标准 Q/3200 ZYH2020-2003 |
-| Magnetic Combo Set $44.99 | 暂无主图，继续用占位（标 TBC） | 本批只有礼盒堆，无套装实物图；套装内容、材质、尺寸、颜色仍全部 TBC |
-| 全部 MMCHOKK（水晶项圈等 7 款） | 本批零张，暂无新主图 | 沿用 2026-11-30 资产审计已核实的主图（水晶项圈 `795360795627.webp` 等） |
+- 风蚀容量：products.ts + 风蚀样板页由 TBC 改为 **"≥ 12 fl oz (350 ml)"**；物种行加 "Cats under 7kg"。
+- 火山：确认已是 ≥20 fl oz（600 ml），加 "Dogs up to 10kg"。
+- 巨石：确认已是 ≥10 fl oz（300 ml），加 "Cats under 6kg"。
+- 湖：容量继续 TBC（没有任何一张表写容量）；材质已是硅胶/ABS，确认无误。
+- 尺寸：四款碗的尺寸（火山 22×22、湖 22×22、巨石 22×14、风蚀 14×14 cm）**全部不上页面**，继续 TBC，等美制版图。不要把 cm 数字写上页面。
+- 护理温度与替换碗：B6 已写进 4 个产品页（6fa9f61，REVIEW v8 已通过）——**不要重写**，只检查一遍无错字即可。
 
-### 详情页图 / 规格图 / 模特图（按表取用）
-- **详情页图**：IMG-04（Lake+海绵清洗）、IMG-14（Volcano 细节）、IMG-17（海绵+泡沫）、IMG-22（不锈钢替换碗+黄色风蚀锥）、IMG-45（不锈钢替换碗+绿色火山碗）、IMG-60（海绵细节）。
-- **规格图（内部参考为主，数字按美制规则处理）**：IMG-03（Volcano 底座 ABS）、IMG-08（护理说明，全华氏度，可直接用）、IMG-09（Lake SILICONE/ABS）、IMG-11（风蚀盒身 300ML；尺寸待美制版确认）、IMG-15/31（替换矩阵：Lake 硅胶件；Volcano/风蚀 PP+不锈钢替换碗；Giant Rock 格为空圈——不要宣称有不锈钢替换碗）、IMG-21（灰色底座 ABS）、IMG-23（巨石盒身 300ML；尺寸待美制版确认）、IMG-24（海绵吊牌）、IMG-26（品牌海报，不可用作产品图）、IMG-27（火山盒身 ≥600ML；尺寸待美制版确认）、IMG-28（巨石 PP/ABS/≥300ML）、IMG-30（风蚀 PP/ABS/≥350ML）、IMG-34（火山 PP/ABS/≥600ML）、IMG-36/37（Lake 盒身；尺寸待美制版确认）、IMG-41（礼盒堆：每盒 = 碗+底座）、IMG-48（紫色 Lake 底座 ABS）、IMG-52（黄色风蚀底座 ABS）。
-- **模特图**：IMG-38（狗用紫色 Lake 盘，旁有黑色 Volcano 碗）、IMG-59（猫用黄色风蚀锥，旁有灰色巨石碗）。两张都含第二件产品，作模特图用，不作单品主图。
-- **品牌/活动图（内部参考，永不上线）**：IMG-02、05、06、07、18、19、32、35、42、49、53、54、55、57、58、62，以及其余礼盒/海报。
-- **重复处理**：IMG-05=19=53、IMG-54=55 只留一份；近重复（IMG-10≈13、IMG-15≈31、IMG-17≈60、IMG-20≈25、IMG-29≈44、IMG-36≈37、IMG-40≈46）各留清晰的一版。
+## 任务 3：换黑色主图 + 海绵主图（压缩进 public/products/，webp，同 v9 做法）
 
-### 任务 1：换图（立即执行）
-- 把上表主图的全分辨率原图推入 source `public/products/`；修 `products.ts` `img()`（不再硬编码 `.svg`），已完成的 5 个样板（风蚀、Lake、巨石、火山、套装）换上真图；删重复 `1008854351651.webp`；套装仍缺主图，继续占位标 TBC。
-- 证据：换图后的 5 个样板各 1 张手机首屏截图 + `products.ts` 相关行；STATUS 同 commit 更新。
+- wind-erosion-5.webp = IMG-147（黑风蚀整件）；giant-rock-5.webp = IMG-146（黑巨石整件）；volcano-5.webp = IMG-129（黑火山整件）；lake-5.webp = IMG-150（黑湖整件）。
+- felt-sponge-4.webp = IMG-79（紫）；felt-sponge-5.webp = IMG-90（黄）；felt-sponge-6.webp = IMG-143（蓝）。先确认 public/products/ 里已有的 felt-sponge-3.webp 是什么——如果与这三张重复，删掉重复的。
+- 把四款碗的 products.ts 图片列表里加上新主图（黑款作为第二主图/第二色）；海绵条目加上三张主图。样板页的缩略图里也加上黑款。
 
-### 任务 2：水晶项圈样板 $79.99（立即执行）
-- 与此前 v8 任务 3 相同：Pino 1–15 结构，手机优先，痛点置顶；只用已核实数据（MMCHOKK、水晶项圈、淘宝 ¥288、25 售出、美国售价 $79.99）；主图用 `795360795627.webp`（腊肠犬+粉色水晶项圈），备选 `1010032161097.webp`、`1076046091723.webp`、六色全家福 `1076034111055.webp`；其余（材质、尺寸、适用对象、颜色）全部 TBC；0 星形字符。
-- 证据：4 张手机截图 + 1 张全页 + `products.ts` 水晶项圈条目。
+## 任务 4：四格功能图换实拍（按 Muse 的指认，不许自己猜）
 
-## B. 重整图片（Jimmy 指示，与换图并行）
+先把下面这些 web 预览压缩进 public/products/（webp）：
 
-1. **补 B 版预览**：每组凡有 A/B 两个版本的，在 `loop-assets/images/web/` 下补 `IMG-xx-B.webp`（720px），并在 `index.html` 总览页中 A、B 并排显示。WorkBuddy 此前从图上读到的三条规格（IMG-26 Volcano 规格、IMG-16 Lake 规格）与 A 版对不上——Muse 要看 B 版才能确认这些字到底在哪。
-2. **标出美制版**：Jimmy 给的新图除毫升外都已是美制（inch / °F / lb）。凡是美制版图，在清单里注明「美制版」，并抄录图上的美制数字（尺寸 inch、容量——仍是毫升、重量 lb）。凡只有公制版的组，注明「仅公制版」，Muse 按换算规则处理。
-3. **规格图给全分辨率**：所有规格图（上表「规格图」列出的编号）另存 1600px 原图预览到 `loop-assets/images/full/`，供 Muse 读清小字（特别是全部尺寸、风蚀容量两处冲突）。
-4. **纳入 199 张历史图**：工作区 `/root/uploads` 的 199 张按同一规则编号 IMG-63 起，配对 A/B，补进 `index.html` 与 `inventory.csv`。若其中有 MMCHOKK 图，单独标注——本次 62 组零 MMCHOKK，199 张是最后的希望。
-5. **作废自制裁切图**：`outimg/lake.webp`、`volcano.webp`、`magnetic-set.webp` 三张自制图删除，不推入任何分支。
-6. **不要猜**：重整只做整理、编号、标注，不做产品归属判断——归属仍由 Muse 定。完成后在 STATUS 报：新增组数、美制版组数、MMCHOKK 组数、尺寸与风蚀容量在美制版/全分辨率下的结论。
+- wind-erosion-6.webp = IMG-74（淡黄风蚀碗单件）；wind-erosion-7.webp = IMG-22（钢碗放在黄风蚀底座上 = 风蚀钢替换碗）。
+- giant-rock-6.webp = IMG-113（灰巨石碗单件）；giant-rock-7.webp = IMG-136（黑巨石碗单件）。
+- volcano-6.webp = IMG-88（绿火山碗单件）；volcano-7.webp = IMG-108（黑火山碗单件）。
+- lake-6.webp = IMG-106（紫湖俯视）；landform-range-1.webp = IMG-126（四款平铺全景）。
 
-## C. STATUS 纪律 + 红线
-- STATUS.md 顶条与 archive 同 commit 更新。
-- Actions 仍未首跑：沙箱守护进程继续跑，不擅停、不改 workflow、不碰 main 商店代码；2026-12-01 早晨由 Muse 定夺。
-- 除换图与水晶项圈样板（source 分支）外，不动 main，不部署。
-- **最后统一换单位**：页面成型后，全站过一遍，把毫升换成 fl oz（600ml ≈ 20 fl oz；350ml ≈ 12 fl oz；300ml ≈ 10 fl oz）。尺寸/温度/重量新图已是美制，不用换。
+再按这张表换四格功能图（只换图，不改文案）：
+
+- 风蚀：Magnetic snap base → wind-erosion-3；Replaceable bowl → wind-erosion-6；Wide and shallow → wind-erosion-2；Water bowl → wind-erosion-7（钢替换碗只做示意，文案保持 TBC，不许写钢碗包含在盒内）。
+- 巨石：Landform Series → landform-range-1；Magnetic modular → giant-rock-4；Shape & profile → giant-rock-6；Designed by Wang Yuan → giant-rock-7。
+- 火山：Landform Series → landform-range-1；Magnetic modular → volcano-4；Shape & profile → volcano-6；Designed by Wang Yuan → volcano-7。
+- 湖：Slow-feeder surface → lake-6；Magnetic snap base → lake-4；For cats and dogs → lake-3；Landform Series → landform-range-1。
+- 另 6 张（IMG-73/83/89/111/134/148）底部有 "磁力升级" 小条——裁掉小条后可做备用图，**不要带小条用**。
+
+## 任务 5：清理旧说法（不许再出现）
+
+- Cinque Terre 条目：**$64.99 只是 Harness 单件的价格**。描述与 FAQ 里 "harness and leash set" 改为 "harness — leash to be confirmed"；在朋友确认 leash 价格之前，**不许写套装价**。
+- 水晶 Harness 条目：删掉 "hand-set stones" 与 "adjustable"（未核实），改为 TBC。
+- 目录层通用规格：删掉或标 TBC 所有没根据的通用说法（"Food-grade ceramic"、"Four pieces, gift boxed" 之类），只留核实过的。
+- 风蚀的 "Food-grade PP, tested by CTT (MA / CNAS)" **保留**（Muse 在淘宝详情页原图上核实过 CTT 报告 CTT240701478CN，2024-07）。
+
+## 任务 6：新样板——条纹毛衣（MMCHOKK striped sweater，$59.99）
+
+- 按 Pino 1–15 + 痛点先行，只用核实数据：MMCHOKK、条纹毛衣、淘宝 ¥168、5 sold、$59.99；主图用 public/products/1053272719003.webp（蓝白条纹无袖背心，干净主图）+ 1083782938538.webp（备用）。材质/尺寸/护理/颜色名全部 TBC，不许猜。0 星。证据：4 张手机截图 + 1 张整页。
+- 注意：这是狗款（照片是雪纳瑞）。猫版是另一款（sleeveless cat vest），没有图；样板页写清楚这是狗款，不要写猫版。
+
+## 任务 7：清理重复与截图（loop-assets 里）
+
+- 删 loop-assets/images/web/ 里字节重复的 IMG-82、IMG-118、IMG-120（各留一份），以及 7 张桌面截图 IMG-80、85、92、94、101、103、138；inventory.csv 里对应行标 "已删"。62 组旧重复（IMG-05=19=53、IMG-54=55）同样处理。
+- 桌面截图里有 R2 面板那张（IMG-85）——删之前确认里面没有别的可用信息。
+
+## 任务 8：STATUS 同 commit 纪律
+
+- STATUS.md 与交付同 commit 更新：做了什么、数字摘要、还差什么、是否卡住。
+
+## 红线
+
+- 不碰 main 分支、不部署、不碰 PLAN / REVIEW / INBOX；不新写任何未核实的数字、尺寸、重量、材质。
+- 尺寸与重量继续不上页面；湖容量继续 TBC；Cinque Terre 套装价继续不写。
+- 返工上限 3 次；卡住 30 分钟或同一错误重复出现就停下写 BLOCKED 报告。
