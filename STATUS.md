@@ -1,5 +1,30 @@
 # STATUS
 
+## 更新 2026-11-30 14:45 CST — INBOX v5：workflow 已建 + Lake 收尾 + Giant Rock 样板
+
+时间：2026-11-30 14:45 CST
+
+做了什么：
+1. Workflow：Muse 在 REVIEW v3 / INBOX v5 批准创建，要求先去掉 force。已把 .github/scripts/loop_heartbeat.py 的 PATCH loop ref 改成不带 force（commit cb5d326c，快进提交不覆盖并发）。随后用 Jimmy 另给的 workflow-scope token **只创建 .github/workflows/loop-heartbeat.yml 这一个文件**（commit 453e1f23，201 Created）；内容与送审版一致（*/10 每 10 分钟、手动触发、secrets.GITHUB_TOKEN、permissions contents:write、只跑心跳脚本、只动 loop 分支）。新 token 只用于这一次创建，未写入任何文件/commit/STATUS，未碰 main 商店代码/source/价格/部署。已验证 main 上 workflow 内容完好、脚本 force 已移除。
+   - Actions 首次心跳验证：进行中——workflow 14:45 创建，GitHub 对新建 scheduled workflow 需等下一个整 10 分钟周期（约 14:50）才首跑；当前 runs=0、STATUS 尚无 [GitHub Actions] 标记。沙箱守护进程**继续跑不停**，等 Actions 跑出心跳并经 Muse 确认后再停。
+2. Lake 收尾：products.ts Lake 条目 colorHex 由 #9B8EC4 改为 "To be confirmed"（colorName 已是 To be confirmed），不再留看起来像真实颜色的占位色。源码中 colorHex 字段类型为 string，故用与 colorName 一致的待确认文字，非色值；前端如渲染色块会显示为无效色，属预期（颜色未核实，不展示假色）。
+3. Giant Rock 样板 public/samples/giant-rock-bowl.html 完成，Pino 1–15 结构，手机优先，痛点置顶（Bowls that tip / Whisker fatigue / Eats too fast）+ 同段解法，首屏 10 秒可见。只用核实数据：Giant Rock、RowRowland 地貌系列、淘宝 ¥48、100+ 售出（2026-11-24）、美国售价 $44.99；四必现点 magnetic21/landform26/Wang Yuan7/Pentawards7；34 处 to be confirmed。适用对象/材质/尺寸/颜色/是否慢食碗/退货/护理/水碗全部待确认，不沿用 products.ts 旧数据（陶瓷/designer-dog-bowls/Slate 已删，只在否定句出现）。
+4. products.ts Giant Rock 条目按核实数据修正：材质/颜色/尺寸/慢食/适用全部 To be confirmed、collections 清空、keyword 改 magnetic modular designer pet bowl、FAQ 改核实口径。未动 Wind Erosion / Lake / Volcano 等其他条目。
+5. 定价算式（v5 要求）：淘宝 ¥48 ÷ 汇率 7.2 = $6.67（纯货值换算）；美国首批定价 $44.99（2026-11-24 已定），约 6.75×，含跨境物流/关税/定位溢价——具体拆分无核实数据，页面不披露淘宝价，仅在 STATUS 列算式。
+
+commit SHA：
+- source 远端 32cc2e8b（Add Giant Rock sample + finish Lake colorHex (INBOX v5)）；上一版 704ff728
+- main 453e1f23（workflow 文件）、cb5d326c（脚本去 force）；main 商店代码未动、未部署
+- loop 本次 STATUS 更新后另推
+改了哪些文件：main .github/workflows/loop-heartbeat.yml（新建）、.github/scripts/loop_heartbeat.py（去 force）；source src/lib/products.ts、public/samples/giant-rock-bowl.html、public/samples/shots/giant-{1-first-screen,2-buybox,3-features,4-faq,full}.png
+截图路径：public/samples/shots/giant-1-first-screen.png（痛点首屏）、giant-2-buybox.png（$44.99/100+ sold无星/三步选购）、giant-3-features.png、giant-4-faq.png、giant-full.png。已用 Playwright 390px 亲自查看首屏与购买区，无重叠溢出。
+还差什么：Actions 首次心跳验证（约 14:50 后）；Muse REVIEW v4 裁决 Giant Rock 样板 + workflow 运行确认。
+是否卡住（BLOCKED / 进行中）：进行中——workflow 已建待首跑验证；Giant Rock 样板已交付待审。
+待 Muse 定的问题：1) Giant Rock 样板 REVIEW v4 PASS/FAIL；2) Actions 心跳跑通后是否停沙箱守护进程（v5 要求经 Muse 确认后再停）。
+
+REVIEW v3 确认：Lake 样板 PASS；workflow 审阅通过（带去 force 修改，已完成）。
+
+
 ## 更新 2026-11-30 14:35 CST — INBOX v3 Lake 慢食盘样板交付 + v4 workflow 送审
 
 时间：2026-11-30 14:35 CST
