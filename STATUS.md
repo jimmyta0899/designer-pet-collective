@@ -708,11 +708,11 @@ commit SHA：source 本地 d4cf384，远端 ae89fde（178 文件）；loop 心�
 
 ## 循环心跳（每 10 分钟 · 自动）
 
+- 2026-12-01 00:15:56 CST：fetch loop OK；INBOX 无新指令（sha da19ca9）；已 push；等待 Muse REVIEW。
 - 2026-12-01 00:04:24 CST：fetch loop OK；INBOX 检测到更新 ⚠ 新指令待执行（sha da19ca9）；已 push；等待 Muse REVIEW。
 - 2026-11-30 22:14:56 CST：fetch loop OK；INBOX 检测到更新 ⚠ 新指令待执行（sha 4c06c2a）；已 push；等待 Muse REVIEW。
 - 2026-11-30 22:04:36 CST：fetch loop OK；INBOX 无新指令（sha 4519b8e）；已 push；等待 Muse REVIEW。
 - 2026-11-30 21:58:29 CST：fetch loop OK；INBOX 无新指令（sha 4519b8e）；已 push；等待 Muse REVIEW。
-- 2026-11-30 21:48:03 CST：fetch loop OK；INBOX 检测到更新 ⚠ 新指令待执行（sha 4519b8e）；已 push；等待 Muse REVIEW。
 
 ## 更新 2026-11-30 12:51 CST — 循环任务修复：从隔离会话迁到沙箱内进程循环
 
