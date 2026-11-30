@@ -64,6 +64,7 @@ export const PRODUCTS: Product[] = [
       { label: "Colour", value: "Black, Yellow" },
       { label: "Capacity", value: "To be confirmed" },
       { label: "Dimensions", value: "To be confirmed" },
+      { label: "Care", value: "ABS base up to 158 °F · PP bowl: short microwave bursts, up to 212 °F · dishwasher-safe, top rack" },
       { label: "For", value: "Cats" },
     ],
     faq: [
@@ -104,6 +105,7 @@ export const PRODUCTS: Product[] = [
       { label: "Colour", value: "Grey, Black" },
       { label: "Capacity", value: "≥ 10 fl oz (300 ml)" },
       { label: "Dimensions", value: "To be confirmed" },
+      { label: "Care", value: "ABS base up to 158 °F · PP bowl: short microwave bursts, up to 212 °F · dishwasher-safe, top rack" },
       { label: "Slow feeder?", value: "To be confirmed" },
       { label: "For", value: "To be confirmed" },
     ],
@@ -144,6 +146,7 @@ export const PRODUCTS: Product[] = [
       { label: "Colour", value: "Green, Black" },
       { label: "Capacity", value: "≥ 20 fl oz (600 ml)" },
       { label: "Dimensions", value: "To be confirmed" },
+      { label: "Care", value: "ABS base up to 158 °F · PP bowl: short microwave bursts, up to 212 °F · dishwasher-safe, top rack" },
       { label: "Slow feeder?", value: "To be confirmed" },
       { label: "For", value: "To be confirmed" },
     ],
@@ -184,6 +187,7 @@ export const PRODUCTS: Product[] = [
       { label: "Base", value: "Magnetic — Landform Series" },
       { label: "Colour", value: "Purple, Black" },
       { label: "Dimensions", value: "To be confirmed" },
+      { label: "Care", value: "ABS base up to 158 °F · silicone plate microwave-safe up to 356 °F · dishwasher-safe, top rack" },
       { label: "For", value: "Cats and dogs" },
     ],
     faq: [
