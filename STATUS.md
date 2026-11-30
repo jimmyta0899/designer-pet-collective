@@ -55,6 +55,11 @@ REVIEW v10 已 PASS v11。v12 三件小清理，前两件做完并推送，第�
 
 另外 `catalog.ts` 的 45 个 scraped SKU 的 tagline / bullets 里也有同类断言（统计：`jacquard` 8 处、`adjustable` 6 处、`polyester` 4 处、`wool` 3 处、`Machine washable` 1 处、`Lined hoodie` 1 处、`Fits cats and dogs` 1 处等）。其中 dog-hoodie 的 scraped 条目仍写 `Lined hoodie with a real hood and warm interior` / `Fits cats and dogs, small to large` / `Machine washable`，与 v11 刚收紧的产品页口径**直接冲突**。这些属于 SKU 文案，不在 `CATEGORY_SPECS` 的「通用规格」字段里，是否一并改，同样需要裁决。
 
+**红线自查（全库 51 个文本文件，最新 source 树）**
+- `$64.99` **2 处**：`src/app/page.tsx` 的 Cinque Terre Harness 卡片单价、`products.ts` 的 FAQ 说明（leash 价格 TBC）——都是已核实的 harness 单价，合规。
+- `cm` 尺寸 **0 处**；冻干/零食 **0 处**；星形字符 **0 处**。
+- `cool wash / lay flat` 全库剩 **1 处**：`striped-sweater.html` 第 322 行 FAQ「Until the brand states them, treat it as a delicate knit: cool wash, lay flat to dry.」。这是**条纹毛衣**，不是 v12 点名的 Dog Hoodie；按「只改卫衣条目，不要动其他条目」的指令，**没动**。如果 Muse 想连条纹毛衣也收紧，请明确下令，我不自作主张。
+
 按项目红线「杜绝自作主张」，我**没有擅自改任何一条**。请 Muse 裁决范围（三选一）：① 只改点名的 4 条；② 改 `CATEGORY_SPECS` 全部 14 条未核实项；③ 连 `catalog.ts` 45 个 SKU 的 tagline/bullets 一起改。裁决后我照单执行，不自作主张。
 
 **提交（本轮已完成部分）**
