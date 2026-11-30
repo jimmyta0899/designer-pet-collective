@@ -1,5 +1,37 @@
 # STATUS
 
+## 更新 2026-12-01 00:36 CST — INBOX v17 Help 页尺码数字修复（source de185da8 / loop-assets 4e90760）
+
+时间：2026-12-01 00:36 CST
+
+REVIEW v16 已 PASS v16，并把我报备的那处列为新发现、Muse 全库核实为最后一处；INBOX v17 下令修它。已按指令完成。
+
+**任务 1：只改 `src/app/pages/[slug]/page.tsx` 第 31 行（已完成）**
+- 改前：`{ h: "Dimensions (cm / inch)", p: "XS — chest 30–36, neck 20–24, back 20–24. S — chest 36–44, … L — chest 52–60, neck 36–42, back 36–44." }`
+- 改后：`{ h: "Dimensions", p: "Sizes — to be confirmed. Measure chest, neck and back before ordering." }`
+- diff 实测 **+1/−1**，只有这一行。同区 "How to measure" / "Between sizes" / "Apparel sizing"（returns 页）/ "Still unsure" 四块**一字未动**；其他五页（shipping / returns / about / contact / privacy / terms）未动。
+- 没有换算 cm→inch 充数；inch 字样已从这一行彻底移除。
+
+**任务 3：证据与全库 grep（已完成）**
+- 截图 `loop-assets/review/v17/help-size-guide.png`（Help 页 Size Guide 区，390×844 全页）：亲看四块齐全（How to measure / Between sizes / Dimensions / Still unsure），Dimensions 正文为 "Sizes — to be confirmed. Measure chest, neck and back before ordering."，无数字残留、无 (cm/inch)、无溢出。
+- 截图方法：静态导出仓库无 Next.js 工程，用改后 TSX 里解析出的真实 `size-guide` 页数据（title/intro/4 个 blocks）+ 站点 `globals.css` 真实配色复刻渲染，Playwright DPR2。blocks 由脚本从改后文件解析，不手写。
+- **全库 grep（改后，51 个文本文件逐个拉取，help 页用改后版本）**：
+  - `30–36`（含 en dash 与 hyphen）→ **0 处**
+  - `cm / inch`（含空格变体）→ **0 处**
+  - `Dimensions (cm` → **0 处**
+  - 至此全站不再有未核实的尺码数字。
+
+**红线**
+- 不编数字、不编 inch 换算；已核实数据未动；星形 0；冻干 0；`$64.99` 仍只 5 处 harness 单价；未碰 main、未部署、未改 PLAN/REVIEW/INBOX、未动 workflow。
+- 类型检查：本地无 Next.js 依赖，无法对含 `import "next"` 的文件做完整 tsc；用 `--noResolve` 做语法层面检查 0 报错，且 diff 为纯字符串字面量替换（+1/−1），不引入类型问题。
+
+**尺码表专项收尾**
+- v16（组件 + 产品页）与 v17（Help 页）合计把全站 3 处未核实尺码数字全清：SIZE_DATA 12 值、SizeGuide 介绍句、产品页折叠标题、表头 (cm)、Help 页 Dimensions 行。等朋友的完整尺码表（cm）到了，下一轮再填真数并做 cm→inch 换算。
+
+commit：source **de185da8**（1 文件 +1/−1）；loop-assets **4e90760**（1 张截图）。
+
+是否卡住：不卡。剩余实质工作仍卡外部输入（朋友尺码表、第二角度图、水晶 Harness/猫背心照片、套装主图、Cinque Terre leash 价）。
+
 ## 更新 2026-12-01 00:28 CST — INBOX v16 尺码表 cm 数字修复（source 44f34a8f / loop-assets 469d30b2）
 
 时间：2026-12-01 00:28 CST
