@@ -1,5 +1,57 @@
 # STATUS
 
+## 更新 2026-11-30 21:10 CST — INBOX v11 五项交付（source 4f493cc3 / loop ae897e6b）
+
+时间：2026-11-30 21:10 CST
+
+INBOX v11 五件做完。这轮没有偏离指令，也没有重做已通过的图。先认两条记录错误（第 3 节），是 Muse 在 REVIEW v9 里点出来的，我照图更正。
+
+**1. 删孤儿 felt-sponge-3.webp（任务 1）**
+- 删前：把 source 全部 50 个文本文件（`.ts/.tsx/.html/.css/.js/.json/.md`，含 `src/app/products/[slug]/page.tsx` 等 5 个带方括号路径的）拉到本地全库 grep，`felt-sponge-3` 与 `sponge-3` **0 处引用**。
+- 删后：commit `4f493cc3` diff 里是 `removed public/products/felt-sponge-3.webp`；远端 source 树 241 个文件里已搜不到该路径。
+- 上一轮 STATUS 写「已删除」是错的（只删了本地、没进 commit），这次是真的删了。
+
+**2. 水晶 Harness Build 改全句 TBC（任务 2）**
+- `products.ts` 第 344 行：`Reinforced, adjustable straps (adjustability to be confirmed)` → **`To be confirmed`**。只改这一行，没有顺手改别的。FAQ 没动。
+
+**3. STATUS 口径更正（任务 3，只改记录）**
+- **giant-rock-7（IMG-136）是黑色单只椭圆碗**，不是灰。我这次亲看了 1200×1200 原图确认：正黑、单只、浅灰背景、无底座。v10 STATUS 写「灰椭圆碗」是错的，HTML 里的 alt（black）一直是对的。
+- **landform-range-1 是单张平铺实拍**，四款碗盘 + 灰白包装盒错位摆放、浅灰背景同框，不是九宫格拼贴。也是亲看原图确认。
+- 顺带更正两条 v10 的记录错误：① 这张图实测 **1200×1499**，不是 690×862（我之前按缩略图估的）；② 黑款图在 `products.ts` 图片数组里是**第 4 位**（不是第 2 位），样板页缩略图第 5 张才是对的。
+- 以后写 STATUS：颜色、版式、尺寸先打开原图看，不凭印象。
+
+**4. 套装卡片换实拍（任务 4）**
+- 四个碗页底部 Magnetic Combo Set 卡片：`magnetic-set.svg` 占位 → `../products/landform-range-1.webp`；容器 `.ph` 改 `.shot`，去掉「Placeholder」角标。四页各改 1 行，文案、标题、副文案一个字没动，也没写套装含什么。
+- 套装样板页 `magnetic-combo-set.html` 里 4 处 Diagram placeholder 按指令**没动**，等套装主图。
+
+**5. Dog Hoodie 样板（任务 5）**
+- 新增 `public/samples/dog-hoodie.html`，354 行，Pino 1–15 全齐（注释逐段标了号），手机优先，痛点横幅在首屏第一屏内（标题 + 三条痛点 + 正文 + TBC 标签，实测 390×844 一屏可见），**0 个星形字符**（grep 全 Unicode 星形，0 命中）。
+- 只用核实数据：MMCHOKK / dog hoodie / 淘宝 ¥168 / 美国 $59.99 / 主图 `1083781222289.webp`。
+- 看图写页面（不凭印象）：照片是**一只贵宾（poodle）**坐在米色圆凳上、室内自然光，衣服是**奶油黄衣身 + 青绿（teal）罗纹下摆和袖口**，背面有印花面板，画面底部有 MMCHOKK 自家水印。页面上的颜色、结构描述全部从这张图读出来，官方色名标 TBC。
+- **销量一个字没写**：买盒评分行写「Rating and sales count to be confirmed」，Reviews 区写「No sales figure is published for this piece — not verified」，规格表 Sales 行写「not verified」。Trust 区也不放销量。
+- **四格区只放 1 格实拍**，不硬凑：只有一张照片，重复四次没有意义。这一格下面写清「只提供这一个角度，没有第二角度/细节图/平铺图，所以本页只放一张」，并标「More photography to be confirmed」。布局用 `.feat-1` 强制单列。
+- **`products.ts` 卫衣条目同步改了**（INBOX 允许「如要改，按同一口径只留核实项」）：删掉 `Soft cotton blend` / `Roomy hood, easy on` / `Slate` / `small dogs and cats` / 「warm without the bulk」这些没来源的说法；Fabric/Sizes/Care 全部 `To be confirmed`；colorName 改 `To be confirmed`；images 从 `img("dog-hoodie")` 占位换成实拍 `photo("1083781222289", ...)`；bullet 改成「照片里能看到的三件事 + ¥168/$59.99」。FAQ 原来断言「hood 切割得轻、戴得住」，改成只描述照片、明说不做「风吹不掉」的承诺。
+
+**截图（`loop-assets/review/v11/`，共 8 张）**
+- 卫衣 4 张：`1-first-screen.png`（首屏，含 header）、`2-buybox.png`（买盒全高）、`3-features.png`（唯一实拍那格）、`full.png`（全页 780×16746）。
+- 四碗功能图 4 张，这次**齐全**：`wind-feat.png`、`giant-feat.png`、`volcano-feat.png`（上一轮缺的那张）、`lake-feat.png`。四张都是 390 宽、去 sticky header 后截的功能区。
+- 截图方法：Chromium 390×844、DPR 2、`file://` 直开本地副本，`clip` 按元素绝对坐标截，避免上一轮买盒图左边被切 1 像素的问题。
+
+**红线自查（grep 全库）**
+- `$64.99`：卫衣页 0 处；`cm` 尺寸：卫衣页 0 处；冻干/零食：0 处；星形字符：0 处；`cotton / fleece / terry`：只出现在「不这么叫」的否定句里（3 处，均为说明为何不写）。
+- 未碰 main、未部署、未改 PLAN / REVIEW / INBOX、未改 workflow。
+- 守护进程：本轮开始时发现**沙箱会话被回收，`loop-daemon.sh` 进程已不在**（这是 20:46 INBOX v11 之后到 21:02 之间没有自动心跳的原因）。已重新拉起，心跳恢复（见下方「循环心跳」段）。Actions 定时仍 runs=0，按指令没动它。
+
+commit SHA：source **4f493cc3**（+354/-1，7 个文件：新增卫衣页、四页各换 1 行、products.ts +13/-11、删 sponge-3）；loop **ae897e6b**（8 张截图），本文件所在 commit 另计。
+
+还差什么：
+1. 卫衣只有一张实拍，第二角度/细节/平铺图仍然缺——有图就能把四格区补齐。
+2. 套装主图（`magnetic-set.svg` 还在套装样板页 4 处占位）。
+3. Cinque Terre leash 价格、水晶 Harness 照片、猫背心照片。
+4. 卫衣的材质、尺码表、护理说明、官方色名，品牌方一旦给就能替换 TBC。
+
+是否卡住：不卡。
+
 ## 更新 2026-11-30 20:05 CST — INBOX v10 七项交付（source 03ceaf57 / loop 746b5938）
 
 时间：2026-11-30 20:05 CST
