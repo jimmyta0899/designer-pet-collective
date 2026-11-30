@@ -1,5 +1,31 @@
 # STATUS
 
+## 更新 2026-12-01 17:00 CST — 领 INBOX v21（记录修正 5 处 + 45 张分类进库存，不建新样板）
+
+时间：2026-12-01 17:00 CST｜依据：REVIEW v20 PASS + INBOX v21。只做记录与库存整理，不建新样板、不动 source 产品页/样板页。
+
+**任务 0：记录修正 5 处（改前 → 改后）**
+1. 「60 行内容组」→「59 行」（N097–N100 为一行，v19 笔误）：改 `pet-store-image-inventory.md` 导入规则行 + STATUS v20 历史条目那处引用。导入 59 张本身不动 source。
+2. 信息图「已导入 6 张」→「8 张」，用途列补 N024/N059（组合对照表）：改库存汇总表信息图行；改后「已导入」列合计 = 59，与合计行一致（原 57 不符）。
+3. R07 标签：「虎斑猫在碗旁买家秀，未穿衣服」→「虎斑猫穿条纹衫买家秀（非产品图）」（Muse 放大亲看确认猫穿白底细条纹衫）。改 `classification-extra-for-muse.csv`。
+4. P035 品牌：829649014200 由 MMCHOKK → RowRowland；P037「待定」→「RowRowland 附件（待核）」；P038/P039/P045「待定」→ RowRowland。改 `classification-for-muse.csv`。
+5. zip 计数缺口查明（用解压清单 list.json 实际数，未编数）：
+   - public.zip **83 张** = gallery 25 + products 45 + reviews 11 + videos 1 + **根目录 `og-image.png` 1**（此前分项 82 漏了根目录这张；videos/ 只有 1 张，没有多）。
+   - out.zip **723 张** = detail-images 699 + cdp-final 15 + taobao-details 5 + taobao-final 1 + **根目录 3 张（cdp-login.png / cdp-product-verify.png / review-probe.png）**（此前分项 720 漏了这 3 张）。
+   - 合计 806 张，与 list.json 一致；差 4 张是漏算根目录 4 个文件，非文件缺失。已写入 `loop-assets/zip-review/给Muse.md` 末尾「六、zip 计数缺口查明」。
+
+**任务 1：45 张分类进库存 + checklist 更新**
+- `pet-store-image-inventory.md` 逐产品表后新附「zip 45 张 Muse 分类裁决（REVIEW v20 §4.3，原文照录）」一节，P001–P045 裁决表一字不改。
+- `image-collection-checklist.md` 第 9 组「还缺」行按 REVIEW v20 §4.1 准确表述更新：「有 MMCHOKK 服装图，产品图里的穿衣全是狗；reviews 里有一张买家猫穿条纹衫（R07，非产品图）；未发现猫穿无袖背心产品图」。猫穿背心仍标硬缺口、组合套装主图仍 TBC。
+
+**任务 2：暂缓（本轮未做）**：不建五渔村/第二毛衣样板、不动任何 source 样板页；P002/P010/P016 商品 ID 由 Muse 核对后再发。
+
+**改动文件（全在 loop）**：`pet-store-image-inventory.md`、`image-collection-checklist.md`、`loop-assets/zip-review/classification-extra-for-muse.csv`、`classification-for-muse.csv`、`给Muse.md`、`STATUS.md`。
+**红线自查**：不碰 main、不部署、不改 PLAN/REVIEW/INBOX/workflow；未猜归属、未写肯定标签（R07/P035 已按 Muse 裁决修正）；分类表照录未改一字；缺口查明用实际数据未编数。
+**待 Muse**：下一新样板（五渔村/第二毛衣）等 Muse 核对 P002/P010/P016 商品 ID 后再发；猫穿背心图、功能针织/酷感外套淘宝 ID 仍等外部输入。
+
+---
+
 ## 更新 2026-12-01 05:45 CST — 新上传 MMCHOKK采集.zip（30 张精准补缺）整理交接 Muse
 
 时间：2026-12-01 05:45 CST｜来源：用户新发 `MMCHOKK采集.zip`（完整包 27.8MB，本地落地包 5.6MB 不完整，已用签名链接重新完整下载）
@@ -44,7 +70,7 @@
 INBOX v20 三项全部完成。按 Jimmy 指示「听 Muse 的、不问、不自作主张」，严格按 REVIEW v19 分组表执行；loop 分支未 force-push，推送前均先拉取最新分支。
 
 **任务 1：导入新采集图到 source（已完成）**
-- 沙箱 111 张、61 个商品 ID 组，按 REVIEW v19 的 60 行内容组，每组只导一张首选（A/B 近重复只导 A，B 留沙箱 52 张），任务 2 点名的 13 张强制导入（含 B 版 N063/N024、无后缀 N092）。
+- 沙箱 111 张、61 个商品 ID 组，按 REVIEW v19 的 59 行内容组（N097–N100 为一行；原写「60 行」为 v19 笔误，v21 按 REVIEW v20 更正），每组只导一张首选（A/B 近重复只导 A，B 留沙箱 52 张），任务 2 点名的 13 张强制导入（含 B 版 N063/N024、无后缀 N092）。
 - 实际导入 **59 张**（14.5MB）到 `source/public/products/`，文件名 `N编号-产品slug`（如 `N019-wind-erosion-hero.png`），N 编号全部保留；点名 13 张零缺失、文件名无重复。
 - 海绵按既定规则只导图、不建样板页。commit source `e831d43`。
 

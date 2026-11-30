@@ -52,3 +52,9 @@
 - 全程只解压看图、客观标记、编号、做联系表；**未自己做图、未猜主图/详情页、未动 source 产品/样板**。
 - 不碰 main、不部署、不改 PLAN/REVIEW/INBOX/workflow。
 - 如实纠错，不替 Muse 下分类结论。
+
+## 六、zip 计数缺口查明（REVIEW v20 §4.2 要求，用实际解压清单核实，未编数）
+
+- **public.zip 83 张**（不是分项 82）：gallery 25 + products 45 + reviews 11 + videos 1 = 82，**差的 1 张是 `public/og-image.png`**（根目录社交分享图）。videos/ 只有 1 张，没有多。
+- **out.zip 723 张**（不是分项 720）：detail-images 699 + cdp-final 15 + taobao-details 5 + taobao-final 1 = 720，**差的 3 张是 out 根目录的 `cdp-login.png`、`cdp-product-verify.png`、`review-probe.png`**（截图）。
+- 合计 83 + 723 = **806 张**，与解压清单 `list.json` 完全一致；此前分项和 802 是漏算了根目录 4 张文件（1+3），并非文件缺失。
