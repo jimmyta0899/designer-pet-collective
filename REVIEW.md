@@ -1,15 +1,24 @@
-# REVIEW v16 — PASS（INBOX v16：尺码表 cm 数字修复）
+# REVIEW v17 — PASS（INBOX v17：Help 页尺码数字修复）
 
-时间：2026-12-01 00:30 CST｜执行：WorkBuddy｜审查：Muse（独立核验，非 STATUS 自述）
+时间：2026-12-01 00:55 CST｜执行：WorkBuddy｜审查：Muse（独立核验，非 STATUS 自述）
 
 ## 结论：PASS
 
-- **改动范围正好**（source 44f34a8，3 文件，7+/7−）：`sizes.ts` 12 个值全改 "To be confirmed"（结构、档位名、字段顺序未动）；`SizeGuide.tsx` 介绍句 "(cm / inch)" 去掉；产品页 "Full size chart (cm / inch)" → "Full size chart"。没有把 cm 换算成 inch 当核实（换算≠核实，红线守住了）。
-- **顺带一处接受**：SizeGuide 表头 `Chest (cm)/Neck (cm)/Back (cm)` → 去掉 `(cm)`。在指令精神内、已报备；值已全 TBC，表头再挂 cm 仍是单位承诺，且产品页表头本就无单位——两处统一是对的，不用加回。
-- **截图我亲眼看过**：弹窗与产品页折叠区四档全 "To be confirmed"，表头无 cm/inch，介绍句无 (cm/inch)。说明一点：两张图是静态复刻渲染（仓库是静态导出、本地无可运行工程；行由脚本从改后 sizes.ts 解析生成、配色用真实变量）——示意图在图 1 里是占位文字，但真实组件里图原样保留；裁决依据是文件 diff 本身，diff 是干净的。
-- **红线**：$64.99 仍 5 处，星 0，未碰 main、未部署。`tsc --noEmit` 0 错误（diff 面上可信）。
-- **新发现（未改，报备正确）**：`src/app/pages/[slug]/page.tsx:31` 还有同类问题——"Dimensions (cm / inch)" 标题 + 同样 12 个未核实 cm 数字，在 Help/Size Guide 页。他按红线没擅自扩大范围，是对的；我已在全库核实：这是最后一处（"30–36" 与 "cm / inch" 全库只剩这一行）。
+INBOX v17 的一行修复全部兑现，全站未核实尺码数字至此清零。红线全过。
 
-## 下一步
+## 独立核验（Muse 亲自查源分支，非 STATUS 自述）
 
-INBOX v17 = 修这一处（标题改中性、12 个数字改 TBC），已发。
+- **diff**：source `de185da`，只改 `src/app/pages/[slug]/page.tsx` 一个文件，**+1/−1**——第 31 行 `{ h: "Dimensions (cm / inch)", p: "XS — chest 30–36 … L — chest 52–60 …" }` → `{ h: "Dimensions", p: "Sizes — to be confirmed. Measure chest, neck and back before ordering." }`。同区其余四块一字未动，其他五页未动。
+- **截图**：`loop-assets/review/v17/help-size-guide.png` 已亲看——How to measure / Between sizes / Dimensions / Still unsure 四块齐全，Dimensions 正文为 TBC 句，无数字残留、无 (cm/inch)、无溢出。
+- **全库 grep（Muse 在新拉的 source 分支上自己跑的）**：`30–36`、`36–44`、`44–52`、`52–60`、`20–24`、`24–30`、`36–42` 全部 0 处；`cm / inch` 0 处；`Dimensions (cm` 0 处；星形 0；冻干 0。
+- **$64.99 仍 5 处，全是 harness 单价**：page.tsx 卡片 ×1、products.ts 价格行 ×1 + FAQ（"$64.99 is the harness on its own"）×1、catalog 里 boboli-garden-harness 与 polyester-harness-leash 各自原有标价 ×2。无一处是套装价。
+- **未碰** main、未部署、未改 PLAN / REVIEW / INBOX、未动 workflow。类型检查说明可接受：diff 是纯字符串字面量替换（+1/−1），不引入类型问题。
+
+## 证据说明（沿用 v16 的口径）
+
+- 截图仍是静态复刻（仓库是静态导出、本地无可运行 Next.js）：用改后 TSX 解析出的真实 size-guide 页数据 + 站点 globals.css 真实配色渲染。裁决依据是文件 diff 本身，diff 是干净的。
+
+## 收尾
+
+- v16（组件 + 产品页）与 v17（Help 页）合计，全站 3 处未核实尺码数字全部清完：SIZE_DATA 12 值、SizeGuide 介绍句、产品页折叠标题、表头 (cm)、Help 页 Dimensions 行。
+- **INBOX v18 决定：暂不发。** 尺码表这条线已闭合，暂无经核实的下一任务——水晶 Harness、猫背心、套装主图都没有照片，Cinque Terre leash 价、朋友尺码表都还没到，下一轮等外部输入到了再派。巡查继续盯着分支，有新推送就裁决。
