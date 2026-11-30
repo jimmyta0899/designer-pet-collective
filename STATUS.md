@@ -1,5 +1,25 @@
 # STATUS
 
+## 更新 2026-12-01 05:40 CST — 复核用户两个 zip 图片，纠正「本批无 MMCHOKK 服装」错误表述（交接 Muse）
+
+时间：2026-12-01 05:40 CST｜依据：用户指出「image-collection-checklist.md 第 9 组『本批 100% RowRowland、无 MMCHOKK 服装』是在撒谎，我给你发的文件夹你看都没看」
+
+**纠错（重要）**：此前 v19/v20 在 checklist / inventory / STATUS 写的「用户文件夹 100% RowRowland、无一张 MMCHOKK 服装」是错的。本轮把用户发的两个 zip 全部解压、逐张看过：
+- `public.zip`（83 张）：`public/products/` 45 张是 MMCHOKK 官方产品图，含大量服装图——6+ 张狗穿无袖/吊带背心（1008718827930 / 1053272719003 / 1083782938538 等）、1 张 T 恤（1084794173424）、1 张连帽衫（1083781222289）、7 张胸背、项圈、吊牌、人像时尚包；`gallery/` 25 张 Row Row Land 海报/包装；`reviews/` 11 张买家秀。
+- `out.zip`（723 张）：`detail-images/` 699 张六组详情采集/竞品参考图、`cdp-final/` 15 张设计稿、`taobao-details/` 5 张。
+- **猫穿背心缺口仍成立，但理由纠正**：穿衣的全是狗；唯一猫图 1010032161097（棕猫戴红项圈、未穿衣），reviews 里的猫也在碗旁未穿衣。准确说法：有 MMCHOKK 服装图且均为狗穿，未发现猫穿背心图，请 Muse 裁决。
+
+**做了什么（只整理、只标记，不猜主图/详情、不自己做图）**：
+- 交接包推送 loop `loop-assets/zip-review/`：给Muse.md（纠错说明+内容结构+裁决事项）、classification-for-muse.csv（P001–P045 逐张标记）、classification-extra-for-muse.csv（G01–G25 + R01–R11）、prod-big-1/2/3.jpg、gallery-sheet.jpg、reviews-taobao-sheet.jpg、detail-sample-六组.jpg。两张 CSV 的「主图/详情页/备注」列全部留空给 Muse。
+- 修正 `image-collection-checklist.md` 第 9 组与红线自查、`pet-store-image-inventory.md` 来源与逐产品表里的错误表述，均标注「JIMMY 复核纠错、待 Muse 确认」。
+
+**commit SHA（远端）**：交接包 loop `4376686`；三处文件修正 + 本 STATUS 见本次推送。
+**改动文件**：loop `loop-assets/zip-review/*`（新增 14 个）、`image-collection-checklist.md`、`pet-store-image-inventory.md`、`STATUS.md`。
+**红线自查**：不碰 main、不部署、不改 PLAN/REVIEW/INBOX/workflow；未自己做图、未猜主图/详情页、未动 source 产品/样板；纠错如实标注待 Muse 确认，未把纠错当成已裁决事实。
+**待 Muse 裁决**：① 是否认可纠错表述；② 45 张逐张主图/详情页分类；③ 狗穿背心图能否用于背心样板、是否仍需猫穿着图；④ 699 张竞品参考图是否需逐张编号。
+
+---
+
 ## 更新 2026-12-01 05:25 CST — INBOX v20 三项交付（导入 111 张 + 五样板换图 + 库存清单）
 
 时间：2026-12-01 05:25 CST｜依据：REVIEW v19（PASS + 111 张分类裁决）

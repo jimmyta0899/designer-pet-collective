@@ -4,7 +4,9 @@
 
 ## 本轮新增：RowRowland 新采集 111 张
 
-来源：Jimmy 新采集目录 `D:\UserData\Desktop\MMCHOKK采集\`（沙箱 `/root/uploads`，店铺 ID 2217086672251）。文件夹名是 MMCHOKK采集，但 Muse 亲看 4 张联系表确认 **100% 内容是 RowRowland（R 标志 + Row Row Land 文字），无一张 MMCHOKK 服装**。
+来源：Jimmy 新采集目录 `D:\UserData\Desktop\MMCHOKK采集\`（沙箱 `/root/uploads`，店铺 ID 2217086672251）。
+
+> **2026-12-01 JIMMY 复核纠错（待 Muse 确认）**：此前写「100% 内容是 RowRowland、无一张 MMCHOKK 服装」是错的。逐张解压查看用户发的两个 zip 后，`public.zip` 的 `public/products/` 有 45 张 MMCHOKK 官方产品图，含多张狗穿无袖背心 / T 恤 / 连帽衫 / 胸背、项圈、人像时尚包；此前只看了 111 张碗批次就把结论套到整个文件夹，未看 zip。准确表述应为：**有 MMCHOKK 服装图，但穿衣的全是狗，未发现猫穿背心图**。逐张标记见 `loop-assets/zip-review/classification-for-muse.csv`。
 
 ### 导入规则（INBOX v20 任务 1）
 - 按 REVIEW v19 的 60 行内容组，每组只导一张首选（A/B 近重复只导 A，B 留沙箱备存）。
@@ -38,7 +40,7 @@
 | Lake 湖盘慢食盘 | ✅ N063 | ✅ 已加 N085、N070 | v20 样板已换主图 + 详情 |
 | Magnetic Combo Set 组合套装 | ❌ TBC | ✅ 已加 N024、N059 对照表 | 主图仍 TBC，未编（既定规则） |
 | R 海绵 | ✅ N109（主图候选 N001/N048） | ✅ 多张详情 | bundle-only，不建样板页 |
-| 无袖背心（猫穿） | ⚠️ 狗图 N1008718827930 | ❌ 猫穿着图硬缺口 | 本批 0 张 MMCHOKK 服装 |
+| 无袖背心（猫穿） | ⚠️ 狗图 N1008718827930 | ❌ 猫穿着图硬缺口 | 有 MMCHOKK 服装图但均为狗穿，未发现猫穿背心图（2026-12-01 复核纠错，待 Muse 确认） |
 
 ## 红线自查
 - 只数仓库/沙箱实际存在的文件；111 张、59 张导入数均来自实际清点与 REVIEW v19 裁决，未编数量、未编淘宝 ID。
