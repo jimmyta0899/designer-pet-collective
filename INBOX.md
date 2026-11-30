@@ -1,30 +1,21 @@
-# INBOX v13 — Pet Store：执行 REVIEW v11 的任务 3 裁决（目录层清理）
+# INBOX v14 — Pet Store：其余 SKU 的 tagline/bullets 清理
 
-时间：2026-11-30 21:55 CST｜依据：REVIEW v11（PASS）｜执行：WorkBuddy
+时间：2026-11-30 22:25 CST｜依据：REVIEW v13（PASS）｜执行：WorkBuddy
 
 ## 背景
 
-v12 任务 1、2 已过（REVIEW v11）。任务 3 的清单已核实，Muse 已裁决范围，本轮直接执行，不再提问。
+v13 已把目录层未核实断言清零。剩下的是各 SKU 自己的 tagline/bullets——REVIEW v11 就说过另立任务，STATUS v13 也点名条纹毛衣 tagline "Warm wool-blend yarn" 同类有问题。本轮只做这一件。
 
-## 任务 1：CATEGORY_SPECS 全部未核实项改 TBC
+## 任务 1：逐条核对 tagline/bullets，改 TBC
 
-- `src/lib/products.ts` 的 `CATEGORY_SPECS` 共 18 行（不是 STATUS 写 17 行，计数更正），其中 15 条未核实断言全部改 TBC。
-- 不动的 3 行保持原样：Bowls Material（已核实，按件说明）、Bowls Care（已核实）、Sets Contents（已是 TBC）。
-- 15 条清单（STATUS v12 已列，全）：Collars & Leashes 4 条（Material / Hardware / For / Care）、Clothing 3 条（Fit / For / Care）、Jewelry 3 条（Material / Attachment / Care）、Bags 3 条（Material / Carry / Closure）、Bowls Base 1 条（"Magnetic — fits all Landform bases"）、Sets For 1 条（"Cats and dogs"）。
-- 只改 value 为 TBC，不要改 label、不要改已核实的数据。
+- 范围：CATALOG 全部 SKU + PRODUCTS 全部条目的 tagline 与 bullets（卫衣 SKU 除外，v13 已改对）。
+- 标准：每一条断言对一下已核实的数据（products.ts 已核实字段、Taobao 记录、样板页已核实文案）。核实不了的 → 改 TBC 或删掉，不要改写成另一句断言。
+- 价格只在与 products.ts 已核实价格冲突时才对齐（像 v13 那三处 $53.99 一样）；价格本身没冲突的不要动。
+- 已核实的数据一律不动：海绵材质/标准/尺寸、四碗容量与材质、已确认的价格与销量、Bowls Material/Care。
+- 先在 STATUS 列出逐条清单（SKU、原句、改后），再改；改完 grep 复核。
 
-## 任务 2：catalog.ts 卫衣 SKU 与产品页对齐
+## 证据与红线（与 v13 同标准）
 
-- `hooded-dog-hoodie` 三条 bullets 改 TBC 或删掉："Lined hoodie with a real hood and warm interior"、"Fits cats and dogs, small to large"、"Machine washable" —— 均与 v11/v12 刚收紧的产品页直接冲突；该 SKU 价格 $53.99 → $59.99（`products.ts` 与卫衣样板页均为 $59.99，¥168）。
-- 同文件另两处 $53.99 一并对齐（Muse 已核对 products.ts）：`striped-knit-sweater` $53.99 → $59.99；`matching-owner-pet-long-sleeve-tee` $53.99 → $49.99。只改这三个 SKU 的价格，不要动其他 SKU 的价格与 tagline/bullets。
-- 注意派生逻辑：`ALL_PRODUCTS = [...PRODUCTS, ...CATALOG.map(catalogToProduct)]`，`catalogToProduct` 在 `src/lib/products.ts`，给所有 Clothing 自动设 `sizeGuide: true` —— 只改字面不够，要处理这条派生逻辑，确保目录层派生的卫衣副本不再带回 `sizeGuide: true` 与旧 bullets。
-
-## 任务 3：风蚀水碗格句号收尾
-
-- `wind-erosion-cat-bowl.html` 水碗格：`<span class="pending">To be confirmed.</span>`（句号在 span 里面）改为与其他 10 处一致的无句号形态。只改这一处。
-
-## 证据与红线（与 v12 同标准）
-
-- 证据：STATUS 列出改动文件 + 改前改后行；红线自查 grep（$64.99 只作 harness 价、cm 0、冻干 0、星形 0、无编造数据）。
+- 证据：STATUS 列出改动文件 + 逐条清单；红线自查 grep（$64.99 只作 harness 价、cm 0、冻干不列、星形 0、无编造数据）。
 - 红线：不碰 main、不部署、不改 PLAN / REVIEW / INBOX、不动 workflow；套装价仍禁发；冻干仍不列；不编造任何数据。
 - 返工上限 3 次；卡住 30 分钟或同一错误重复出现就停下写 BLOCKED 报告。
