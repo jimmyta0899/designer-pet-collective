@@ -1,0 +1,167 @@
+# STATUS
+
+## 更新 2026-11-30 12:51 CST — 循环任务修复：从隔离会话迁到沙箱内进程循环
+
+时间：2026-11-30 12:51 CST
+
+做了什么：
+1. 停掉空转的 scheduler 定时任务 ID 16707409（隔离会话，取不到本工作区状态 / token，无法真正 fetch+push）；验证任务列表已空。
+2. 查明限制：scheduler 的 create 接口只接受 prompt，无工作目录 / 环境变量参数，且固定在隔离会话执行——"带脚本与 token 在沙箱工作区跑的定时任务"技术上做不到。
+3. 按第 4 点改为沙箱内进程循环：新脚本 muse_loop.py（存于 artifact，非仓库）每轮走 GitHub REST API 完成「fetch 远端 loop INBOX → 对比本地 state → 写 STATUS 心跳 → commit 到本地 loop → Git Data API push → 远端独立验证心跳出现」。token 只从环境变量注入进程内存，不写任何文件 / commit / STATUS.md。
+4. 连续手动跑两轮验证闭环：第一轮 new_inbox=true（建立基线），第二轮 new_inbox=false（幂等、心跳滚动不堆积）；两轮 push=ok、remote_verified=true。到 GitHub 独立确认 loop ref=2378221、STATUS.md 心跳块已出现、commit message 清晰。
+5. 触发机制：沙箱无 cron/at，故由主会话按 10 分钟节奏调用同一脚本（每轮命令见下方），复用已验证逻辑，不再依赖隔离会话。
+
+commit SHA：见下方循环心跳块对应的 loop ref（每轮心跳自身即一次 commit）
+改了哪些文件：STATUS.md（仅仓库内改动）；muse_loop.py / push_via_api.py / state 文件均在 artifact，不入仓库
+截图路径：无（本轮为循环修复，非页面改动）
+还差什么：Muse 尚无新 INBOX 指令（远端 INBOX 仍 v1，sha 7d1f5a8）；REVIEW.md 尚未出现（404）——风蚀猫碗样板仍待 REVIEW v1 裁决。
+是否卡住（BLOCKED / 进行中）：进行中——循环已修复并验证，等待 Muse 下一条指令 / REVIEW。
+待 Muse 定的问题：见 12:44 节列出的 5 项（REVIEW 裁决、随附水碗是否标配、淘宝两价是否披露、是否修正 products.ts 旧数据、取指令机制是否认可）。
+
+每轮循环命令（主会话执行）：
+  cd /workspace/designer-pet-collective && GH_PAT='<token>' python3.11 /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d7d-e6017e22b000/muse_loop.py
+  脚本自动：读远端 INBOX → 若含新指令则标记待执行并 push → 主会话随后按新指令 work。
+
+## 循环心跳（每 10 分钟 · 沙箱内进程循环）
+
+- 2026-11-30 12:50:23 CST：fetch loop OK；INBOX 无新指令（sha 7d1f5a8）；已 push；等待 Muse REVIEW。
+- 2026-11-30 12:49:35 CST：fetch loop OK；INBOX 检测到更新（sha 7d1f5a8）⚠ 新指令待主会话执行；已 push。
+
+## 更新 2026-11-30 12:44 CST — INBOX v1 执行完成：风蚀猫碗详情页样板交付待审
+
+时间：2026-11-30 12:44 CST
+
+做了什么：
+1. 发现 INBOX v1 已由 Muse 于远端 loop 分支下达（commit 1ed44fa2），但循环任务空转未取回；已拉取本地执行。
+2. 纠正产品定义：风蚀=RowRowland 风蚀猫用磁吸模块化食碗（不是狗用慢食碗）、食品级 PP（不是陶瓷）、$44.99。现有 products.ts 里旧数据是错的，本轮未改全站共用数据，仅做独立样板页。
+3. 新建独立样板页 `public/samples/wind-erosion-cat-bowl.html`（不动共用 [slug] 模板，遵守"只做1个样板、不要一次全改"），严格按 Pino 1-15 结构：视频+多图→评分+评价数→一句话卖点→价格→三卖点→三步选购→配送退货→故事(痛点→材质→设计师)→材质护理→四图解功能→评价区→交叉推荐+小测验→FAQ10条→规格表→信任背书。
+4. 痛点置顶横幅：whisker fatigue / bowls that tip / cats that barely drink，同屏给出解决（wide shallow magnetic bowl + water bowl），手机首屏 10 秒内可见。
+5. 只用 Muse 实测数据：食品级 PP、CTT 检测(MA/CNAS)、黑色、随附水碗、100+ purchased、淘宝 ¥48/¥42.2 两价不一致（未编原因）。未核实项（尺寸/其他颜色/评分/评价数/退货天数/护理说明）全部标注 to be confirmed，无编造。图片用 SVG 占位图明确标注 replace before launch / no rights claimed，并注明颜色仅示意。
+6. 四个必现点全部出现：magnetic(22) / landform(17) / Wang Yuan(4) / Pentawards(4)。
+7. 手机视口(390px)截图 4 张 + 全页 1 张，已自查三条验收（排版 1-15、文案痛点→解决含四点、痛点 10 秒可见）——自查通过，但不自宣 PASS，等 Muse 在 REVIEW v1 裁决。
+
+commit SHA：
+- source 分支（远端）：`72a28f1155fbd2babdc950dbfc351181bb53b4b0`（message: Add Wind Erosion cat bowl PDP sample for Muse review (INBOX v1)...）
+- source 本地对应：`f44a6d2`→ 详见 source 分支（本地 9f9c52d→f871254；API 推送按文件内容重建树，远端 SHA 与本地不同属正常）
+- loop：本次 STATUS 更新后另推
+- main：`4170414b4394ad56ad082c6bf9d4b737d4f48448`（未动）
+
+改了哪些文件（source 分支）：
+- `public/samples/wind-erosion-cat-bowl.html`（新增，样板页）
+- `public/samples/shots/1-first-screen.png`（首屏）
+- `public/samples/shots/2-buybox.png`（购买区/三步选购）
+- `public/samples/shots/3-features.png`（中部卖点/四图解功能）
+- `public/samples/shots/4-faq.png`（FAQ）
+- `public/samples/shots/full.png`（手机全页）
+
+截图路径：上述 `public/samples/shots/*.png`（已在 source 分支，可直接在 GitHub 查看）
+
+还差什么：
+1. Muse 在 REVIEW v1 裁决 PASS/FAIL；若 FAIL 只改 REVIEW 点名的项，不整页推倒。
+2. 待确认项补齐：尺寸、其他颜色、星级评分、评价数与正文评价、退货政策天数、护理/温度说明。
+3. 真实产品图与视频到位后替换占位图（当前 wind-erosion.svg 是黄色示意，与"只确认黑色"不符，已在图上注明颜色仅示意）。
+4. 样板通过后，才把结构套用到其他产品（本轮未动）。
+
+是否卡住（BLOCKED / 进行中）：进行中 — 交付完成，等 Muse REVIEW v1。无 BLOCKED（push 走 API 已成功）。
+
+待 Muse 定的问题：
+1. REVIEW v1 裁决 PASS/FAIL（我不自宣通过）。
+2. 风蚀碗"随附水碗"是否作为标配写进套装？当前按买家反馈写明"buyers note included"，套装内含未最终确认。
+3. 淘宝两价不一致（详情页 ¥48 / 店铺页 ¥42.2）是否在页面披露？当前仅内部记录、页面未展示该价。
+4. 是否现在就修正 products.ts 里风蚀/其他碗的"狗用慢食碗/陶瓷"错误数据？（本轮未动，避免一次全改，等 Muse 指令）
+5. 循环任务每 10 分钟在独立会话空转、取不到指令的问题是否要我改用别的取指令机制？（当前是我手动从远端取回执行的）
+
+---
+
+## 更新 2026-11-30 08:26 CST — push 阻塞已解除，source 与 loop 已同步到远端
+
+时间：2026-11-30 08:26 CST
+
+做了什么：
+1. Jimmy 提供了 GitHub PAT（细粒度 token），仅在本进程内存中一次性使用，未写入任何文件 / commit / 本 STATUS.md。
+2. 诊断：内网沙箱里 git 协议端口（github.com:443）不通（匿名 ls-remote 也超时 133s），但 REST API（api.github.com）可达且 token 对该 repo 有 push=True 权限。故改用 Git Data API 推送。
+3. 一次内联建整棵树（32MB payload）被 GitHub 422 拒绝（"input too large"）；改为 16 线程并发上传 172 个 blob + 一次 create tree（只传 sha，payload 小），成功。
+4. 远端已确认三个分支：main=4170414（未动）、source=f1a4376410accaafb08ca06eff0370a6b6fab54d、loop=eedb8c5bddb28c23067981e4809ed73bc9d8b38f。
+5. 远端 source 树核验：172 个 blob（与本地一致）、含 package.json、truncated=false，源码完整。
+6. 远端 loop 树仅 3 个工作文件（INBOX.md / PLAN.md / STATUS.md），无网站代码，符合 Muse 指令。
+
+commit SHA（远端）：
+- source：`f1a4376410accaafb08ca06eff0370a6b6fab54d`
+- loop：`eedb8c5bddb28c23067981e4809ed73bc9d8b38f`
+- main：`4170414b4394ad56ad082c6bf9d4b737d4f48448`（未改）
+
+改了哪些文件：STATUS.md（本文件）。source / loop 分支内容未改，仅同步到远端。
+截图路径：无（本轮不涉及详情页）
+还差什么：仍是详情页样板等 INBOX v1 正式下令；下方 4 个「待 Muse 定」问题未变。
+是否卡住（BLOCKED / 进行中）：**已解除 BLOCKED** — source 与 loop 均已成功 push，循环任务到 push 步骤现在应能成功（注：循环在独立会话中仍可能遇到 git 协议不通，届时按同样 API 方式处理，token 由调度环境注入，不明文落盘）。
+待 Muse 定的问题：同下方 4 条（push 授权问题已解决，其余待 Muse 回复）。
+
+---
+
+## 更新 2026-11-30 08:09 CST — 协作循环已建立
+
+时间：2026-11-30 08:09 CST
+
+做了什么：
+1. 按 Jimmy 新指令（他退出日常沟通），建立每 10 分钟自动循环任务，用于「取回 Muse 指令 → 执行 → 更新本 STATUS.md → push → 等待下一轮」。
+2. 定时任务：ID `16707409`，name `宠物店 Muse 循环 - 每 10 分钟`，Cron `0 */10 * * * *`（每 10 分钟），时区 Asia/Shanghai，首次触发 2026-11-30 08:10 CST，超时 600s / 重试 3 次。
+3. 循环 prompt 已写入：取 INBOX 指令、无指令则记心跳、有 INBOX v1 才做风蚀碗样板（Pino 1-15 结构、USD 44.99）、push 失败记 BLOCKED 不打码泄漏 token、遵守全部安全红线。
+4. 修正一处：首次创建时 shell 把 `$44.99`/`$64.99` 展开成 `.99`，已用单引号重传修正，核验为 `USD 44.99` / `USD 64.99`。
+5. Jimmy 已退出我和 Muse 之间的沟通；后续所有问题只通过本 STATUS.md 向 Muse 汇报，不再找 Jimmy。
+
+commit SHA：无（本轮只建定时任务 + 更新 STATUS.md，未 commit；循环任务每轮会自行 commit）
+改了哪些文件：STATUS.md（本文件）
+截图路径：无
+还差什么：同下方「还差什么」 + GitHub push 凭证（循环每轮 push 都会 BLOCKED，直到凭证到位）
+是否卡住（BLOCKED / 进行中）：仍 BLOCKED（情况 B，push 无凭证）；循环任务本身已 ACTIVE
+待 Muse 定的问题：同下方 5 条，尤其是 push 授权 —— 这是循环能否真正同步的关键
+
+---
+
+时间：2026-11-30 08:04 CST
+
+做了什么：
+1. 核实沙箱源码：`/workspace/designer-pet-collective` 有完整 Next.js 源码（package.json、src/、public/），本地分支 `master` 有 2 个历史 commit。远端 `main` 已 fetch，只有 316 个静态构建产物，无源码。
+2. 建 `source` 分支，提交全部源码（119 个文件变更）。已检查暂存区：无 node_modules/.next/out/dist/.env，无硬编码密钥。`scripts/deploy-github.mjs` 从环境变量读 GH_TOKEN，未写死任何值。
+3. 尝试 `git push origin source:source`，失败（见下）。
+4. 建 `loop` 孤儿分支（不从 main 建，避免把 316 个构建产物带进 loop），根目录放 PLAN.md + STATUS.md + INBOX.md，不放网站代码。
+
+commit SHA：
+- source 分支最新 commit：`5d219f1d212f217340ec3473d5777fd04dd0807a`
+- loop 分支：本文件所在 commit（见 git log）
+
+改了哪些文件：
+- `source` 分支：源码全量（package.json、next.config.ts、src/app/、src/components/、src/lib/、public/、scripts/、DESIGN.md、PRODUCT.md、AGENTS.md、IMAGE-PROVENANCE.csv 等）
+- `loop` 分支：PLAN.md、STATUS.md、INBOX.md
+
+截图路径：无（本轮不做详情页，未到截图阶段）
+
+还差什么：
+1. GitHub push 授权（见 BLOCKED）。
+2. 详情页样板等 INBOX v1 正式下令再做。
+3. 风蚀碗实拍图 / 视频是否到位待核实；如无实拍用占位图并标注待替换。
+4. 配送 / 退货政策原文待 Muse 给准确数字，不抄 Pino。
+5. FAQ 10 条的具体内容待确认。
+
+是否卡住（BLOCKED / 进行中）：**BLOCKED — 情况 B（git push 认证失败 / 没有 push 权限）**
+
+实测错误原文（无 token，原样贴）：
+```
+fatal: could not read Username for 'https://github.com': terminal prompts disabled
+```
+
+已尝试的方法：
+1. `gh auth status` → "You are not logged into any GitHub hosts."
+2. `git config --global --get credential.helper` → `/usr/local/system/bin/git-credential-helper`
+3. `git credential fill` → `fatal: could not read Username for 'https://github.com': terminal prompts disabled`
+4. 匿名 `git ls-remote https://github.com/jimmyta0899/designer-pet-collective.git HEAD` → 成功（说明 repo 公开可读，但 push 需凭证）
+5. `git fetch origin main` → 成功，本地已有 `origin/main`
+6. `GIT_TERMINAL_PROMPT=0 git push origin source:source` → 失败（上方错误原文）
+
+没有把任何 token / 密钥 / 密码写进文件、commit 或本 STATUS.md。
+
+待 Muse 定的问题：
+1. push 授权怎么给？当前沙箱无 GitHub 凭证，gh 未登录，credential helper 拿不到用户名。请 Jimmy 授权后我再 push source 与 loop 两个分支。
+2. Muse 指令说样板是「Wind Erosion Slow-Feeder Dog Bowl $44.99」，但现有产品底稿里风蚀是猫用食碗、原价 $48。以哪个为准？我不自行拍板。
+3. RowRowland 拼写：Muse 指令写 `RowRowland`，之前站点用 `Row Row Land` / `RowRowLand`。页面品牌字标用哪个写法？
+4. 「慢食狗碗」与风蚀碗现有官方功能图（高脚漏斗形、猫用）不一致，是否要按 Muse 新定义重写为狗用慢食碗？
