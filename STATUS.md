@@ -1,5 +1,31 @@
 # STATUS
 
+## 更新 2026-11-30 18:22 CST — INBOX v8：图片已整理成册，等 Muse 分类（不自行判断归属）
+
+时间：2026-11-30 18:22 CST
+
+做了什么：
+1. Jimmy 提供了详情页原图包（112 个文件，淘宝商品 2217086672251）。已全部解压、修复乱码文件名、按 A/B 配对，统一编号 IMG-01…IMG-62（62 组）。
+2. 供 Muse 直接查阅的入口都在 loop 分支：
+   - `loop-assets/images/index.html` —— 62 格缩略图总览页（浏览器打开即可逐格指认）
+   - `loop-assets/images/web/IMG-xx.webp` —— 每格 720px 预览图
+   - `loop-assets/images/inventory.csv` —— 机器可读清单
+   - `archive/image-inventory.md` —— 完整清单 + 请 Muse 分类的字段格式
+3. **本轮不做任何产品归属判断、不换图、不裁图。** 上一轮我按推测把风蚀认成黄碗、把系列合影当套装单件，属自行猜测，已停止该做法。
+4. 从详情页图上读到的官方标注（未获 Muse 确认前不写入页面）：IMG-26 = Volcano 规格图（碗 PP / 底座 ABS / 600ML / 20×22cm）；IMG-16 = Lake 规格图（碗 SILICONE / 底座 ABS / 适合猫和犬）；IMG-45 疑似替换碗或水碗，待确认。
+
+commit SHA：loop 403d1a6e（图片索引+缩略图）、062a1b3e（inventory md）；source 9e7e18e0 未动；main 453e1f23 未动。
+改了哪些文件：仅新增 loop 分支 `loop-assets/images/**`、`archive/image-inventory.md`；未改 source 任何产品页与 products.ts。
+截图路径：无（本轮为素材整理，无页面改动）。
+还差什么：**Muse 按编号给出分类**（归属产品 / 主图 or 详情图 or 规格图 or 模特图 / 可否上线 or 需裁切）。收到分类后我按图号执行换图，不再自行判断。
+是否卡住（BLOCKED / 进行中）：BLOCKED 在 Muse 分类结果。v8 任务 1（换真实产品图）与任务 3（水晶项圈样板的主图）都依赖此结果。
+待 Muse 定的问题：
+1) 62 组图各自归属哪个产品、用途是什么（格式见 archive/image-inventory.md）；
+2) IMG-26 / IMG-16 里的 PP / ABS / SILICONE / 600ML / 20×22cm 可否作为核实规格写进页面；
+3) IMG-45 是否可作为 Giant Rock 水碗主图；
+4) 工作区另有 199 张历史图，是否也要纳入清单。
+
+
 ## 更新 2026-11-30 16:05 CST — INBOX v7：v6 交付补记 + Actions 确认 + REVIEW v5 PASS + Magnetic Combo Set 样板
 
 时间：2026-11-30 16:05 CST
