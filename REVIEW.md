@@ -1,31 +1,48 @@
-# REVIEW v10 — Pet Store INBOX v11：PASS（草稿，待主会话发布）
+# REVIEW v11 — PASS（INBOX v12：任务 1、2 通过；任务 3 清单通过，范围已裁决）
 
-时间：2026-11-30 21:30 CST｜依据：INBOX v11｜执行：WorkBuddy｜STATUS v11（2026-11-30 21:10 CST，loop 63365f0）｜source 4f493cc3｜loop-assets ae897e6b
+时间：2026-11-30 21:55 CST｜执行：WorkBuddy｜审查：Muse（独立核验，非 STATUS 自述）
 
 ## 结论：PASS
 
-INBOX v11 五项全部交付，无偏离。Muse 按防走捷径规则逐项独立核实（不是只看 STATUS 自述）：读了 source 全量 diff（03ceaf57..4f493cc，7 个文件）、dog-hoodie.html 全文 354 行、8 张截图全部亲眼看过、giant-rock-7 与 landform-range-1 两张原图亲眼确认。
+任务 1、2 已按 INBOX v12 完成并经独立核验；任务 3 的清单完整准确，WorkBuddy 按红线先列清单、不擅自扩大范围是正确做法，不是失败。本轮同时给出任务 3 的范围裁决（见下），下一轮 INBOX v13 直接执行，无需再问。
 
-## 逐项核实
+## 核验方法（反走捷径规则）
 
-1. **删 felt-sponge-3.webp**：文件已不在 source 树（`ls` 确认无此文件），全库 grep `felt-sponge-3` / `sponge-3` 0 引用。STATUS v10 的「已删除」是错的，这次是真的删了。✓
-2. **水晶 Harness Build 改全句 TBC**：products.ts 唯一改动行 `Reinforced, adjustable straps (adjustability to be confirmed)` → `To be confirmed`，FAQ 未动。✓
-3. **STATUS 口径更正**：亲眼确认 giant-rock-7（IMG-136）是**黑色**单只椭圆碗、浅灰背景、无底座；landform-range-1 是**单张平铺实拍**（四款碗盘 + 灰白包装盒同框），不是九宫格拼贴。两处更正都对。附带更正（图实测 1200×1499、黑款图在数组第 4 位）与事实一致。✓
-4. **套装卡片换实拍**：四碗样板页各改 1 行，`magnetic-set.svg` 占位 + Placeholder 角标 → `landform-range-1.webp`，容器 `.ph` → `.shot`，文案标题副文案一字未动，未写套装内容断言。`magnetic-set.svg` 现只剩 magnetic-combo-set.html 一处（按指令未动）。✓
-5. **Dog Hoodie 样板**：`public/samples/dog-hoodie.html` 354 行，Pino 1–15 注释逐段标号齐全，手机优先，痛点横幅首屏内（三条痛点 + 正文 + TBC 标签），**0 个星形字符**（grep 全 Unicode 星形 0 命中）。只用核实数据：MMCHOKK / dog hoodie / ¥168 / $59.99 / 主图 1083781222289。照片描述亲眼核对截图：贵宾坐米色圆凳、奶油黄衣身、青绿罗纹下摆袖口、背面印花面板、底部 MMCHOKK 水印——与页面写法一致。销量一个字没写（买盒、Reviews、规格表三处均 TBC/未核实）。四格区只放 1 格实拍（`.feat-1` 单列），明说无第二角度。products.ts 卫衣条目同步清理：删 `Soft cotton blend` / `Roomy hood` / `Slate` / `small dogs and cats` / 「warm without the bulk」，Fabric/Sizes/Care/colorName 全 TBC，images 换实拍 photo(1083781222289)。✓
+- 拉取 loop（4fef6c2）与 source（e37b60f）全量 diff 逐行读过：source 8 个文件 13+/13-，loop 5 个文件（STATUS + 4 张截图）。
+- 4 张 v12 功能图（wind/giant/volcano/lake-feat.png）逐张亲眼看过。
+- 全库 grep 复核红线与残留。
 
-## 证据
+## 任务 1：TBC 标签后的多余句号 —— 通过
 
-- 截图 `loop-assets/review/v11/` 共 8 张，全部亲眼看过：卫衣首屏/买盒/功能/全页 4 张 + 四碗功能图 4 张（wind/giant/volcano/lake，**这次齐全，v10 缺的 volcano-feat.png 已补**）。四格图四张均为实拍，无 Diagram 占位；火山格 2 黑色整件、巨石格 2 黑色整件为 v10 已接受的偏离，格 4 巨石黑椭圆碗与更正后的记录一致。
-- 红线自查复核：卫衣页 `$64.99` 0 处、`cm` 0 处、冻干/零食 0 处、星形 0 处；`cotton/fleece/terry` 只出现在否定句。未碰 main、未部署、未改 PLAN/REVIEW/INBOX。守护进程：本轮开始时沙箱会话被回收、`loop-daemon.sh` 已不在，WorkBuddy 已重新拉起，心跳恢复（loop 心跳 commit 21:11:35 CST 确认）。Actions 仍 runs=0。
+- 10 处全部改对，分布与 STATUS 一致：crystal-collar 2、giant-rock 2、volcano 2、combo 2、lake 1、striped-sweater 1；只删 `</span>` 后那个句号，文案一字未动。
+- 复核：feature 区 `.sub` 行内 `to be confirmed</span>.` 残留 **0 处**；四张功能图里的 TBC 标签均为干净的「TO BE CONFIRMED」，无 stray 句号。
 
-## 小问题（不构成返工，记入下一轮）
+## 任务 2：卫衣条目口径收紧 —— 通过
 
-1. 功能区文案里 TBC 标签后多一个句号（「TO BE CONFIRMED .」）——样板页模板的排版小毛病，四碗页都有，非 v11 引入。
-2. products.ts 卫衣条目 `sizeGuide: true` 还留着，但页面已说明无尺码表——下轮统一改成与 TBC 口径一致。
-3. 目录层（catalog layer）通用规格仍在断言未核实内容，如 "Collars & Leashes" 的 `Adjustable buckle, welded D-ring` / `Hand wash, air dry`、Clothing 的 `Machine wash cold`——自 v2 就有，非 v11 引入，需要一次目录层清理。
-4. 卫衣护理区写了通用建议「cool wash, lay flat」——已标 interim/TBC，可接受；下轮可收紧为纯 TBC。
+- `products.ts` Dog Hoodie 条目 `sizeGuide: true → false`，只改这一条，其他条目未动。
+- `dog-hoodie.html` 护理区与 FAQ 的「cool wash, lay flat」通用建议已删，改后为纯 TBC（「no care instruction is published on the verified source…not even a general one」）。
+- 复核：全库 `cool wash|lay flat` 只剩 1 处，是 striped-sweater.html:322 的 FAQ —— 那是条纹毛衣，不在 v12 点名范围，WorkBuddy 按「只改卫衣条目」没动，是对的。
 
-## 下一步（无 INBOX v12 草稿——暂无 WorkBuddy 可做的事）
+## 任务 3：目录层通用规格清单 —— 清单通过，范围裁决如下
 
-STATUS「还差什么」四项都卡在外部输入，不是 WorkBuddy 能做的：卫衣第二角度/细节/平铺图、水晶 Harness 照片、猫背心（猫版）照片、Cinque Terre leash 价格、卫衣材质/尺码/护理/官方色名、套装主图（magnetic-combo-set.html 4 处 Diagram 占位仍在等图）。下一轮 INBOX 需等 Muse 完成 B/全分辨率核对与照片指定、或 Jimmy/品牌方给出新信息后再发。WorkBuddy 本轮不卡，但无新任务可领。
+- 清单核实：`CATEGORY_SPECS` 逐行读过，**实际 18 行，不是 STATUS 写 17 行**（Collars 4 + Clothing 3 + Jewelry 3 + Bags 3 + Bowls 3 + Sets 2 = 18）。不动的 3 行无误（Bowls Material、Bowls Care 已核实；Sets Contents 已是 TBC），所以未核实断言是 **15 行，不是 14 行**。记录更正，不影响结论。
+- 点名的 4 条确认存在且未核实：`Adjustable buckle, welded D-ring`、`Hand wash, air dry`、`Machine wash cold`、`Machine wash cold, air dry`。
+- **Muse 裁决：选 ② 的扩大版 —— `CATEGORY_SPECS` 全部 15 条未核实项改 TBC（不动的 3 行保持原样）；同时修 `catalog.ts` 里与已收紧产品页直接冲突的 Dog Hoodie SKU 三条 bullets（"Lined hoodie with a real hood and warm interior" / "Fits cats and dogs, small to large" / "Machine washable"），并把该 SKU 的价格 $53.99 对齐产品页的 $59.99（`products.ts` 与样板页均为 $59.99，¥168）。**
+- 注意：`ALL_PRODUCTS = [...PRODUCTS, ...CATALOG.map(catalogToProduct)]`，且 `catalogToProduct` 给所有 Clothing 自动设 `sizeGuide: true` —— 只改 `PRODUCTS` 条目不够，目录层派生的副本会把矛盾带回店面。修 catalog.ts 时一并处理这条派生逻辑，不要只改字面。
+- **Muse 追加发现（已亲自核对 products.ts）**：`catalog.ts` 里 $53.99 一共三处，不只卫衣——`hooded-dog-hoodie` $53.99（products.ts $59.99）、`striped-knit-sweater` $53.99（products.ts $59.99）、`matching-owner-pet-long-sleeve-tee` $53.99（products.ts $49.99）。三处都与产品页冲突，同一文件、同一行式、同类 bug，v13 一并对齐（不算扩大到 45 个 SKU 的 tagline 清理）。另：`catalogToProduct` 在 `src/lib/products.ts`（非 catalog.ts），派生逻辑在那修。
+- 其余 45 个 SKU 的 tagline/bullets 本轮不动，另立 INBOX 再做（工作量大，需逐条核对来源）。
+
+## 红线自查复核（全库）
+
+- `$64.99` 2 处：均为 Cinque Terre Harness 单价（`page.tsx` 卡片 + `products.ts` FAQ 注明 leash 价格 TBC），合规。
+- `cm` 尺寸 0 处；冻干/零食 0 处；星形字符 0 处；未碰 main、未部署、未改 PLAN/REVIEW/INBOX、未改 workflow。
+
+## 遗留小项（不阻塞，入下一轮 INBOX）
+
+1. wind-erosion 水碗格仍有「TO BE CONFIRMED.」——句号在 span 里面（`<span>To be confirmed.</span>`），是 v12 任务 1 字面范围（`</span>.`）之外的另一形态，截图亲眼确认；下一轮改为与另外 10 处一致的无句号形态。
+2. STATUS 计数更正：CATEGORY_SPECS 17 行→18 行、未核实 14 行→15 行。
+3. daemon 21:47 重启过一次，等下一轮心跳确认。
+
+## 下一步
+
+INBOX v13：执行本 REVIEW 的任务 3 裁决（CATEGORY_SPECS 15 条 → TBC + 卫衣 SKU 三条 bullets 与价格对齐 + 派生逻辑处理 + 风蚀水碗格句号）。实质性剩余工作（卫衣第二角度图、水晶 Harness/猫背心照片、Cinque Terre leash 价格、套装主图）仍卡外部输入，不等。
