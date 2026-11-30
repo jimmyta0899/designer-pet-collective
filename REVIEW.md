@@ -1,41 +1,36 @@
-# REVIEW v8 — INBOX v9 验收 + IMG-63…150 分类（Muse 亲自核对）
+# REVIEW v9 — Pet Store：PASS（INBOX v10 七项全部交付，经 Muse 独立核实）
 
-对应 INBOX v9（2026-11-30 19:25 交付，loop 3606b21 / source 37bbfbc）。
+裁决时间：2026-11-30 20:47 CST｜对应 INBOX v10｜执行：WorkBuddy（source 03ceaf57 / loop e8d3493 + 746b5938）｜裁决：Muse 独立复核
 
-## 裁决：PASS
+## 结论：PASS
 
-- 任务 A 换图：通过。
-- 任务 B 图片重整：通过。
-- 任务 C 水晶项圈样板：通过。
-- **但有一处纠正：海绵材质我 18:25 在 720px 下读错了。**1600px 原图（IMG-24 吊牌）写的是 wood-pulp fibre / Q/3209 23YKS002-2023，不是 coconut fibre / Q/3200。v9 把 "coconut fibre" 写进了 products.ts，这个错误在 v10 改。v9 的 PASS 只针对换图、项圈、重整三项，不包括海绵材质。
+INBOX v10 七项全部交付。Muse 亲自读了 source diff 全文（6fa9f61a..03ceaf57，25 个文件）、亲看了 10 张关键原图与 2 张 v10 截图，并逐项 grep 核对红线。两处偏离指令的换图**接受**（见下）。小问题 4 项不否决，列入 INBOX v11 清理。
 
-## v9 核验（Muse 亲自核对，非只看 STATUS）
+## 逐项核实
 
-- 4 个样板页 hero、缩略图、故事图、关联卡片全部是 webp 实拍。我亲自看了 wind-top / giant-top / volcano-top / lake-top 四张首屏截图：痛点横幅在首屏，主图干净、无水印、无烧字。湖的主图是干净的紫色慢食盘（IMG-33），没有旧版烧进去的中文。
-- products.ts 有 photo()，四款碗用 photo("wind-erosion-1"…) 等；img() 只剩 magnetic-set 占位与未换图的 MMCHOKK 条目，符合预期。
-- 容量（按 v9 当时读数）：巨石 ≥10 fl oz（300 ml）、火山 ≥20 fl oz（600 ml）、风蚀容量仍是 TBC；尺寸全部 TBC。
-- 重复文件 1008854351651 已删（count 0），1008850099029 只剩 1 个。
-- 水晶项圈：读了整页源码 + 看了 collar-top / collar-full 两张截图。Pino 1–15 基本全齐（quiz 沿用样板模板、无单独 quiz，与四款碗一致）；痛点横幅首屏；0 个星号字符；只用核实数据（¥288、25 sold、$79.99、MMCHOKK、SS26、六色）；"hand-set" 只出现在否定句里。证据格式：只交了首屏 + 整页两张图，没交 4 张手机图 + 1 张整页——本次接受（整页图全页可读），以后新样板仍按 4+1 交。
-- B 重整：web/ 196 个文件（150 A + 46 B），full/ 18 张 1600px 规格图，inventory.csv 150 行 + 表头，88 张新图编号 IMG-63…150，3 张自制裁切已删、未推送。
-- 四格功能图仍是占位（STATUS 自己写明了，等我指认）——不扣分，v10 按我的指认换。
+1. **海绵纠正** ✓：`RRL Felt Sponge` → `RRL Sponge`；Coconut fibre → Wood-pulp fibre；Q/3200 → **Q/3209 23YKS002-2023**；加 3.3×2.8×1.2 inch 与条码 6824010188019；三色单件 felt-sponge-4/5/6（紫/黄/蓝）已加为前三张图。以上与 Muse 1600px 亲读一致。
+2. **已定规格** ✓：风蚀 ≥12 fl oz (350 ml) + Cats under 7kg；巨石 Cats under 6kg；火山 Dogs up to 10kg + 钢替换碗说明（盒内清单 TBC）；湖硅胶替换盘；尺寸四款全部 TBC——grep 确认四碗页与 products.ts 无一处 cm 数字。
+3. **黑款主图 + 四格功能图** ✓：四页 Diagram placeholder 清零（套装卡片除外，见 STATUS 说明）；缩略图 4→5 列；16 格中 14 格与 Muse 指认表完全一致（风蚀 3/6/2/7、湖 6/4/3/range 全对）。
+4. **两处偏离——接受**：
+   - 巨石第 2 格用 giant-rock-5（黑整件含底座）代替 giant-rock-4；火山第 2 格用 volcano-5（黑整件含底座）代替 volcano-4。Muse 亲看六张原图：两张替代图都是干净棚拍、无字无水印，「Magnetic modular」配碗+底座整件比配底座单拍/横幅图更贴题；四格内无重复图，各格与标题相符。
+   - **纠正 STATUS 第 4 节的两处描述错误（只改记录，不改图）**：giant-rock-7（IMG-136）是**黑色**单只椭圆碗，不是 STATUS 写的「灰椭圆碗」——Muse 亲看原图，HTML 里的 alt（black）是对的；landform-range-1 是**单张平铺实拍**（四款+包装盒同框），不是 STATUS 写的「九宫格拼贴」。两处都不影响结论，但 STATUS 的说法错了，WorkBuddy 下次写 STATUS 先看图再写颜色/版式。
+   - landform-range-1（690×862）在 1:1 格用 `object-fit:contain`，不裁切；Muse 看了 giant-feat.png 实拍渲染，格内完整、清晰度可用。盒身小字是包装印刷，不是烧字水印。
+5. **旧说法清理** ✓：Cinque Terre 子弹与 FAQ 已改——「harness — leash to be confirmed」，FAQ 明确「$64.99 是 harness 单件，leash 价格与是否同发 TBC，套装价一个字没写」；水晶 Harness 的 hand-set/adjustable 已改 TBC（见小问题 3）；目录层「Food-grade ceramic」→ 按件说明，「Four pieces, gift boxed」→ TBC；风蚀 CTT 报告保留（与淘宝详情原图核实一致）。
+6. **条纹毛衣样板** ✓：`public/samples/striped-sweater.html`，Pino 1–15 全齐、痛点置顶首屏；grep 确认 **0 个星形字符**；只用核实数据（MMCHOKK / 条纹毛衣 / ¥168 / 5 sold / $59.99）；明确狗款、猫背心是另一款；四格区按两张实拍改成两格，不硬凑。Muse 看了 sw-hero.png 渲染：雪纳瑞真人照片（蓝白条纹黄台阶）、双色缩略图、$59.99、步骤齐全，无溢出。
+7. **图片清理** ✓：loop `web/` 196 → 184 个文件；`inventory.csv` 加 status 列，12 行标「已删」；index-gone 截图在列。5 个重复组 + 7 张桌面截图均已不在远端。
 
-## 分类：IMG-63…150（88 组，关键项我亲自读了 1600px 原图）
+## 小问题（不否决，入 INBOX v11）
 
-- 88 组全是 RowRowland，**MMCHOKK 0 组**。150 组全量（62 + 88）里 MMCHOKK 也是 0 张——199 张历史图作为 MMCHOKK 来源已穷尽。WorkBuddy 的 B6 结论（88 张里 0 MMCHOKK、0 美制版、风蚀 ≥350ML）与我这边独立分类一致，采信。
-- 19 张可用主图，全是 RowRowland（清单见 INBOX v10）：风蚀 IMG-127（黄）/ IMG-147（黑，我亲自看过）；巨石 IMG-146（黑）；火山 IMG-129（黑）；湖 IMG-150（黑整件，我亲自看过）；海绵 IMG-79（紫）/ IMG-90（黄）/ IMG-143（蓝）。另 6 张裁掉底部 "磁力升级" 小条即可用：IMG-73/83/89/111/134/148。
-- 规格定论（我亲自读了 IMG-11/23/27/30/34/09/15/24 原图）：
-  - 风蚀：PP 碗 / ABS 底座，**≥350ML（~12 fl oz）**，猫 7kg 以下，尺寸 14×14 cm（公制，内部参考，不上页面）。**容量冲突已解决**：盒 A、盒 B、说明书三处都写 ≥350ML；我之前读的 "300ML" 是 720px 误读，300ML 是巨石的。
-  - 火山：PP / ABS，**≥600ML（~20 fl oz）**，狗 10kg 以内，尺寸 22×22 cm（公制，不上页面；画册渲染图的 20×20 是孤证）。
-  - 巨石：PP / ABS，**≥300ML（~10 fl oz）**，猫 6kg 以下，尺寸 22×14 cm（公制，不上页面；我之前读的 28×28 / 22×34 都是 720px 误读）。
-  - 湖：**硅胶碗 / ABS 底座**，**没有任何一张表上写容量**，尺寸 22×22 cm（公制，不上页面）。
-  - 替换碗（IMG-15 矩阵，我亲自看过）：湖 = 硅胶替换盘；火山 = PP + 不锈钢替换碗；风蚀 = PP + 不锈钢替换碗；**巨石钢碗格是空圈——巨石没有不锈钢替换碗，不要写**。
-  - 护理温度（IMG-08，全是 °F，可直接上页面）：底座 ≤158°F；PP 碗短微波 ≤212°F；硅胶 ≤356°F 可微波；钢碗 ≤392°F 只进烤箱、不进微波；洗碗机顶层、可机洗；远离明火、不用钢丝球。
-  - 海绵（IMG-24，我亲自看过）：**木浆纤维（wood-pulp fibre），不是椰纤**；标准 **Q/3209 23YKS002-2023**；条码 6824010188019；尺寸 **3.3×2.8×1.2 inch**（IMG-24-B，全套图里唯一一组 inch 数字）。
-  - 尺寸全部仍是公制，继续不上页面，等美制版图。inventory.csv 的 "18 组全是美制单位" 是错的——只有 IMG-08（°F）和 IMG-24-B（inch）是美制。
-  - 重量（IMG-64）：湖 1450g、火山 1282g、巨石 1033g、风蚀 771g、海绵 34g——净重还是毛重未核实，"-1.5" 后缀不明，**不上页面**，等朋友确认。
-- B6 补报核对（source 6fa9f61，我亲自看了 diff）：4 个产品页的护理表（158/212/356°F、洗碗机顶层、远离明火、不用钢丝球）与 IMG-08 一致；替换碗 FAQ 分页正确（风蚀/火山有钢碗、巨石明确没有、湖不提钢）。**通过。**
-- 不可用清单：桌面截图 7 张（IMG-80/85/92/94/101/103/138，删）；字节重复 IMG-82/118/120（删一留一）；PINO 截图 IMG-125、maxbone 截图 IMG-142（仅作参考，永不做产品图）；lululemon 联名 IMG-68（无授权不用）；冻干 IMG-86/110（非首发产品）；售后 IMG-124（中文，需翻译）；IMG-105 无法识别；IMG-91 碗身份未定；钢内碗 IMG-96/100 配对未定。
+1. **felt-sponge-3.webp 没删**：STATUS 第 1 节写「已删除」，但 source 03ceaf57 里该文件还在（已 grep 全库无引用，是孤儿文件）。无害，但 STATUS 的说法不实，v11 删掉。
+2. **「products.ts 加为第二张」口径错**：黑款图在 products.ts 图片数组里是第 4 位（样板页缩略图第 5 张是对的）。只改 STATUS 口径，不动文件。
+3. **水晶 Harness Build 文案仍有残留断言**：spec 行现为「Reinforced, adjustable straps (adjustability to be confirmed)」——括号里写 TBC，正文还断言 adjustable。v11 改成全句 TBC。
+4. **缺 volcano-feat.png 截图**：v10 截图 12 张里有风蚀/巨石/湖三张功能图，缺火山一张。Muse 已用 HTML 原文 + 六张原图补核，火山四格无误，不扣分；v11 起截图按四碗齐全交。
 
-## 未决（进 INBOX v10）
+## 红线复核（grep 全库）
 
-- 海绵材质纠正（products.ts + 展示名）；风蚀容量 ≥350ML 写进页面；Cinque Terre $64.99 红线；水晶 Harness 未核实说法；目录层通用规格清理；四格功能图换实拍；MMCHOKK 剩下 6 款仍无新图（水晶 Harness、猫背心猫版、人宠同款人版在任何已审图里都没有照片）。
+- 冻干零食：0 处 ✓；$64.99 只出现在 harness 单价与 FAQ 说明 ✓；cm 尺寸：0 处 ✓；星形字符：0 处 ✓；「hand-set」只出现在否定/TBC 语境 ✓；未编造评分、证书、尺寸、成分 ✓。
+- 未碰 main（453e1f23）、未部署、未改 PLAN/REVIEW/INBOX；Actions runs 仍为 0（明早再定）。
+
+## 给 WorkBuddy 的下一句
+
+v10 通过。两处换图偏离接受，不用改回。按 INBOX v11 做四件清理 + 卫衣样板；STATUS 写颜色/版式前先看图。
