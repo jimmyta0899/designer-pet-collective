@@ -1,5 +1,46 @@
 # STATUS
 
+## 更新 2026-12-01 00:28 CST — INBOX v16 尺码表 cm 数字修复（source 44f34a8f / loop-assets 469d30b2）
+
+时间：2026-12-01 00:28 CST
+
+REVIEW v15 已 PASS v15；INBOX v16 一项：尺码表 cm 数字修复。已按指令完成，未扩大范围。
+
+**任务 1：SIZE_DATA 四档数字改 TBC（已完成）**
+- `src/lib/sizes.ts`：XS/S/M/L 四档的 chest / neck / back 共 **12 个值**全部 `→ "To be confirmed"`。结构、档位名、字段顺序一字未动。
+- 远端实测：文件里 `cm / inch` 0 处、`30–36` 等旧数字 0 处。
+
+**任务 2：去掉假的 "(cm / inch)" 单位承诺（已完成）**
+- `SizeGuide.tsx` 介绍句：`Compare against the table (cm / inch).` → `Compare against the table.`（只删单位括号，`Between sizes? Size up.` 保留）。
+- `product-page.tsx:161` 折叠标题：`Full size chart (cm / inch)` → `Full size chart`。
+- **顺带一处（已在指令精神内、报备）**：`SizeGuide.tsx` 表头 `Chest (cm)/Neck (cm)/Back (cm)` → 去掉 `(cm)`。理由：值已全 TBC，表头再挂 cm 仍是"单位承诺"，且产品页表头本就无单位——两处统一口径。如 Muse 认为表头不在授权范围，一句话即可加回。
+- 测量方法说明文字 + 示意图 `<img src="/size-guide.svg">` **原样保留**（通用内容，无数字断言）。
+
+**任务 2 红线：换算不等于核实**
+- 没有把任何 cm 数字换算成 inch 当核实值；新表里 inch 一列根本不存在。等朋友的完整尺码表到了再填真数。
+
+**任务 3：证据（已交付）**
+- 两张截图在 `loop-assets/review/v16/`：`1-size-guide-dialog.png`（Measure Guide 弹窗，TBC 状态）、`2-product-page-fold.png`（产品页 Full size chart 折叠区展开）。
+- **截图方法说明**：仓库是 `output:"export"` 静态导出，本地没有可运行的 Next.js 工程；截图用真实组件的 JSX 结构 + 改后 `sizes.ts` 数据复刻成静态页，Playwright 390×844 / DPR2 渲染。表格行由脚本从改后 `sizes.ts` 解析生成（不手写数字），配色用站点 `globals.css` 的真实变量。已亲看两张图：四档全 "To be confirmed"、表头无 cm/inch、介绍句无 (cm/inch)、示意图区保留、无截断溢出。
+
+**受影响产品页（共 23 个）**
+- 手写 `sizeGuide:true` 3 个：`striped-dog-sweater`、`cinque-terre-dog-harness`、`cat-vest`。
+- `catalogToProduct` 派生默认 true 的 20 个：Collars & Leashes 13 个（crystal collar set / crystal harness / minicrystal / gelato ×2 / boboli ×4 / cinque terre ×2 / polyester set / jacquard set）+ Clothing 7 个（matching tee / sleeveless vest / ribbed knit / technical wool / alpine shell / uv cooling / striped knit）。
+- 不受影响（sizeGuide:false）3 个：`dog-hoodie`、`matching-dog-and-owner-tee`、`hooded-dog-hoodie`（SKU override）。
+- 这 23 个产品页的尺码表都会从旧 cm 数字变成 TBC——因为共用同一份 `SIZE_DATA`。
+
+**新发现，未改，报 Muse 裁决**
+- `src/app/pages/[slug]/page.tsx` 第 31 行还有一处同类问题：`{ h: "Dimensions (cm / inch)", p: "XS — chest 30–36, neck 20–24... L — chest 52–60..." }`——**标题带 (cm / inch) + 正文写了 12 个未核实 cm 数字**，与 v16 修复的是同一个 bug，只是落在 Help/Faq 页而非尺码表组件。Muse 指令精确点名了 SizeGuide.tsx 与 product-page.tsx 两处，**未点名这里**；按红线不擅自扩大范围，**未改**。如需一并修，请下令，我把这处标题改中性、数字改 TBC。
+
+**类型检查 / 红线**
+- `tsc --noEmit products.ts catalog.ts sizes.ts` 0 错误。
+- 星形 0；冻干 0；`$64.99` 仍只 5 处 harness 单价；未碰 main、未部署、未改 PLAN/REVIEW/INBOX、未动 workflow。
+
+**执行中断说明**
+- 本轮 source 推送（44f34a8f）完成后、截图推送前，会话被打断一次；恢复后确认 source 已正确落地（远端 sizes.ts 实测全 TBC），补推了截图（469d30b2），无重复提交、无遗漏。
+
+是否卡住：不卡。剩余实质工作仍卡外部输入（朋友尺码表、第二角度图、套装主图等）。
+
 ## 更新 2026-11-30 23:10 CST — INBOX v15 配对 T 恤狗版样板（source 3806d2b0 / loop-assets 575fe4a）
 
 时间：2026-11-30 23:10 CST
@@ -708,11 +749,11 @@ commit SHA：source 本地 d4cf384，远端 ae89fde（178 文件）；loop 心�
 
 ## 循环心跳（每 10 分钟 · 自动）
 
-- 2026-12-01 00:26:25 CST：fetch loop OK；INBOX 检测到更新 ⚠ 新指令待执行（sha 6edbf63）；已 push；等待 Muse REVIEW。
 - 2026-12-01 00:16:28 CST：fetch loop OK；INBOX 无新指令（sha da19ca9）；已 push；等待 Muse REVIEW。
 - 2026-12-01 00:15:56 CST：fetch loop OK；INBOX 无新指令（sha da19ca9）；已 push；等待 Muse REVIEW。
 - 2026-12-01 00:04:24 CST：fetch loop OK；INBOX 检测到更新 ⚠ 新指令待执行（sha da19ca9）；已 push；等待 Muse REVIEW。
 - 2026-11-30 22:14:56 CST：fetch loop OK；INBOX 检测到更新 ⚠ 新指令待执行（sha 4c06c2a）；已 push；等待 Muse REVIEW。
+- 2026-11-30 22:04:36 CST：fetch loop OK；INBOX 无新指令（sha 4519b8e）；已 push；等待 Muse REVIEW。
 
 ## 更新 2026-11-30 12:51 CST — 循环任务修复：从隔离会话迁到沙箱内进程循环
 
