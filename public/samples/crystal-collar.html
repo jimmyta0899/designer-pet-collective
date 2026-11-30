@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>European Crystal Collar — MMCHOKK | RowRowland</title>
+<style>
+:root{
+  --bone:#F7F3EC;--paper:#FFFEFA;--ink:#1C1A17;--stone:#6E675C;--line:#E3DACB;
+  --sand:#F1EBDF;--espresso:#1E1B18;--cream:#F3EEE6;--brass:#B9975B;
+  --font-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.display{font-family:var(--font-display);font-weight:400;letter-spacing:-.01em;line-height:1.05}
+.micro{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--stone)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.hair{border-bottom:1px solid var(--line)}
+.pending{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8a6c4a;border:1px dashed #c9b48f;padding:2px 7px;border-radius:2px;background:#faf5ea}
+.shot{position:relative;background:#fff;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:contain;display:block}
+.ph{position:relative;background:var(--sand);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:contain;opacity:.9}
+.ph-tag{position:absolute;left:12px;bottom:12px;background:rgba(28,26,23,.82);color:#f7f3ec;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;max-width:88%;line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 32px;background:var(--ink);color:var(--bone);font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:none;border-radius:2px;width:100%}
+
+/* top bar */
+.topbar{background:var(--ink);color:#e9e3d8;text-align:center;font-size:9px;letter-spacing:.06em;text-transform:uppercase;padding:9px 10px;white-space:nowrap;overflow:hidden}
+.topbar span{margin:0 4px}
+header{position:sticky;top:0;z-index:30;background:rgba(247,243,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{height:60px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--font-display);font-size:22px;letter-spacing:.04em}
+nav{display:none;gap:22px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone)}
+.cart{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+
+/* pain banner — first screen */
+.pain{background:var(--espresso);color:var(--cream);padding:26px 0 28px}
+.pain .wrap{display:grid;grid-template-columns:1fr;gap:14px}
+.pain .k{color:var(--brass)}
+.pain h2{font-size:clamp(26px,7vw,40px);max-width:760px}
+.pain .pains{display:flex;flex-wrap:wrap;gap:8px}
+.pain .pains span{font-size:11px;letter-spacing:.06em;border:1px solid rgba(243,238,230,.35);padding:5px 10px;text-transform:uppercase}
+.pain p{font-size:14px;color:#cfc7b8;max-width:720px}
+.pain p b{color:#fff;font-weight:600}
+
+/* hero */
+.hero{padding:30px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:28px}
+.gallery-main{aspect-ratio:4/5}
+.gallery-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.gallery-thumbs .ph,.gallery-thumbs .shot{aspect-ratio:1/1}
+.gallery-thumbs .shot img{object-fit:cover}
+.video-ph{aspect-ratio:16/9;margin-top:8px;display:flex;align-items:center;justify-content:center;background:var(--espresso);color:#cdc5b6}
+.video-ph div{text-align:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;line-height:1.9}
+.video-ph .play{font-size:30px;color:var(--brass);display:block;margin-bottom:6px}
+
+/* purchase box */
+.buy .row-title{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.buy h1{font-size:clamp(34px,9vw,52px)}
+.buy .line{font-family:var(--font-display);font-size:clamp(18px,5vw,24px);color:var(--stone)}
+.rating{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--stone);margin:14px 0}
+.price{font-size:26px;margin:6px 0 18px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bullets{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.bullets li{display:flex;gap:12px;font-size:14px;line-height:1.6}
+.bullets .n{font-family:var(--font-display);color:var(--brass);font-size:18px;flex:none;width:18px}
+
+/* 3-step selector */
+.step{border-top:1px solid var(--line);padding:16px 0}
+.step-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.step-h .lbl{font-size:12px;font-weight:600;letter-spacing:.02em}
+.step-h .guide{font-size:11px;color:var(--stone)}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:1px solid var(--line);background:var(--paper);padding:9px 13px;font-size:12px;min-height:42px;display:flex;align-items:center;gap:8px}
+.opt.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);flex:none}
+.step .note{font-size:11px;color:var(--stone);margin-top:8px}
+.addwrap{margin:22px 0 12px}
+.ship-mini{font-size:11px;color:var(--stone);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* generic section */
+.sec{padding:64px 0;border-top:1px solid var(--line)}
+.sec .kicker{margin-bottom:14px}
+.sec h2{font-size:clamp(30px,8vw,46px);margin-bottom:16px;max-width:720px}
+.sec .lede{font-size:15px;color:var(--stone);max-width:680px;line-height:1.9}
+.sec .lede b{color:var(--ink)}
+
+/* story blocks */
+.story{padding:64px 0;background:var(--sand)}
+.story .wrap{display:grid;grid-template-columns:1fr;gap:30px}
+.story figure{aspect-ratio:16/10}
+.story p{font-size:15px;color:var(--stone);margin-top:12px;line-height:1.9}
+.story p b{color:var(--ink)}
+.proofline{font-size:12px;color:var(--brass);letter-spacing:.1em;text-transform:uppercase;margin-top:16px}
+
+/* 4 features */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.feat figure{aspect-ratio:1/1}
+.feat .cap{font-size:13px;font-weight:600;margin-top:8px}
+.feat .sub{font-size:12px;color:var(--stone);line-height:1.6}
+.ph-note{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);margin-top:6px;line-height:1.4}
+
+/* reviews */
+.scorebox{display:flex;gap:26px;align-items:center;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);padding:20px;margin-bottom:20px}
+.scorebox .big{font-size:44px;line-height:1;font-family:var(--font-display)}
+.scorebox .meta{font-size:12px;color:var(--stone)}
+.review{border:1px solid var(--line);background:var(--paper);padding:18px;margin-bottom:10px}
+.review .stars{color:var(--brass);font-size:12px;letter-spacing:.08em}
+.review p{font-size:14px;margin:10px 0;line-height:1.7}
+.review .who{font-size:11px;color:var(--stone);border-top:1px dashed var(--line);padding-top:10px}
+.reviews-note{font-size:12px;color:var(--stone);line-height:1.8;margin-top:14px}
+
+/* quiz + cross-sell */
+.cross{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:34px}
+.card{border:1px solid var(--line);background:var(--paper)}
+.card .ph,.card .shot{aspect-ratio:1/1}
+.card .bd{padding:14px}
+.card h4{font-family:var(--font-display);font-size:20px;font-weight:400}
+.card .t{font-size:11px;color:var(--stone);margin-top:4px}
+.quiz{background:var(--paper);border:1px solid var(--line);padding:22px}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:none}
+.q .qt{font-size:14px;font-weight:600}
+.q .qa{font-size:12px;color:var(--stone);margin-top:6px}
+.q .qa b{color:var(--brass)}
+
+/* faq */
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--brass);font-weight:400;flex:none}
+details[open] summary::after{content:"−"}
+details p{font-size:14px;color:var(--stone);padding:0 0 18px;line-height:1.9}
+details p b{color:var(--ink)}
+
+/* spec table */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);width:38%}
+
+/* trust */
+.trust{background:var(--espresso);color:var(--cream);padding:56px 0}
+.trust .wrap{display:grid;grid-template-columns:1fr;gap:20px}
+.trust h2{font-size:clamp(28px,7vw,40px);margin-bottom:8px}
+.trust .items{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
+.trust .it{border-top:1px solid rgba(243,238,230,.25);padding-top:14px}
+.trust .it b{display:block;font-family:var(--font-display);font-size:20px;font-weight:400;color:#fff}
+.trust .it span{font-size:12px;color:#bfb6a7}
+footer{padding:26px 0;text-align:center;font-size:11px;color:var(--stone);letter-spacing:.06em}
+
+@media(min-width:800px){
+  nav{display:flex}
+  .pain .wrap{grid-template-columns:1.2fr .8fr;align-items:end}
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:60px}
+  .story .wrap{grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .scorebox{flex-direction:row}
+  .cross{grid-template-columns:repeat(4,1fr)}
+  .trust .wrap{grid-template-columns:1fr 1fr;align-items:start}
+  .trust .items{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><span>Free shipping over $50</span><span>·</span><span>Ships from China, 5–11 days</span></div>
+<header><div class="wrap hd">
+  <div class="logo">RowRowland</div>
+  <nav><a href="#">MMCHOKK</a><a href="#">About</a><a href="#">Journal</a></nav>
+  <div class="cart">Bag (0)</div>
+</div></header>
+
+<!-- 1 (cont.) / PAIN HOOK — first screen -->
+<section class="pain">
+  <div class="wrap">
+    <div>
+      <div class="micro k">The problem, solved</div>
+      <h2 class="display">A collar that looks like jewellery — not like a costume.</h2>
+    </div>
+    <div>
+      <div class="pains"><span>Plastic stones</span><span>Glue-on sparkle</span><span>Looks cheap in photos</span></div>
+      <p>Most "crystal" collars are plastic stones set in glue — they dull, they drop, they photograph like costume jewellery. <b>The European Crystal Collar is MMCHOKK's crystal-set collar</b>, shot on a dachshund for the SS26 lookbook. <span class="pending">Stone type, setting and sizes to be confirmed.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 1 / video + images · 2 rating · 3 hook · 4 price · 5 bullets · 6 steps · 7 shipping -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="shot gallery-main">
+        <img src="../products/795360795627.webp" alt="Dachshund wearing the MMCHOKK crystal collar in pink, on a magenta backdrop">
+      </div>
+      <div class="ph-note">Photo: MMCHOKK lookbook, Spring Summer 2026 · no rights claimed</div>
+      <div class="gallery-thumbs">
+        <div class="shot"><img src="../products/795360795627.webp" alt="Crystal collar in pink on a dachshund"></div>
+        <div class="shot"><img src="../products/1010032161097.webp" alt="Crystal collar in pink on an Abyssinian cat"></div>
+        <div class="shot"><img src="../products/1076046091723.webp" alt="Crystal collar in blue on an Abyssinian cat, in a bathroom setting"></div>
+        <div class="shot"><img src="../products/1076034111055.webp" alt="Six crystal collars stacked: pink, lilac, blue, yellow, teal and white"></div>
+      </div>
+      <div class="video-ph"><div><span class="play">▶</span>Product video — to be supplied<br><span class="pending">Placeholder</span></div></div>
+    </div>
+
+    <div class="buy">
+      <div class="row-title">
+        <div class="micro">MMCHOKK · Crystal Collection</div>
+        <h1 class="display">European Crystal Collar</h1>
+        <div class="line">Crystal-set collar, shot for the SS26 lookbook.</div>
+      </div>
+
+      <!-- 2 -->
+      <div class="rating"><span>Rating to be confirmed</span><span>·</span><span>25 sold <span class="pending">Taobao store record, 2026-11-24</span></span></div>
+
+      <!-- 4 -->
+      <div class="price">$79.99</div>
+
+      <!-- 5 -->
+      <ul class="bullets">
+        <li><span class="n">01</span><span><b>Six colourways in the lookbook.</b> Pink, lilac, blue, yellow, teal and white are all shown on the brand's own SS26 imagery. <span class="pending">Colour names to be confirmed.</span></span></li>
+        <li><span class="n">02</span><span><b>Shot on real pets.</b> A dachshund and an Abyssinian wear the collar in the campaign — not a 3D render.</span></li>
+        <li><span class="n">03</span><span><b>Already selling.</b> 25 sold at ¥288 on the MMCHOKK Taobao store. Here: $79.99.</span></li>
+      </ul>
+
+      <!-- 6 -->
+      <div class="step">
+        <div class="step-h"><span class="lbl">Step 1 · Size</span><span class="guide">To be confirmed</span></div>
+        <div class="opts"><div class="opt">Size <span class="pending">to be confirmed</span></div></div>
+        <div class="note">No size chart is published on the verified source — <span class="pending">to be confirmed</span>. We won't guess a neck measurement.</div>
+      </div>
+      <div class="step">
+        <div class="step-h"><span class="lbl">Step 2 · Colour</span><span class="guide">Six shown</span></div>
+        <div class="opts">
+          <div class="opt sel"><span class="dot" style="background:#E9A7C0"></span>Pink</div>
+          <div class="opt"><span class="dot" style="background:#C9B6DC"></span>Lilac</div>
+          <div class="opt"><span class="dot" style="background:#9BC3E0"></span>Blue</div>
+          <div class="opt"><span class="dot" style="background:#EBD98C"></span>Yellow</div>
+          <div class="opt"><span class="dot" style="background:#9ECFC4"></span>Teal</div>
+          <div class="opt"><span class="dot" style="background:#F2EFE8"></span>White</div>
+        </div>
+        <div class="note">Six colourways appear in the SS26 lookbook. Names above are plain colour descriptions — <span class="pending">official names to be confirmed</span>.</div>
+      </div>
+      <div class="step">
+        <div class="step-h"><span class="lbl">Step 3 · Packaging</span><span class="guide">To be confirmed</span></div>
+        <div class="opts"><div class="opt">Gift box <span class="pending">to be confirmed</span></div></div>
+        <div class="note">Whether a gift box is included is <span class="pending">to be confirmed</span>. We won't promise packaging we haven't seen.</div>
+      </div>
+
+      <div class="addwrap"><button class="btn">Add to bag — $79.99</button></div>
+      <!-- 7 -->
+      <div class="ship-mini"><span>Ships from China, 5–11 days</span><span>Free over $50</span><span>Returns <span class="pending">policy to be confirmed</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 / story -->
+<div class="story">
+  <div class="wrap">
+    <figure class="shot"><img src="../products/1010032161097.webp" alt="Abyssinian cat wearing the crystal collar in pink"><figcaption class="ph-note">Photo: MMCHOKK lookbook, Spring Summer 2026</figcaption></figure>
+    <div>
+      <div class="micro kicker">The idea</div>
+      <h2 class="display">Walk jewellery, not walk gear.</h2>
+      <p><b>It starts with the occasion.</b> A collar is on your pet every day — in every photo, at every door. Most are webbing and a buckle. This one is built to be the thing people notice first.</p>
+      <p><b>Then the finish.</b> The lookbook shows a crystal-set band in six colourways, worn by a dachshund and an Abyssinian. <b><span class="pending">Stone type and setting are to be confirmed</span></b> — we won't call it hand-set until the brand states it.</p>
+      <p><b>Then the source.</b> MMCHOKK, Spring Summer 2026. 25 sold at ¥288 on the brand's Taobao store before we listed it here at <b>$79.99</b>.</p>
+      <div class="proofline">MMCHOKK · SS26 · 25 sold · ¥288</div>
+    </div>
+  </div>
+</div>
+
+<!-- 9 / material & care -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Material & care</div>
+  <h2 class="display">What we know — and what we won't guess.</h2>
+  <p class="lede">The verified source gives us the brand (<b>MMCHOKK</b>), the product (<b>crystal-set collar</b>), the Taobao price (<b>¥288</b>), the sales record (<b>25 sold</b>) and six colourways in the SS26 lookbook. Band material, stone type, hardware and care instructions are <b><span class="pending">to be confirmed</span></b>. We publish only what the brand states — anything else stays blank rather than invented.</p>
+</div></section>
+
+<!-- 10 / four features -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Four things you can see</div>
+  <h2 class="display">Shot, not rendered.</h2>
+  <div class="feat">
+    <div><figure class="shot"><img src="../products/1076034111055.webp" alt="Six crystal collars stacked in pink, lilac, blue, yellow, teal and white"></figure><div class="ph-note">Photo: MMCHOKK SS26 lookbook</div><div class="cap">Six colourways</div><div class="sub">Pink, lilac, blue, yellow, teal and white, stacked in one frame. Official names <span class="pending">to be confirmed</span>.</div></div>
+    <div><figure class="shot"><img src="../products/795360795627.webp" alt="Dachshund wearing the pink crystal collar"></figure><div class="ph-note">Photo: MMCHOKK SS26 lookbook</div><div class="cap">On a dachshund</div><div class="sub">A short, deep-chested neck — the collar sits high and stays visible in profile.</div></div>
+    <div><figure class="shot"><img src="../products/1010032161097.webp" alt="Abyssinian cat wearing the pink crystal collar"></figure><div class="ph-note">Photo: MMCHOKK SS26 lookbook</div><div class="cap">On a cat</div><div class="sub">Shown on an Abyssinian. Whether it is sized for cats as well as dogs is <span class="pending">to be confirmed</span>.</div></div>
+    <div><figure class="shot"><img src="../products/1076046091723.webp" alt="Crystal collar in blue on an Abyssinian cat at home"></figure><div class="ph-note">Photo: MMCHOKK SS26 lookbook</div><div class="cap">At home</div><div class="sub">The blue colourway indoors — the stones read clearly without studio lighting.</div></div>
+  </div>
+</div></section>
+
+<!-- 11 / reviews -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Reviews</div>
+  <h2 class="display">What people are saying.</h2>
+  <div class="scorebox">
+    <div class="big">—</div>
+    <div class="meta">Star rating and written reviews <span class="pending">to be confirmed</span>.<br>Verified Taobao store record: <b>25 sold</b> (2026-11-24).</div>
+  </div>
+  <p class="reviews-note">No review text is published yet. Nothing here is fabricated — if a rating, quote or number isn't verified, it stays blank and marked to be confirmed.</p>
+</div></section>
+
+<!-- 12 / cross-sell -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Also in the shop</div>
+  <h2 class="display">Two collections, one account.</h2>
+  <div class="cross">
+    <a class="card" href="#"><div class="ph"><img src="../products/crystal-harness.svg" alt="Crystal harness"><span class="ph-tag">Photo to be confirmed</span></div><div class="bd"><h4>Crystal Harness</h4><div class="t">MMCHOKK · Crystal Collection</div></div></a>
+    <a class="card" href="#"><div class="shot"><img src="../products/wind-erosion-1.webp" alt="Wind Erosion cat bowl"></div><div class="bd"><h4>Wind Erosion</h4><div class="t">Magnetic cat bowl · Landform Series</div></div></a>
+    <a class="card" href="#"><div class="shot"><img src="../products/giant-rock-1.webp" alt="Giant Rock bowl"></div><div class="bd"><h4>Giant Rock</h4><div class="t">Magnetic bowl · Landform Series</div></div></a>
+    <a class="card" href="#"><div class="shot"><img src="../products/lake-1.webp" alt="Lake slow-feeder plate"></div><div class="bd"><h4>Lake</h4><div class="t">Slow-feeder plate · Landform Series</div></div></a>
+  </div>
+</div></section>
+
+<!-- 13 / FAQ -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Questions</div>
+  <h2 class="display">Good to know.</h2>
+  <details><summary>What is the European Crystal Collar?</summary><p>A crystal-set collar from <b>MMCHOKK</b>'s Crystal Collection, shown in the brand's Spring Summer 2026 lookbook.</p></details>
+  <details><summary>Is it for dogs or cats?</summary><p>It is photographed on both a dachshund and an Abyssinian cat. Whether every size fits cats is <span class="pending">to be confirmed</span>.</p></details>
+  <details><summary>What are the stones?</summary><p><span class="pending">To be confirmed</span>. The brand's source copy does not state stone type or setting, so we don't claim "hand-set" or a crystal grade.</p></details>
+  <details><summary>How do I choose a size?</summary><p>No size chart is published on the verified source — <span class="pending">to be confirmed</span>. Measure the neck and compare once the chart is published; we won't guess.</p></details>
+  <details><summary>What colours are available?</summary><p>Six colourways appear in the lookbook: pink, lilac, blue, yellow, teal and white. <span class="pending">Official names to be confirmed.</span></p></details>
+  <details><summary>Will the stones fall out?</summary><p>We can't promise a setting we haven't inspected. Treat it like any embellished piece: check the stones regularly and keep it away from rough play. <span class="pending">Care instructions to be confirmed.</span></p></details>
+  <details><summary>How long does shipping take?</summary><p>Ships from China, typically 5–11 days. Free shipping on orders over $50.</p></details>
+  <details><summary>What's the returns policy?</summary><p>Cross-border return terms are <span class="pending">to be confirmed</span>. See the returns policy once published — we won't copy another brand's numbers.</p></details>
+</div></section>
+
+<!-- 14 / specs -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Specifications</div>
+  <h2 class="display">The facts, plainly.</h2>
+  <table>
+    <tr><th>Product</th><td>European Crystal Collar</td></tr>
+    <tr><th>Brand</th><td>MMCHOKK · Crystal Collection</td></tr>
+    <tr><th>Band material</th><td><span class="pending">to be confirmed</span></td></tr>
+    <tr><th>Stones</th><td><span class="pending">to be confirmed</span></td></tr>
+    <tr><th>Sizes</th><td><span class="pending">to be confirmed</span></td></tr>
+    <tr><th>Colours</th><td>Six shown: pink, lilac, blue, yellow, teal, white — <span class="pending">names to be confirmed</span></td></tr>
+    <tr><th>For</th><td>Shown on a dachshund and an Abyssinian cat</td></tr>
+    <tr><th>Price</th><td>$79.99 <span style="color:var(--stone);font-size:12px">(Taobao ¥288)</span></td></tr>
+    <tr><th>Store record</th><td>25 sold · 2026-11-24</td></tr>
+    <tr><th>Ships from</th><td>China, 5–11 days · free over $50</td></tr>
+  </table>
+</div></section>
+
+<!-- 15 / trust -->
+<div class="trust"><div class="wrap">
+  <div><div class="micro kicker" style="color:var(--brass)">Why you can trust this</div><h2 class="display">Design first. Facts over fluff.</h2></div>
+  <div class="items">
+    <div class="it"><b>MMCHOKK</b><span>Crystal Collection · SS26</span></div>
+    <div class="it"><b>25 sold</b><span>Taobao store record, 2026-11-24</span></div>
+    <div class="it"><b>$79.99</b><span>Listed here · ¥288 at source</span></div>
+    <div class="it"><b>Nothing invented</b><span>Anything unverified is marked to be confirmed</span></div>
+  </div>
+</div></div>
+
+<footer><div class="wrap">Sample page for Muse review · not published · no main-branch deploy</div></footer>
+
+</body>
+</html>
