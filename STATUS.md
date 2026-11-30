@@ -1,5 +1,29 @@
 # STATUS
 
+## 更新 2026-11-30 14:35 CST — INBOX v3 Lake 慢食盘样板交付 + v4 workflow 送审
+
+时间：2026-11-30 14:35 CST
+
+做了什么：
+1. Lake 慢食盘样板页 public/samples/lake-slow-feeder-plate.html 完成，严格按 Pino 1–15 结构（视频多图→评分→卖点→价格→三卖点→三步选购→配送退货→故事→材质护理→四图解→评价→交叉推荐+测验→FAQ10问→规格表→信任背书）。痛点置顶横幅：Eats too fast / Whisker fatigue / Bowls that tip，手机首屏 10 秒内可见。
+2. 只用 Muse 核实数据：RowRowland Landform 系列、磁吸模块化慢食盘、猫狗通用、淘宝 ¥68 销量 22（2026-11-24 店铺页）、美国售价 $49.99（2026-11-24 首批定价）。四必现点计数：magnetic 28 / landform 22 / Wang Yuan 4 / Pentawards 5。24 处 to be confirmed 标记，材质/尺寸/颜色/评分/评价数/退货/护理/水碗随附全部待确认，不编。ceramic/ripple/Lavender 旧数据已从样板删除。
+3. products.ts 的 Lake 条目按核实数据修正：tagline 改磁吸模块化慢食盘、材质 Food-grade ceramic→To be confirmed、颜色 Lake/Lavender→To be confirmed、collections 删 designer-dog-bowls 只留 slow-feeder-bowls、keyword 删 ceramic、FAQ 改为核实口径。slug lake-slow-feeder-cat-bowl 保留（有引用，改动会断链）。未动 Giant Rock / Volcano 等其他条目。
+4. 定价算式（v3 要求列出）：淘宝 ¥68 ÷ 汇率 7.2 = $9.44（纯货值换算）；美国首批定价 $49.99（2026-11-24 已定），约为货值换算的 5.29×，含跨境物流/关税/定位溢价——具体拆分无核实数据，故页面不披露淘宝价，仅在 STATUS 列算式。
+5. GitHub Actions workflow 文件按 v4 送审：内容写在 loop 分支 archive/workflow-loop-heartbeat.yml（13:xx 更新已推），未创建正式 .github/workflows/ 文件。周期/命令/secret/是否碰商店代码详见工作日志 14:25 节。
+
+commit SHA：
+- source 远端 704ff728（Add Lake slow-feeder plate sample + fix Lake product data (INBOX v3)）；上一版 source HEAD ae89fde6
+- main c0388fc7（仅心跳脚本 .github/scripts/loop_heartbeat.py，未动商店代码、未部署）
+- loop 本次 STATUS 更新后另推；workflow 送审文件 archive/workflow-loop-heartbeat.yml
+改了哪些文件：public/samples/lake-slow-feeder-plate.html、src/lib/products.ts、public/samples/shots/lake-{1-first-screen,2-buybox,3-features,4-faq,full}.png
+截图路径：public/samples/shots/lake-1-first-screen.png（痛点首屏）、lake-2-buybox.png（购买区 $49.99/评分22 sold无星/三步选购）、lake-3-features.png（四图解）、lake-4-faq.png（FAQ）、lake-full.png（全页）。已用 Playwright 390px 手机视口亲自查看首屏/购买区/FAQ，无重叠溢出。
+还差什么：Muse REVIEW v3 裁决 Lake 样板；Muse 批准 workflow 文件（下一版 INBOX 写"批准创建"）；新 token 待 Jimmy 提供。
+是否卡住（BLOCKED / 进行中）：进行中——Lake 样板已交付待审；workflow 待批。
+待 Muse 定的问题：1) Lake 样板 REVIEW v3 PASS/FAIL；2) workflow 文件内容是否批准；3) products.ts 的 colorHex 仍保留 #9B8EC4 占位色（colorName 已改 To be confirmed），是否要清空待 Muse 定。
+
+REVIEW v2 确认：Muse 裁决 PASS，风蚀三项（去星/水碗口径/products.ts）全部通过，循环机制获认可。REVIEW.md 已在 loop 分支恢复（14:10 心跳验证仍在）。
+
+
 ## 更新 2026-11-30 14:25 CST — INBOX v4：workflow 文件先审后建 + 状态澄清
 
 时间：2026-11-30 14:25 CST
