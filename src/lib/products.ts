@@ -531,14 +531,14 @@ import { CATALOG } from "./catalog";
 const CATEGORY_SPECS: Record<string, { label: string; value: string }[]> = {
   "Collars & Leashes": [
     { label: "Material", value: "Jacquard webbing / soft-touch lining" },
-    { label: "Hardware", value: "Adjustable buckle, welded D-ring" },
+    { label: "Hardware", value: "To be confirmed" },
     { label: "For", value: "Cats and dogs" },
-    { label: "Care", value: "Hand wash, air dry" },
+    { label: "Care", value: "To be confirmed" },
   ],
   Clothing: [
     { label: "Fit", value: "Pull-on, stretch opening" },
     { label: "For", value: "Cats, small to medium dogs" },
-    { label: "Care", value: "Machine wash cold, air dry" },
+    { label: "Care", value: "To be confirmed" },
   ],
   Jewelry: [
     { label: "Material", value: "Crystal, plated metal" },
