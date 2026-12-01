@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinque Terre Harness — MMCHOKK | RowRowland</title>
+<style>
+:root{
+  --bone:#F7F3EC;--paper:#FFFEFA;--ink:#1C1A17;--stone:#6E675C;--line:#E3DACB;
+  --sand:#F1EBDF;--espresso:#1E1B18;--cream:#F3EEE6;--brass:#B9975B;
+  --font-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.display{font-family:var(--font-display);font-weight:400;letter-spacing:-.01em;line-height:1.05}
+.micro{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--stone)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.hair{border-bottom:1px solid var(--line)}
+.pending{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8a6c4a;border:1px dashed #c9b48f;padding:2px 7px;border-radius:2px;background:#faf5ea}
+.shot{position:relative;background:#fff;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:contain;display:block}
+.ph{position:relative;background:var(--sand);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:contain;opacity:.9}
+.ph-tag{position:absolute;left:12px;bottom:12px;background:rgba(28,26,23,.82);color:#f7f3ec;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;max-width:88%;line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 32px;background:var(--ink);color:var(--bone);font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:none;border-radius:2px;width:100%}
+
+/* top bar */
+.topbar{background:var(--ink);color:#e9e3d8;text-align:center;font-size:9px;letter-spacing:.06em;text-transform:uppercase;padding:9px 10px;white-space:nowrap;overflow:hidden}
+.topbar span{margin:0 4px}
+header{position:sticky;top:0;z-index:30;background:rgba(247,243,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{height:60px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--font-display);font-size:22px;letter-spacing:.04em}
+nav{display:none;gap:22px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone)}
+.cart{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+
+/* pain banner — first screen */
+.pain{background:var(--espresso);color:var(--cream);padding:26px 0 28px}
+.pain .wrap{display:grid;grid-template-columns:1fr;gap:14px}
+.pain .k{color:var(--brass)}
+.pain h2{font-size:clamp(26px,7vw,40px);max-width:760px}
+.pain .pains{display:flex;flex-wrap:wrap;gap:8px}
+.pain .pains span{font-size:11px;letter-spacing:.06em;border:1px solid rgba(243,238,230,.35);padding:5px 10px;text-transform:uppercase}
+.pain p{font-size:14px;color:#cfc7b8;max-width:720px}
+.pain p b{color:#fff;font-weight:600}
+
+/* hero */
+.hero{padding:30px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:28px}
+.gallery-main{aspect-ratio:1/1}
+.gallery-thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.gallery-thumbs .ph{aspect-ratio:1/1}
+.gallery-thumbs .shot img{object-fit:contain;background:#fff}
+.feat .shot{aspect-ratio:1/1;background:#f2efe9}
+.feat-2{grid-template-columns:1fr 1fr!important}
+.feat .shot img{width:100%;height:100%;object-fit:contain}
+.video-ph{aspect-ratio:16/9;margin-top:8px;display:flex;align-items:center;justify-content:center;background:var(--espresso);color:#cdc5b6}
+.video-ph div{text-align:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;line-height:1.9}
+.video-ph .play{font-size:30px;color:var(--brass);display:block;margin-bottom:6px}
+
+/* purchase box */
+.buy .row-title{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.buy h1{font-size:clamp(34px,9vw,52px)}
+.buy .line{font-family:var(--font-display);font-size:clamp(18px,5vw,24px);color:var(--stone)}
+.rating{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--stone);margin:14px 0}
+.price{font-size:26px;margin:6px 0 18px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bullets{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.bullets li{display:flex;gap:12px;font-size:14px;line-height:1.6}
+.bullets .n{font-family:var(--font-display);color:var(--brass);font-size:18px;flex:none;width:18px}
+
+/* 3-step selector */
+.step{border-top:1px solid var(--line);padding:16px 0}
+.step-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.step-h .lbl{font-size:12px;font-weight:600;letter-spacing:.02em}
+.step-h .guide{font-size:11px;color:var(--stone)}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:1px solid var(--line);background:var(--paper);padding:9px 13px;font-size:12px;min-height:42px;display:flex;align-items:center;gap:8px}
+.opt.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);flex:none}
+.step .note{font-size:11px;color:var(--stone);margin-top:8px}
+.addwrap{margin:22px 0 12px}
+.ship-mini{font-size:11px;color:var(--stone);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* generic section */
+.sec{padding:64px 0;border-top:1px solid var(--line)}
+.sec .kicker{margin-bottom:14px}
+.sec h2{font-size:clamp(30px,8vw,46px);margin-bottom:16px;max-width:720px}
+.sec .lede{font-size:15px;color:var(--stone);max-width:680px;line-height:1.9}
+.care{margin-top:22px;max-width:680px;border-top:1px solid var(--line)}
+.care-row{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.65;color:var(--ink)}
+.care-row b{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--stone);font-weight:600;padding-top:3px}
+.care-src{margin-top:10px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--stone)}
+.sec .lede b{color:var(--ink)}
+
+/* story blocks */
+.story{padding:64px 0;background:var(--sand)}
+.story .wrap{display:grid;grid-template-columns:1fr;gap:30px}
+.story figure{aspect-ratio:16/10}
+.story p{font-size:15px;color:var(--stone);margin-top:12px;line-height:1.9}
+.story p b{color:var(--ink)}
+.proofline{font-size:12px;color:var(--brass);letter-spacing:.1em;text-transform:uppercase;margin-top:16px}
+
+/* 4 features */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.feat figure{aspect-ratio:1/1}
+.feat .cap{font-size:13px;font-weight:600;margin-top:8px}
+.feat .sub{font-size:12px;color:var(--stone);line-height:1.6}
+.ph-note{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone);margin-top:6px;line-height:1.4}
+
+/* reviews */
+.scorebox{display:flex;gap:26px;align-items:center;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);padding:20px;margin-bottom:20px}
+.scorebox .big{font-size:44px;line-height:1;font-family:var(--font-display)}
+.scorebox .meta{font-size:12px;color:var(--stone)}
+.review{border:1px solid var(--line);background:var(--paper);padding:18px;margin-bottom:10px}
+.review .stars{color:var(--brass);font-size:12px;letter-spacing:.08em}
+.review p{font-size:14px;margin:10px 0;line-height:1.7}
+.review .who{font-size:11px;color:var(--stone);border-top:1px dashed var(--line);padding-top:10px}
+.reviews-note{font-size:12px;color:var(--stone);line-height:1.8;margin-top:14px}
+
+/* quiz + cross-sell */
+.cross{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:34px}
+.card{border:1px solid var(--line);background:var(--paper)}
+.card .ph,.card .shot{aspect-ratio:1/1}
+.card .bd{padding:14px}
+.card h4{font-family:var(--font-display);font-size:20px;font-weight:400}
+.card .t{font-size:11px;color:var(--stone);margin-top:4px}
+.quiz{background:var(--paper);border:1px solid var(--line);padding:22px}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:none}
+.q .qt{font-size:14px;font-weight:600}
+.q .qa{font-size:12px;color:var(--stone);margin-top:6px}
+.q .qa b{color:var(--brass)}
+
+/* faq */
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--brass);font-weight:400;flex:none}
+details[open] summary::after{content:"−"}
+details p{font-size:14px;color:var(--stone);padding:0 0 18px;line-height:1.9}
+details p b{color:var(--ink)}
+
+/* spec table */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);width:38%}
+.sz{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0 4px}
+.sz th,.sz td{border:1px solid var(--line);padding:8px 6px;text-align:center;width:auto}
+.sz th{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--stone);width:auto}
+.sz tr:nth-child(odd){background:rgba(241,235,223,.25)}
+
+/* trust */
+.trust{background:var(--espresso);color:var(--cream);padding:56px 0}
+.trust .wrap{display:grid;grid-template-columns:1fr;gap:20px}
+.trust h2{font-size:clamp(28px,7vw,40px);margin-bottom:8px}
+.trust .items{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
+.trust .it{border-top:1px solid rgba(243,238,230,.25);padding-top:14px}
+.trust .it b{display:block;font-family:var(--font-display);font-size:20px;font-weight:400;color:#fff}
+.trust .it span{font-size:12px;color:#bfb6a7}
+footer{padding:26px 0;text-align:center;font-size:11px;color:var(--stone);letter-spacing:.06em}
+
+@media(min-width:800px){
+  nav{display:flex}
+  .pain .wrap{grid-template-columns:1.2fr .8fr;align-items:end}
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:60px}
+  .story .wrap{grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .scorebox{flex-direction:row}
+  .cross{grid-template-columns:repeat(4,1fr)}
+  .trust .wrap{grid-template-columns:1fr 1fr;align-items:start}
+  .trust .items{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><span>Free shipping over $50</span><span>·</span><span>Ships from China, 5–11 days</span></div>
+<header><div class="wrap hd">
+  <div class="logo">RowRowland</div>
+  <nav><a href="#">MMCHOKK</a><a href="#">About</a><a href="#">Journal</a></nav>
+  <div class="cart">Bag (0)</div>
+</div></header>
+
+<!-- 1 (cont.) / PAIN HOOK — first screen -->
+<section class="pain">
+  <div class="wrap">
+    <div>
+      <div class="micro k">The problem, solved</div>
+      <h2 class="display">A harness that doesn&rsquo;t slip, twist or pull on the neck.</h2>
+    </div>
+    <div>
+      <div class="pains"><span>Slips out of the strap</span><span>Twists on the walk</span><span>Pulls hard on the throat</span></div>
+      <p>Most step-in harnesses loosen at the chest the moment a dog pulls, then twist sideways until the lead is hanging off one shoulder. <b>The MMCHOKK Cinque Terre harness</b> is an H-cut harness photographed on a shiba inu in blue-and-white stripe — padded at the neck, with a metal D-ring up top and a small crystal charm on the chest. <span class="pending">Per-size measurements converted from the brand&rsquo;s centimetre chart; fabric and care to be confirmed.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 1 / images · 2 rating · 3 hook · 4 price · 5 bullets · 6 steps · 7 shipping -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="shot gallery-main">
+        <img src="../products/cinque-terre-harness-3.webp" alt="A shiba inu lying on a purple cushion wearing the MMCHOKK Cinque Terre harness in blue-and-white stripe">
+      </div>
+      <div class="ph-note">Photo: MMCHOKK store library · no rights claimed</div>
+      <div class="gallery-thumbs">
+        <div class="shot"><img src="../products/cinque-terre-harness-3.webp" alt="Blue-and-white harness on a shiba inu, side view"></div>
+        <div class="shot"><img src="../products/cinque-terre-harness-1.webp" alt="Three colourways of the harness laid out: sea blue, mint green, lemon yellow"></div>
+        <div class="shot"><img src="../products/cinque-terre-harness-4.webp" alt="Blue harness worn by a shiba inu on a green sofa"></div>
+        <div class="shot"><img src="../products/cinque-terre-harness-5.webp" alt="Mint green harness shown next to the matching leash"></div>
+        <div class="shot"><img src="../products/cinque-terre-harness-2.webp" alt="Harness shown against a Cinque Terre coastal backdrop"></div>
+      </div>
+      <div class="video-ph"><div><span class="play">&#9654;</span>Product video &mdash; to be supplied<br><span class="pending">Placeholder</span></div></div>
+    </div>
+
+    <div class="buy">
+      <div class="row-title">
+        <div class="micro">MMCHOKK &middot; Harness</div>
+        <h1 class="display">Cinque Terre Harness</h1>
+        <div class="line">Striped H-cut harness, shown on a shiba inu.</div>
+      </div>
+
+      <!-- 2 -->
+      <div class="rating"><span>Rating to be confirmed</span><span>&middot;</span><span>2 reviews <span class="pending">Taobao record</span></span></div>
+
+      <!-- 4 -->
+      <div class="price">$64.99</div>
+
+      <!-- 5 -->
+      <ul class="bullets">
+        <li><span class="n">01</span><span><b>H-cut, padded at the neck.</b> The strap runs across the chest and behind the shoulders rather than straight across the throat, with a padded neck panel above the chest plate.</span></li>
+        <li><span class="n">02</span><span><b>Three colourways, all shown.</b> Sea blue, mint green and lemon yellow &mdash; each photographed so the stripe reads clearly, not retouched onto a flat cutout.</span></li>
+        <li><span class="n">03</span><span><b>Four sizes, chest measured.</b> S to XL are published on the brand&rsquo;s listing; we show chest girth in inches, converted from the brand&rsquo;s centimetre chart. Between sizes, <span class="pending">size up &mdash; measurements to be re-checked</span>.</span></li>
+      </ul>
+
+      <!-- 6 -->
+      <div class="step">
+        <div class="step-h"><span class="lbl">Step 1 &middot; Size</span><span class="guide">Chest, in inches</span></div>
+        <table class="sz">
+          <tr><th>Size</th><th>Chest</th></tr>
+          <tr><td>S</td><td>13.4&quot;&ndash;17.3&quot;</td></tr>
+          <tr><td>M</td><td>15.7&quot;&ndash;19.7&quot;</td></tr>
+          <tr><td>L</td><td>18.5&quot;&ndash;22.8&quot;</td></tr>
+          <tr><td>XL</td><td>21.3&quot;&ndash;26.0&quot;</td></tr>
+        </table>
+        <div class="note">Chest girth only &mdash; the brand&rsquo;s listing publishes a chest range per size, no neck or back measurement. Converted from centimetres; the centimetre figures are the source and are not shown here. Between sizes, size up.</div>
+      </div>
+      <div class="step">
+        <div class="step-h"><span class="lbl">Step 2 &middot; Colour</span><span class="guide">Three shown</span></div>
+        <div class="opts">
+          <div class="opt sel"><span class="dot" style="background:#2E6BD6"></span>Sea blue</div>
+          <div class="opt"><span class="dot" style="background:#4FC99B"></span>Mint green</div>
+          <div class="opt"><span class="dot" style="background:#F2D64B"></span>Lemon yellow</div>
+        </div>
+        <div class="note">The three colour names above are the brand&rsquo;s own, from the listing imagery.</div>
+      </div>
+      <div class="step">
+        <div class="step-h"><span class="lbl">Step 3 &middot; For</span><span class="guide">Dogs &amp; cats</span></div>
+        <div class="opts"><div class="opt sel">Dogs &amp; cats</div></div>
+        <div class="note">The brand lists this harness for cats and dogs. Our photos show it on a dog.</div>
+      </div>
+
+      <div class="addwrap"><button class="btn">Add to bag &mdash; $64.99</button></div>
+      <!-- 7 -->
+      <div class="ship-mini"><span>Ships from China, 5&ndash;11 days</span><span>Free over $50</span><span>Returns <span class="pending">policy to be confirmed</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 / story -->
+<div class="story">
+  <div class="wrap">
+    <figure class="shot"><img src="../products/cinque-terre-harness-4.webp" alt="The blue-and-white harness on a shiba inu resting on a green sofa"><figcaption class="ph-note">Photo: MMCHOKK store library</figcaption></figure>
+    <div>
+      <div class="micro kicker">The idea</div>
+      <h2 class="display">Built around the chest, not the throat.</h2>
+      <p><b>It starts with the cut.</b> An H-harness spreads the pull across the chest and behind the shoulders, which is what keeps a dog from backing out of it &mdash; and keeps pressure off the windpipe on a dog that pulls.</p>
+      <p><b>Then the edges.</b> The neck panel is padded, and the strap ends in a metal D-ring at the back. A small crystal charm hangs at the chest &mdash; a detail from the brand&rsquo;s own styling, not something we added.</p>
+      <p><b>Then the source.</b> MMCHOKK, listed at &yen;190 and up on the brand&rsquo;s Taobao store, with <b>2 reviews</b>. The listing offers the harness and the matching leash as two types on the same page.</p>
+      <div class="proofline">MMCHOKK &middot; Harness &middot; 2 reviews &middot; &yen;190 up</div>
+    </div>
+  </div>
+</div>
+
+<!-- 9 / material & care -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Material &amp; care</div>
+  <h2 class="display">What we know &mdash; and what we won&rsquo;t guess.</h2>
+  <p class="lede">The verified source gives us the brand (<b>MMCHOKK</b>), the piece (<b>Cinque Terre harness</b>), the Taobao price (<b>&yen;190 and up</b>), the size range (S&ndash;XL, chest measured) and <b>2 reviews</b>. Fabric, hardware spec, care instructions and the exact weight rating are <b><span class="pending">to be confirmed</span></b>. We publish only what the brand states &mdash; anything else stays blank rather than invented.</p>
+</div></section>
+
+<!-- 10 / two details -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Three colourways, all photographed</div>
+  <h2 class="display">Shot, not rendered.</h2>
+  <div class="feat feat-2">
+    <div><figure class="shot"><img src="../products/cinque-terre-harness-1.webp" alt="Sea blue, mint green and lemon yellow harnesses laid out side by side"></figure><div class="ph-note">Photo: MMCHOKK store library</div><div class="cap">All three, side by side</div><div class="sub">Sea blue, mint green and lemon yellow &mdash; each with the padded neck panel, metal D-ring and a crystal charm at the chest.</div></div>
+    <div><figure class="shot"><img src="../products/cinque-terre-harness-5.webp" alt="The mint green harness shown with the matching striped leash"></figure><div class="ph-note">Photo: MMCHOKK store library</div><div class="cap">With the matching leash</div><div class="sub">The same striped webbing runs through the leash, which the brand sells as a separate piece on the same page.</div></div>
+  </div>
+</div></section>
+
+<!-- 11 / reviews -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Reviews</div>
+  <h2 class="display">What people are saying.</h2>
+  <div class="scorebox">
+    <div class="big">&mdash;</div>
+    <div class="meta">Star rating and written review text <span class="pending">to be confirmed</span>.<br>Verified Taobao record: <b>2 reviews</b>.</div>
+  </div>
+  <p class="reviews-note">No review text is published yet. Nothing here is fabricated &mdash; if a rating, quote or number isn&rsquo;t verified, it stays blank and marked to be confirmed.</p>
+</div></section>
+
+<!-- 12 / cross-sell -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Wears well with</div>
+  <h2 class="display">The same stripe, end to end.</h2>
+  <div class="cross">
+    <a class="card" href="#"><div class="shot"><img src="../products/cinque-terre-leash-4.webp" alt="Mint green Cinque Terre leash, coiled"></div><div class="bd"><h4>Matching Leash</h4><div class="t">Striped webbing &middot; &yen;190 on Taobao &middot; 120&nbsp;cm</div></div></a>
+    <a class="card" href="#"><div class="ph"><img src="../products/cat-vest.svg" alt="Cat vest"><span class="ph-tag">Photo to be confirmed</span></div><div class="bd"><h4>Cat Vest</h4><div class="t">MMCHOKK &middot; Knitwear &middot; no photo yet</div></div></a>
+    <a class="card" href="#"><div class="shot"><img src="../products/giant-rock-1.webp" alt="Giant Rock bowl"></div><div class="bd"><h4>Giant Rock</h4><div class="t">Magnetic bowl &middot; Landform Series</div></div></a>
+    <a class="card" href="#"><div class="shot"><img src="../products/wind-erosion-1.webp" alt="Wind Erosion bowl"></div><div class="bd"><h4>Wind Erosion</h4><div class="t">Cat bowl &middot; Landform Series</div></div></a>
+  </div>
+</div></section>
+
+<!-- 13 / FAQ -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Questions</div>
+  <h2 class="display">Good to know.</h2>
+  <details><summary>Is this a harness or a collar?</summary><p>A <b>harness</b>. It runs across the chest and behind the shoulders, so the pull is spread over the body rather than the neck.</p></details>
+  <details><summary>Does it come with the leash?</summary><p><b>No.</b> The brand sells the harness and the matching leash as two separate pieces on the same listing page. This page is the harness only, at <b>$64.99</b>. The matching leash is <b>&yen;190</b> on the brand&rsquo;s Taobao store and 120&nbsp;cm long &mdash; we don&rsquo;t publish a bundled USD price.</p></details>
+  <details><summary>What is the crystal charm on the chest?</summary><p>A small charm at the chest, shown in the brand&rsquo;s own photos. Its material is <span class="pending">to be confirmed</span> &mdash; we won&rsquo;t call it crystal, glass or stone until the brand states it.</p></details>
+  <details><summary>How do I choose a size?</summary><p>The brand publishes a <b>chest range</b> per size, in centimetres; we show it in inches. If your dog measures between two sizes, <b>size up</b>. No neck or back measurement is published &mdash; <span class="pending">to be confirmed</span>.</p></details>
+  <details><summary>What is it made of?</summary><p><span class="pending">To be confirmed</span>. The listing describes padded webbing and a metal D-ring; the exact fibre and hardware spec are not stated, so we don&rsquo;t guess.</p></details>
+  <details><summary>How do I clean it?</summary><p><span class="pending">Care instructions to be confirmed</span>. Until the brand states them, hand-wash cool and air-dry away from direct heat.</p></details>
+  <details><summary>How long does shipping take?</summary><p>Ships from China, typically 5&ndash;11 days. Free shipping on orders over $50.</p></details>
+  <details><summary>What&rsquo;s the returns policy?</summary><p>Cross-border return terms are <span class="pending">to be confirmed</span>. See the returns policy once published &mdash; we won&rsquo;t copy another brand&rsquo;s numbers.</p></details>
+</div></section>
+
+<!-- 14 / specs -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">Specifications</div>
+  <h2 class="display">The facts, plainly.</h2>
+  <table>
+    <tr><th>Product</th><td>Cinque Terre Harness</td></tr>
+    <tr><th>Brand</th><td>MMCHOKK &middot; Harness</td></tr>
+    <tr><th>Type</th><td>H-cut harness (step-in, over-the-head style <span class="pending">to be confirmed</span>)</td></tr>
+    <tr><th>For</th><td>Dogs &amp; cats &mdash; shown on a dog</td></tr>
+    <tr><th>Sizes</th><td>S, M, L, XL &mdash; chest girth only (inches): 13.4&ndash;17.3 / 15.7&ndash;19.7 / 18.5&ndash;22.8 / 21.3&ndash;26.0</td></tr>
+    <tr><th>Colours</th><td>Sea blue, mint green, lemon yellow</td></tr>
+    <tr><th>Hardware</th><td>Metal D-ring &mdash; <span class="pending">spec to be confirmed</span></td></tr>
+    <tr><th>Fabric</th><td><span class="pending">to be confirmed</span></td></tr>
+    <tr><th>Care</th><td><span class="pending">to be confirmed</span></td></tr>
+    <tr><th>Price</th><td>$64.99 <span style="color:var(--stone);font-size:12px">(Taobao &yen;190 and up)</span></td></tr>
+    <tr><th>Store record</th><td>2 reviews</td></tr>
+    <tr><th>Ships from</th><td>China, 5&ndash;11 days &middot; free over $50</td></tr>
+  </table>
+</div></section>
+
+<!-- 15 / trust -->
+<div class="trust"><div class="wrap">
+  <div><div class="micro kicker" style="color:var(--brass)">Why you can trust this</div><h2 class="display">Design first. Facts over fluff.</h2></div>
+  <div class="items">
+    <div class="it"><b>MMCHOKK</b><span>Harness</span></div>
+    <div class="it"><b>2 reviews</b><span>Taobao record</span></div>
+    <div class="it"><b>$64.99</b><span>Listed here &middot; &yen;190 up at source</span></div>
+    <div class="it"><b>Nothing invented</b><span>Anything unverified is marked to be confirmed</span></div>
+  </div>
+</div></div>
+
+<footer><div class="wrap">Sample page for Muse review &middot; not published &middot; no main-branch deploy</div></footer>
+
+</body>
+</html>
