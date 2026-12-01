@@ -14,9 +14,11 @@ const PAGES: Record<string, { title: string; intro: string; blocks: { h: string;
   },
   returns: {
     title: "Returns",
-    intro: "We want you to love what arrives. Here's how we handle the practical realities of cross-border returns.",
+    intro: "What you can return, how long you have, and where the refund goes.",
     blocks: [
-      { h: "30-day window", p: "Contact us within 30 days of delivery if something isn't right. We'll review each case and work toward a fair outcome." },
+      { h: "60-day window", p: "You have 60 days from the day your order is delivered to ask for a return. The window runs from the delivery date, not the order date." },
+      { h: "Condition", p: "Items must be unused, in the condition you received them, and in the original packaging." },
+      { h: "Refunds", p: "Approved refunds are returned to the original payment method." },
       { h: "Cross-border reality", p: "Returning an item to China is costly and slow. For defective or incorrect items, we'll arrange a replacement or refund without asking you to ship back where impractical." },
       { h: "Apparel sizing", p: "For clothing, please use the Measure Guide before ordering and size up between sizes. Most sizing issues come from measurement, not quality, and we'll help you find the right fit." },
       { h: "How to start", p: "Email us with your order number and a description (photos help). We reply within one business day." },
@@ -28,7 +30,7 @@ const PAGES: Record<string, { title: string; intro: string; blocks: { h: string;
     blocks: [
       { h: "How to measure", p: "Measure chest girth (around the widest part of the ribcage), neck girth (where the collar sits) and back length (from the base of the neck to the tail). Keep the tape snug, not tight." },
       { h: "Between sizes", p: "If your pet falls between two sizes, choose the larger one. A little room is better than a tight fit." },
-      { h: "Dimensions", p: "Sizes — to be confirmed. Measure chest, neck and back before ordering." },
+      { h: "Measurements", p: "Where the brand publishes a size table, the product page shows it in inches. Where a row reads \u201cTo be confirmed\u201d, the brand has not published that measurement — we don't invent numbers." },
       { h: "Still unsure", p: "Email us your pet's measurements and the product you're considering — we'll recommend a size." },
     ],
   },
