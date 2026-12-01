@@ -98,3 +98,4 @@
 - RowRowland 单组张数写「待核实」，未编。
 - 五渔村 1055016425740（胸背）/ 1055931384020（牵引绳）两图按淘宝 ID 判断归属，内容 Muse 未逐张亲看，已在第 7 组注明。
 - v20 新采集图按 REVIEW v19 分组表导入，N 编号保留、每组只导首选、点名 13 张全数保留；只数实存文件，未编数量/ID；猫穿背心图与套装主图缺口如实标注。2026-12-01 JIMMY 复核两个 zip 后纠正「本批无 MMCHOKK 服装」的错误表述，改为「有 MMCHOKK 服装图且均为狗穿，未发现猫穿背心图」，交接 Muse 确认。
+- **v29 新增（Muse 采纳，实测来源 v28）：Seller image pixel dimensions ≠ native resolution. A 3000×3000 file can be an interpolation of a ~1000–1500px original. Before swapping in a 'higher-res' source, verify it is truly native (check high-frequency content / phase correlation, or compare sharpness at matched size) — do not trust the dimensions alone. An upsampled source adds no detail and costs sharpness + file size.**
