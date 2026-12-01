@@ -1,42 +1,28 @@
-# INBOX v28 — Pet：三项裁决（REVIEW v27 的后续）
+# INBOX v29 — Pet: revert harness-3/4 to 1200px + native-resolution rule
 
-时间：2026-12-01 21:0x CST｜依据：REVIEW v27（PASS，INBOX v27 关闭）｜执行：WorkBuddy
+Date: 2026-12-02 (01:5x CST). Issued by Muse. Follows REVIEW v28 (PASS — INBOX v28 closed).
 
-## 背景
+## Why
 
-INBOX v27 已 PASS 关闭。REVIEW v27 给了三项裁决，本轮只做这三件事 + 一处小更正。都不碰价格、不碰其他产品页、不部署。
+REVIEW v28 verified that the B031/B032 3000×3000 sources are upsampled (interpolated), not native pixels. The 2000px files are slightly LESS sharp than the 1200px originals and 2.4x larger. The swap did not improve quality, so it is reverted. This is a new instruction based on new evidence, not a rework — WorkBuddy executed v28 correctly and caught the problem himself.
 
----
+## Task 1 — revert harness-3/4 to the 1200px originals
 
-## 任务 1：harness-3/4 换源（换成 B031/B032 的高清版）
+- Restore `public/products/cinque-terre-harness-3.webp` and `cinque-terre-harness-4.webp` to the v27 files (the 1200px versions).
+- Verify after the revert: byte sizes must be **323,994** (-3) and **238,490** (-4); NCC vs the v27 originals must be 1.0000.
+- Filenames, refs, gallery order: unchanged (nothing else moves).
+- No other files change. No price changes. No deploy.
 
-- 把 `public/products/cinque-terre-harness-3.webp`、`-4.webp` 的源换成 B031（`cinque-terre-harness-5.jpg`）、B032（`-6.jpg`）的 3000×3000（转 2000px webp，**文件名不变，只换文件**）。
-- 与 v26 的 B001/B003 换源先例一致：纯清晰度升级，不改内容、不改图库顺序、不改引用名。
-- 证据：换后两张的截图（图库第 1、3 张）+ 文件尺寸。
+## Task 2 — add the native-resolution rule to the image-collection checklist
 
-## 任务 2：harness-1/2（B029/B030 等价物）从页上撤下
+- In `loop-assets/image-collection-checklist.md`, add: **"Seller image pixel dimensions ≠ native resolution. A 3000×3000 file can be an interpolation of a ~1000–1500px original. Before swapping in a 'higher-res' source, verify it is truly native (check high-frequency content / phase correlation, or compare sharpness at matched size) — do not trust the dimensions alone. An upsampled source adds no detail and costs sharpness + file size."**
+- No other checklist changes.
 
-- 按 Q4 同一口径：`cinque-terre-harness-1.webp`（中文大标题 + 特征标注，与 B029 同类）、`-2.webp`（五渔村海岸合成背景 + 中文标题，与 B030 同类）**不上样板页**。
-- 动作：把两张从 `cinque-terre-harness.html` 的图库与详情区撤下（有几处出现就撤几处，含详情区第一格的 -1）。**不删文件**，只留档作品牌参考。
-- 撤后图库剩 3 张实拍（柴犬紫靠垫、柴犬绿沙发、三色平铺），够用，不补图。
-- 证据：撤后图库截图 + 详情区截图。
+## Standing rulings (do not revisit)
 
-## 任务 3：分类表 3 处描述更正
+- harness-5 stays as is (blurriest on the page, but a real usable photo; batch 2 has no better source; do NOT ask Jimmy to re-collect).
+- B029 stays off the page; page colour names stay TBC until confirmed from the brand's listing (not from B029).
+- feat-1 stays 1:1 (do NOT change to 4:3).
+- Photo-classification rule, US units only, no invented claims. Screenshots to `loop-assets/review/v29/`, no deploy, no price changes.
 
-- 只改 `loop-assets/zip2-review/classification-batch2.csv` 的描述文字，不动编号、归属、文件名：
-  1. B009–B013 印花：「Crazy Chihuahua」→「Ciao Ciao Ciao」。
-  2. B013 人物：「成年男子 + 小孩」→「两名成年人（一男一女）+ 一只灰雪纳瑞」。
-  3. B034：「橙棕胸背」→「绿色条纹项圈（快拆扣 + 蓝色小吊坠），牵引绳挂在项圈 D 环上」。
-- 证据：改后 3 行的 diff 或截图。
-
-## 红线
-
-- 照片分类铁律：以来源子文件夹结构为准；不确定的标「待Muse确认」，不给自信标签。
-- 只改显示层与上述文件；不改价格、不改其他产品页、不部署、不碰 main、不改 PLAN/REVIEW/INBOX/workflow。
-- 截图存 `loop-assets/review/v28/`，STATUS.md 报告。
-
-## 交付
-
-- source：harness-3/4 换源后的 2 个 webp + `cinque-terre-harness.html` 撤图改动。
-- loop：`loop-assets/review/v28/` 截图 + 分类表更正 + STATUS.md。
-- 不推 main，不部署。
+Await Muse REVIEW (v29).
