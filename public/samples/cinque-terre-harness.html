@@ -55,6 +55,12 @@ nav{display:none;gap:22px;font-size:11px;letter-spacing:.12em;text-transform:upp
 .gallery-thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
 .gallery-thumbs .ph{aspect-ratio:1/1}
 .gallery-thumbs .shot img{object-fit:contain;background:#fff}
+/* v27 A1: the brand's three-colour leash flat-lay carries a Chinese title top-left and two
+   Chinese spec badges bottom-right. The window below shows only the straps and handles:
+   source rectangle x 0-72%, y 28-100%, expressed as a scaled/offset image inside the card.
+   The file in public/products is untouched. */
+.shot.crop-leash{position:relative;overflow:hidden}
+.shot.crop-leash img{position:absolute;width:138.89%;height:auto;max-width:none;left:0;top:-38.89%}
 .feat .shot{aspect-ratio:1/1;background:#f2efe9}
 .feat-2{grid-template-columns:1fr 1fr!important}
 .feat .shot img{width:100%;height:100%;object-fit:contain}
@@ -301,6 +307,17 @@ footer{padding:26px 0;text-align:center;font-size:11px;color:var(--stone);letter
   </div>
 </div></section>
 
+<!-- 10b / the leash, sold separately -->
+<section class="sec"><div class="wrap">
+  <div class="micro kicker">The leash, sold separately</div>
+  <h2 class="display">Same stripe, its own price.</h2>
+  <p class="lede">The brand lists the leash as a separate piece in the same three striped colourways &mdash; <b>47.2&Prime; long by 0.79&Prime; wide</b>, with a padded handle and a metal clip. It is <b>not</b> bundled with the harness, and we don&rsquo;t quote a set price for the pair. <span class="pending">Fabric, weight rating and care to be confirmed.</span></p>
+  <div class="feat feat-2">
+    <div><figure class="shot"><img src="../products/cinque-terre-leash-worn.webp" alt="A shiba inu wearing a green / white striped collar, the matching leash clipped to it and held by a person"></figure><div class="ph-note">Photo: MMCHOKK store library</div><div class="cap">Clipped on</div><div class="sub">The Green / White leash on the collar &mdash; clip, ring and padded handle all in one frame. The collar in this shot is a separate piece from the harness.</div></div>
+    <div><figure class="shot"><img src="../products/cinque-terre-leash-4.webp" alt="The green / white Cinque Terre leash, coiled"></figure><div class="ph-note">Photo: MMCHOKK store library</div><div class="cap">Coiled</div><div class="sub">Padded handle, metal clip, striped webbing running the whole length.</div></div>
+  </div>
+</div></section>
+
 <!-- 11 / reviews -->
 <section class="sec"><div class="wrap">
   <div class="micro kicker">Reviews</div>
@@ -317,7 +334,7 @@ footer{padding:26px 0;text-align:center;font-size:11px;color:var(--stone);letter
   <div class="micro kicker">Wears well with</div>
   <h2 class="display">The same stripe, end to end.</h2>
   <div class="cross">
-    <a class="card" href="#"><div class="shot"><img src="../products/cinque-terre-leash-4.webp" alt="Green / White Cinque Terre leash, coiled"></div><div class="bd"><h4>Matching Leash</h4><div class="t">Striped webbing &middot; &yen;190 on Taobao &middot; 47.2&Prime;</div></div></a>
+    <a class="card" href="#"><div class="shot crop-leash"><img src="../products/cinque-terre-leash-trio.webp" alt="The Cinque Terre leash in Blue / White, Green / White and Yellow / White, handles and clips in frame"></div><div class="bd"><h4>Matching Leash</h4><div class="t">Striped webbing &middot; &yen;190 on Taobao &middot; 47.2&Prime; &times; 0.79&Prime;</div></div></a>
     <a class="card" href="#"><div class="ph"><img src="../products/cat-vest.svg" alt="Cat vest"><span class="ph-tag">Photo to be confirmed</span></div><div class="bd"><h4>Cat Vest</h4><div class="t">MMCHOKK &middot; Knitwear &middot; no photo yet</div></div></a>
     <a class="card" href="#"><div class="shot"><img src="../products/giant-rock-1.webp" alt="Giant Rock bowl"></div><div class="bd"><h4>Giant Rock</h4><div class="t">Magnetic bowl &middot; Landform Series</div></div></a>
     <a class="card" href="#"><div class="shot"><img src="../products/wind-erosion-1.webp" alt="Wind Erosion bowl"></div><div class="bd"><h4>Wind Erosion</h4><div class="t">Cat bowl &middot; Landform Series</div></div></a>
