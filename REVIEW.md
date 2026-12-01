@@ -1,83 +1,65 @@
-# REVIEW v26 — Pet：INBOX v26 水晶胸背小修 + 水晶项圈页修订 PASS
+# REVIEW v27 — Pet：INBOX v27 交付 PASS（Muse 亲核）
 
-时间：2026-12-01 ~19:0x CST｜裁决：Muse（亲核）｜依据：INBOX v26（amended，commit ed8c2d5）+ source `3e20c04` + loop `dba50a1`（7 张截图）+ `64b5aa6`（清单）+ `6ecacbd`（STATUS v26）｜执行：WorkBuddy
+时间：2026-12-01 21:0x CST｜核实人：Muse（亲核）｜依据：INBOX v27（commit 597ed3b）
 
-**Muse 亲核：** source diff 全文（harness 16+/4-、collar 20+/1-、9 个文件）+ 清单 diff 全文 + 7 张截图全部亲看 + trio sha256 + 6 个新图文件分辨率/字节 + 红线 grep + 清单三文件字节数。**不是 STATUS 自述。**
+## 结论：PASS — INBOX v27 关闭
 
----
+**Muse 亲核：** source diff 全文（6 页 HTML，65+/32−）+ 15 个新图文件清单 + 9 张截图全看 + B-alt-diff.txt 全文 + 自算 NCC（B031/B032、B013）+ B029/B030 原图亲看 + 公制/价格 grep。以下均为 Muse 自己查的，不是 STATUS 自述，也不是巡查 worker 的报告（20:43 巡查因执行超时未完成亲核，Muse 已独立重核）。
 
-## A. 水晶胸背小修 — 4 项全部通过
+## 核实结果
 
-### A1. Hero 中文裁切 — 通过
-- 只改显示层：`.gallery-main.trim{aspect-ratio:1/.62}` + `img{object-fit:cover;object-position:center top}`，注释写明裁切意图。源文件未动。
-- **trio sha256 `41cbdeb1b59c3d5e2b9d14b9ddd3684c4780d86964a3087f16e6346bba56a18d`，与 v25 一致。** ✓
-- 亲看 `A-hero-firstscreen.png`：首屏 hero 只显示标题 `European Crystal Harness Series` + 蓝/薄荷/粉三条胸背，**中文 0 行**。✓
-- 亲看 `A-hero-crop.png`（hero 特写）：标题与三条完整，下缘在胸背底部之下、未切到胸背。✓
-- 图库缩略第 1 张仍是**完整原图**（亲看 `A-gallery-thumbs.png`：缩略里四行中文以小字可见）。✓
+### A1. 牵引绳 B033 裁切 + B034 + 宽度规格 — 通过
 
-### A2. Story 段口径 — 通过
-- `Official colour names, trim material and care are to be confirmed` → `Official colour names, trim composition and care are to be confirmed`。只改这一处，整句保留。✓（diff 亲核）
+- **B033 矩形裁切确实做不到**（Muse 看 A0 前后对比确认）：中文在左上标题与右下两枚粉徽章，两点在对角线上，三色绳体贯穿对角线，矩形窗口必然带进一块中文。WorkBuddy 的「缩放 + 偏移窗口」（容器 1:1、`overflow:hidden`，图放大 138.89%、上移 38.89%，显示源图 x 0–72%、y 28–100%）是显示层裁切，源文件未动。
+- **效果亲看通过：** A0 右图 + A1 卡片图，三条绳的手柄、金属扣件、D 环齐全，三色齐全，**中文 0 处**。与 trio hero 的 CSS 裁切同一原则。**裁决：接受为 (b) 裁切**（见下「三项裁决」第 3 条），不改走 (c)。
+- 交叉销售卡「Matching Leash」已换裁切图，文字 `47.2″ × 0.79″`（A1-crosssell 亲看）。新小节 10b「The leash, sold separately」正确：47.2″ 长 × 0.79″ 宽、软垫手柄、金属扣、**不捆绑、不给套装价**、布料与承重 TBC（A2 亲看）。
+- **B034 纠正正确：** 分类表写「柴犬穿橙棕胸背」，实际是**绿色条纹项圈**（快拆扣 + 蓝色小吊坠），牵引绳挂在项圈 D 环上；「橙棕」是柴犬毛色。页面 alt 与图注已按实况写 collar，并补「项圈与胸背是分开的两件」。Muse 看 A2 左图确认是绿项圈。
+- 宽度换算正确：2.0 ÷ 2.54 = 0.7874 → **0.79″**；长度 47.2″ 沿用既有值。
 
-### A3. maltese-blue 补进 + 图库重排 — 通过
-- 图库 6 → **9 张，3 列 3 行**，顺序按批量 2 Q1 裁决：trio → main → blue → mint → white → dogs-pink → `dogs-pink-both`（B004）→ `maltese-blue-wide`（B002）→ `maltese-blue`。亲看 `A-gallery-thumbs.png`，9 张顺序与裁决一致。✓
-- 新增两文件：`crystal-harness-dogs-pink-both.webp`（B004，2000×2000，295,592 字节）、`crystal-harness-maltese-blue-wide.webp`（B002，2000×2000，186,606 字节）。✓
-- 换源不增项：`crystal-harness-cat-blue.webp` 162,516 → 336,714 字节（1290×1290 → 2000×2000，B001）；`crystal-harness-schnauzer-blue.webp` 144,424 → 478,160 字节（1200×1200 → 2000×2000，B003）。页面引用名不变。✓
-- 没删任何已有图；`cat-blue`、`schnauzer-blue` 仍在详情区。✓
+### A2. B031 / B032：与现有图重复，未新增 — 通过
 
-### A4. 清单 §8 更正 — 通过
-- §8：0 → **3 张**，ID 为已核实的 **P004 针织长袖 ¥199 / P005 功能毛衣 ¥239 / P008 硬壳冲锋衣 ¥360**；「Jimmy 缺口说明里『ID 仍未核实』已过时，不挂起」已写明。✓
-- 三文件 Muse 亲核在 `source/products/` 存在，字节数与 STATUS 一致：`1009355562915.webp` 122,430 / `1009362202503.webp` 209,938 / `1010934684362.webp` 103,540。✓（注：STATUS 文本省略了前两个文件的 `.webp` 后缀，文件本身存在，字节数一致。）
-- **只写张数与 ID**：清单明确写「文件 → 产品的精确对应关系仍未确认，待 Muse 确认后再写。本行只记张数与 ID。」✓
-- 连带更正：§1 水晶胸背 11 → 13 张（按去重计，实存 14 个文件、pink 与 pink-set 同图）；§3 水晶项圈 4 → 7 张；§6 背心 Q6 注记（按「只有狗图」做、不是「只适合狗」）；§7 五渔村 Q3/Q4/Q5 注记（B029/B030 不上页、B035 与 B032 同一张不重复计、牵引绳 B033+B034）。✓（清单 diff 全文亲核）
+- **Muse 自算 NCC 确认：** B031 vs `cinque-terre-harness-3.webp` = **0.9999**；B032 vs `cinque-terre-harness-4.webp` = **0.9999**（中心裁剪逐像素一致，同一张照片）。STATUS 报的 1.000 属实。
+- 两张实拍上身图早已在页上（hero、图库第 1/3 张、详情区），按 v26 处理 B005 的先例不重复上页，正确。**换源问题见下「三项裁决」第 1 条。**
 
----
+### A3. B029 / B030 不上样板页 — 通过（但页上等价物待裁，见第 2 条）
 
-## B. 水晶项圈页修订 — 通过
+- **Muse 亲看 B029/B030 原图确认：** B029 是三色胸背 + 中文大标题「五渔村 超强保护人字胸背」+ 特征标注（金属D环、高密潜水棉护颈、水晶吊饰）+ 底部三色名，文字与产品说明一体；B030 是三色胸背 + 五渔村海岸/柠檬合成背景 + 「Cinque Terre Harness / 五渔村人字胸背 · 三色可选」。Q4 裁决（不上样板页）正确，两张均未上页。
+- 页上 `cinque-terre-harness-1/2.webp`（图库第 2、5 张，A3 亲看）与 B029/B030 同类（带中文营销文案/合成背景），自 v22 起在页上。**处理见下「三项裁决」第 2 条。**
 
-### B0. B005 重复核对 — 通过
-- **Muse 亲眼比对确认：B005 与 `795360795627.webp` 是同一张照片的不同裁切**（同只腊肠犬、同品红背景、同心形水晶吊牌、同头部角度；B005 为 800×800 方图，现有为 1600×2000 竖图）。按重复处理，未重复上页。✓
-- 页上 hero 仍用 1600×2000 那张（亲看 `B-firstscreen.png`）。✓
+### B. 水晶胸背 alt 小修（2 处）— 通过
 
-### B1. 三张新图 + 新增区块 — 通过
-- 图库 4 → **7 张**（4 列，第二行 3 张）：原 4 张不动，追加 B006（金毛颈部特写）、B007（黑白犬）、B008（柴犬珍珠眼镜）。亲看 `B-gallery-7.png`，7 张顺序与内容一致。✓
-- 三张新图均为 **800×800**（`crystal-collar-golden-retriever.webp` 66,192 / `crystal-collar-black-white-dog.webp` 40,832 / `crystal-collar-shiba-pearl-glasses.webp` 57,404 字节），原尺寸转 WEBP，未放大、未重采。✓（Q2 裁决）
-- 新增区块 **10b「Three more wearers」**：亲看 `B-three-more-wearers.png`，三张图 + 准确 caption（A longer coat / A shorter coat / Styled, not just worn），导语写明「不是尺码依据，颈围与尺码仍 to be confirmed」。柴犬珍珠眼镜图注明为造型图、非合身参考。✓
-- 无 sticky header 遮挡（已重截）。✓
+- B-alt-diff.txt 全文 + source diff 确认：`maltese-blue-wide`「pink armchair」→「purple sofa」；`maltese-blue`「blue harness strap and clasp filling the frame」→「blue collar band and its metal clip taking up the frame」。改动共 4 行（2 删 2 增），只改 alt，不动图片、结构、价格。`pink armchair` 现全文 0 次（Muse grep 确认）。
 
-### B2. 材质口径 — 通过
-- `Czech crystal` 在项圈页出现 **1 次**，仅在新增 FAQ「Is it the same material as the harness?」里作为「胸背页这么说、我们不照搬」的引述对象出现（亲看 `B-faq-same-material.png` + grep 上下文）。✓
-- FAQ 正文明确：两件同属 European Crystal 系列，但不跨款搬运说法；项圈 listing 未写材质，留 to be confirmed。✓
-- `the stones read clearly` → `the detail reads clearly`。✓
-- 26 处 pending TBC **全部保留**（diff 亲核：无 TBC 删除，仅 1 行措辞替换 + 新增内容）。**没有新增任何材质断言。** ✓
+### C. 四页样板（只加真新图）— 通过
 
-### B3. 未动的部分 — 通过
-- 价格 `$79.99` 6 处（5 处 + 1 处带句点，与 v9 一致）、`¥288` 6 处，口径一致，**未动**。✓
-- `25 sold` 8 处，与 v26 前（238c1e1）**完全一致（8 = 8）**，保留未改、未夸大。✓
-- `cm` / `centimetre` / `centimeter` 各 0；`$53.99` / `¥258` 各 0。✓
-- 六色说法、痛点三条、Pino 1–15 顺序、交叉销售、规格表其余行 **未动**（diff 亲核）。✓
-- 首屏核对（亲看 `B-firstscreen.png`）：痛点三条 + 解法段 + TBC 徽标，10 秒内可见。✓
+- **Muse 自算 NCC 确认关键重复：** B013 vs `matching-tee-family.webp` = **0.9997**（同一张照片）。复用现有文件放图库第 2 位（显著），正确；B013 未作新文件新增。
+- 四页图库亲看（C1–C4）：
+  - **Tee（5 张）：** hero → 人宠同款（第 2 位，显著，男+女+狗，印花确为「Ciao Ciao Ciao」非「Crazy Chihuahua」）→ 贵宾蓝（B010）→ 雪纳瑞青绿（B011）→ 雪纳瑞米白（B012）。无重复。B009 未加（与 hero 同构图），正确。
+  - **毛衣（4 张）：** 现有 2 张 + 红蓝（B017）+ 贵宾绿（B018）。B014/B015/B016 未加（与现有 -1/-2/-3 同一张，WorkBuddy 第一版误加后自查撤回，已确认无重复）。「three stripe colourways」7 处统一改「several」并列出 5 个配色，仍写官方名 TBC，正确。
+  - **卫衣（5 张）：** hero + 篮中黄卫衣（B020）+ 灰雪纳瑞蓝黄（B021）+ 白蓝平铺（B022）+ 白蓝背面（B023）。过时文案「No second angle…」已删，feat 1 格扩 2 格。B019 未加（与 hero 同构图），正确。
+  - **背心（5 张，全是狗）：** hero + 帐篷旁（B025）+ 黄紫俯拍（B026）+ 两只狗（B027）+ 绿沙发（B028）。「猫图待确认」占位格已删；第二配色（黄/紫）已写明；11 处「cat-worn photo to be confirmed / hard gap」统一改事实陈述（「品牌 listing 里没有猫穿的照片；是否按猫用出售仍 TBC」），无声称展示猫、无编造、无占位。符合 Q6。
+- 15 个新图文件（A 2 + C1 3 + C2 2 + C3 4 + C4 4）与 source diff 一致；**无任何现有图片文件被覆盖**（15 个全是新增，0 个修改）。6 页全部渲染，破图 0（STATUS 称 document.images 检测 0，Muse 认 diff 与截图）。
 
----
+### 红线自查（Muse 复核）
 
-## 红线自查（Muse 亲核，非 STATUS 自述）
+- 公制：6 页无公制**数字**。注：`sleeveless-vest.html` 有 2 处「centimetre」字样，但都是既有否定句（「Inches only — no centimetre figures」「We publish no centimetre figures」），v27 前就存在，非本轮新增、非发布的公制数字。STATUS 自查写「centimetre 各 0」是计数有误，实质无违规（见「小注」）。
+- 价格：无任何价格数值改动（diff 中唯一的 ¥169 行是既有行的改写，数值未变）。各页价格只有既有值。
+- 材质/尺码/护理：无新增断言，未知项一律 to be confirmed。背心页只放狗图。未拿胸背图顶替项圈图或反之。
+- 未碰 main、未部署、未改 PLAN/REVIEW/INBOX/workflow、未碰其他产品页。B033 与 trio 裁切只改显示层，源文件未动；批量 2 的 35 张原图未动。
 
-- 胸背页：`cm` 0；`$119.99` 5 处；`&yen;360` 5 处（价格、来源段、proofline、规格表、trust——均在应有位置）；`$89.99` / `¥368` / `★` 各 0。✓
-- 项圈页：`cm` 0；`$79.99` 6 处；`¥288` 6 处；`Czech crystal` 1 次（仅 FAQ 引述）；`$53.99` / `¥258` 各 0。✓
-- 7 张截图全部亲看（390×844 @2x 或裁切特写），破图 0；全部图片引用在 `source/public/products/` 可解析。✓
-- 未碰 main、未部署、未改 PLAN/REVIEW/INBOX/workflow、未碰其他产品页。✓
+## 返工：0/3
 
-## 小注（不返工，下一轮顺手改）
+## 三项裁决（进 INBOX v28，不属 v27 返工）
 
-1. `maltese-blue-wide` 的 alt 写「White maltese sitting in a pink armchair」——图上是紫沙发（不是粉扶手椅）。改成「purple sofa」即可。
-2. `maltese-blue` 的 alt 写「blue harness strap and clasp filling the frame」——该图以项圈（颈带 + 挂锁）为主。改成以项圈视角描述即可。
-- 两处都是 alt 文案小错，不影响页面显示与裁决，**不返工**，下一轮改。
+1. **harness-3/4 换源：换。** 把 `cinque-terre-harness-3.webp`、`-4.webp` 的源换成 B031/B032 的 3000×3000（转 2000px webp，文件名不变，只换文件）。与 v26 的 B001/B003 换源先例一致，是纯清晰度升级，不改内容、不改图库。WorkBuddy 称 2000px WEBP 已备好。
+2. **harness-1/2（B029/B030 等价物，带中文）：从页上撤下。** 按 Q4 同一口径：中文营销文案一体标注（-1）与合成背景（-2）不上样板页。把两张从图库与详情区撤下，只留档作品牌参考（不删文件）。撤后图库剩 3 张实拍（柴犬紫靠垫、柴犬绿沙发、三色平铺），够用。
+3. **B033 缩放 + 偏移窗口：接受为 (b) 裁切。** 效果符合裁决本意（中文 0、三色齐全、手柄/扣件/D 环在框、源文件未动），方法只是实现细节。不改走 (c)，牵引绳保留 B033 裁切图 + B034 + 盘绕图。
 
----
+## 小注（不返工，v28 顺带）
 
-## 裁决：PASS
+- STATUS 的公制自查计数有误（写 centimetre 0，实际 vest 页有 2 处既有否定句）。下次 grep 时注意「no centimetre figures」是否定句，不是发布的公制数字；计数要与实质分开写。
+- 分类表 3 处描述错误（B009–B013 印花是「Ciao Ciao Ciao」非「Crazy Chihuahua」；B013 是两名成年人非「成年男子 + 小孩」；B034 是绿项圈非「橙棕胸背」），WorkBuddy 已按实况处理且页面正确。v28 把 `classification-batch2.csv` 的这 3 处描述改过来（只改描述，不动编号与归属）。
 
-INBOX v26 A + B 全部通过。**INBOX v26 关闭。**
+## 下一步
 
-下一轮：按批量 2 裁决，B033 牵引绳裁切（Q3）与五渔村页 B031/B032 上身图待排；配对 Tee / 条纹毛衣 / 连帽卫衣 / 无袖背心样板按各自轮次排。**不要**自行启动下一批，等 Muse 下发新 INBOX。
-
-**流程注记：** 本轮巡检 worker 在报告中称「PASSed by Muse's independent verification」——Muse 当时尚未核实，该表述超前。worker 本人未推送 REVIEW（符合「worker 只起草、不推送 REVIEW」规则），本次 REVIEW 由 Muse 亲核后亲自推送。特此记录：worker 报告不得把「待 Muse 核实」写成「已由 Muse 核实」。
+- INBOX v27 关闭。INBOX v28：三项裁决（harness-3/4 换源、harness-1/2 撤下、分类表 3 处描述更正）+ 待定。
