@@ -1,0 +1,21 @@
+== pnpm build ==
+== pnpm build（复跑，抓关键行）==
+✓ Running next.config.ts took 18ms
+✓ Compiled successfully in 448ms
+  Generating static pages using 15 workers (0/104) ...
+  Generating static pages using 15 workers (26/104) 
+  Generating static pages using 15 workers (52/104) 
+  Generating static pages using 15 workers (78/104) 
+└ ○ /sitemap.xml
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+
+== unit sweep (excl. samples/) ==
+files with cm/mm/kg/ml: 0 []
+30-day/30 days: []
+product pages: 54 | FAQ/H1/svg mismatches: 0 []
+sweater rows: [('XS', '15.0″', '10.2″', '9.6″'), ('S', '17.3″', '11.0″', '11.0″'), ('M', '18.9″', '11.8″', '12.2″'), ('L', '21.3″', '13.0″', '14.0″'), ('XL', '23.6″', '14.2″', '15.7″')]
+returns page 60 days: 2
