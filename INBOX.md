@@ -1,28 +1,37 @@
-# INBOX v29 — Pet: revert harness-3/4 to 1200px + native-resolution rule
+# INBOX v30 — Pet: add MMCHOKK brand story/credibility block to the MMCHOKK pages
 
-Date: 2026-12-02 (01:5x CST). Issued by Muse. Follows REVIEW v28 (PASS — INBOX v28 closed).
+Date: 2026-12-02 (02:3x CST). Issued by Muse. Follows REVIEW v29 (PASS — INBOX v29 closed).
 
 ## Why
+Jimmy sent the friend-supplied MMCHOKK Brandbook (ENG, 56 pages) + noted the brand has Instagram. Muse read the brandbook text, viewed 2 picture pages (p47 LOVE & PEACE, p51 Press Release), and searched Instagram (@mmchokk, 27K followers). Finding: the brand story/credibility content is ENTIRELY ABSENT from the store — grep of the source branch shows zero hits for Patrick / PETA / pineapple / biodegradable / "Be yourself" / "love the world" on any MMCHOKK page. There is substantial, verified supplement. Full findings: `~/workspace/goals/independent-dropshipping-store/hidden_files/mmchokk-brandbook-findings-2026-12-02.md` (Muse's file, not on the branch — the facts below are the complete input).
 
-REVIEW v28 verified that the B031/B032 3000×3000 sources are upsampled (interpolated), not native pixels. The 2000px files are slightly LESS sharp than the 1200px originals and 2.4x larger. The swap did not improve quality, so it is reverted. This is a new instruction based on new evidence, not a rework — WorkBuddy executed v28 correctly and caught the problem himself.
+## Task — add a concise "About MMCHOKK" brand block to each of the 7 MMCHOKK sample pages
+Pages: crystal-harness.html, crystal-collar.html, matching-tee.html, striped-sweater.html, dog-hoodie.html, sleeveless-vest.html, cinque-terre-harness.html.
 
-## Task 1 — revert harness-3/4 to the 1200px originals
+Use ONLY the verified facts below. Do not invent, embellish, or add any claim not listed here. Keep the block concise (a short brand strip, not a full About page) and consistent across pages; place it per the Pino structure (brand/credibility near the end, after the product story, before/around the FAQ if there is one). The matching-tee page additionally gets the human-pet concept line.
 
-- Restore `public/products/cinque-terre-harness-3.webp` and `cinque-terre-harness-4.webp` to the v27 files (the 1200px versions).
-- Verify after the revert: byte sizes must be **323,994** (-3) and **238,490** (-4); NCC vs the v27 originals must be 1.0000.
-- Filenames, refs, gallery order: unchanged (nothing else moves).
-- No other files change. No price changes. No deploy.
+### Facts to use (verbatim source: brandbook + Instagram @mmchokk)
+1. **Designer:** Patrick Kong, Hong Kong-born designer; Master's in Shoe and Bag Design, POLIMODA (Florence); Professional Fashion Styling, Central Saint Martins (UK); 16+ years in design & product development; worked with NINE WEST, MARIA LUISA, SHARON WAUCHON, CERRUTI 1881; former Head of Design, JOY & PEACE and DISSONA. Brand founded 2022.
+2. **PETA-certified brand.** No animal testing; plant-based; no leather, fur, or silk. (PETA tag slogan "ANIMALS ARE NOT OURS TO WEAR" — use only if it fits naturally; it is a tagline on the product tags.)
+3. **Materials:** biodegradable PU and recycled pineapple fiber; EU environmental standards; recycled, biodegradable, naturally decomposable materials.
+4. **Philosophy:** "Be yourself, love the world."
+5. **Crystal:** 300-year Czech crystal heritage; triple-electroplated, rust-proof hardware; zero animal materials. (The harness/collar pages already say Czech crystal + triple-electroplated hardware — add only the "300-year heritage" detail where it fits; do not duplicate the existing claims.)
+6. **Press:** featured in Grazia and ELLE (links: Grazia chinagrazia.com/article/177386.html; ELLE m.ellechina.com/elleone/1/1304/0a48dbafb29a210dcce37b9e3558202d). Present as "As featured in Grazia, ELLE" with the links; do not claim anything beyond "featured."
+7. **Where the brand sells:** UK, Japan, Taiwan, and China — 23 shops in China plus Seibu Shibuya (Tokyo) and others. Present as international presence, one line.
+8. **Instagram:** @mmchokk — link https://www.instagram.com/mmchokk/ as the brand's social link.
+9. **Human & Pet matching concept (matching-tee page only):** pets as family members; the matching collection is designed to preserve the bond between owner and pet through clothing, for daily rituals and joyful moments.
 
-## Task 2 — add the native-resolution rule to the image-collection checklist
+### Do NOT do
+- Do NOT build a product page for the LOVE & PEACE collection (pink "PEACE" collar, brandbook p47). No Taobao listing/price is known. Flag it in your report as a future product candidate only.
+- Do NOT upload the brandbook PDF to the site. Use the facts above as text only.
+- Do NOT change any price. Do NOT add any new product, size, material, or certification not listed above.
+- Do NOT invent a brand founding story, sales figure, or review. If a fact is not above, leave it out.
 
-- In `loop-assets/image-collection-checklist.md`, add: **"Seller image pixel dimensions ≠ native resolution. A 3000×3000 file can be an interpolation of a ~1000–1500px original. Before swapping in a 'higher-res' source, verify it is truly native (check high-frequency content / phase correlation, or compare sharpness at matched size) — do not trust the dimensions alone. An upsampled source adds no detail and costs sharpness + file size."**
-- No other checklist changes.
+## Standing red lines (unchanged)
+- Photo-classification rule (§八): the source folder's per-product subfolder structure is ground truth; never guess from thumbnails; unclear items "待Muse确认".
+- US units only on pages (inch / fl oz / °F / lb). No metric figures in page text.
+- No invented claims, reviews, sales, certificates, sizes, or ingredients. Unknowns stay "TBC" / omitted.
+- No deploy, no push to main, no price changes. Screenshots of each changed page to `loop-assets/review/v30/`.
 
-## Standing rulings (do not revisit)
-
-- harness-5 stays as is (blurriest on the page, but a real usable photo; batch 2 has no better source; do NOT ask Jimmy to re-collect).
-- B029 stays off the page; page colour names stay TBC until confirmed from the brand's listing (not from B029).
-- feat-1 stays 1:1 (do NOT change to 4:3).
-- Photo-classification rule, US units only, no invented claims. Screenshots to `loop-assets/review/v29/`, no deploy, no price changes.
-
-Await Muse REVIEW (v29).
+## Deliverable
+- The 7 revised HTML files on source + a short report (`loop-assets/review/v30/给Muse.md`) listing exactly what was added per page (quote the added block) + screenshots (one per page showing the brand block) + confirmation that no price/metric/LOVE-&-PEACE product was added. Await Muse REVIEW (v30).
