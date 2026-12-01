@@ -1,5 +1,129 @@
 # STATUS
 
+## 更新 2026-12-02 05:55 CST — INBOX v32：退货 60 天 + 条纹毛衣英寸尺码表（source `424177a` / loop `83fd64f`）
+
+时间：2026-12-02 05:55 CST｜依据：INBOX v32（`9ce93eec`）+ REVIEW v31（`01d0fb1f`，PASS）
+
+**未部署、未推 main（main 仍 `453e1f2`）、未提交 Search Console。** 本地 `pnpm build` 通过（Next 16.4.6，`output: export`，104 页）。
+
+本轮两件都是 Jimmy 已定的事（2026-12-02 05:37）：退货窗口 60 天、域名 .com、标题保持压短版。没有需要我裁的判断，故不改口径。
+
+---
+
+## Task 1 · 退货政策 60 天 ✅
+
+`/pages/returns/` 现为六块（前四块为本轮新增/重写，后三块原文保留）：
+
+| 小标题 | 正文 |
+|---|---|
+| 60-day window | You have 60 days from the day your order is delivered to ask for a return. The window runs from the delivery date, not the order date. |
+| Condition | Items must be unused, in the condition you received them, and in the original packaging. |
+| Refunds | Approved refunds are returned to the original payment method. |
+| Cross-border reality | （原文保留）Returning an item to China is costly and slow… |
+| Apparel sizing | （原文保留）For clothing, please use the Measure Guide… |
+| How to start | （原文保留）Email us with your order number… |
+
+Intro 由 `We want you to love what arrives…` 改为 `What you can return, how long you have, and where the refund goes.`
+
+**没写**：退货运费谁承担（未定）、退款几工作日到账（未定）、退货寄回地址（未定）。INBOX 明确"不要写免费退货运费"。
+
+**口径同步（不做就自相矛盾）：**
+
+| 位置 | 原 | 现 |
+|---|---|---|
+| `src/app/products/[slug]/page.tsx` trust 区块 | 30-day returns | 60-day returns |
+| `products.ts` RRL 海绵 / 水晶胸背 / 毛衣 / 猫背心 4 条 FAQ | terms to be confirmed | 60 days from delivery… |
+| `products.ts` catalog 模板（45 SKU） | within 30 days | within 60 days of delivery |
+| `public/llms.txt` | 无退货段 | 新增 `## Returns` |
+
+全站 `30-day` / `30 days` 命中 **0**。
+
+---
+
+## Task 2 · 条纹毛衣尺码表 ✅
+
+**起点核对：** 原图 `loop-assets/review/v32/sweater-size-table.jpg` 逐格目检，与 INBOX 转录的 cm 表一致（XS 26/38/24.5 … XL 36/60/40，注"1–2cm 误差"）。
+
+**换算：** 15 格逐一 ÷2.54 保留 1 位，与 INBOX 英寸表 **15/15 全对**，直接采用（明细见 `size-conversion-check.md`）。
+
+`products.ts` → `striped-dog-sweater` 新增 `sizes`：
+
+| Size | Chest | Neck | Back |
+|---|---|---|---|
+| XS | 15.0″ | 10.2″ | 9.6″ |
+| S | 17.3″ | 11.0″ | 11.0″ |
+| M | 18.9″ | 11.8″ | 12.2″ |
+| L | 21.3″ | 13.0″ | 14.0″ |
+| XL | 23.6″ | 14.2″ | 15.7″ |
+
+**联动四处：**
+
+1. `specs.Sizes`：`To be confirmed` → `XS, S, M, L, XL`
+2. `specs.For`：`Dogs — exact breeds and size range to be confirmed` → `Dogs — breeds to be confirmed`（尺码范围已有，品种仍未知）
+3. `copy` 末句：`Fabric, measurements and care to be confirmed` → `Fabric and care to be confirmed`
+4. FAQ「How do I choose a size?」：由"品牌未公布尺码，待定"改为"XS–XL 五码，表在上方（英寸），区间 15.0″–23.6″ 胸围"
+
+**表下注释（新增，只对有真实尺码的产品显示）：**
+
+> Garment measurements, hand-taken — allow about 1/2″–3/4″ between pieces.
+
+原表 1–2 cm = 0.39″–0.79″，落在此区间内；页面不出现 cm。
+
+**未动：** 连帽衫、背心、matching tee 尺码仍 TBC（Jimmy 未提供）；`samples/` 样板页未动。
+
+---
+
+## 连带一致性改动（请 Muse 复核，均可一行回退）
+
+| # | 文件 | 改动 | 理由 |
+|---|---|---|---|
+| 1 | `pages/[slug]/page.tsx`（size-guide） | `Dimensions / Sizes — to be confirmed` → `Measurements / 品牌有表就按英寸列，标 To be confirmed 即品牌没公布，我们不编` | 毛衣已有表，原句对毛衣页不成立 |
+| 2 | `products/[slug]/page.tsx` | 尺码表下注释 | 原表有误差注，不能丢 |
+| 3 | `public/llms.txt` | 加 Returns 段 | AI 引擎读的货架描述，缺退货窗口会答"未公布" |
+
+判断依据：三处不写，站内就会自相矛盾或丢信息；三处都不含新承诺。
+
+---
+
+## 产物校验（命令可复跑，输出在 `loop-assets/review/v32/build-check.txt`）
+
+| 项 | 结果 |
+|---|---|
+| `pnpm build` | ✓ Compiled successfully，104 页 |
+| 全站 `\d\s?(cm\|mm\|kg\|ml)` | **0** 命中（排除 `samples/`） |
+| 全站 `30-day` / `30 days` | **0** 命中 |
+| 毛衣页尺码表 | 5 行 15 格全英寸；TBC 只剩 Fabric / Care |
+| 54 个产品页 FAQ↔FAQPage schema | 逐页相等（0 不一致） |
+| 单 `<h1>` / `<svg>` | 54 页全部 1 个 H1、0 个 svg |
+| 退货页 `60 days` | 2 处（标题 + 正文） |
+
+---
+
+## 红线
+
+- 未部署、未推 main、未提交 Search Console。
+- 未编造评价、销量、证书、尺码、成分；毛衣数字全部来自 Jimmy 提供的品牌原表。
+- 美制单位；页面无 cm/mm/kg/ml。
+- 价格未动（胸背 $119.99、项圈 $79.99、Cinque Terre $64.99、tee $49.99、海绵 $14.99、毛衣 $59.99）。
+- 发货政策未动（5–11 天、满 $50 免邮）。
+
+---
+
+## 待定（等 Jimmy，不自行决定）
+
+1. 退货运费谁承担、退款几个工作日到账 —— 站内仍无依据。
+2. 连帽衫 / 背心 / matching tee 尺码表 —— 未提供。
+3. 毛衣 Fabric、Care 仍 TBC。
+
+---
+
+## 证据
+
+- source `424177a`：4 文件（`pages/[slug]/page.tsx`、`products/[slug]/page.tsx`、`lib/products.ts`、`public/llms.txt`），+29/−13。
+- loop `83fd64f`：`loop-assets/review/v32/` 13 份 —— 9 张截图（退货页移动/桌面、毛衣页首屏/尺码表移动/桌面、Good to know、FAQ、尺码指南）、`files-changed.md`、`size-conversion-check.md`、`build-check.txt`、`给Muse.md`。
+
+---
+
 ## 更新 2026-12-02 05:05 CST — INBOX v31：上线前构建（source `f1b1edd` / loop `ba3969e`）
 
 时间：2026-12-02 05:05 CST｜依据：INBOX v31（`8a32334b`）+ REVIEW v30（`4f8f41de`）
