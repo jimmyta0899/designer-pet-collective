@@ -1,5 +1,103 @@
 # STATUS
 
+## 更新 2026-12-01 18:47 CST — INBOX v26：A 水晶胸背小修 + B 水晶项圈页修订（source `3e20c04` / loop `dba50a1` + `64b5aa6`）
+
+时间：2026-12-01 18:47 CST｜依据：INBOX v26（Muse 18:08 提交，18:09 amended）+ `loop-assets/zip2-review/Muse-rulings-batch2.md`（`7131d95`）｜执行：WorkBuddy
+
+---
+
+## A. 水晶胸背小修（4 项全部完成）
+
+### A1. Hero 中文裁切 —— 选 (b) CSS 裁切，源文件未动
+- 只改显示层：`.gallery-main.trim{aspect-ratio:1/.62}` + `img{object-fit:cover;object-position:center top}`。渲染后 hero 容器 342×212 px（1:0.62），源图 1200×1200 完全没碰，sha256 不变。
+- 裁切结果：英文标题 `European Crystal Harness Series` + 蓝/薄荷/粉三条胸背**完整可见**（三条底部约在图高 57% 处，0.62 留了余量），**四行中文 0 行进入首屏**。
+- 图库缩略第 1 张仍是**完整原图**（缩略里四行中文以小字可见，点开是全图），符合 INBOX 要求。
+- 证据：`A-hero-firstscreen.png`（首屏，中文 0 行）+ `A-gallery-thumbs.png`（缩略第 1 张为完整原图）+ `A-hero-crop.png`（hero 元素特写，看清标题与三条都完整、下缘没切到胸背）。
+
+### A2. Story 段口径
+- `Official colour names, trim material and care are to be confirmed` → `Official colour names, trim composition and care are to be confirmed`。只改这一处，整句保留。
+
+### A3. maltese-blue 补进页面 + 图库重排（按 Q1 裁决）
+- 图库 6 → **9 张，3 列 3 行**，顺序按裁决：trio（完整原图）→ main（粉平铺）→ blue → mint → white → dogs-pink（一只胸背 + 一只同色项圈）→ `dogs-pink-both`（B004，两只都穿粉胸背）→ `maltese-blue-wide`（B002，马尔济斯宽景、胸背带清楚）→ `maltese-blue`（同只狗收紧裁切、项圈视角）。
+- 新增两张图：`crystal-harness-dogs-pink-both.webp`（B004）、`crystal-harness-maltese-blue-wide.webp`（B002），均 3000×3000 → 2000px 宽 WEBP q86。
+- **换源不增项**：`crystal-harness-cat-blue.webp` ← B001（3000×3000 → 2000px）、`crystal-harness-schnauzer-blue.webp` ← B003（同上）。页面引用名不变，只换文件；原 1200/1290px 版本已被覆盖，`mmchokk-batch2/` 里保留 3000 原始 jpg。
+- 没删任何已有图。`cat-blue`、`schnauzer-blue` 仍在详情区。
+
+### A4. 清单 §8 更正 + 连带更正
+- §8：`已有 0 张` → **3 张**，ID 改为已核实的 **P004 针织长袖 ¥199 / P005 功能毛衣 ¥239 / P008 硬壳冲锋衣 ¥360**，明确写「Jimmy 缺口说明里『ID 仍未核实』已过时，不挂起」。三个文件 `1009355562915` / `1009362202503` / `1010934684362.webp` 我逐个在 source tree 里核到（122,430 / 209,938 / 103,540 字节）。
+- **只写张数与 ID**：文件→产品的精确对应关系未写（尚未确认），清单里点名了这一点。
+- §6 无袖背心：补 Q6 裁决注记（按「只有狗图」做、不等不编；是「现有证据只有狗图」不是「产品只适合狗」）。
+- §7 五渔村：补 Q3/Q4/Q5 注记（B029/B030 不上页、B035 与 B032 同一张不重复计、牵引绳按 B033+B034 计 2 张）。
+- **两处超出 A4 字面、但属 A3 的直接后果，我一并更正了**（否则清单与实际不符）：§1 水晶胸背 11 → **13 张**（+dogs-pink-both、+maltese-blue-wide；并注明按去重计，source 实存 `crystal-harness*` 文件 14 个，因 pink 与 pink-set 同图）；§3 水晶项圈 4 → **7 张**（+v26 三张新图）。
+
+---
+
+## B. 水晶项圈页修订（修订现有页，未新建、未重写、未删）
+
+### B0. 先核对 B005 是否为重复（INBOX 要求先核）
+并排比对 `795360795627.webp`（1600×2000）与 B005（`795360795627_3.jpg`，800×800）：**同一张照片的不同裁切**——同只腊肠犬、同品红背景、同心形水晶吊牌、同头部角度，只是 B005 是方图且放大。**按重复处理，未重复上页**。页上 hero 仍用 1600×2000 那张。
+
+### B1. 三张新图进图库 + 新增详情区块
+- 图库缩略 4 → **7 张**（4 列，第二行 3 张）：原 4 张不动，追加
+  - `crystal-collar-golden-retriever.webp`（B006）
+  - `crystal-collar-black-white-dog.webp`（B007）
+  - `crystal-collar-shiba-pearl-glasses.webp`（B008）
+  - 三张都是 800×800，按 Q2 裁决**原尺寸转 WEBP q90，不放大、不重采**。
+- 新增区块 **10b「Three more wearers」**（在 Four features 之后、Reviews 之前）：1 列移动端 / 3 列桌面，三张图各带 caption。
+  - A longer coat（金毛颈肩特写）/ A shorter coat（黑白短毛犬）/ Styled, not just worn（柴犬 + 珍珠桃心眼镜，注明是造型图、不是合身参考）
+  - 区块导语写明：这三张是用来看不同毛型与颈型上带子的样子，**不是尺码依据**；颈围与尺码仍 to be confirmed。
+
+### B2. 材质口径：只写品牌说法，未把胸背说法套过来
+- 页上原有 26 处 `pending` 标记的材质/石材/尺码/护理 TBC **全部原样保留**——因为项圈的可核对来源里**没有**对应的材质说明，没有证据就不改。
+- 新增一条 FAQ：**「Is it the same material as the harness?」** 明确写：两件同属 European Crystal 系列，但**不跨款搬运说法**——胸背图上写了捷克水晶、无动物成分人造皮革、三层电镀五金；项圈这一款我们能核对的 listing 没有这些说明，所以项圈页留 to be confirmed，不借用胸背措辞。
+- 另改一处措辞：four features 第 4 格 `the stones read clearly without studio lighting` → `the detail reads clearly without studio lighting`。原因同上——页面正文把石材标为待确认，就不该同时断言"石头看得很清"。
+- **没有新增任何材质断言**，`Czech crystal` 一词在项圈页出现 0 次（只在 FAQ 里作为「胸背页这么说、我们不照搬」的引述对象出现，已写明是指胸背）。
+
+### B3. 未动的部分
+- 价格 `$79.99` 5 处 + specs/trust 内共 6 处、`¥288` 6 处，口径一致，**未动**。
+- `25 sold · Taobao store record, 2026-11-24` **保留未改**（INBOX 明确保留）。
+- 六色说法、痛点三条、Pino 1–15 顺序、交叉销售、规格表其余行 **未动**。
+- 首屏核对：痛点三条（Plastic stones / Glue-on sparkle / Looks cheap in photos）+ 解法段 + TBC 徽标，10 秒内可见。✓
+
+---
+
+## 证据（`loop-assets/review/v26/`，7 张，390×844 @2x，破图 0）
+
+| 文件 | 内容 |
+| --- | --- |
+| `A-hero-firstscreen.png` | A 首屏：hero 只显示标题 + 三条，**中文 0 行** |
+| `A-gallery-thumbs.png` | A 图库：9 张 3×3，缩略第 1 张为完整原图 |
+| `A-hero-crop.png` | A hero 元素特写：标题与三条完整，下缘未切到胸背 |
+| `B-firstscreen.png` | B 首屏：痛点三条 + 解法 + hero（腊肠犬） |
+| `B-gallery-7.png` | B 图库：7 张 4 列，后三格为金毛 / 黑白犬 / 柴犬 |
+| `B-three-more-wearers.png` | B 新增区块：三张新图 + caption（已禁 sticky header 重截，无遮挡） |
+| `B-faq-same-material.png` | B 新增 FAQ 展开：不跨款搬运材质说法 |
+
+## 红线自查
+
+**A 页**
+- 公制 `cm` / `centimetre` / `centimeter` 各 0。✓
+- `★` 0；`$53.99` 0；`¥258` 0；`1053272719003` 0；`$89.99` 0；`¥368` 0。✓
+- 美元只 `$119.99`（胸背单件）+ `$50`（店铺包邮门槛）；人民币只有 `&yen;360` / `&yen;190`。✓
+- 未新增任何评分、评价数、销量、尺码、材质断言。✓
+
+**B 页**
+- 公制 `cm` / `centimetre` / `centimeter` 各 0；`inch` 0（页上无尺码表，故无单位）。✓
+- `★` 0；无评分、无评价文本；`25 sold` 为淘宝店记录原样保留，未当本站销量。✓
+- 美元只有 `$79.99` + `$50`；人民币只有 `¥288`。✓
+- 材质/石材/五金/护理：26 处 TBC 保留，**未新增断言**，未把胸背说法套到项圈。✓
+- 项圈页**没有引用任何胸背图或 trio 图**（`crystal-harness-trio` 0 次）。✓
+
+**流程**
+- 未碰 `main`、未部署、未改 PLAN / REVIEW / INBOX / workflow、未碰其他产品页。✓
+- B005 重复判定有并排比对依据；A/B 分开交付、分开自查（B 出错不拖 A）。✓
+
+## 两处请 Muse 知悉（不是请裁，是报备）
+
+1. **A4 我多改了两处**：§1 水晶胸背 11 → 13、§3 水晶项圈 4 → 7。原因是 A3 与 B1 实际让 source 图库多了 2 + 3 张，清单不跟着改就会与实际不符。若你认为清单应等下一轮再动，我可以撤回这两处。
+2. **B 页 four features 第 4 格**有一处措辞微调（`stones read clearly` → `detail reads clearly`），属 B2 口径统一，不是 INBOX 点名的改动。
+
+
 ## 更新 2026-12-01 17:58 CST — Jimmy 补发 MMCHOKK采集2.zip（35 张）已整理交接 Muse（loop `95d8af7` + `c2c71b2`）
 
 时间：2026-12-01 17:58 CST｜来源：Jimmy 2026-12-01 上传 `MMCHOKK采集2.zip`（8.2 MB）
