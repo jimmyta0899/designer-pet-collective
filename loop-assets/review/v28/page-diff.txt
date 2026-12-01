@@ -1,0 +1,61 @@
+--- v28/old/cinque-terre-harness.html	2026-12-02 01:30:01.244450553 +0800
++++ v28/cinque-terre-harness.html	2026-12-02 01:33:41.609243003 +0800
+@@ -63,6 +63,7 @@
+ .shot.crop-leash img{position:absolute;width:138.89%;height:auto;max-width:none;left:0;top:-38.89%}
+ .feat .shot{aspect-ratio:1/1;background:#f2efe9}
+ .feat-2{grid-template-columns:1fr 1fr!important}
++.feat.feat-1{grid-template-columns:1fr}
+ .feat .shot img{width:100%;height:100%;object-fit:contain}
+ .video-ph{aspect-ratio:16/9;margin-top:8px;display:flex;align-items:center;justify-content:center;background:var(--espresso);color:#cdc5b6}
+ .video-ph div{text-align:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;line-height:1.9}
+@@ -213,10 +214,8 @@
+       <div class="ph-note">Photo: MMCHOKK store library · no rights claimed</div>
+       <div class="gallery-thumbs">
+         <div class="shot"><img src="../products/cinque-terre-harness-3.webp" alt="Blue-and-white harness on a shiba inu, side view"></div>
+-        <div class="shot"><img src="../products/cinque-terre-harness-1.webp" alt="Three colourways of the harness laid out: blue / white, green / white, yellow / white"></div>
+         <div class="shot"><img src="../products/cinque-terre-harness-4.webp" alt="Blue harness worn by a shiba inu on a green sofa"></div>
+         <div class="shot"><img src="../products/cinque-terre-harness-5.webp" alt="Green / White harness shown next to the matching leash"></div>
+-        <div class="shot"><img src="../products/cinque-terre-harness-2.webp" alt="Harness shown against a Cinque Terre coastal backdrop"></div>
+       </div>
+       <div class="video-ph"><div><span class="play">&#9654;</span>Product video &mdash; to be supplied<br><span class="pending">Placeholder</span></div></div>
+     </div>
+@@ -237,7 +236,7 @@
+       <!-- 5 -->
+       <ul class="bullets">
+         <li><span class="n">01</span><span><b>H-cut, padded at the neck.</b> The strap runs across the chest and behind the shoulders rather than straight across the throat, with a padded neck panel above the chest plate.</span></li>
+-        <li><span class="n">02</span><span><b>Three colourways, all shown.</b> Blue / White, Green / White and Yellow / White &mdash; each photographed so the stripe reads clearly, not retouched onto a flat cutout.</span></li>
++        <li><span class="n">02</span><span><b>Three colourways.</b> Blue / White, Green / White and Yellow / White &mdash; Blue / White and Green / White are photographed on a shiba inu; Yellow / White appears only in the brand&rsquo;s retouched colour-chart image, so we don&rsquo;t show it here.</span></li>
+         <li><span class="n">03</span><span><b>Four sizes, chest measured.</b> S to XL are published on the brand&rsquo;s listing; we show chest girth in inches, converted from the brand&rsquo;s own size chart. Between sizes, <span class="pending">size up &mdash; measurements to be re-checked</span>.</span></li>
+       </ul>
+ 
+@@ -254,13 +253,13 @@
+         <div class="note">Chest girth only &mdash; the brand&rsquo;s listing publishes a chest range per size, no neck or back measurement. Converted to inches; the brand&rsquo;s original figures are the source and are not shown here. Between sizes, size up.</div>
+       </div>
+       <div class="step">
+-        <div class="step-h"><span class="lbl">Step 2 &middot; Colour</span><span class="guide">Three shown</span></div>
++        <div class="step-h"><span class="lbl">Step 2 &middot; Colour</span><span class="guide">Three colourways</span></div>
+         <div class="opts">
+           <div class="opt sel"><span class="dot" style="background:#2E6BD6"></span>Blue / White</div>
+           <div class="opt"><span class="dot" style="background:#4FC99B"></span>Green / White</div>
+           <div class="opt"><span class="dot" style="background:#F2D64B"></span>Yellow / White</div>
+         </div>
+-        <div class="note">Blue / White, Green / White and Yellow / White are how the three striped colourways actually look in the brand&rsquo;s photos. <span class="pending">Official colour names to be confirmed.</span></div>
++        <div class="note">Blue / White, Green / White and Yellow / White are how the three striped colourways look in the brand&rsquo;s listing. <span class="pending">Official colour names to be confirmed.</span></div>
+       </div>
+       <div class="step">
+         <div class="step-h"><span class="lbl">Step 3 &middot; For</span><span class="guide">Dogs &amp; cats</span></div>
+@@ -299,11 +298,10 @@
+ 
+ <!-- 10 / two details -->
+ <section class="sec"><div class="wrap">
+-  <div class="micro kicker">Three colourways, all photographed</div>
++  <div class="micro kicker">Photographed, not rendered</div>
+   <h2 class="display">Shot, not rendered.</h2>
+-  <div class="feat feat-2">
+-    <div><figure class="shot"><img src="../products/cinque-terre-harness-1.webp" alt="Blue / White, Green / White and Yellow / White harnesses laid out side by side"></figure><div class="ph-note">Photo: MMCHOKK store library</div><div class="cap">All three, side by side</div><div class="sub">Blue / White, Green / White and Yellow / White &mdash; each with the padded neck panel, metal D-ring and a small charm at the chest.</div></div>
+-    <div><figure class="shot"><img src="../products/cinque-terre-harness-5.webp" alt="The Green / White harness shown with the matching striped leash"></figure><div class="ph-note">Photo: MMCHOKK store library</div><div class="cap">With the matching leash</div><div class="sub">The same striped webbing runs through the leash, which the brand sells as a separate piece on the same page.</div></div>
++  <div class="feat feat-1">
++    <div><figure class="shot"><img src="../products/cinque-terre-harness-5.webp" alt="The Green / White harness shown with the matching striped leash"></figure><div class="ph-note">Photo: MMCHOKK store library</div><div class="cap">Green / White, with the matching leash</div><div class="sub">The same striped webbing runs through the leash, which the brand sells as a separate piece on the same page.</div></div>
+   </div>
+ </div></section>
+ 
