@@ -1,0 +1,17 @@
+INBOX v27 — B. crystal-harness.html alt text fixes (2 lines, nothing else touched)
+Source before: 4bffbd81   After: 58d8b73  (diff = 4 lines: 2 removed, 2 added)
+
+1) gallery thumbnail 08 (maltese-blue-wide)
+-  OLD  alt="White maltese sitting in a pink armchair wearing the blue harness, wider framing"
++  NEW  alt="White maltese sitting on a purple sofa wearing the blue harness, wider framing"
+   Why: the frame shows a purple sofa, not a pink armchair. Verified by opening the
+   2000px file (crystal-harness-maltese-blue-wide.webp) at full size.
+
+2) gallery thumbnail 09 (maltese-blue)
+-  OLD  alt="The same maltese photographed closer, the blue harness strap and clasp filling the frame"
++  NEW  alt="The same maltese shown closer, the blue collar band and its metal clip taking up the frame"
+   Why: in this crop the subject is the collar-style band round the neck and its metal
+   clip, not a chest strap. Verified at full size (1200x1200).
+
+No image files changed, no structure changed, no price changed.
+grep: "pink armchair" now 0 occurrences in the file.
