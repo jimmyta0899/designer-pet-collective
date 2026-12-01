@@ -1,25 +1,27 @@
 # 图片采集清单 — 给 Jimmy
 
-时间：2026-12-01｜依据：INBOX v18 任务 6（Muse 淘宝核实数据）+ 仓库实际文件清点；v19 按 REVIEW v18 裁定更正水晶项圈（1→4）与五渔村（2→5）；v20 按 REVIEW v19 分类裁决导入 59 张新采集图并补四碗主图；**v25（INBOX v25）：水晶胸背补入三条并排主图，10 张 → 11 张，状态改为齐全**
+时间：2026-12-01｜依据：INBOX v18 任务 6（Muse 淘宝核实数据）+ 仓库实际文件清点；v19 按 REVIEW v18 裁定更正水晶项圈（1→4）与五渔村（2→5）；v20 按 REVIEW v19 分类裁决导入 59 张新采集图并补四碗主图；v25（INBOX v25）：水晶胸背补入三条并排主图，10 张 → 11 张，状态改为齐全；**v26（INBOX v26）：§8 针织/冲锋衣由 0 → 3 张、ID 更正；§6/§7 注记批量 2 裁决；§1 水晶胸背 11 → 13 张、§3 水晶项圈 4 → 7 张（v26 上页的三张新图）**
 用途：Jimmy 按这份单子从淘宝 App 把缺的图片采回来。**只数仓库里实际存在的文件，不确定的写「待核实」，不编数量、不编淘宝 ID。**
 
 清点口径：
 - 「source/products」= `source` 分支 `public/products/` 下的产品图（样板页实际引用）。
-- 「images 原图库」= `loop` 分支 `loop-assets/images/`（`web/` 184 张、`full/` 18 张、精选 `IMG-*.jpg` 18 张 + 水晶胸背 11 张）。
+- 「images 原图库」= `loop` 分支 `loop-assets/images/`（`web/` 184 张、`full/` 18 张、精选 `IMG-*.jpg` 18 张 + 水晶胸背 13 张 + 批量 2 原图 35 张）。
 - inventory.csv 的 `file_A` 字段用的是历史命名（如 `IMG-01-A.png`），与 images 目录现存实体文件名（`IMG-03.jpg` 等）不一一对应，因此 RowRowland 单组精确张数标「待核实」，不硬凑。
 
 ---
 
 ## 1. 水晶胸背（European Crystal Harness）
 - 淘宝链接：https://main.m.taobao.com/detail/index.html?id=1076046091723
-- 已有：**11 张，齐全**（均在 `source/products` 与 `images/`）
+- 已有：**13 张，齐全**（均在 `source/products` 与 `images/`）
   - `crystal-harness-trio.webp`（三条并排主图：蓝 / 薄荷 / 粉，标题 European Crystal Harness Series；Jimmy 2026-12-01 补发，经 Muse 上传 `loop-assets/images/`，commit 0b7d35d；v25 起用作样板页 hero 主图）
   - `crystal-harness-main.webp`（粉色平铺，现为图库缩略第 2 张）
   - `crystal-harness-pink.webp` / `crystal-harness-blue-set.webp` / `crystal-harness-mint.webp` / `crystal-harness-white.webp` / `crystal-harness-blue.webp`（4 色平铺 + 蓝套装）
   - `crystal-harness-pink-set.webp`（粉套装含尺码表）
   - `crystal-harness-dogs-pink.webp` / `crystal-harness-schnauzer-blue.webp` / `crystal-harness-cat-blue.webp` / `crystal-harness-maltese-blue.webp`（4 张生活图）
+  - `crystal-harness-dogs-pink-both.webp`（v26 新增，原批量 2 的 B004：两只白犬并排、各穿粉胸背，3000×3000 → 2000px WEBP）
+  - `crystal-harness-maltese-blue-wide.webp`（v26 新增，原批量 2 的 B002：同只马尔济斯取景更宽、胸背带清楚，3000×3000 → 2000px WEBP）
 - 还缺：**无**
-- 状态：**齐全（11 张）**。注：`crystal-harness-pink.webp` 与 `pink-set.webp` 是同一张图（sha256 一致，含尺码表的粉套装）；`maltese-blue` 尚无页面引用，待下一轮补进详情区。
+- 状态：**齐全（13 张，按去重计；`source/products/` 实存 `crystal-harness*` 文件 14 个，因 `pink` 与 `pink-set` 是同一张图）**。注：`crystal-harness-pink.webp` 与 `pink-set.webp` 是同一张图（sha256 一致，含尺码表的粉套装）；`maltese-blue` 已于 v26 补进图库（与 `maltese-blue-wide` 同次拍摄，前者收紧裁切、后者取景更宽）；`cat-blue` 与 `schnauzer-blue` 的源已按批量 2 裁决换成 3000×3000 高清版（B001 / B003，页面引用不变）；B003/B004 等原图另存 `loop-assets/images/mmchokk-batch2/`。
 
 ## 2. 配对 T 恤（Matching Dog Tee）
 - 淘宝链接：https://main.m.taobao.com/detail/index.html?id=1084794173424
@@ -29,13 +31,16 @@
 
 ## 3. 水晶项圈（European Crystal Collar）
 - 淘宝链接：https://main.m.taobao.com/detail/index.html?id=795360795627
-- 已有：4 张（REVIEW v18 Muse 亲自清点 `source/products/` 后裁定为 4 张，已更正；审计时 4 张 Muse 全部亲看过，都是项圈图）：
+- 已有：**7 张**（原 4 张按 REVIEW v18 Muse 亲自清点裁定；v26 新增 3 张，按批量 2 Q2 裁决为 800×800，可用、不重采）：
   - `795360795627.webp`
   - `1010032161097.webp`
   - `1076046091723.webp`
   - `1076034111055.webp`
-- 还缺：多配色 / 细节 / 上身图（具体张数待核实）
-- 状态：**缺（张数待核实）**
+  - `crystal-collar-golden-retriever.webp`（v26 新增，原 B006：金毛颈部/肩背特写，粉项圈 + 心形吊牌，800×800）
+  - `crystal-collar-black-white-dog.webp`（v26 新增，原 B007：黑白短毛犬戴粉项圈，800×800）
+  - `crystal-collar-shiba-pearl-glasses.webp`（v26 新增，原 B008：柴犬戴粉项圈 + 珍珠桃心眼镜，造型图，800×800）
+- 还缺：尺码表（页上仍 to be confirmed）
+- 状态：**上身图已补；尺码表仍缺**。注：批量 2 的 B005（腊肠犬粉项圈 800×800）经 v26 与 `795360795627.webp` 逐图比对，为**同一张照片的不同裁切**（同狗、同品红背景、同心形吊牌），按重复处理，**未重复上页**。
 
 ## 4. 条纹毛衣（Striped Dog Sweater）
 - 淘宝链接：https://main.m.taobao.com/detail/index.html?id=1083782938538
@@ -53,7 +58,7 @@
 - 淘宝链接：https://main.m.taobao.com/detail/index.html?id=1008718827930
 - 已有：1 张（`source/products/1008718827930.webp`，REVIEW v18 已确认为 1 张，Muse 简述的「0 张」有误）。这 1 张是白狗穿紫/绿背心坐在橙色凳子上、背景绿沙发，**是狗，没有猫穿着的照片**
 - 还缺：猫穿着图（红线：不得用狗背心图冒充猫穿）、其他配色 / 角度 / 尺码表
-- 状态：**缺（猫穿着图为硬缺口）**
+- 状态：**缺（猫穿着图为硬缺口）**。按批量 2 Q6 裁决（`loop-assets/zip-review/Muse-rulings-batch2.md`）：MMCHOKK 该商品页确实没有猫穿背心的图，**背心页按「只有狗图」做，不等、不编**；这是「现有证据只有狗图」，不是「产品只适合狗」，日后出现猫图再补。批量 2 的 5 张背心图（原 6_无袖背心）已存 `loop-assets/images/mmchokk-batch2/`，用途待对应样板轮次裁决。
 
 ## 7. 五渔村（Cinque Terre，胸背 + 牵引绳单卖）
 - 淘宝链接（胸背）：https://main.m.taobao.com/detail/index.html?id=1055016425740
@@ -63,13 +68,17 @@
   - `1055016425740.webp`（胸背本品，按淘宝 ID 判断）
   - `1055931384020.webp`（牵引绳，按淘宝 ID 判断；此 2 张内容 Muse 未逐张亲看）
 - 还缺：细节 / 上身图（具体张数待核实）
-- 状态：**缺（细节 / 上身图待核实）**
+- 状态：**缺（细节 / 上身图待核实）**。批量 2 注记（按 Q3 / Q4 / Q5 裁决）：胸背组 4 张里 **B029 / B030 不上样板页**（B029 中文标注与产品一体、裁后无新增价值；B030 为海岸合成背景，不符合「实拍、非渲染」）；B031 / B032 是实拍上身图，可用。牵引绳组按 **B033 + B034 计 2 张**；**B035 与 B032 是同一张照片**（同柴犬、同绿沙发、同蓝条纹胸背），图片内容拍的是胸背，故按重复处理、不重复计数，文件仍留在 `mmchokk-batch2/` 存档不删。B033 图内含中文规格（2.0cm × 120cm），按 Q3 裁切后使用，规格以英寸写进页面。
 
 ## 8. 功能针织（Technical Knit）与酷感外套（Shell Jacket）
-- 淘宝链接：**待查**（Muse 未核实淘宝 ID，不编）
-- 已有：0 张
-- 还缺：全部（主图 / 配色 / 角度 / 尺码表）
-- 状态：**缺（淘宝 ID 先待查）**
+- 淘宝 ID：**已核实**（P004 / P005 / P008）。**v26 更正：Jimmy 缺口说明里「ID 仍未核实」已过时——ID 已核实，不挂起。**
+  - P004 针织长袖 · **¥199**
+  - P005 功能毛衣 · **¥239**
+  - P008 硬壳冲锋衣 · **¥360**
+- 已有：**3 张（不是 0 张）**，每个 ID 各 1 张，文件 `1009355562915.webp`、`1009362202503.webp`、`1010934684362.webp` 均在 `source/products/`（Muse 2026-12-01 亲核）
+  - **注意：文件 → 产品的精确对应关系仍未确认**（哪个文件是针织长袖、哪个是功能毛衣、哪个是冲锋衣，尚未定），待 Muse 确认后再写。本行只记张数与 ID。
+- 还缺：配色 / 角度 / 尺码表（主图已有 1 张/商品）
+- 状态：**ID 已核实、每商品 1 张；配色与角度仍缺**
 
 ## 9. RowRowland（Landform 系列等 150 组）
 - 图片库：`loop-assets/inventory.csv` 记录 150 组（IMG-01…150）；实体在 `loop-assets/images/web/`（184 张）、`full/`（18 张 1600px）、精选 `IMG-*.jpg`（18 张）
@@ -84,7 +93,8 @@
 ## 红线自查
 - 只数仓库实际存在的文件；三处数量按 REVIEW v18 Muse 亲自清点裁定更正：水晶项圈 1→4、五渔村 2→5、无袖背心维持 1（Muse 简述的 0 张有误）。更正所列的 10 个淘宝 ID 文件均已在 `source/products/` 逐个数到，未编数量、未编 ID。
 - v25 只改第 1 组：水晶胸背按 `loop-assets/images/` 实存文件重数（ls-tree 实数 11 张，含 Jimmy 补发的 `crystal-harness-trio.webp`），状态由「缺 1 组」改「齐全」；其余组未动。
-- 淘宝 ID 只用 Muse 已核实的 ID；功能针织 / 酷感外套的 ID 写「待查」，未编。
+- 淘宝 ID 只用 Muse 已核实的 ID。**v26 更正：功能针织 / 酷感外套的 ID 已由 Muse 核实（P004 ¥199 / P005 ¥239 / P008 ¥360），原「待查」作废**；仍只写张数与 ID，文件→产品对应关系未写（未确认）。
+- v26 其余改动：§6 增批量 2 Q6 裁决注记（背心按只有狗图做）、§7 增 Q3/Q4/Q5 注记（B029/B030 不上页、B035 与 B032 同一张不重复计）、§1 由 11 → 13 张、§3 由 4 → 7 张（v26 上页的三张项圈新图与两张胸背新图）。§2/§4/§5 未动（批量 2 对应图仍在 `mmchokk-batch2/`，未进 `source/products`，用途待各自样板轮裁决）。
 - RowRowland 单组张数写「待核实」，未编。
 - 五渔村 1055016425740（胸背）/ 1055931384020（牵引绳）两图按淘宝 ID 判断归属，内容 Muse 未逐张亲看，已在第 7 组注明。
 - v20 新采集图按 REVIEW v19 分组表导入，N 编号保留、每组只导首选、点名 13 张全数保留；只数实存文件，未编数量/ID；猫穿背心图与套装主图缺口如实标注。2026-12-01 JIMMY 复核两个 zip 后纠正「本批无 MMCHOKK 服装」的错误表述，改为「有 MMCHOKK 服装图且均为狗穿，未发现猫穿背心图」，交接 Muse 确认。
