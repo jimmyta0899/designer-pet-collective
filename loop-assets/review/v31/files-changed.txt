@@ -1,0 +1,19 @@
+ M next.config.ts
+ M public/robots.txt
+ M src/app/blogs/guides/[slug]/page.tsx
+ M src/app/brands/[slug]/page.tsx
+ M src/app/collections/[slug]/page.tsx
+ M src/app/layout.tsx
+ M src/app/page.tsx
+ M src/app/pages/[slug]/page.tsx
+ M src/app/products/[slug]/page.tsx
+ M src/app/sitemap.ts
+ M src/components/PurchaseArea.tsx
+ M src/lib/blog.ts
+ M src/lib/products.ts
+ M src/lib/site.ts
+?? public/llms.txt
+?? src/app/account/layout.tsx
+?? src/app/cart/layout.tsx
+?? src/app/checkout/layout.tsx
+?? src/components/BrandStrip.tsx
