@@ -1,5 +1,76 @@
 # STATUS
 
+## 更新 2026-12-02 05:05 CST — INBOX v31：上线前构建（source `f1b1edd` / loop `ba3969e`）
+
+时间：2026-12-02 05:05 CST｜依据：INBOX v31（`8a32334b`）+ REVIEW v30（`4f8f41de`）
+
+**未部署、未推 main、未提交 Search Console。** 本地 `pnpm build` 通过（Next 16.4.6，`output: export`）。
+
+---
+
+## Task 1 · 域名 thecomplexion.com ✅
+
+| 文件 | 改动 |
+|---|---|
+| `src/lib/site.ts` | `SITE.url` → `https://thecomplexion.com` |
+| `src/app/sitemap.ts` | `base` → `https://thecomplexion.com` |
+| `public/robots.txt` | Sitemap → `https://thecomplexion.com/sitemap.xml` |
+| `src/app/layout.tsx` | Organization `url` 走 `SITE.url`，自动跟随 |
+
+**另改 `next.config.ts` `basePath`：`/designer-pet-collective` → `""`。** 自定义根域后若保留旧前缀，静态资源全部 404。产物验证：资源为根路径、sitemap 全 `thecomplexion.com`。
+
+## Task 2 · 价格 ✅
+
+三处 89.99→119.99：`products.ts:327`、`page.tsx:151`、`blog.ts:220`（并把 "an reachable" 修为 "a reachable"）。13 价逐项核对与 llms.txt 表一致，除 harness 外无错；Schema 与页面同源。明细 `loop-assets/review/v31/price-table.md`。
+
+## Task 3 · 内容移植 ✅
+
+| 项 | 结果 |
+|---|---|
+| 完整文案 | 新增 `copy` 字段，13 产品各一段（MMCHOKK 取自样板 pain 段，RRL 按系列事实写） |
+| FAQ | MMCHOKK 7 页×7 条（样板原文）；RRL 6 页×6 条。**FAQ↔FAQPage schema 逐页数量相等** |
+| 真实图 | 4 个 SVG 占位产品全换 webp；全站产品图 svg = 0 |
+| 品牌区块 | 新建 `BrandStrip`（MMCHOKK / RowRowland 两版），产品页渲染 |
+| 尺码表 | 新增 `sizes` 字段；harness/cat-vest/tee/hoodie 用样板真实英寸；sweater 样板全 TBC 保持 TBC |
+| 美制 | 清掉既有公制：`(350 ml)`→删、`7kg`→`15 lb`、`6kg`→`13 lb`、`10kg`→`22 lb`；产物 `ml/cm/mm/kg` = 0 |
+
+### ⚠ 图片中文排查（修掉的坑）
+
+首次移植用 `crystal-harness-trio.webp` 作胸背主图，截图发现图上有一整段中文。**49 张产品图逐张目检**，只有 `crystal-harness-trio` 与 `crystal-harness-pink`（中文尺码表）带中文，已全部移出产品页与首页；主图改 `crystal-harness-blue`。产物已无这两张引用。
+
+## Task 4 · title/meta/H1 ✅
+
+20 页全部应用。**表中 7 个 title 超 60、4 个 meta 超 155，与规则冲突**，已按规则压缩（保留关键词与品牌后缀），对照表在 `给Muse.md`。H1 全部单条（cat-vest 显示 `Sleeveless Cat Vest`）；品牌页 63/96 行是三元分支，产物 `h1 x1`，无真双 H1。
+
+## Task 5 · llms.txt + schema ✅
+
+- `public/llms.txt` 原文落盘，harness 为 $119.99；产物存在。
+- BreadcrumbList：产品/集合/品牌页；ItemList：4 个 SEO 集合页；BlogPosting：原 Article 改，补 mainEntityOfPage/publisher，datePublished 用真实 date。
+- noindex：cart/checkout/account 各加 `layout.tsx`（客户端组件无法导出 metadata），产物三页均含 noindex。
+- robots：`Disallow: /samples/`。**/samples/ 从未进 sitemap、无页面链接、未对外分享，无来源可 301**；且静态导出不支持服务端 301。已在 robots 屏蔽，需要兜底请给具体 URL。
+- Organization sameAs 仅 `instagram.com/mmchokk`（唯一真实链接）。
+
+## Task 6 · About + 政策 ✅
+
+About 重写为 6 段可引用文字（tagline + subhead + 两品牌 + 为何进口 + 发货 5–11 天 + 联系），Pentawards 用 **"Pentawards-featured"** 不称获奖。shipping/returns 现有政策与 `SITE` 一致故保留；**returns 的 30 天窗口与退款安排仓库内无依据，列为待确认，未改未包装**。
+
+---
+
+## 待 Muse / Jimmy 定（未自行决定）
+
+1. **域名 TLD**：按 .com 处理，若不同改 `SITE.url` 一处。
+2. **returns 政策**：30 天窗口与退款安排是否作准？
+3. **sweater 尺码**：样板 S–XL 全 TBC，保持 TBC，未编数字。
+4. **title 压缩**：如要保留草稿原句（超 60），我换回。
+
+## 证据
+
+`loop-assets/review/v31/`：8 张截图（首页首屏/水晶区、harness、Wind、About、两品牌区块、cat-vest）、`files-changed.txt`、`price-table.md`、产物 `sitemap.xml`/`robots.txt`/`llms.txt`、`给Muse.md`。
+
+---
+
+---
+
 ## 更新 2026-12-02 03:00 CST — INBOX v30：7 页加 About MMCHOKK 品牌区块（source `b816264` / loop `b3b3cd3`）
 
 时间：2026-12-02 03:00 CST｜依据：INBOX v30（`a7a0d2e1`）+ REVIEW v29（`1a9976e2`）
