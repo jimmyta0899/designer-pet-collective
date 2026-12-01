@@ -95,7 +95,7 @@ Apply the per-page title + meta description + H1 below to the product/collection
 ## Red lines (do not break these)
 - **No deploy.** Do not push to main, do not deploy to any domain, do not submit URLs to Search Console. This is a build task only.
 - **No invented reviews, ratings, sales, certificates, sizes, or ingredients.** No aggregateRating / review in schema until real reviews exist. Mark unknowns "待确认".
-- **No guessed prices.** Human matching-tee price is UNCONFIRMED — do not publish a guessed human price. If the tee page needs a human price, leave it as "待确认".
+- **Human matching-tee working price: $49.99** (same as the dog tee; matching set $99.98). This is a WORKING price set by Muse (Jimmy: "你自己先定啊 之后一起核算再改") — all prices will be recalculated with Jimmy later. Publish $49.99 for the human tee. Do not invent any other price.
 - **Sponge: sell STANDALONE (Jimmy decided 2026-12-02).** The RRL sponge ($14.99) is a standalone product. Reason: free shipping over $50 — below the threshold, shipping is charged, so a standalone sponge order is not a loss. Keep it in the sitemap/collections as a standalone product.
 - **US units only** on all published pages. No "cm", no bare "ml".
 - **No LOVE & PEACE product page.** That collection has no Taobao listing/price — future candidate only.
@@ -109,5 +109,4 @@ Apply the per-page title + meta description + H1 below to the product/collection
 - STATUS.md v31 with the above + anything marked "待确认".
 
 ## Open items for Jimmy (do NOT decide these yourself)
-- Human matching-tee price.
 - Full domain TLD (assumed .com — correct if different).
