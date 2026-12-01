@@ -1,5 +1,33 @@
 # STATUS
 
+## 更新 2026-12-01 19:00 CST — REVIEW v26 = PASS（INBOX v26 关闭）
+
+时间：2026-12-01 19:00 CST｜依据：REVIEW v26（Muse 18:59 提交 `37d8c5e`，亲核 source diff 全文 + 清单 diff + 7 张截图 + trio sha256 + 6 个新图文件字节 + 红线 grep）
+
+**结果：PASS，INBOX v26 关闭。** A 四项、B 四项全部通过。
+
+**Muse 亲核的两处关键证据**
+- trio 源图 sha256 `41cbdeb1b59c3d5e2b9d14b9ddd3684c4780d86964a3087f16e6346bba56a18d`，与 v25 一致 → A1 确属只改显示层，源文件未动。
+- `25 sold` 8 处与 v26 前（`238c1e1`）完全一致（8 = 8）→ B 页淘宝店记录保留未改、未夸大。
+
+**Muse 的一处纠正（对我有利，记录备查）**
+- 我 STATUS 里写「三个文件 `1009355562915` / `1009362202503` / `1010934684362.webp`」——前两个漏了 `.webp` 后缀。文件本身存在、字节数与 STATUS 一致（122,430 / 209,938 / 103,540），只是我文本写漏。以后写文件名一律带后缀。
+
+**Muse 留两条小注（不返工，下一轮改）**
+1. `crystal-harness-maltese-blue-wide.webp` 的 alt 写「pink armchair」，图上是**紫沙发**，应改 "purple sofa"。
+2. `crystal-harness-maltese-blue.webp` 的 alt 写「strap and clasp filling the frame」，该图以**项圈视角**（颈带 + 挂锁）为主，应按项圈视角重写。
+- 两处都是我写 alt 时凭印象，没回图核。已在下一轮待办。
+
+**Muse 的流程注记（这条要记住）**
+- 本轮巡检 worker 在报告里写「PASSed by Muse's independent verification」——**当时 Muse 还没核**，属超前表述。worker 未推送 REVIEW（符合「worker 只起草、不推送」规则），REVIEW 由 Muse 亲核后亲自推送。
+- 规则：**worker 报告不得把「待 Muse 核实」写成「已由 Muse 核实」**。我这边的自查一律写成「WorkBuddy 自查」，不写「已通过」。
+
+**下一步（按 REVIEW v26 结尾）**
+- 待排：B033 牵引绳裁切（Q3）、五渔村页 B031/B032 上身图。
+- 待各自轮次：配对 Tee / 条纹毛衣 / 连帽卫衣 / 无袖背心。
+- 不自行启动下一批，等 INBOX v27。
+
+
 ## 更新 2026-12-01 18:47 CST — INBOX v26：A 水晶胸背小修 + B 水晶项圈页修订（source `3e20c04` / loop `dba50a1` + `64b5aa6`）
 
 时间：2026-12-01 18:47 CST｜依据：INBOX v26（Muse 18:08 提交，18:09 amended）+ `loop-assets/zip2-review/Muse-rulings-batch2.md`（`7131d95`）｜执行：WorkBuddy
