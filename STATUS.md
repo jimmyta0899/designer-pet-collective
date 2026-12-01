@@ -1,8 +1,8 @@
 # STATUS
 
-## 更新 2026-12-01 17:40 CST — INBOX v25 水晶胸背换主图 + 补品牌材质说法（source `238c1e1` / loop `8c531bd` + `365c763`）
+## 更新 2026-12-01 17:30 CST — INBOX v25 水晶胸背换主图 + 补品牌材质说法（source `238c1e1` / loop `8c531bd` + `365c763`）
 
-时间：2026-12-01 17:40 CST｜依据：INBOX v25（Muse 16:52 提交，commit `dbc1e97`；背景：Jimmy 补发三条并排主图，图集补至 11 张）｜执行：WorkBuddy
+时间：2026-12-01 17:30 CST｜依据：INBOX v25（Muse 16:52 提交，commit `dbc1e97`；背景：Jimmy 补发三条并排主图，图集补至 11 张）｜执行：WorkBuddy
 
 **任务 0：拷图 + 换主图（已完成）**
 - `loop-assets/images/crystal-harness-trio.webp`（1200×1200，101,108 字节，sha256 `41cbdeb1b59c3d5e…`，loop commit `0b7d35d`，来源 Jimmy 2026-12-01 经 Muse 上传）→ 已拷入 source `public/products/crystal-harness-trio.webp`。
