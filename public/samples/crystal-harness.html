@@ -52,6 +52,11 @@ nav{display:none;gap:22px;font-size:11px;letter-spacing:.12em;text-transform:upp
 .hero{padding:30px 0 64px}
 .hero-grid{display:grid;grid-template-columns:1fr;gap:28px}
 .gallery-main{aspect-ratio:1/1}
+/* v26 A1: the brand series image carries four lines of Chinese copy in its lower half.
+   The hero shows the top 62% only (title + the three harnesses); the file itself is untouched
+   and the complete image stays in gallery thumbnail 01. */
+.gallery-main.trim{aspect-ratio:1/.62;background:#fff}
+.gallery-main.trim img{object-fit:cover;object-position:center top}
 .gallery-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
 .gallery-thumbs .ph{aspect-ratio:1/1}
 .gallery-thumbs .shot img{object-fit:contain;background:#fff}
@@ -202,17 +207,20 @@ footer{padding:26px 0;text-align:center;font-size:11px;color:var(--stone);letter
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="shot gallery-main">
-        <img src="../products/crystal-harness-trio.webp" alt="Three European Crystal Harnesses side by side — blue, mint and pink — from the brand's series image">
+      <div class="shot gallery-main trim">
+        <img src="../products/crystal-harness-trio.webp" alt="Three European Crystal Harnesses side by side — blue, mint and pink — cropped to the harnesses and the series title">
       </div>
       <div class="ph-note">Photo: MMCHOKK Taobao listing &middot; no rights claimed</div>
       <div class="gallery-thumbs">
-        <div class="shot"><img src="../products/crystal-harness-trio.webp" alt="Blue, mint and pink harnesses side by side"></div>
+        <div class="shot"><img src="../products/crystal-harness-trio.webp" alt="The full series image: blue, mint and pink harnesses under the European Crystal Harness Series title"></div>
         <div class="shot"><img src="../products/crystal-harness-main.webp" alt="Pink harness laid flat on white"></div>
         <div class="shot"><img src="../products/crystal-harness-blue.webp" alt="Blue harness, flat lay"></div>
         <div class="shot"><img src="../products/crystal-harness-mint.webp" alt="Mint harness, flat lay"></div>
         <div class="shot"><img src="../products/crystal-harness-white.webp" alt="White harness, flat lay"></div>
         <div class="shot"><img src="../products/crystal-harness-dogs-pink.webp" alt="Two small white dogs &mdash; one wearing the pink harness, the other in a matching pink collar"></div>
+        <div class="shot"><img src="../products/crystal-harness-dogs-pink-both.webp" alt="Two small white dogs side by side, both wearing the pink harness"></div>
+        <div class="shot"><img src="../products/crystal-harness-maltese-blue-wide.webp" alt="White maltese sitting in a pink armchair wearing the blue harness, wider framing"></div>
+        <div class="shot"><img src="../products/crystal-harness-maltese-blue.webp" alt="The same maltese photographed closer, the blue harness strap and clasp filling the frame"></div>
       </div>
       <div class="video-ph"><div><span class="play">▶</span>Product video — to be supplied<br><span class="pending">Placeholder</span></div></div>
     </div>
@@ -279,7 +287,7 @@ footer{padding:26px 0;text-align:center;font-size:11px;color:var(--stone);letter
       <div class="micro kicker">The idea</div>
       <h2 class="display">Jewellery that happens to be a harness.</h2>
       <p><b>It starts with the trim.</b> Czech crystal is set into the strap &mdash; the brand&rsquo;s description &mdash; and photographed as much for the look as for the walk. The brand shows it on a cat and on small dogs, not on a mannequin, and the crystal is worked into the design rather than stuck on top.</p>
-      <p><b>Then the fit.</b> The published table runs XS to M, with the brand's own fit notes for kittens, adult cats, toy breeds and small-to-medium dogs. <b><span class="pending">Official colour names, trim material and care are to be confirmed</span></b> &mdash; we won't invent them.</p>
+      <p><b>Then the fit.</b> The published table runs XS to M, with the brand's own fit notes for kittens, adult cats, toy breeds and small-to-medium dogs. <b><span class="pending">Official colour names, trim composition and care are to be confirmed</span></b> &mdash; we won't invent them.</p>
       <p><b>Then the source.</b> MMCHOKK, listed at <b>&yen;360</b> on the brand's Taobao store, offered here at <b>$119.99</b>. The brand also styles matching looks for pets and their owners &mdash; that pairing is the label's hook, and it is the reason the trim matches across its pieces.</p>
       <div class="proofline">MMCHOKK · Harness · XS&ndash;M · &yen;360</div>
     </div>
