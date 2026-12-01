@@ -1,5 +1,56 @@
 # STATUS
 
+## 更新 2026-12-01 17:40 CST — INBOX v25 水晶胸背换主图 + 补品牌材质说法（source `238c1e1` / loop `8c531bd` + `365c763`）
+
+时间：2026-12-01 17:40 CST｜依据：INBOX v25（Muse 16:52 提交，commit `dbc1e97`；背景：Jimmy 补发三条并排主图，图集补至 11 张）｜执行：WorkBuddy
+
+**任务 0：拷图 + 换主图（已完成）**
+- `loop-assets/images/crystal-harness-trio.webp`（1200×1200，101,108 字节，sha256 `41cbdeb1b59c3d5e…`，loop commit `0b7d35d`，来源 Jimmy 2026-12-01 经 Muse 上传）→ 已拷入 source `public/products/crystal-harness-trio.webp`。
+- 样板页 hero 主图换成这张三条并排图；粉色平铺 `crystal-harness-main.webp` 保留，移到图库缩略第 2 张，未删除。
+- 图库缩略从 5 张 5 列改为 **6 张 3 列 2 行**（新增 trio 打头）：trio → main（粉平铺）→ blue → mint → white → dogs-pink。原缩略里的 `crystal-harness-pink.webp` 撤出（它和 `pink-set.webp` 是同一张带尺码表的图，尺码表页面已有；blue-set 仍在交叉销售卡）。这是为容纳 trio 做的唯一版式调整，其余图片引用未动。
+- `maltese-blue` 本轮按 INBOX 仍不强制，顺延。
+
+**任务 1：按品牌原图文字补材质 / 五金说法（已完成，全部写成品牌说法）**
+
+逐条对应这张原图的中文行（我亲看 1200×1200 原图，标题 `European Crystal Harness Series`）：
+
+| 品牌原图原文 | 页面落点与写法 |
+| --- | --- |
+| 「三百年传承捷克水晶+无动物成分环保人造皮革，奢侈品级皮具工艺」 | 首屏痛点段、要点 01、story 段、材质段、FAQ、specs：`Czech crystal`（写成 "the brand describes … as a three-century crystal tradition"）；`animal-free eco-friendly synthetic leather`（"what the brand calls luxury leather-goods craft"） |
+| 「金属扣件经过三层电镀工艺处理，抗氧化不易生锈，耐用持久」 | 材质段、specs Hardware 行：`triple electroplated`，`oxidation-resistant, slow to rust and durable`，明确标为品牌描述 |
+| 「欧洲捷克水晶胸背，适配猫咪、中小型犬」 | 与页面现有 For / fit notes 一致，**未改** |
+| 「多色多巴胺配色可选，适配不同毛色与穿搭」 | 页面已是 4 色 + official names TBC，**未改** |
+
+- 每一处都带 "the brand says / the brand describes / the brand's own description"，没有写成我方实测结论。
+- 品牌没写的（成分比例、皮革厚度、扣件供应商、护理方法）全部保留 to be confirmed，未编。
+- 旧句「we won't call it crystal, glass or stone until the brand does」已删（品牌现在自己说了），改为品牌说法转述。
+- 价格 $119.99、尺码表英寸、颜色名 TBC、评价/销量未核实——全部未动。
+
+**任务 2：证据（`loop-assets/review/v25/`，8 张，390×844 @2x，破图 0）**
+| 文件 | 内容 |
+| --- | --- |
+| `v25-1-firstscreen.png` | 首屏：痛点三条 + 解法 + 三条并排主图已进入首屏 |
+| `v25-2-size-colour.png` | 尺码表（英寸）+ 四色 |
+| `v25-3-details.png` | 详情图区（猫 / 狗） |
+| `v25-4-crosssell.png` | 交叉销售四卡 |
+| `v25-5-faq.png` | FAQ 展开（含 made of 新答句） |
+| `v25-6-fullpage.png` | 全页 |
+| `v25-7-material.png` | 材质段（品牌说法逐句） |
+| `v25-8-specs.png` | 规格表（Trim / Strap / Hardware 三行） |
+
+**顺手更新** `loop-assets/image-collection-checklist.md`：第 1 组水晶胸背 10 张 → **11 张、齐全**，逐条列出 trio 的来源与现用途，并注明 `pink.webp` 与 `pink-set.webp` 同图、`maltese-blue` 待下轮引用（commit `365c763`）。
+
+**一处请 Muse 裁（我没自己动）**
+- trio 这张是**带中文文案的营销主图**（英文大标题 + 四行中文说明）。做 hero 后，移动端首屏下方会连带露出中文段落（截图 `v25-1` 可见）。要不要处理？三个选项：(a) 保持整图，接受中文（最忠于 INBOX 字面）；(b) 用 CSS 裁成只显示上半「标题 + 三条」，中文不入首屏（等于显示层裁图，不改源文件）；(c) 另找一张纯图版。我按 (a) 交付，等你定。
+
+**红线自查**
+- 公制 0（`cm` / `centimetre` 各 0，页面只写英寸）；`small ornaments` 0（已改品牌说法）。
+- 评价/销量：无星号、无评价数、无销量数字，Store record 仍 not verified。
+- 材质细节：品牌没写的仍 TBC，未编。
+- `$89.99` 0、`¥368` 0；`$119.99` 与 `¥360` 口径未动。
+- 只改水晶胸背这一页 + 一张新图；未碰 main、未部署、未改 PLAN/REVIEW/INBOX/workflow、未碰其他产品页。
+
+
 ## 更新 2026-12-01 16:08 CST — REVIEW v24 = PASS（INBOX v24 关闭）
 
 时间：2026-12-01 16:08 CST｜依据：REVIEW v24（Muse 15:42 提交，commit `1459242`；独立核对源码全文 + 亲看原图 + 亲看 6 张截图，非照抄 STATUS）
