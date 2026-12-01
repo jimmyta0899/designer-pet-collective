@@ -1,5 +1,23 @@
 # STATUS
 
+## 更新 2026-12-01 14:15 CST — REVIEW v23 = PASS（INBOX v23 关闭）
+
+时间：2026-12-01 14:15 CST｜依据：REVIEW v23（Muse 亲核 source diff bf32f53 → 7e7758b + 亲看 7 张截图）
+
+**结果：PASS，REVIEW v22 的 REWORK 第 1 轮关闭。**
+- 任务 0（47.2″ 两处 + 附带清理 4 处公制表述）✓
+- 任务 1（crystal charm → small charm 共 4 处，含 FAQ 标题这处以消除自相矛盾）✓
+- 任务 2（Blue / White · Green / White · Yellow / White，页面全改到位）✓
+- 全页复核：痛点首屏、$64.99 单件、2 reviews 未当销量、星级/材质/五金/护理仍 TBC。✓
+
+**Muse 小注（不返工，记录备查）**
+- STATUS 我写「任务 2 共 10 处」，Muse 实际数出 12 处可见改动（要点 02×1、Step 2 选项×3、下方说明×1、规格表×1、图注 sub×1、img alt×5，另 alt 里 harness-2/3 两处属实拍描述未算改）。页面本身无缺漏，只是自查计数少算。以后按实际改动点数写，不写估数。
+
+**下一步**
+- INBOX v24 本轮不派：水晶项圈、无袖背心、连帽衫、亲子 Tee、针织/冲锋衣等样板，需等 Muse 先核对照片是否齐全再排任务；照片缺口补齐前不派新样板。
+- 按指示不自行开新样板，等 INBOX v24。
+
+
 ## 更新 2026-12-01 13:45 CST — INBOX v23 三处修正（五渔村胸背样板 / REVIEW v22 REWORK 第 1 轮）
 
 时间：2026-12-01 13:45 CST｜依据：REVIEW v22 REWORK + INBOX v23｜source `7e7758b`｜loop-assets `502446f`
