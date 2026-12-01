@@ -1,24 +1,25 @@
 # 图片采集清单 — 给 Jimmy
 
-时间：2026-12-01｜依据：INBOX v18 任务 6（Muse 淘宝核实数据）+ 仓库实际文件清点；v19 按 REVIEW v18 裁定更正水晶项圈（1→4）与五渔村（2→5）；v20 按 REVIEW v19 分类裁决导入 59 张新采集图并补四碗主图
+时间：2026-12-01｜依据：INBOX v18 任务 6（Muse 淘宝核实数据）+ 仓库实际文件清点；v19 按 REVIEW v18 裁定更正水晶项圈（1→4）与五渔村（2→5）；v20 按 REVIEW v19 分类裁决导入 59 张新采集图并补四碗主图；**v25（INBOX v25）：水晶胸背补入三条并排主图，10 张 → 11 张，状态改为齐全**
 用途：Jimmy 按这份单子从淘宝 App 把缺的图片采回来。**只数仓库里实际存在的文件，不确定的写「待核实」，不编数量、不编淘宝 ID。**
 
 清点口径：
 - 「source/products」= `source` 分支 `public/products/` 下的产品图（样板页实际引用）。
-- 「images 原图库」= `loop` 分支 `loop-assets/images/`（`web/` 184 张、`full/` 18 张、精选 `IMG-*.jpg` 18 张 + 新上传水晶胸背 10 张）。
+- 「images 原图库」= `loop` 分支 `loop-assets/images/`（`web/` 184 张、`full/` 18 张、精选 `IMG-*.jpg` 18 张 + 水晶胸背 11 张）。
 - inventory.csv 的 `file_A` 字段用的是历史命名（如 `IMG-01-A.png`），与 images 目录现存实体文件名（`IMG-03.jpg` 等）不一一对应，因此 RowRowland 单组精确张数标「待核实」，不硬凑。
 
 ---
 
 ## 1. 水晶胸背（European Crystal Harness）
 - 淘宝链接：https://main.m.taobao.com/detail/index.html?id=1076046091723
-- 已有：10 张（Muse 本轮上传，均在 `source/products` 与 `images/`）
-  - `crystal-harness-main.webp`（粉色平铺，用作主图）
+- 已有：**11 张，齐全**（均在 `source/products` 与 `images/`）
+  - `crystal-harness-trio.webp`（三条并排主图：蓝 / 薄荷 / 粉，标题 European Crystal Harness Series；Jimmy 2026-12-01 补发，经 Muse 上传 `loop-assets/images/`，commit 0b7d35d；v25 起用作样板页 hero 主图）
+  - `crystal-harness-main.webp`（粉色平铺，现为图库缩略第 2 张）
   - `crystal-harness-pink.webp` / `crystal-harness-blue-set.webp` / `crystal-harness-mint.webp` / `crystal-harness-white.webp` / `crystal-harness-blue.webp`（4 色平铺 + 蓝套装）
   - `crystal-harness-pink-set.webp`（粉套装含尺码表）
   - `crystal-harness-dogs-pink.webp` / `crystal-harness-schnauzer-blue.webp` / `crystal-harness-cat-blue.webp` / `crystal-harness-maltese-blue.webp`（4 张生活图）
-- 还缺：三条并排的淘宝主图（Muse 核实「未拿到」）
-- 状态：**缺 1 组（三条并排主图）**
+- 还缺：**无**
+- 状态：**齐全（11 张）**。注：`crystal-harness-pink.webp` 与 `pink-set.webp` 是同一张图（sha256 一致，含尺码表的粉套装）；`maltese-blue` 尚无页面引用，待下一轮补进详情区。
 
 ## 2. 配对 T 恤（Matching Dog Tee）
 - 淘宝链接：https://main.m.taobao.com/detail/index.html?id=1084794173424
@@ -82,6 +83,7 @@
 
 ## 红线自查
 - 只数仓库实际存在的文件；三处数量按 REVIEW v18 Muse 亲自清点裁定更正：水晶项圈 1→4、五渔村 2→5、无袖背心维持 1（Muse 简述的 0 张有误）。更正所列的 10 个淘宝 ID 文件均已在 `source/products/` 逐个数到，未编数量、未编 ID。
+- v25 只改第 1 组：水晶胸背按 `loop-assets/images/` 实存文件重数（ls-tree 实数 11 张，含 Jimmy 补发的 `crystal-harness-trio.webp`），状态由「缺 1 组」改「齐全」；其余组未动。
 - 淘宝 ID 只用 Muse 已核实的 ID；功能针织 / 酷感外套的 ID 写「待查」，未编。
 - RowRowland 单组张数写「待核实」，未编。
 - 五渔村 1055016425740（胸背）/ 1055931384020（牵引绳）两图按淘宝 ID 判断归属，内容 Muse 未逐张亲看，已在第 7 组注明。
