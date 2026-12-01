@@ -96,7 +96,7 @@ Apply the per-page title + meta description + H1 below to the product/collection
 - **No deploy.** Do not push to main, do not deploy to any domain, do not submit URLs to Search Console. This is a build task only.
 - **No invented reviews, ratings, sales, certificates, sizes, or ingredients.** No aggregateRating / review in schema until real reviews exist. Mark unknowns "待确认".
 - **No guessed prices.** Human matching-tee price is UNCONFIRMED — do not publish a guessed human price. If the tee page needs a human price, leave it as "待确认".
-- **Sponge: leave as-is.** The RRL sponge ($14.99) standalone-vs-bundle decision is pending Jimmy. Do NOT remove it from the sitemap/collections in this task; leave it exactly as it is.
+- **Sponge: sell STANDALONE (Jimmy decided 2026-12-02).** The RRL sponge ($14.99) is a standalone product. Reason: free shipping over $50 — below the threshold, shipping is charged, so a standalone sponge order is not a loss. Keep it in the sitemap/collections as a standalone product.
 - **US units only** on all published pages. No "cm", no bare "ml".
 - **No LOVE & PEACE product page.** That collection has no Taobao listing/price — future candidate only.
 - **No fake claims.** Do not overstate Pentawards (verify the exact wording — "Pentawards-featured" — before writing it as a sentence; do not claim a win if it was a feature/shortlist). Do not claim crystal is Swarovski (it is Czech crystal, not Swarovski).
@@ -109,6 +109,5 @@ Apply the per-page title + meta description + H1 below to the product/collection
 - STATUS.md v31 with the above + anything marked "待确认".
 
 ## Open items for Jimmy (do NOT decide these yourself)
-- Sponge standalone vs bundle-only.
 - Human matching-tee price.
 - Full domain TLD (assumed .com — correct if different).
