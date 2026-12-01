@@ -1,5 +1,59 @@
 # STATUS
 
+## 更新 2026-12-01 15:35 CST — INBOX v24 水晶胸背样板（source `fa35397` / loop `a7529fd`）
+
+时间：2026-12-01 15:35 CST｜依据：INBOX v24（Muse 15:21 提交，标题「INBOX v24 amended - crystal harness price set to $119.」）
+
+**先报一件与任务书不一致的事实**：`public/samples/crystal-harness.html` **原本就存在**（24,483 字节，旧版价 $89.99）。本轮不是新建，是按 v24 把旧版整个纠正重写。旧版有四处硬错，全部改掉：
+
+| 项 | 旧版（错） | v24（已改） |
+| --- | --- | --- |
+| 美国价 | $89.99 | **$119.99** |
+| 淘宝价 | ¥368、¥368–388 by style | **¥360**（单一口径） |
+| 评价数 | 「10 reviews / verified Taobao store record」 | 删除。v24 未提供任何评价或销量数据，改为 Rating / review count / sales 全部 not verified |
+| 材质 | 「Czech crystal」「eco-friendly synthetic leather」 | 删除。v24 明确正文不写水晶/玻璃/石头材质、不写五金材质；改为 to be confirmed |
+
+**任务 0：水晶胸背样板页（已完成）**
+- 尺码表读的是 `crystal-harness-pink-set.webp` 里的品牌尺码表（亲看原图），原表只有胸背 XS/S/M + 牵引绳 F：
+  - XS 颈 28–30 cm（11.0–11.8″）、胸 33–35 cm（13.0–13.8″），适用参考「幼猫, MINI犬」
+  - S 颈 32–34 cm（12.6–13.4″）、胸 37–39 cm（14.6–15.4″），「成猫, 小型犬」
+  - M 颈 36–38 cm（14.2–15.0″）、胸 42–44 cm（16.5–17.3″），「中小型犬」
+  - 牵引绳 F：宽 1.5 cm（0.6″）、长 125 cm（49.2″）
+  - 换算全部按 ÷2.54 保留一位小数，页面只写英寸，原公制数字不上页。
+- 颜色：粉 / 蓝 / 薄荷 / 白 4 色（实看图），写明是 plain colour descriptions，official names to be confirmed。
+- 吊坠/饰件：正文统一写「a row of small ornaments set into the straps」，不叫 crystal / glass / stone；FAQ 里保留一句「we won't call it crystal, glass or stone until the brand does」。产品名 `European Crystal Harness` 按 v24 允许作为品牌叫法保留。
+- 猫狗范围：不写「仅限狗」也不写「猫狗通用」。改为陈述事实——品牌尺码表有幼猫/成猫/小型犬/中小型犬的 fit notes，品牌照片里猫和狗都上身；是否作为猫用/狗用出售标 to be confirmed。
+- 配对穿搭：story 段补一句品牌同时做宠物与主人的同款造型（品牌钩子），并说明这解释了为什么饰件配色跨单品一致。
+- 三条并排主图缺口：按 v24 不在页面提及、不补画、不拿别图顶替。
+- 修复一处自己引入的排版 bug：首屏 pending 徽标文字过长撑破横幅、压住正文，已改为正常句子。
+
+**图片（loop-assets/images/，逐张亲看）**
+- v24 任务书列了 11 个文件名，实际 loop-assets 下是 **9 张**：缺 `crystal-harness-pink.webp`（粉色平铺由 `crystal-harness-main.webp` 承担）。source 的 `public/products/crystal-harness-pink.webp` 与 `pink-set.webp` 字节相同（36,266），是同一张带尺码表的图。
+- 亲看确认：`cat-blue` 是阿比西尼亚猫上身；`dogs-pink` 是两只白狗、**只有一只穿粉胸背、另一只戴同色项圈**（不是两只都穿胸背，alt 已按实况改）；`schnauzer-blue` 是雪纳瑞 + 人手牵蓝绳；其余为平铺。
+
+**证据（`loop-assets/review/v24/`，6 张，390×844 @2x，破图 0）**
+| 文件 | 内容 |
+| --- | --- |
+| `v24-1-firstscreen.png` | 首屏：痛点三条 + 解法 + $119.99 未出现（在下一屏） |
+| `v24-2-size-colour.png` | 尺码表（英寸三档）+ 四色选项 + Fit range |
+| `v24-3-details.png` | 详情图区（猫 / 狗） |
+| `v24-4-crosssell.png` | 交叉销售四卡（无项圈图） |
+| `v24-5-faq.png` | FAQ 展开 |
+| `v24-6-fullpage.png` | 全页 |
+
+**两处请 Muse 裁一下**
+1. **价格到底是 $119 还是 $119.99**：INBOX 提交信息写「price set to $119.」，正文写「**美国售价 $119.99**」。我按正文 $119.99 全页落（价格块、按钮、specs、trust 四处一致）。若应为 $119，一句话我就改。
+2. **交叉销售的「Harness & leash」卡**：用 `crystal-harness-blue-set.webp`（蓝胸背 + 蓝牵引绳 + 尺码表），文案只写「Listed together on Taobao · no bundled USD price」。牵引绳单价 v24 没给，所以没有美元价，也没说套装含绳——**是否含绳仍标 to be confirmed**（旧版就存疑）。
+
+**红线自查**
+- 公制：`cm` 0、`centimetre` 0；页面只有英寸。✓
+- 评分/销量：无星号、无评分、无评价数、无销量（`★` 0，`10 reviews` 0，`sold` 仅出现在「不写销量」的说明句里）。✓
+- 材质/五金/护理：全部 to be confirmed，未编。✓
+- 水晶项圈图 `795360795627.webp` 已从交叉销售撤掉，页面不再引用。✓
+- 禁词：`$89.99` 0、`¥368` 0。✓
+- 未碰 main、未部署、未改 PLAN/REVIEW/INBOX/workflow。✓
+
+
 ## 更新 2026-12-01 14:15 CST — REVIEW v23 = PASS（INBOX v23 关闭）
 
 时间：2026-12-01 14:15 CST｜依据：REVIEW v23（Muse 亲核 source diff bf32f53 → 7e7758b + 亲看 7 张截图）
