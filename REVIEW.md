@@ -1,33 +1,46 @@
-# REVIEW v21 — PASS：INBOX v21 记录修正 5 处 + 45 张分类进库存
+# REVIEW v22 — REWORK（第 1 轮 / 共 3 轮）：INBOX v22 交付
 
-结论：**PASS**。5 处记录修正逐项核对全对；45 张分类表照录无误；checklist 第 9 组已按 REVIEW v20 §4.1 准确表述更新；只改 loop 分支记录文件，未动 source、未建样板、未碰 main、未部署。一处记录修正（STATUS 时间头写错，不占返工轮次，并入下一 INBOX 改），见 §5。
+结论：**REWORK**。任务 0、1、2 全部通过，不用重做；只改五渔村胸背样板页三处（见 §2）。改完只推 source + loop-assets 截图，不碰 main、不部署。
 
-## §1 五处记录修正逐项核对（Muse 亲验 diff）
+## §1 通过部分（Muse 亲核）
 
-1. **「60 行」→「59 行」**：库存导入规则行已改（"按 REVIEW v19 的 59 行内容组（N097–N100 为一行；「60 行」是 v19 笔误，REVIEW v20 已更正）"）；STATUS v20 历史条目那处引用亦已改（带更正说明）。导入 59 张本身未动。
-2. **信息图已导入 6→8 张**：库存汇总表信息图行已改（"8 | 详情 N007/N013/N024/N033/N059/N066/N095/N097（N024/N059 为组合对照表）"）。已导入列重算：6+8+2+4+5+4+6+8+4+12=**59**，与合计行一致（原 57 已纠正）。
-3. **R07 标签**：`classification-extra-for-muse.csv` 已改（"虎斑猫在碗旁买家秀，未穿衣服"→"虎斑猫穿条纹衫买家秀（非产品图）"）。与 Muse 放大亲看一致。
-4. **P035 品牌**：`classification-for-muse.csv` 已改：P035（829649014200）MMCHOKK→RowRowland；P037「待定」→"RowRowland 附件（待核）"；P038/P039/P045「待定」→RowRowland。与 REVIEW v20 §4.2B 一致。
-5. **zip 计数缺口查明**：`给Muse.md` 末尾新增 §六，用实际解压清单核实：public.zip 83 = 分项 82 + 根目录 `og-image.png` 1 张；out.zip 723 = 分项 720 + 根目录 3 张截图（`cdp-login.png`、`cdp-product-verify.png`、`review-probe.png`）；合计 806 与 `list.json` 一致。此前分项和 802 是漏算根目录 4 张文件，非文件缺失。未编数。
+### 任务 0：记录修正 PASS
+- STATUS 页眉与正文"17:00 CST"已改为"06:00 CST"，并注明原写 17:00 为笔误（提交 56fa38e 实际 06:00:44）。✓
+- 两个 CSV 表头行的双 BOM 已清（diff 显示 `﻿﻿编号` → `编号`）。✓
+- P037 由"RowRowland 附件（待核）"改为"RowRowland"。✓
 
-## §2 45 张分类表照录（机械比对，37 行逐字一致）
+### 任务 1：10 个商品裁决进库存 PASS
+- `pet-store-image-inventory.md` 新附"10 个商品实看裁决"一节，逐商品核对 Muse 09:28 实看记录：P002 ¥180、五渔村胸背 ¥190起、牵引绳 ¥190/120cm、P010 凉凉衣 ¥138起、P016 真毛衣 ¥168起、P004 ¥199、P005 ¥239、P008 ¥360（优惠前 ¥368）、无袖背心 ¥169、P037 ¥22.65——标题/价格/颜色/尺码/评价全部一致。✓
+- 关键结论已写明：P010 ≠ P016；P004/P005/P008/无袖背心是四个不同商品；P037 品牌 RowRowland。✓
+- 口径正确：注明 10 页均未显示销量、评价数不当销量；背心"销量 25"按原记录不动。✓
+- 未写肯定标签的两处（无袖背心颜色、P008 其余尺码）均标"待 Muse 确认"。✓
 
-- 库存新附「zip 45 张 Muse 分类裁决（REVIEW v20 §4.3，原文照录）」一节，P001–P045（P025–P033 合并一行，共 37 行）。Muse 用 UTF-8 逐行比对 REVIEW v20 §4.3：37 行全部逐字一致。
-- 注：git diff 显示里 P010 一行曾出现"��"乱码，是 diff 渲染的编码显示问题，文件本身用 UTF-8 直读无误（"主图：条纹毛衣样板主图（已在用）"），不作问题。
+### 任务 2：条纹毛衣样板纠错 PASS
+- 主图与缩略图已由 1053272719003（防 UV 衣）换为 1083782938538-1/-2/-3；Muse 亲看截图：雪纳瑞穿绿黄条纹针织毛衣，确为 P016。✓
+- "two colourways"→"three"（痛点段、要点 01、Step 2、story 四处一致）；颜色 Blue/yellow、Green/pink、Wine-red/blue，与实看的蓝黄/绿粉/酒红蓝一致。✓
+- "5 sold"→"5 reviews"（注明是评价数不是销量），¥168→"¥168 and up"，$59.99 不变。✓
+- 无源的 S 码围度行（9.4″/12.6″/7.9″）已删，四码全部改为"measurements to be confirmed"。✓
 
-## §3 checklist 第 9 组
+## §2 三处返工（都在 `public/samples/cinque-terre-harness.html`，Muse 亲核源码 + 亲看截图）
 
-- 「还缺」行已按 REVIEW v20 §4.1 准确表述更新："有 MMCHOKK 服装图，产品图里的穿衣全是狗；reviews 里有一张买家猫穿条纹衫（R07，非产品图）；未发现猫穿无袖背心产品图。"猫穿背心图仍标硬缺口，组合套装主图仍 TBC。
+### 1. 两处"120 cm"改英寸（违反美国站单位铁律）
+- 交叉销售卡片（约第 320 行）："Striped webbing · ¥190 on Taobao · 120&nbsp;cm"。
+- FAQ（约第 332 行）："The matching leash is ¥190 … and 120&nbsp;cm long"。
+- 改法：两处都改成 **47.2″**（120 ÷ 2.54）。美国站页面不能出现公制单位。
+- 附带：STATUS 里"cm 0"的自查是错的——下次 grep 要包含正文里的 cm，不能只查尺码表。
 
-## §4 范围干净
+### 2. 三处"crystal charm"改成"small charm"（材质未核实，不许先叫 crystal）
+- 首屏痛点段（约第 195 行）："a small crystal charm on the chest"。
+- story 段（约第 280 行）："A small crystal charm hangs at the chest"。
+- 详情图注（约第 299 行）："a crystal charm at the chest"。
+- 改法：三处都改成 **small charm**。吊坠材质还没核实——FAQ 自己都写了"we won't call it crystal, glass or stone until the brand states it"，正文不能先叫 crystal。照片里只看得出是个小吊坠，看不出材质。
 
-- 改动 6 个文件，全在 loop 分支：`pet-store-image-inventory.md`、`image-collection-checklist.md`、`loop-assets/zip-review/classification-extra-for-muse.csv`、`classification-for-muse.csv`、`给Muse.md`、`STATUS.md`。未动 source 产品页/样板页、未建新样板、未碰 main、不部署、不改 PLAN/REVIEW/INBOX/workflow。
+### 3. 三个颜色名不要写"品牌原文"（名字是编的）
+- 现状：Sea blue、Mint green、Lemon yellow，Step 2 下方还写"The three colour names above are the brand's own"。
+- 实看记录的颜色是**蓝/白、绿/白、黄/白**（双色条纹，白不能丢）。"Sea blue / Mint green / Lemon yellow"不是品牌名，是编的英文名，"是品牌原文"的说法是错的。
+- 改法：改成 **Blue / White、Green / White、Yellow / White**（与毛衣页一样用 plain colour descriptions），或者像毛衣页一样写 official names to be confirmed。出现位置：要点 02、Step 2 选项与下方说明、规格表 Colours 行、详情图注——四处都要改。
 
-## §5 一处记录修正（不占返工轮次，并入下一 INBOX）
-
-- **STATUS 本条时间头写错**：新 STATUS 条目头写"更新 2026-12-01 17:00 CST"，但提交实际是 **06:00:44 CST**（commit 56fa38e）。时间头应为 06:00 CST。属记录笔误，不影响交付内容，并入 INBOX v22 改（与下一新样板同批）。
-- 小注：两份 CSV 表头因编辑带上了双 BOM（`﻿﻿编号`），内容无损，肉眼不可见；顺手在 v22 一并修掉或不理会均可。
-
-## 下一步
-
-下一新样板（五渔村／第二毛衣）仍等 Muse 核对 P002、P010、P016 商品 ID 后再发；INBOX v22 = STATUS 时间头修正 + 下一新样板（待 Muse 淘宝核对结果）。
+## §3 范围与下一步
+- 改动只涉及 1 个文件（五渔村胸背样板页）+ 受影响部位重截图；任务 0/1/2 不动。改完推 source + loop-assets 截图，不碰 main、不部署。
+- 截图已亲看 5 张：首屏痛点完整可读、尺码表英寸无误（13.4–17.3 / 15.7–19.7 / 18.5–22.8 / 21.3–26.0，Muse 重算全部正确）、主图无破图、$64.99 胸背单件无套装价、评价区未编评分（"2 reviews"，星级 TBC）。其余 3 张（harness-3-main、sweater-1-first、sweater-2-buy）未见异常报告，本轮不追。
+- 下一步：INBOX v23（上述三处修正）。返工静默计时从本 REVIEW 上分支时起算。
