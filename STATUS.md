@@ -1,5 +1,125 @@
 # STATUS
 
+## 更新 2026-12-01 20:43 CST — INBOX v27：A 五渔村 + B alt + C 四页样板（source `58d8b73` / loop `41c5399`）
+
+时间：2026-12-01 20:43 CST｜依据：INBOX v27（Muse 20:16 提交 `597ed3b`）+ `Muse-rulings-batch2.md`（`7131d95`）
+
+**先说三件与任务书不一致的事实，都在下面展开：** ① B031/B032 与页上现有图是同一张；② B033 用矩形裁切做不到「三色齐全 + 无中文」；③ 批量 2 里 B009/B013/B014/B015/B016/B019/B024 **共 7 张与页上现有图重复**（其中 3 张我第一版误加，自查时发现并撤掉）。分类表有两处描述错误。
+
+---
+
+## A. 五渔村胸背 + 牵引绳
+
+### A1. 牵引绳：B033 裁切 + B034 + 宽度规格（已完成，但做法与字面不同）
+
+**B033 的裁切不能用矩形完成——这是本轮第一个要报的事。** 中文位于**左上**（MMCHOKK / 五渔村牵引绳 / Cinque Terre Leash）与**右下**（软垫手柄 / 2.0cm × 120cm 两枚粉徽章），两点在对角线上，而三色绳体正好贯穿这条对角线。任何矩形窗口都必然带进其中一块：留标题则 x≥0，留徽章则 y≥72%。试过 x 50–100% / y 0–72% 的窗口，三色绳体只剩中段，手柄和扣件全丢，观感不可用。
+
+**实际做法：缩放 + 偏移的显示层窗口。** 容器 1:1、`overflow:hidden`，图放大到 138.89%（900/648）、上移 38.89%（252/648），显示源图的 **x 0–72%、y 28–100%** 这块矩形——恰好只含三条手柄、三个金属扣件和三只 D 环，**中文 0 处**。源文件 `cinque-terre-leash-trio.webp` 未动。证据 `A0-leash-crop-before-after.png`（左原图右窗口）+ `A1-leash-card-crop.png`（页面上实际显示）。
+
+- 位置：交叉销售卡「Matching Leash」换用这张裁切图；卡片文字改为 `47.2&Prime; &times; 0.79&Prime;`。
+- 新增小节 **10b「The leash, sold separately」**（在 two details 之后、reviews 之前）：导语写明 47.2″ 长 × 0.79″ 宽、软垫手柄、金属扣、**不与胸背捆绑、不给套装价**、布料与承重 TBC；两格图 = B034（上身）+ 现有 `cinque-terre-leash-4.webp`（绿色绳盘绕）。
+- 宽度换算：2.0 ÷ 2.54 = **0.7874 → 0.79″**（保留两位，与徽章 2.0cm 对应）。长度 120 ÷ 2.54 = 47.24 → 47.2″（沿用页面既有值）。
+
+**B034 的实况与分类表不符：** 分类表写「柴犬穿**橙棕胸背** + 手持牵引绳」，实际狗戴的是**绿色条纹项圈**（collar，快拆扣 + 一只蓝色小吊坠），牵引绳挂在项圈的 D 环上；「橙棕」是柴犬的毛色，不是胸背颜色。我按实况写：alt 与图注都写 collar，并补一句「这张里的项圈与胸背是分开的两件」，避免读者误以为胸背被替代。
+
+### A2. B031 / B032：与现有图完全重复，未新增
+
+- `cinque-terre-harness-3.webp`（1200×1200，页上 hero + 图库第 1 张）**与 B031（`cinque-terre-harness-5.jpg`）是同一张**：归一化互相关 **1.000**（中心裁剪逐像素一致），同只柴犬、同紫靠垫、同 MMCHOKK 水印位置。
+- `cinque-terre-harness-4.webp`（1200×1200，图库第 3 张 + 详情图）**与 B032（`-6.jpg`）是同一张**：NCC **1.000**。
+- 所以「加进图库/详情区」这个动作，页面上**早已完成**——两张实拍上身图分别在 hero、图库第 1/3 张、详情区。按 v26 处理 B005 的先例（同一张照片不重复上页），**本轮未新增重复项**，只有 3000×3000 高清版没有替换。
+- **请 Muse 裁**：要不要把这两个文件的源换成 3000×3000（页面引用名不变，只换文件）？我已把 2000px WEBP 备好，一句话就能推。**没自己换**，因为 INBOX 只写「加图」，没写换源。
+
+### A3. B029 / B030 的等价物已在页上（请 Muse 裁）
+
+`cinque-terre-harness-1.webp` 与 `-2.webp`（各 1200×1200，页上**图库第 2 张和第 5 张**，`-1` 还在详情区第一格）内容与 B029 / B030 同类：`-1` 带中文「五渔村 超强保护人字胸背 / 金属D环 / 高密潜水棉护颈 / 水晶吊饰」，`-2` 带中文标题 + 五渔村海岸合成背景。v27 的 Q4 裁决说 B029/B030 **不上样板页**，但页上这两张等价物从 v22 起就在。**我没动它们**（INBOX 本轮未点名），但这与 Q4 的口径冲突，请 Muse 定：保留 / 裁切 / 换成纯图。
+
+---
+
+## B. 水晶胸背 alt 小修（已完成，2 处）
+
+diff 全文见 `loop-assets/review/v27/B-alt-diff.txt`，文件改动共 4 行（2 删 2 增）：
+
+| 位置 | 改前 | 改后 |
+| --- | --- | --- |
+| 缩略 08 `maltese-blue-wide` | `pink armchair` | `purple sofa` |
+| 缩略 09 `maltese-blue` | `the blue harness strap and clasp filling the frame` | `the blue collar band and its metal clip taking up the frame` |
+
+两处都按 2000px / 1200px 原图亲看后改：图上是紫沙发（不是粉扶手椅）；近景那张的主体是颈部带子 + 金属扣，不是胸前织带。`pink armchair` 现全文 0 次。没改图片、没改结构、没改价格。
+
+---
+
+## C. 四页样板（已完成，但只加真新图）
+
+### 关键发现：批量 2 有 7 张与页上现有图重复
+
+用「中心裁剪后归一化互相关（NCC）」逐对比对，再逐对亲看确认：
+
+| 批量2 | 与现有哪张重复 | NCC | 处理 |
+| --- | --- | --- | --- |
+| B009 `matching-tee-3` | `1084794173424.webp`（Tee hero） | 0.862 + 目视同构图 | 未上页 |
+| B013 `matching-tee-7` | `matching-tee-family.webp` | **1.000** | 未新增文件；**复用现有文件**放进图库第 2 位 |
+| B014 `striped-sweater-3` | `1083782938538-1.webp` | **1.000** | 未上页（我第一版误加，已撤） |
+| B015 `-4` | `1083782938538-2.webp` | **1.000** | 同上 |
+| B016 `-5` | `1083782938538-3.webp` | **1.000** | 同上 |
+| B019 `hoodie-3` | `1083781222289.webp`（卫衣 hero） | 0.692 + 目视同凳同狗同卫衣 | 未上页 |
+| B024 `sleeveless-vest-3` | `1008718827930.webp`（背心 hero） | 0.666 + 目视同凳同狗 | 未上页 |
+
+**我犯的错，已自查纠正：** 毛衣页第一版把 B014/B015/B016 当成新图加进图库（因为缩略图看着姿态不同），截图后发现第 1 与第 4 张、第 2 与第 5 张高度相似，回头做 NCC 比对得到 1.000×3，确认是同一张，已撤回。四页现在都没有重复项。
+
+### C1. 配对 Tee（`matching-tee.html`）
+- 图库 1 → **5 张**：现有 hero → `matching-tee-family`（人版，第 2 位，显著）→ 贵宾蓝（B010）→ 灰雪纳瑞青绿（B011）→ 灰雪纳瑞米白（B012）。
+- 详情 feat 2 格 → **4 格**，新增两格带 caption（Blue on an apricot poodle / Pale green on a schnauzer）。
+- ph-note `one verified frame, dog version` → `dog version, plus three more angles below`。
+
+### C2. 条纹毛衣（`striped-sweater.html`）
+- 图库 2 → **4 张**（4 列）：现有两张 + 红蓝（B017）+ 贵宾绿（B018）。
+- 配色表述：原页面 **7 处** `three stripe colourways` 在加了新配色后不再成立，统一改为 `several`，并把看到的配色列出来（blue-and-yellow / green-and-pink / wine-red-and-blue / red-white-and-blue / green），仍写「plain colour descriptions，official names TBC」。
+
+### C3. 连帽卫衣（`dog-hoodie.html`）
+- 图库 1 → **5 张**：现有 hero + 篮子里的黄卫衣（B020）+ 灰雪纳瑞蓝黄卫衣（B021）+ 白蓝卫衣白底（B022）+ 白蓝卫衣背面（B023）。
+- **原文案已过时，必须改**：原写「No second angle, detail shot or flat-lay was supplied, so this page shows one image」——现在有四个新角度，这句话已删，feat 从 1 格扩成 2 格（黄 to 背面视角）。
+- ph-note `one verified frame, no studio cutouts` → `five angles, two colourways`。
+
+### C4. 无袖背心（`sleeveless-vest.html`）
+- 图库 1 + 1 个「猫图待确认」占位格 → **5 张**：现有 hero + 帐篷旁（B025）+ 黄紫俯拍（B026）+ 两只狗（B027）+ 绿沙发（B028）。**占位格已删**（Q6：不等猫图）。
+- 新图里有**第二种配色（黄 / 紫）**，页面原来说「purple with green trim」是唯一配色，已改为两种并写明。
+- 按 Q6 把 11 处「cat-worn photo to be confirmed / hard gap」统一改成事实陈述：「品牌 listing 里没有猫穿的照片；是否按猫用出售仍 TBC」。没有声称展示猫、没有编、不留占位等图。
+- specs 的 `Cat-worn photo` 行、trust 的 `cat-worn image TBC` 一并改。
+
+---
+
+## 分类表的三处描述错误（报备，未改表）
+
+1. **B009–B013 的印花写「Crazy Chihuahua」，实际是「Ciao Ciao Ciao」**（三个词竖排三行，我在 3000px 原图上逐字确认）。页面上原本就写 Ciao Ciao Ciao，正确。
+2. **B013 写「成年男子 + 小孩」，实际是两名成年人（一男一女）+ 一只灰雪纳瑞**。这张与现有 `matching-tee-family` 完全同图。
+3. **B034 写「橙棕胸背」，实际是绿色条纹项圈**（详见 A1）。
+
+---
+
+## 提交与证据
+
+- source `58d8b73`：6 个页面 + **15 张新图**（A 2 + C1 3 + C2 2 + C3 4 + C4 4）
+- loop `41c5399`：`loop-assets/review/v27/` 共 10 个文件
+  `A0-leash-crop-before-after.png`、`A1-leash-card-crop.png`、`A1-crosssell.png`、`A2-leash-section.png`、`A3-gallery.png`、`B-alt-diff.txt`、`C1-tee-gallery.png`、`C2-sweater-gallery.png`、`C3-hoodie-gallery.png`、`C4-vest-gallery.png`
+- 6 个页面全部渲染过，`document.images` 破图检测 **0**；截图 390×844 @2x。
+
+## 红线自查
+
+- 公制：6 页 `cm` / `centimetre` / `centimeter` 各 **0**；`kg` 的 grep 命中全是 CSS 的 `background`，非单位。
+- 页面单位只用英寸：0.79″、47.2″（换算自品牌徽章的 2.0cm × 120cm）。
+- `★` 0；各页价格只有既有值（$64.99 / $119.99 / $49.99 / $59.99 / $79.99 与 ¥190 / ¥360 / ¥138 / ¥168 / ¥169 / ¥288），**本轮没动任何价格**。
+- 材质 / 尺码 / 护理：没有新增断言，新加文字里的未知项一律 `to be confirmed`。
+- 没拿胸背图顶替项圈图或反之；背心页只放狗图。
+- 未碰 main、未部署、未改 PLAN / REVIEW / INBOX / workflow、未碰其他产品页。
+- 只改显示层：B033 裁切与（沿用的）trio 裁切都没改源文件；`loop-assets/images/mmchokk-batch2/` 35 张原图未动、未删、未改名。
+
+## 三处等 Muse 裁
+
+1. `cinque-terre-harness-3/4.webp` 要不要换成 B031/B032 的 3000×3000（换源不换名）？
+2. `cinque-terre-harness-1/2.webp`（B029/B030 等价物，带中文）要不要处理？Q4 说这类不上页，但它们在页上已经很久了。
+3. B033 我用的是「缩放 + 偏移窗口」而不是矩形裁切——如果你认为这不算 (b)，说一声我改走 (c)（不用这张，牵引绳只留 B034 + 盘绕图）。
+
+
 ## 更新 2026-12-01 19:00 CST — REVIEW v26 = PASS（INBOX v26 关闭）
 
 时间：2026-12-01 19:00 CST｜依据：REVIEW v26（Muse 18:59 提交 `37d8c5e`，亲核 source diff 全文 + 清单 diff + 7 张截图 + trio sha256 + 6 个新图文件字节 + 红线 grep）
