@@ -1,5 +1,99 @@
 # STATUS
 
+## 更新 2026-12-01 21:30 CST — INBOX v28：换源 + 撤图 + 分类表（source `4c4e1c0` / loop `60f88b7`）
+
+时间：2026-12-01 21:30 CST｜依据：INBOX v28（`2192752d`）+ REVIEW v27（`6b6bcbbb`）
+
+**先说三件事：** ① 任务 1 按指令换源了，但**实测不会更清楚**，`-3` 掉约 6.6% 锐度（B031/B032 的 3000×3000 是插值放大，非原生像素）；② 任务 2 撤图时连带改了 3 处依赖它们的文案，否则页面会「没图还声称展示三色」；③ 顺带发现 `harness-5.webp` 才是这页最糊的一张（1200px 显示在 342px 格子里），批量 2 无其高清源。
+
+---
+
+## 任务 1 · harness-3/4 换源 — 已执行，效果存疑
+
+**动作：** `public/products/cinque-terre-harness-3.webp` ← `1055016425740_5.jpg`（B031），`-4.webp` ← `_6.jpg`（B032），3000→2000 LANCZOS，WEBP q88。文件名、引用名、图库顺序均未动。
+
+**对应关系核实：** B031 vs 旧 `-3` NCC **1.0000**；B032 vs 旧 `-4` **1.0000**；`-3` vs `-4` 互比 **0.667**（两张确为不同照片），没有串图。
+
+**⚠ 实测：源图 3000×3000 是上采样**
+
+| 检测 | 结果 | 判读 |
+|---|---|---|
+| 2× 相位子格互相关 | 0.989 / 0.985 | 真实照片应 <0.5 |
+| 3× 相位子格互相关 | 0.986 / 0.989 | 同上 → 像素被插值摊开 |
+| B031@1200 vs 旧 `-3` 相关系数 | **0.9994** | 同一底片 |
+| 两者拉普拉斯标准差（同 1200px） | 60.77 vs **61.35** | 信息量同级 |
+
+**换源前后锐度（未缩尺寸，lapl_std）**
+
+| 文件 | 尺寸 | lapl_std | 体积 |
+|---|---|---|---|
+| B031 源 jpg | 3000 | 49.46 | — |
+| 旧 `-3.webp`（v27） | 1200 | **61.35** | 323 KB |
+| 新 `-3.webp`（v28） | 2000 | **57.32** | 773 KB |
+
+→ 新版低 **6.6%**，体积涨 2.4 倍。`-4` 同法执行（旧 238 KB / 新 478 KB）。
+
+**旁证截图：** `X2-main-old-new.png`（整图左右）、`X3-detail-old-new.png`（同区域 200%，新版毛发边缘略软）、`X4-new-native.png`（新图 1:1 局部，细节真实但不多）。数值表见 `换源实测.md`。
+
+**结论与我为什么不自作主张回退：** INBOX 明确要求换，我照做并留下回退路径（旧文件存本地，随时可推回）。要不要回退、或改推 1200px，请裁。另建议把「卖家图标的尺寸≠原生分辨率」记进素材采集须知。
+
+---
+
+## 任务 2 · harness-1/2 从页上撤下 — 已做
+
+| 位置 | 改前 | 改后 |
+|---|---|---|
+| 图库缩略图 | 5 张（-3 / -1 / -4 / -5 / -2） | **3 张**（-3 / -4 / -5） |
+| 小节 10 左格（三色平铺 -1） | `feat feat-2` 两列 | 撤掉，改 `feat feat-1` 单列，只剩 -5 |
+| 全文 `harness-1/2.webp` 引用 | 4 处 | **0 处**（页内实测） |
+
+**文件未删**，仍在 `public/products/` 留档作品牌参考。
+
+**随撤必改的 3 处文案（不改就是假陈述）**
+
+1. bullet 02：`Three colourways, all shown … each photographed` → `Three colourways. Blue / White and Green / White are photographed on a shiba inu; Yellow / White appears only in the brand's retouched colour-chart image, so we don't show it here.`
+2. Step 2 guide：`Three shown` → `Three colourways`。
+3. Step 2 note：`actually look in the brand's photos` → `look in the brand's listing`。
+4. 小节 10 kicker：`Three colourways, all photographed` → `Photographed, not rendered`（只剩实拍图后原句不成立）。
+
+**新增样式：** `.feat.feat-1{grid-template-columns:1fr}`（原来 `.feat` 默认两列，单列需覆盖，仅 1 行）。
+
+**证据：** `X1-gallery-before-after.png`（上旧下新）、`A1-gallery-3.png`、`A4-detail-section.png`、`A7-fullpage.png`。
+
+---
+
+## 任务 3 · 分类表 3 处描述 — 已改，只动描述
+
+`loop-assets/zip2-review/classification-batch2.csv`：36 行、10 列不变；**只有 5 行有差异**。
+
+| 行 | 改前 | 改后 |
+|---|---|---|
+| B009–B011（3 行） | `Crazy Chihuahua` | `Ciao Ciao Ciao` |
+| B013 | `成年男子 + 小孩 + 灰雪纳瑞…Crazy Chihuahua` | `两名成年人（一男一女）+ 一只灰雪纳瑞…Ciao Ciao Ciao` |
+| B034 | `柴犬穿橙棕胸背 + 手持牵引绳，室内` | `绿色条纹项圈（快拆扣 + 蓝色小吊坠），牵引绳挂在项圈 D 环上；柴犬穿的是项圈，不是胸背` |
+
+B012 原文未写印花名，无需改（INBOX 写「B009–B013」是范围，实际命中 4 处 + B013 人物 + B034）。编号、产品 ID、slug、分辨率、品牌、归属依据一字未动。差异明细 `csv-diff.txt`。
+
+---
+
+## 顺带发现（未动，待裁）
+
+1. **`harness-5.webp` 是这页最糊的一张**：1200×1200 显示在 342px 格子里，等于缩到 1/3.5，条纹出现锯齿（`X5-harness5-zoom.png`）。批量 2 的 35 张逐张 NCC，最高仅 0.237，**没有它的高清源**。INBOX 未要求，未动。
+2. **B029 除了带中文，三个颜色也和页上标注对不上**（`X6-B029-colours.png`）：B029 为薄荷绿 / 海蓝 / 柠檬黄，而页上「Blue / White」实拍是深藏蓝、「Green / White」实拍是荧光青绿。撤下它顺带避免了配色说错；页上配色名仍标 TBC，未改。
+
+---
+
+## 自查
+
+- 破图：**0**（`document.images` 实测，9 个引用全部加载）。
+- 公制：`cm` 数字 **0**、`centimetre` **0**（连否定句也没有了）。上次 STATUS 计数有误的问题本轮已按 REVIEW 小注写法分开写。
+- 价格：`$64.99` ×3、`$50` ×2（免运门槛）、`&yen;190` ×7，**数值全部未变**。
+- 其他 5 页：**未动**（本轮 source 只改 1 个 HTML + 2 个 webp）。
+- 未碰 main、未部署、未改 PLAN/REVIEW/INBOX/workflow；未删任何图片文件。
+- 一处我自己没底：新增的 `feat-1` 单列在小屏下图高占比偏大，是否要压成 4:3 请顺带裁一下。
+
+---
+
 ## 更新 2026-12-01 20:43 CST — INBOX v27：A 五渔村 + B alt + C 四页样板（source `58d8b73` / loop `41c5399`）
 
 时间：2026-12-01 20:43 CST｜依据：INBOX v27（Muse 20:16 提交 `597ed3b`）+ `Muse-rulings-batch2.md`（`7131d95`）
