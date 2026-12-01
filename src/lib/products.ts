@@ -332,7 +332,7 @@ export const PRODUCTS: Product[] = [
       { q: "What are the bowls made of?", a: "Food-grade ceramic, shaped like a landform. Glaze, firing and care instructions are to be confirmed with the brand." },
       { q: "Is it dishwasher safe?", a: "Care instructions are to be confirmed — the brand does not state a dishwasher or microwave rating, so we don't claim one." },
       { q: "How long does shipping take?", a: "Ships from China, typically 5–11 days. Free shipping on orders over $50." },
-      { q: "What is the returns policy?", a: "60 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method. If something arrives damaged or incorrect, contact us and we'll sort it out." }
+      { q: "What is the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method. If something arrives damaged or incorrect, contact us and we'll sort it out." }
     ],
     images: [
       photo("felt-sponge-4", "RRL wood-pulp sponge in purple, letter form, studio shot"),
@@ -434,7 +434,7 @@ export const PRODUCTS: Product[] = [
       { q: "What colours are available?", a: "Four colourways appear in the brand's imagery: pink, blue, mint and white. Those are plain colour descriptions, not the brand's names — official colour names to be confirmed." },
       { q: "How do I wash it?", a: "Care instructions to be confirmed. The brand's source does not state a care method, so this page gives none." },
       { q: "How long does shipping take?", a: "Ships from China, typically 5–11 days. Free shipping on orders over $50." },
-      { q: "What's the returns policy?", a: "60 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method." },
+      { q: "What's the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method." },
     ],
     images: [
       photo("crystal-harness-blue", "Blue European Crystal Harness, flat lay"),
@@ -491,7 +491,7 @@ export const PRODUCTS: Product[] = [
       { q: "What colours are available?", a: "Several stripe colourways appear across the brand’s photos: blue-and-yellow, green-and-pink, wine-red-and-blue, red-white-and-blue and green. Those are plain colour descriptions, not the brand’s names — official names to be confirmed." },
       { q: "How do I wash it?", a: "Care instructions to be confirmed. Until the brand states them, treat it as a delicate knit: cool wash, lay flat to dry." },
       { q: "How long does shipping take?", a: "Ships from China, typically 5–11 days. Free shipping on orders over $50." },
-      { q: "What's the returns policy?", a: "60 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method." },
+      { q: "What's the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method." },
     ],
     images: [
       photo("1053272719003", "Schnauzer wearing the blue-and-white striped MMCHOKK dog sweater on yellow steps"),
@@ -629,7 +629,7 @@ export const PRODUCTS: Product[] = [
       { q: "What colours are available?", a: "One colourway is shown — purple with green trim. Official name to be confirmed." },
       { q: "How do I wash it?", a: "Care instructions to be confirmed. Until the brand states them, we give no wash temperature or cycle." },
       { q: "How long does shipping take?", a: "Ships from China, typically 5–11 days. Free shipping on orders over $50." },
-      { q: "What's the returns policy?", a: "60 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method." },
+      { q: "What's the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method." },
     ],
     images: [
       photo("sleeveless-vest-tent", "White dog wearing the purple-and-green sleeveless vest beside a small white tent"),
@@ -764,7 +764,7 @@ function catalogToProduct(c: (typeof CATALOG)[number]): Product {
       },
       {
         q: "What if the size is wrong?",
-        a: "Check the Measure Guide before ordering. Between sizes, size up — returns accepted within 60 days of delivery.",
+        a: "Check the Measure Guide before ordering. Between sizes, size up — returns accepted within 30 days.",
       },
     ],
     images: [{ src: asset(c.image), alt: `${c.name} by ${c.brand}` }],

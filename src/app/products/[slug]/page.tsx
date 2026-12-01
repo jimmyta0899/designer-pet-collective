@@ -198,7 +198,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <div className="grid md:grid-cols-3 gap-8">
               <div><h4 className="display text-2xl mb-2">Ships from China</h4><p className="text-sm" style={{ color: "var(--stone)" }}>Delivery typically 5–11 days. Tracking provided once shipped.</p></div>
               <div><h4 className="display text-2xl mb-2">Free over $50</h4><p className="text-sm" style={{ color: "var(--stone)" }}>Flat shipping below the threshold. No surprise at checkout.</p></div>
-              <div><h4 className="display text-2xl mb-2">60-day returns</h4><p className="text-sm" style={{ color: "var(--stone)" }}>See our returns policy for cross-border details.</p></div>
+              <div><h4 className="display text-2xl mb-2">30-day returns</h4><p className="text-sm" style={{ color: "var(--stone)" }}>See our returns policy for cross-border details.</p></div>
             </div>
           </section></Reveal>
 

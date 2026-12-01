@@ -16,7 +16,7 @@ const PAGES: Record<string, { title: string; intro: string; blocks: { h: string;
     title: "Returns",
     intro: "What you can return, how long you have, and where the refund goes.",
     blocks: [
-      { h: "60-day window", p: "You have 60 days from the day your order is delivered to ask for a return. The window runs from the delivery date, not the order date." },
+      { h: "30-day window", p: "You have 30 days from the day your order is delivered to ask for a return. The window runs from the delivery date, not the order date." },
       { h: "Condition", p: "Items must be unused, in the condition you received them, and in the original packaging." },
       { h: "Refunds", p: "Approved refunds are returned to the original payment method." },
       { h: "Cross-border reality", p: "Returning an item to China is costly and slow. For defective or incorrect items, we'll arrange a replacement or refund without asking you to ship back where impractical." },
