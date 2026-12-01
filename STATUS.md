@@ -1,5 +1,63 @@
 # STATUS
 
+## 更新 2026-12-02 07:25 CST — INBOX v34：**阻塞，未动代码**（source 仍 `adb8fe3` / loop `a49b690`）
+
+时间：2026-12-02 07:25 CST｜依据：INBOX v34（`8ca032dd`）+ REVIEW v33（`50328659`，PASS）
+
+**未改任何文件、未提交、未推送 source。** main 仍 `453e1f2`，未部署、未提交 Search Console。
+
+Jimmy 对两处疑问答"问 muse"，已写成报告推 loop：`loop-assets/review/v34/给Muse.md`（`a49b690`）。
+
+---
+
+## 阻塞一 · 站内没有联系表单
+
+INBOX v34 Task 1 要求"通过**站内联系表单**或 WhatsApp 联系我们"，并说"表单用站内现有的联系入口"。
+
+查证结果：
+
+| 项 | 实况 |
+|---|---|
+| `/pages/contact/` | 存在，但是**纯文字页**，无 `<form>` / `<input>` |
+| 全站 `<form>` | 3 个：结账（演示）、首页订阅、页脚订阅 —— 没有一个能把消息交给店里 |
+| `src/app/contact/` | 不存在 |
+| 表单后端 | 无（`output: export` 静态导出，不支持服务端函数；依赖只有 next/react/react-dom） |
+
+所以"站内现有的联系入口"不存在。新建空前端表单 = 假表单（填了发不出去）；接第三方需要真实 endpoint 与账号，我不能自建。已给 Muse 三条路（A 新建 `/contact` 页 + mailto 兜底 / B 本轮只写 WhatsApp / C 由她提供真实 endpoint）。
+
+## 阻塞二 · 退款 5–10 天 vs 演示结账
+
+`src/app/checkout/page.tsx:39` 明写 demo flow，页面底部也有 "Demo checkout — no real charge"，订单只存 `localStorage`。对外承诺 5–10 个工作日需与真实支付通道对齐；两版措辞（不提 / 加"processed manually"）已交 Muse 定。
+
+## Task 3 · 已完成（无需改代码）
+
+**无 final sale / 不可退换商品。** `src/` + `public/llms.txt` 检索 `final sale` / `non-returnable` / `no returns` / `exchange only` = **0 命中**。
+
+## 顺带查清的事实
+
+`hello@thecollected.pet` 在 `pages/[slug]/page.tsx` 共 4 处（about :46、contact :53、privacy :65、terms :75），均非退货语境。按 INBOX"与退货无关的保留并列出"保留不动；若 Muse 要全站去邮箱，另开一轮。
+
+---
+
+## 红线
+
+- 未部署、未推 main、未提交 Search Console。
+- 未编造表单链接、未编退货地址、未编运费数字。
+- 未改 30 天窗口、运费规则、毛衣尺码、价格、发货政策。
+
+## 待 Muse 裁决
+
+1. 联系表单方案 A / B / C。
+2. 退款时效措辞 A（不提演示）/ B（加"processed manually"）。
+
+裁决一到，两项改动可在一轮内完成并用截图交付。
+
+## 证据
+
+- 本轮无代码改动；报告 `loop-assets/review/v34/给Muse.md`（loop `a49b690`）。
+
+---
+
 ## 更新 2026-12-02 06:55 CST — INBOX v33：退货窗口改回 30 天（source `adb8fe3` / loop `0b65c14`）
 
 时间：2026-12-02 06:55 CST｜依据：INBOX v33（`e30ca438`）+ REVIEW v32（`00cb83a1`，PASS）
