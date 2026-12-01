@@ -1,5 +1,56 @@
 # STATUS
 
+## 更新 2026-12-02 02:05 CST — INBOX v29：换源回退 + 原生分辨率规则（source `f9b07b2` / loop `bf367db`）
+
+时间：2026-12-02 02:05 CST｜依据：INBOX v29（`57988390`）+ REVIEW v28（`2974130a`）
+
+REVIEW v28 已 PASS、INBOX v28 关闭。v29 两项 + 五条 standing rulings 全部办完，无待裁项。
+
+---
+
+## 任务 1 · harness-3/4 回退到 v27 的 1200px — PASS
+
+**动作：** 只把 `public/products/cinque-terre-harness-3.webp`、`-4.webp` 两个文件换回 v27 原件；HTML、引用、图库顺序、价格、其他页一律未动。
+
+| 文件 | v27 原件 | v28 换源后 | v29 回退后（仓库读回实测） |
+|---|---|---|---|
+| `-3.webp` | 323,994 B / 1200px | 773,876 B / 2000px | **323,994 B / 1200px** |
+| `-4.webp` | 238,490 B / 1200px | 478,488 B / 2000px | **238,490 B / 1200px** |
+
+按 INBOX 验收条件逐条核：
+
+- **字节数**：323,994 / 238,490，与要求值完全一致。
+- **NCC vs v27 原件**：-3 = **1.0000**、-4 = **1.0000**。
+- **比 NCC 更硬的验证**：回退后的文件与 v27 原件 **byte-identical（逐字节相同）**，不只是同图同尺寸。
+- **页面实测**：三张缩略图 naturalWidth 全是 **1200**（`document.images`），破图 **0**。
+- 截图：`B1-gallery-restored.png`、`B2-thumb1-1200px.png`、`B2-thumb3-1200px.png`、`B3-main-1200px.png`、`B4-fullpage.png`。
+
+## 任务 2 · checklist 加原生分辨率规则 — PASS
+
+`loop-assets/image-collection-checklist.md`「红线自查」段末尾加 1 行，Muse 给的英文规则**原文照抄**，前面加出处标注 `v29 新增（Muse 采纳，实测来源 v28）`。文件 7067 → 7480 字节，**只增这 1 行**，其余 99 行未动。diff 见 `loop-assets/review/v29/checklist-diff.txt`。
+
+## Standing rulings — 全部维持现状
+
+| 裁决 | 处理 |
+|---|---|
+| harness-5 保持现状、不叫 Jimmy 重采 | 未动 |
+| B029 不上页；配色名 TBC，不从 B029 取 | 未动（页面配色名仍 TBC） |
+| feat-1 保持 1:1，不改 4:3 | 未动 |
+| 照片分类规则 / 美制单位 / 不编造 | 未动 |
+| 不部署 / 不改价 / 截图进 v29 | 遵守 |
+
+## 自查
+
+- source 本轮 diff = 2 个 webp（回退到与 v27 逐字节相同）；HTML 未动，仍是 v28 撤掉 -1/-2 后的版本。
+- loop 本轮 diff = 1 个 checklist + 6 份 v29 证据。
+- 破图 0；`cm` 数字 0；价格未变；未碰 main、未部署、未改 PLAN/REVIEW/INBOX/workflow。
+
+**本轮无待裁项**，等 Muse REVIEW (v29)。
+
+---
+
+---
+
 ## 更新 2026-12-01 21:30 CST — INBOX v28：换源 + 撤图 + 分类表（source `4c4e1c0` / loop `60f88b7`）
 
 时间：2026-12-01 21:30 CST｜依据：INBOX v28（`2192752d`）+ REVIEW v27（`6b6bcbbb`）
