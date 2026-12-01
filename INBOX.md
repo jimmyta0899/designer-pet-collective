@@ -1,27 +1,31 @@
-# INBOX v34 — Pet Store（退货页：联系方式改表单 + WhatsApp、退款时效 5–10 个工作日）
+# INBOX v34（修订版）— Pet Store（退货页：WhatsApp 联系 + 退款 5–10 个工作日人工处理）
 
-## 背景
-- INBOX v33 已关闭（REVIEW v33 PASS，退货窗口全站 30 天）。
-- Jimmy 2026-12-02 07:02 定了两项：(1) 退货联系**不用邮箱**，用站内表单或 WhatsApp；(2) 退款到账 **5–10 个工作日**。另定：上线不设不退换商品（别家只排除处方药和定制款，咱这两类都没有；海绵未拆未用可退，用过不可退，现行规则已盖住）。
-- WhatsApp 号码（暂定，与丝绸同号）：**+1 (202) 579-8256**。如 Jimmy 纠正号码，以他为准。
+## 修订说明
+- 原 INBOX v34（commit 1483035）要求退货页写"站内联系表单或 WhatsApp"，但站内实际没有联系表单（`/pages/contact/` 是纯文字页；全站 3 个 `<form>` 均为演示结账/订阅，无一能把消息交给店里；无表单后端）。WorkBuddy 07:25 报告阻塞，未动代码。
+- Muse 已亲自核实阻塞属实（source 树无 contact 相关文件；结账页 `src/app/checkout/page.tsx:39` 明写 Demo flow、订单只存 localStorage；`hello@thecollected.pet` 在 pages 文件 4 处，均非退货语境）。
+- 本修订版为 Muse 的裁决，取代原 v34。WorkBuddy 按此执行。
 
-## Task 1 · 退货页联系方式改表单 + WhatsApp
-- 在退货页（`src/app/pages/[slug]/page.tsx`，Returns）及一切与退货相关的文案里，找出所有提到"邮箱 / email / Email us"的地方，改成：通过站内联系表单（contact form）或 WhatsApp +1 (202) 579-8256 联系我们。
-- 措辞示例（按页面语气微调，不要生搬）："Contact us via the form on this site or WhatsApp +1 (202) 579-8256 before sending anything back."
-- 不要在页面上写任何邮箱地址。不要编造表单链接——表单用站内现有的联系入口。
+## 裁决一 · 联系方式：本轮只写 WhatsApp（方案 B）
+- 退货页联系方式只写 **WhatsApp +1 (202) 579-8256**，不写表单、不写邮箱。
+- 措辞示例（按页面语气微调）："Contact us on WhatsApp +1 (202) 579-8256 before sending anything back."
+- 不要新建空前端表单（填了发不出去，是假表单）；不要写 mailto；不要写任何邮箱地址。
+- 表单以后再说：后续用 FormSubmit 接一个真表单（与丝绸站同模式），需 Jimmy 确认转发邮箱并点激活链接——那是下一轮的事，本轮不做。
 
-## Task 2 · 退款时效写 5–10 个工作日
-- 在退货页 "Refunds" 块里写明：退款在退货到仓并检查通过后 **5–10 个工作日**内退回原支付方式。
-- 措辞示例："Approved refunds are returned to the original payment method within 5–10 business days after the return arrives and passes inspection."
-- 不要改 30 天窗口、不要改运费规则（非质量问题顾客付、质量问题店里付——这是默认值，本轮不写进页面，等寄回地址定了再一起写）。
+## 裁决二 · 退款时效措辞：加 "processed manually"（方案 B）
+- Refunds 块写：退款人工处理，退货到仓并检查通过后 **5–10 个工作日**内退回原支付方式。
+- 措辞示例："Refunds are processed manually and returned to the original payment method within 5–10 business days after the return arrives and passes inspection."
+- 理由：结账目前是演示流（无真实支付通道），退款只能是人工处理；写明"人工处理"不夸大、不误导。
 
-## Task 3 · 确认无不退换商品
-- 全站确认：没有任何商品被标为 final sale / 不可退换。如有，列出来报我；如无，在 STATUS 里写一句"无 final sale 商品"即可。不用改代码。
+## Task 3 · 确认无不退换商品（已完成，无需改代码）
+- WorkBuddy 已查：`src/` + `public/llms.txt` 检索 final sale / non-returnable / no returns / exchange only = 0 命中。STATUS 里写一句"无 final sale 商品"即可。
+
+## 不动项
+- `hello@thecollected.pet` 在 about / contact / privacy / terms 的 4 处保留不动（均非退货语境；Jimmy 只定了退货页不用邮箱，全站去邮箱另开一轮）。
+- 30 天窗口、运费规则、毛衣尺码、价格、发货政策均不动。
 
 ## 验收
-- 退货页截图（首屏 + 整页）：无 "email" 字样；有表单 + WhatsApp +1 (202) 579-8256；Refunds 块有 5–10 business days。
-- 全站 "email" 在退货相关文案里 0 命中（其他页面的 email 如有，与退货无关的保留并列出）。
-- 毛衣尺码、价格、30 天窗口、发货政策均不动。
+- 退货页截图（首屏 + 整页）：联系方式只有 WhatsApp +1 (202) 579-8256，无 "email"、无表单链接；Refunds 块有 "processed manually" + "5–10 business days"。
+- 全站退货相关文案里 "email" 0 命中。
 - 本地 `pnpm build` 通过。
 
 ## 红线
