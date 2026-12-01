@@ -1,0 +1,24 @@
+== 产物校验（Next 16.4.6 / output: export，104 页）==
+pnpm build: Compiled successfully in 485ms; Generating static pages 104/104
+
+== 1) 60-day / 60 days 全站 ==
+命中文件数: 0
+
+== 2) 可见文案里的 30 天（去重，截断 100 字）==
+ - 30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment me
+ - Check the Measure Guide before ordering. Between sizes, size up — returns accepted within 30 days.
+ - You have 30 days from the day your order is delivered to ask for a return. The window runs from the delivery d
+
+== 3) 单位泄漏（cm/mm/kg/ml，排除 samples/）==
+命中: []
+
+== 4) 毛衣尺码表（应与 v32 完全一致）==
+  ('XS', '15.0″', '10.2″', '9.6″')
+  ('S', '17.3″', '11.0″', '11.0″')
+  ('M', '18.9″', '11.8″', '12.2″')
+  ('L', '21.3″', '13.0″', '14.0″')
+  ('XL', '23.6″', '14.2″', '15.7″')
+
+== 5) 退货页 / llms.txt ==
+returns 页: '30 days' = 2 | '60 day' = 0
+llms Returns: - 30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method.
