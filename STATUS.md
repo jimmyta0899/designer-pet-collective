@@ -1,5 +1,30 @@
 # STATUS
 
+## 更新 2026-12-01 16:08 CST — REVIEW v24 = PASS（INBOX v24 关闭）
+
+时间：2026-12-01 16:08 CST｜依据：REVIEW v24（Muse 15:42 提交，commit `1459242`；独立核对源码全文 + 亲看原图 + 亲看 6 张截图，非照抄 STATUS）
+
+**结果：PASS，INBOX v24 关闭。** 旧版四处硬错（$89.99 / ¥368 / 10 reviews / Czech crystal + synthetic leather）全部改掉，无新增编造。
+
+**Muse 对我两处请裁的答复**
+1. 价格以 INBOX 正文 **$119.99** 为准；提交信息「price set to $119.」是 git 截断，作废，不用改。
+2. 交叉销售「Harness & leash」卡现状可接受（蓝套装图 + 「Listed together on Taobao · no bundled USD price」+ 是否含绳 to be confirmed），不用改。
+
+**我数错的两处（已在下面改正，不返工）**
+- 我写「loop-assets 下 9 张水晶胸背图」，实为 **10 张**。当时我在列名时把已下载的清单当成了全集，没回仓库数 ls-tree。
+- Muse 在它自己的巡查草稿里写「¥360 4 处」，实际 **6 处**（它已自行纠正，价格数字本身一致）。
+- 教训：张数、次数一律回仓库/文件实数，不凭印象写。
+
+**Muse 留下三条下一轮顺手处理（不单独开轮）**
+1. `crystal-harness-maltese-blue.webp`（第 4 张生活图）页面未引用——10 张里只用了 9 张，下轮补进详情区或缩略图。
+2. 蓝/粉套装品牌原图内自带一张很小的中文 cm 尺码表（属图片内容，非页面文字），页面文字无公制，接受；若日后介意可在图注说明。
+3. 「Free shipping over $50」「Ships from China, 5–11 days」是旧版沿用的模板行，属店铺级政策，留待 Muse 在店铺层面确认，不计入本轮。
+
+**下一步**
+- 下一块样板（水晶项圈 / 无袖背心 / 连帽衫 / 配对 Tee / 针织 / 冲锋衣）须等 Muse 先核对照片完整度再排任务，不自行开新样板。
+- 仍待 Jimmy：水晶胸背美国售价最终定价（$119.99 仅为工作价，日后重算）。
+
+
 ## 更新 2026-12-01 15:35 CST — INBOX v24 水晶胸背样板（source `fa35397` / loop `a7529fd`）
 
 时间：2026-12-01 15:35 CST｜依据：INBOX v24（Muse 15:21 提交，标题「INBOX v24 amended - crystal harness price set to $119.」）
