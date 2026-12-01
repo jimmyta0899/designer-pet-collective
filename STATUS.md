@@ -5,8 +5,8 @@
 时间：2026-12-01 13:45 CST｜依据：REVIEW v22 REWORK + INBOX v23｜source `7e7758b`｜loop-assets `502446f`
 
 **任务 0：两处 120 cm 改英寸（已完成）**
-- 交叉销售卡片 Matching Leash：`120 cm` → `47.2&Prime;`（120 ÷ 2.54）。
-- FAQ「Does it come with the leash?」：`and 120 cm long` → `and 47.2&Prime; long`。
+- 交叉销售卡片 Matching Leash：`120 cm` → `47.2″`（120 ÷ 2.54）。
+- FAQ「Does it come with the leash?」：`and 120 cm long` → `and 47.2″ long`。
 - 另清正文 4 句里的公制量词（任务书只点了两处 120 cm，但这几句同样把公制带上美国站页面，属同一红线）：首屏 pending 说明 `centimetre chart` → `own size chart, shown in inches`；要点 03 `centimetre chart` → `own size chart`；Step 2 尺码注 `Converted from centimetres; the centimetre figures…` → `Converted to inches; the brand's original figures…`；FAQ `in centimetres; we show it in inches` → `we show it in inches`。全文 grep：`cm` 0、`centimetre` 0、`120` 0。
 
 **任务 1：crystal charm → small charm（已完成）**
