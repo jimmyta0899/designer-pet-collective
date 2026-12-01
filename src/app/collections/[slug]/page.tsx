@@ -14,7 +14,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const c = COLLECTIONS.find((x) => x.slug === slug);
   if (!c) return {};
-  return { title: c.title, description: c.intro };
+  // metaTitle/metaDescription are optional (only the four SEO-targeted
+  // collections carry them); fall back to the display title/intro.
+  const meta = c as { metaTitle?: string; metaDescription?: string };
+  return {
+    title: { absolute: meta.metaTitle ?? `${c.title} | The Collected` },
+    description: meta.metaDescription ?? c.intro,
+  };
 }
 
 export default async function CollectionPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -22,6 +28,26 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
   const c = COLLECTIONS.find((x) => x.slug === slug);
   if (!c) notFound();
   const products = anyByCollection(slug);
+  const base = "https://thecomplexion.com";
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${base}/` },
+      { "@type": "ListItem", position: 2, name: c.title, item: `${base}/collections/${slug}/` },
+    ],
+  };
+  const itemList = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: c.title,
+    itemListElement: products.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: `${base}/products/${p.slug}/`,
+      name: p.name,
+    })),
+  };
 
   return (
     <>
@@ -92,6 +118,8 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
           </div>
         </div>
       </section>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }} />
     </>
   );
 }

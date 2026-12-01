@@ -6,6 +6,7 @@ import PurchaseArea from "@/components/PurchaseArea";
 import ProductCard from "@/components/ProductCard";
 import Reveal from "@/components/Reveal";
 import { SIZE_DATA } from "@/lib/sizes";
+import BrandStrip from "@/components/BrandStrip";
 
 export function generateStaticParams() {
   return ALL_PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -16,8 +17,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const p = getAnyProduct(slug);
   if (!p) return {};
   return {
-    title: `${p.name} — ${p.brand}`,
-    description: `${p.tagline} ${p.bullets[0]}`,
+    // Absolute: the draft titles already carry the brand suffix, so the
+    // layout's "%s | The Collected" template must not add a second one.
+    title: { absolute: p.metaTitle ?? `${p.name} — ${p.brand}` },
+    description: p.metaDescription ?? `${p.tagline} ${p.bullets[0]}`,
   };
 }
 
@@ -49,6 +52,16 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     offers: { "@type": "Offer", price: product.price, priceCurrency: "USD", availability: "https://schema.org/InStock" },
   };
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://thecomplexion.com/" },
+      { "@type": "ListItem", position: 2, name: product.brand, item: `https://thecomplexion.com/brands/${product.brand === "MMCHOKK" ? "mmchokk" : "rowrowland"}/` },
+      { "@type": "ListItem", position: 3, name: product.name, item: `https://thecomplexion.com/products/${product.slug}/` },
+    ],
+  };
+
   return (
     <>
       {/* Upper half — first screen sells */}
@@ -58,14 +71,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <div className="aspect-[4/5] overflow-hidden" style={{ background: "var(--sand)" }}>
               <img src={product.images[0].src} alt={product.images[0].alt} className="w-full h-full object-cover" />
             </div>
-            <div className="grid grid-cols-3 gap-3 mt-3">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="aspect-square overflow-hidden" style={{ background: "var(--sand)" }}>
-                  <img src={product.images[0].src} alt={`${product.name} detail view ${i + 1}`} loading="lazy"
-                    className="w-full h-full object-cover" />
-                </div>
-              ))}
-            </div>
+            {product.images.length > 1 && (
+              <div className="grid grid-cols-3 gap-3 mt-3">
+                {product.images.slice(1, 4).map((im, i) => (
+                  <div key={i} className="aspect-square overflow-hidden" style={{ background: "var(--sand)" }}>
+                    <img src={im.src} alt={im.alt} loading="lazy" className="w-full h-full object-cover" />
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
           <PurchaseArea product={product} />
         </div>
@@ -96,6 +110,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <Reveal><section className="section-sm text-center">
             <div className="micro-label mb-4">The idea</div>
             <h2 className="display text-5xl max-w-3xl mx-auto">{product.tagline}</h2>
+            {product.copy && (
+              <p className="max-w-2xl mx-auto mt-8" style={{ color: "var(--stone)" }}>{product.copy}</p>
+            )}
           </section></Reveal>
 
           {/* 2 · pain point */}
@@ -162,7 +179,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   <table className="w-full text-sm border-collapse mt-5">
                     <thead><tr className="border-b hairline text-left"><th className="py-2">Size</th><th>Chest</th><th>Neck</th><th>Back</th></tr></thead>
                     <tbody>
-                      {SIZE_DATA.map((s) => (
+                      {(product.sizes ?? SIZE_DATA).map((s) => (
                         <tr key={s.size} className="border-b hairline"><td className="py-3">{s.size}</td><td>{s.chest}</td><td>{s.neck}</td><td>{s.back}</td></tr>
                       ))}
                     </tbody>
@@ -181,6 +198,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <div><h4 className="display text-2xl mb-2">30-day returns</h4><p className="text-sm" style={{ color: "var(--stone)" }}>See our returns policy for cross-border details.</p></div>
             </div>
           </section></Reveal>
+
+          {/* 6b · brand credibility strip */}
+          <Reveal><BrandStrip brand={product.brand} /></Reveal>
 
           {/* 7 · FAQ + Complete the Look */}
           <Reveal><section className="section">
@@ -206,6 +226,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
     </>
   );
 }

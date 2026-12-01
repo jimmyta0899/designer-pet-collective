@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
 
-// GitHub Pages project repo (jimmyta0899/designer-pet-collective).
-// basePath keeps internal URLs consistent under /designer-pet-collective/.
-const basePath = process.env.BASE_PATH ?? "/designer-pet-collective";
+// Custom domain (thecomplexion.com) served from the site root.
+// basePath defaults to "" so internal URLs resolve at "/". Set BASE_PATH to
+// override (e.g. a project-pages sub-path) without editing code.
+const basePath = process.env.BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
   output: "export",

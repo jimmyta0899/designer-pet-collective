@@ -28,6 +28,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     name: "The Collected",
     description: SITE.description,
     url: SITE.url,
+    // Only real, verified profiles — no placeholder socials.
+    sameAs: ["https://www.instagram.com/mmchokk/"],
   };
   return (
     <html lang="en" className="h-full">

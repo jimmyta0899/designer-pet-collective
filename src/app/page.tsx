@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import ProductCard from "@/components/ProductCard";
@@ -18,6 +19,12 @@ const journal = [
   { cat: "STYLE", title: "Matching Dog and Owner Outfits, Without Looking Silly", slug: "matching-dog-and-owner-outfits" },
 ];
 
+export const metadata: Metadata = {
+  title: { absolute: "Designer Pet Goods — RowRowland & MMCHOKK | The Collected" },
+  description:
+    "Two Chinese designer brands, now in the US. RowRowland landform bowls and MMCHOKK pet fashion — PETA-certified, crystal, matching outfits. Feed + fashion.",
+};
+
 export default function Home() {
   return (
     <>
@@ -30,13 +37,14 @@ export default function Home() {
               Feed well.<br />Dress well.<br /><em className="italic">Look like you.</em>
             </h1>
             <p className="text-base md:text-lg mb-9 max-w-md" style={{ color: "var(--stone)" }}>
-              RowRowland makes the bowl. MMCHOKK makes the look. One store for a cat or dog with taste.
+              Designer pet goods — RowRowland landform feeding bowls and MMCHOKK crystal collars,
+              harnesses and matching human-pet outfits. One store, now in the US.
             </p>
             <Link href="/collections/designer-dog-bowls" className="btn-ink">Shop the Collection</Link>
             <p className="micro-label mt-6">Free shipping over $50 · Ships from China, 5–11 days</p>
           </div>
           <div className="relative aspect-[4/5] max-h-[620px]">
-            <img src={asset("/products/wind-erosion.svg")} alt="Landform ceramic slow feeder bowl, the store's signature piece"
+            <img src={asset("/products/wind-erosion-1.webp")} alt="Landform ceramic slow feeder bowl, the store's signature piece"
               className="w-full h-full object-cover" style={{ background: "var(--paper)" }} />
           </div>
         </div>
@@ -47,7 +55,7 @@ export default function Home() {
         <div className="grid md:grid-cols-4 gap-4">
           <Link href="/brands/rowrowland" className="group relative aspect-[4/3] md:aspect-[3/4] overflow-hidden md:col-span-1"
             style={{ background: "var(--sand)" }}>
-            <img src={asset("/products/lake.svg")} alt="RowRowland landform bowls"
+            <img src={asset("/products/lake-1.webp")} alt="RowRowland landform bowls"
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
             <div className="absolute inset-x-0 bottom-0 flex flex-col p-6" style={{ background: "rgba(28,26,23,.55)" }}>
               <div className="text-[11px] uppercase tracking-[0.16em] text-white/80">Eat · LANDFORM SERIES</div>
@@ -56,7 +64,7 @@ export default function Home() {
           </Link>
           <Link href="/brands/mmchokk" className="group relative aspect-[4/3] md:aspect-[3/4] overflow-hidden md:col-span-1"
             style={{ background: "var(--sand)" }}>
-            <img src={asset("/products/crystal-collar.svg")} alt="MMCHOKK pet fashion"
+            <img src={asset("/products/crystal-collar-golden-retriever.webp")} alt="MMCHOKK pet fashion"
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
             <div className="absolute inset-x-0 bottom-0 flex flex-col p-6" style={{ background: "rgba(28,26,23,.55)" }}>
               <div className="text-[11px] uppercase tracking-[0.16em] text-white/80">Wear · PET FASHION</div>
@@ -66,7 +74,7 @@ export default function Home() {
           <div className="md:col-span-2 grid grid-rows-2 gap-4">
             <Link href="/products/wind-erosion-slow-feeder-dog-bowl" className="group flex items-center gap-6 p-6 overflow-hidden"
               style={{ background: "var(--paper)" }}>
-              <img src={asset("/products/wind-erosion.svg")} alt="Wind Erosion slow feeder bowl"
+              <img src={asset("/products/wind-erosion-1.webp")} alt="Wind Erosion slow feeder bowl"
                 className="h-full w-32 object-cover transition-transform duration-500 group-hover:scale-105" />
               <div>
                 <div className="micro-label mb-1">Bestseller</div>
@@ -108,7 +116,7 @@ export default function Home() {
         <Reveal>
           <div className="grid md:grid-cols-2 items-center gap-14">
             <div className="aspect-[4/3] overflow-hidden" style={{ background: "var(--sand)" }}>
-              <img src={asset("/products/cinque-terre.svg")} alt="Two designer brands, one home"
+              <img src={asset("/products/cinque-terre-harness-3.webp")} alt="Two designer brands, one home"
                 className="w-full h-full object-cover" />
             </div>
             <div>
@@ -147,9 +155,9 @@ export default function Home() {
             </div>
             <div className="grid md:grid-cols-3 gap-5">
               {[
-                { src: asset("/products/crystal-collar.svg"), name: "European Crystal Collar", price: "$79.99", slug: "european-crystal-dog-collar" },
-                { src: asset("/products/crystal-harness.svg"), name: "European Crystal Harness", price: "$89.99", slug: "european-crystal-dog-harness" },
-                { src: asset("/products/cinque-terre.svg"), name: "Cinque Terre Harness", price: "$64.99", slug: "cinque-terre-dog-harness" },
+                { src: asset("/products/crystal-collar-golden-retriever.webp"), name: "European Crystal Collar", price: "$79.99", slug: "european-crystal-dog-collar" },
+                { src: asset("/products/crystal-harness-blue.webp"), name: "European Crystal Harness", price: "$119.99", slug: "european-crystal-dog-harness" },
+                { src: asset("/products/cinque-terre-harness-3.webp"), name: "Cinque Terre Harness", price: "$64.99", slug: "cinque-terre-dog-harness" },
               ].map((x) => (
                 <Link key={x.slug} href={`/products/${x.slug}`} className="group">
                   <div className="aspect-[4/5] overflow-hidden" style={{ background: "#2A2621" }}>
@@ -175,9 +183,9 @@ export default function Home() {
           <p className="mb-9 max-w-lg" style={{ color: "var(--stone)" }}>The sets we actually recommend — built to lift the card, not pad it.</p>
           <div className="grid md:grid-cols-3 gap-5">
             {[
-              { brand: "RowRowland", title: "The Landform Set", text: "One magnetic base, four landforms. Swap as you like.", src: asset("/products/magnetic-set.svg"), slug: "landform-magnetic-bowl-set" },
-              { brand: "MMCHOKK", title: "Crystal, Matched", text: "Collar and harness, one crystal language.", src: asset("/products/crystal-harness.svg"), slug: "european-crystal-dog-harness" },
-              { brand: "MMCHOKK", title: "You Two", text: "Matching tees for you and your best friend.", src: asset("/products/matching-tee.svg"), slug: "matching-dog-and-owner-tee" },
+              { brand: "RowRowland", title: "The Landform Set", text: "One magnetic base, four landforms. Swap as you like.", src: asset("/products/landform-range-1.webp"), slug: "landform-magnetic-bowl-set" },
+              { brand: "MMCHOKK", title: "Crystal, Matched", text: "Collar and harness, one crystal language.", src: asset("/products/crystal-harness-blue.webp"), slug: "european-crystal-dog-harness" },
+              { brand: "MMCHOKK", title: "You Two", text: "Matching tees for you and your best friend.", src: asset("/products/matching-tee-family.webp"), slug: "matching-dog-and-owner-tee" },
             ].map((x) => (
               <Link key={x.slug} href={`/products/${x.slug}`} className="block group" style={{ background: "var(--paper)" }}>
                 <div className="aspect-[16/10] overflow-hidden">

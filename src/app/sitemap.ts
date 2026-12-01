@@ -10,7 +10,7 @@ const BRAND_SLUGS = ["rowrowland", "mmchokk"];
 const PAGE_SLUGS = ["shipping", "returns", "about", "contact", "privacy", "terms"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://jimmyta0899.github.io/designer-pet-collective";
+  const base = "https://thecomplexion.com";
   const now = new Date();
 
   const entry = (path: string, priority: number) => ({

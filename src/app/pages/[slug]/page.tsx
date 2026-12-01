@@ -34,12 +34,14 @@ const PAGES: Record<string, { title: string; intro: string; blocks: { h: string;
   },
   about: {
     title: "About",
-    intro: "Two Chinese designer brands, meeting for the first time in the US — in one store.",
+    intro: "Two Chinese designer brands, now in the US. Designer pet goods, reachable prices.",
     blocks: [
-      { h: "Why a collection store", p: "RowRowland makes sculptural feeding bowls; MMCHOKK makes pet fashion. Together they cover a cat or dog's whole day — what it eats from and what it wears. One store, one lifestyle, designed with intent." },
-      { h: "The brands", p: "RowRowland is led by designer Wang Yuan, whose Landform Series has been recognised by Pentawards. MMCHOKK is a new pet-fashion label built around the human-pet bond and pieces made to be noticed." },
-      { h: "What we stand for", p: "Design first. No private label, no cheap imitations, no discount theater. We'd rather show you why a piece is worth it than mark it down." },
-      { h: "Honesty about shipping", p: "Our pieces ship from China and take 5–11 days. We say so plainly, everywhere — because trust matters more than a surprise." },
+      { h: "What The Collected is", p: "The Collected is a US store for two Chinese designer pet brands: RowRowland and MMCHOKK. It sells designer pet goods at reachable prices — feeding bowls from one brand, pet fashion from the other — in a single place." },
+      { h: "RowRowland — the bowls", p: "RowRowland designs magnetic landform pet bowls. Its Landform Series, by designer Wang Yuan, is shaped like terrain — Lake, Volcano, Giant Rock and Wind Erosion — and every bowl snaps onto one magnetic base, so you can swap the bowl and keep the base. The series is Pentawards-featured." },
+      { h: "MMCHOKK — the fashion", p: "MMCHOKK is a PETA-certified designer pet-fashion brand founded in 2022 by Patrick Kong, who studied at POLIMODA in Florence and Central Saint Martins in the UK. It makes crystal collars and harnesses, matching human-pet outfits, and knitwear, using biodegradable PU and recycled pineapple fibre. It is featured in Grazia and ELLE." },
+      { h: "Why we import them", p: "Both brands are designed in China and were not previously sold in the US. We bring them in directly from the brands, so the pieces you buy here are the same ones their own customers get — not private-label copies." },
+      { h: "How it ships", p: "Every order ships from China and typically arrives in 5–11 days. Shipping is free on orders over $50; below that, a flat fee is shown at checkout." },
+      { h: "Contact", p: "Questions about a piece, sizing or an order? Email hello@thecollected.pet — we reply within one business day." },
     ],
   },
   contact: {

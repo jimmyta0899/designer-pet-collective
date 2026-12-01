@@ -21,6 +21,8 @@ const BRANDS = {
       "The brand has been recognised by Pentawards, and its landform bowls are the bestsellers in its own right. This is their first collection in the US.",
     ],
     series: "Landform Series",
+    metaTitle: "RowRowland — Magnetic Landform Pet Bowls | The Collected",
+    metaDescription: "RowRowland designs magnetic landform pet bowls — Lake, Volcano, Giant Rock, Wind Erosion — by Wang Yuan. One base, swap the bowl.",
   },
   mmchokk: {
     name: "MMCHOKK",
@@ -32,6 +34,8 @@ const BRANDS = {
       "A new brand with a clear point of view. Now in the US for the first time.",
     ],
     series: "Pet Fashion",
+    metaTitle: "MMCHOKK — PETA-Certified Pet Fashion | The Collected",
+    metaDescription: "MMCHOKK is a PETA-certified designer pet-fashion brand by Patrick Kong. Crystal collars, matching human-pet outfits, biodegradable PU.",
   },
 } as const;
 
@@ -42,7 +46,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const b = BRANDS[slug as keyof typeof BRANDS];
-  return b ? { title: b.name, description: b.line } : {};
+  if (!b) return {};
+  const meta = b as { metaTitle?: string; metaDescription?: string };
+  return {
+    title: { absolute: meta.metaTitle ?? `${b.name} | The Collected` },
+    description: meta.metaDescription ?? b.line,
+  };
 }
 
 export default async function BrandPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -52,6 +61,16 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
   const { anyByBrand } = await import("@/lib/products");
   // Show only SKUs with real photography; early illustrated placeholders stay off the brand page.
   const products = anyByBrand(b.name).filter((p) => /\.(webp|jpg|png)$/i.test(p.images[0]?.src ?? ""));
+
+  const base = "https://thecomplexion.com";
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${base}/` },
+      { "@type": "ListItem", position: 2, name: b.name, item: `${base}/brands/${slug}/` },
+    ],
+  };
 
   return (
     <>
@@ -98,7 +117,7 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
             <a href="#products" className="btn-ink">Shop {b.name}</a>
           </div>
           <div className="aspect-[4/5] max-h-[560px]">
-            <img src={slug === "rowrowland" ? asset("/products/lake.svg") : asset("/products/crystal-collar.svg")}
+            <img src={slug === "rowrowland" ? asset("/products/lake-1.webp") : asset("/products/crystal-collar-golden-retriever.webp")}
               alt={`${b.name} signature piece`} className="w-full h-full object-cover" style={{ background: "var(--paper)" }} />
           </div>
         </div>
@@ -178,6 +197,7 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
           {products.map((p, i) => <ProductCard key={p.slug} product={p} index={i} />)}
         </div>
       </section>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
     </>
   );
 }

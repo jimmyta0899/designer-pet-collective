@@ -31,7 +31,7 @@ export default function PurchaseArea({ product }: { product: Product }) {
     <>
       <div className="md:sticky md:top-28 self-start">
         <div className="micro-label mb-3">{product.brand} · {product.series}</div>
-        <h1 className="display text-5xl mb-3 leading-tight">{product.name}</h1>
+        <h1 className="display text-5xl mb-3 leading-tight">{product.h1 ?? product.name}</h1>
         <p className="display text-xl mb-4" style={{ color: "var(--stone)" }}>{product.tagline}</p>
         <p className="text-2xl mb-7">${product.price.toFixed(2)}</p>
 

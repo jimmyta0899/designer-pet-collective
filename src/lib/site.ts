@@ -3,7 +3,7 @@ export const SITE = {
   tagline: "Two Chinese designer brands, now in the US.",
   description:
     "A curated store for RowRowland landform feeding bowls and MMCHOKK designer pet fashion. Feed + fashion, one store. Design first.",
-  url: "https://jimmyta0899.github.io/designer-pet-collective",
+  url: "https://thecomplexion.com",
   currency: "USD",
   freeShippingThreshold: 50,
   shipsFrom: "Ships from China, 5–11 days",
@@ -17,11 +17,11 @@ export const NAV = [
 ] as const;
 
 export const COLLECTIONS = [
-  { slug: "designer-dog-bowls", title: "Designer Dog Bowls", intro: "Sculptural feeding bowls designed like landscape. Ceramic, magnetic, made to sit in your home — not under the counter." },
-  { slug: "slow-feeder-bowls", title: "Slow Feeder Bowls", intro: "Slow down fast eaters with structure, not gimmicks. Cone-shaped and ripple surfaces that make every bite last." },
-  { slug: "crystal-dog-collars", title: "Crystal Dog Collars", intro: "Hand-set European crystal. The one people ask about at the dog park. Sparkle that actually holds." },
+  { slug: "designer-dog-bowls", title: "Designer Dog Bowls", intro: "Sculptural feeding bowls designed like landscape. Ceramic, magnetic, made to sit in your home — not under the counter.", metaTitle: "Designer Dog Bowls — Sculptural | The Collected", metaDescription: "Sculptural feeding bowls designed like landscape. Ceramic, magnetic, made to sit in your home." },
+  { slug: "slow-feeder-bowls", title: "Slow Feeder Bowls", intro: "Slow down fast eaters with structure, not gimmicks. Cone-shaped and ripple surfaces that make every bite last.", metaTitle: "Slow Feeder Bowls — Ceramic | The Collected", metaDescription: "Slow-feeder bowls that slow fast eaters with structure, not gimmicks. Ceramic, whisker-friendly, magnetic." },
+  { slug: "crystal-dog-collars", title: "Crystal Dog Collars", intro: "Hand-set European crystal. The one people ask about at the dog park. Sparkle that actually holds.", metaTitle: "Crystal Dog Collars — Luxury, Hand-Set | The Collected", metaDescription: "Hand-set European crystal dog collars. PETA-certified, designer-made, reachable prices." },
   { slug: "designer-dog-clothes", title: "Designer Dog Clothes", intro: "Pet fashion, designed to be noticed. Knitwear, outerwear and cold-weather pieces with a designer's eye." },
-  { slug: "matching-dog-and-owner-outfits", title: "Matching Dog & Owner", intro: "Match your best friend. One for you, one for them, same design — made for the camera." },
+  { slug: "matching-dog-and-owner-outfits", title: "Matching Dog & Owner", intro: "Match your best friend. One for you, one for them, same design — made for the camera.", metaTitle: "Matching Dog & Owner Outfits | The Collected", metaDescription: "Matching outfits for you and your dog. One design, two sizes — made for the camera." },
   { slug: "designer-dog-collars", title: "Designer Dog Collars & Leashes", intro: "Jacquard webbing, crystal, no-pull harnesses. Walk wear that looks like it was designed — because it was." },
   { slug: "designer-dog-leashes", title: "Designer Leashes", intro: "The other half of the set. Jacquard, striped, anti-pull webbing with hardware that holds." },
   { slug: "designer-bags", title: "Designer Bags", intro: "Banana, Piano, Studded. MMCHOKK's bag line, made for people who carry their pet's aesthetic with them." },

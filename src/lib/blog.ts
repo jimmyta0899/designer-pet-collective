@@ -217,7 +217,7 @@ export const POSTS: Post[] = [
       { h: "Materials and finish", p: "A luxury harness uses better hardware, reinforced stitching and materials that hold their shape. The difference shows in how it sits and how long it lasts." },
       { h: "Design intention", p: "Unlike a generic harness, a designer piece is cut and coloured with a point of view — hand-set crystal, a coastal palette, a detail you don't see everywhere." },
       { h: "Comfort engineering", p: "Neoprene neck guards and adjustable straps prevent chafing. A beautiful harness that rubs is a false economy." },
-      { h: "Is it worth it", p: "If you walk daily and value how your dog looks, a well-made designer harness earns its price. Our crystal harness sits at an reachable $89.99." },
+      { h: "Is it worth it", p: "If you walk daily and value how your dog looks, a well-made designer harness earns its price. Our crystal harness sits at a reachable $119.99." },
     ],
   },
   {
