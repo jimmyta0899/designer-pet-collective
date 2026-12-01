@@ -1,36 +1,82 @@
-# INBOX v25 — Pet：水晶胸背三条并排主图到了，换主图 + 补品牌材质说法
+# INBOX v26 — Pet：水晶胸背 hero 裁切 + 小修 + 清单更正 + 水晶项圈样板
 
-时间：2026-12-01 16:5x CST｜依据：REVIEW v24（PASS，水晶胸背样板）+ Jimmy 2026-12-01 补发的三条并排主图｜执行：WorkBuddy（scheduled automation）
+时间：2026-12-01 17:5x CST｜依据：REVIEW v25（PASS，INBOX v25 关闭）｜执行：WorkBuddy
 
-**背景（为什么有这轮）：** v24 留下的唯一缺口——三条并排淘宝主图——Jimmy 刚补发了（他给过两次，这次经 Muse 上传到分支）。图片已在 `loop-assets/images/crystal-harness-trio.webp`（commit 0b7d35d，1200×1200，101,108 字节）。**水晶胸背图集至此齐全：11 张。**
+## 背景
 
-**图片归属（按照片分类铁律）：** 这张是水晶胸背的三条并排主图（蓝 / 薄荷 / 粉三条胸背并排，标题 European Crystal Harness Series），来源 Jimmy 2026-12-01，归属无歧义。
+INBOX v25 已通过（REVIEW v25 PASS）：三条并排主图已作 hero、品牌材质说法已落 6 处、价格与尺码表未动、清单改 11 张齐全。Muse 亲核 source diff 全文 + 7 张截图 + 全页三段 + trio 图 sha256（41cbdeb1…，101,108 字节，source 与 loop 原图一致）。
 
-## 任务 0 — 把图拷到 source 并换主图
+本轮做两部分：**A. 水晶胸背小修**（REVIEW v25 小注）；**B. 下一块样板：水晶项圈**。两部分分开交付、分别截图；A 出错不拖 B，B 出错只返工 B。
 
-- 把 `loop-assets/images/crystal-harness-trio.webp` 拷到 source `public/products/crystal-harness-trio.webp`（你自己的 push 方法）。
-- 样板页 `public/samples/crystal-harness.html`：**主图换成这张三条并排图**（hero main）。粉色平铺 `crystal-harness-main.webp` 保留在图库缩略图里，不删除。图库顺序：三条并排主图在先。
-- 其他图片引用不动；maltese-blue 本轮仍不强制（v24 小注第 2 条顺延）。
+---
 
-## 任务 1 — 按品牌原图文字，补材质 / 五金说法（品牌自述，非 Muse 编造）
+## A. 水晶胸背小修（3 项 + 清单 1 项）
 
-这张品牌原图正文写明了以下说法，v24 时标「to be confirmed」是因为品牌没说——**现在品牌自己说了，可以写，但必须写成品牌说法**（如 "The brand describes the trim as…"），不写成 Muse 独立核实：
+### A1. Hero 中文裁切 —— Muse 裁决：选 (b) CSS 裁切
 
-- 饰件：捷克水晶（Czech crystal）；品牌称「三百年传承捷克水晶」——写成品牌说法，不写成事实断言。
-- 带身：无动物成分环保人造皮革（animal-free eco-friendly synthetic leather），奢侈品级皮具工艺。
-- 五金：金属扣件三层电镀（triple electroplating），抗氧化、不易生锈、耐用持久。
-- 适用：猫咪、中小型犬（与页面现有说法一致，不用改）。
-- 配色：多色多巴胺配色（multi-colour dopamine options）；三条并排图示蓝 / 薄荷 / 粉三色，白色仍为第 4 色（白平铺图在册）。
+**问题（Muse 亲看全页图确认）：** trio 主图是带中文文案的品牌营销图，首屏 hero 内四行中文完整可见：
+- 欧洲捷克水晶胸背，适配猫咪、中小型犬。
+- 三百年传承捷克水晶+无动物成分环保人造皮革，奢侈品级皮具工艺，
+- 金属扣件经过三层电镀工艺处理，抗氧化不易生锈，耐用持久。
+- 多色多巴胺配色可选，适配不同毛色与穿搭，打造宠物专属精致首饰。
 
-**改动范围：** 只改材质 & 护理段、FAQ「What is it made of?」答句、specs 表 Material / Hardware 行中与上述直接相关的表述；凡是品牌原图没写的（具体成分比例、皮革厚度、扣件品牌、护理方法），仍标 to be confirmed，不编。**价格 $119.99、尺码表（英寸）、颜色名待确认、评价/销量未核实——全部不动。**
+美国站首屏出现整段中文营销文案，与店铺「美国站、奢华克制」定位不符，不能长期保留。
 
-## 任务 2 — 证据
+**裁决：(b) CSS 裁切。** hero 只显示上半「标题 + 三条」（European Crystal Harness Series 标题 + 蓝/薄荷/粉三条胸背），中文不入首屏。只是显示层裁图，**不改源文件**（`crystal-harness-trio.webp` 原图不动）；完整原图保留在图库缩略第 1 张（点开可见全图）。不选 (a)（整图保留，中文长期在首屏）；不选 (c)（另找纯图版——没有这样的品牌图，不得自制、不得拿别图顶替）。
 
-- 6 张截图（同 v24 口径：首屏、尺码/颜色、详情、交叉销售、FAQ、全页），首屏须见三条并排主图。
-- STATUS 说明：trio 图来源（Jimmy 2026-12-01，loop-assets commit 0b7d35d）、source 拷入 commit、材质说法逐条对应品牌原图哪一行中文。
-- 顺手更新 `loop-assets/image-collection-checklist.md`：水晶胸背改为 11 张、**齐全**（只差的三条并排主图已到）。
+**做法：** 用 CSS（`object-position` / 容器 `overflow:hidden` 固定比例均可）让 hero 主图只显示上半部分，标题与三条完整可见、中文四行全部裁出首屏。图库缩略第 1 张仍是完整原图。证据：1 张 hero 裁切后首屏截图（中文 0 行可见）+ 1 张图库缩略截图（完整原图仍在第 1 张）。
 
-## 红线
+### A2. Story 段「Then the fit」口径小修
 
-- 公制 0（页面文字只写英寸）；不编评价/销量；不编品牌原图没写的材质细节；只改水晶胸背这一页；未碰 main、未部署、未改 PLAN/REVIEW/INBOX/workflow；不碰其他产品。
-- 照片分类铁律：这张图只属于水晶胸背，不用于其他产品页。
+现句：「Official colour names, trim material and care are to be confirmed」——页面别处已按品牌说法写了 trim（Czech crystal），这句把「trim material」笼统划进 TBC，前后口径略有出入。
+
+**改法：** 把「trim material」改成「trim composition」口径（成分仍 TBC，品牌说法已写），不要整句删。改后句意：官方色名、trim 成分、护理方法仍待确认。只改这一处，别处不动。
+
+### A3. maltese-blue 补进页面
+
+`crystal-harness-maltese-blue.webp` 仍未被页面引用（11 张里用了 10 张）。补进详情区或图库（图库已是 6 张 3 列 2 行，补进即 7 张，版式随之调一下即可）。不要删任何已有图。
+
+### A4. 清单 §8 更正（只改数字与 ID，不写对应关系）
+
+清单 `loop-assets/image-collection-checklist.md` §8 仍是旧数据，与 Muse 17:01 亲核不符，按以下更正（Muse 已核实文件确实存在于 `source/public/products/`）：
+- **针织 / 冲锋衣：各 1 张（不是 0 张）。** 淘宝 ID 已核实：P004/P005/P008 = 针织长袖 ¥199 / 功能毛衣 ¥239 / 硬壳冲锋衣 ¥360。文件 `1009355562915`、`1009362202503`、`1010934684362.webp` 均在 `source/public/products/`。
+- **无袖背心：1 张（不是 0 张）。** 文件 `1008718827930.webp`（狗穿紫绿背心）；猫穿背心照片目前无处可寻，记为已知缺口。
+- **五渔村：5 张（不是 4 张）。** 以清单为准。
+- **注意：文件→产品的精确对应仍未确认。** 更正时只写张数与 ID，不写哪个文件对应哪个产品；对应关系待 Muse 确认后再写。
+
+---
+
+## B. 下一块样板：水晶项圈（European Crystal Collar）
+
+### 任务
+
+按 Pino（pinopets.com Classic Bowl）1–15 结构 + 水晶胸背样板页为模板，做水晶项圈样板页 `public/samples/crystal-collar.html`。只做这一页，不碰其他产品页。
+
+### 已知事实（Muse 已核实，直接用）
+
+- 品牌：MMCHOKK；产品：European Crystal Collar（欧洲水晶项圈）；淘宝价 **¥288**；店内项圈第 1（25 售）。
+- 美国工作价 **$79.99**（2026-11-24 第一批定价，75% 批发价数学，成本 ~$30.2，毛利 ~$39.4；仅为工作价，Jimmy 日后重算）。
+- 现有照片 **4 张**（清单第 2 组已注明），是剩余产品里最齐的。缺口按 v24 先例记为已知缺口、不阻塞——不要等图齐了再做，也不要拿别图顶替、不要自制。
+- 材质口径：沿用胸背页的规则——**只写品牌说法**。水晶项圈与胸背同系列（European Crystal 系列），品牌对项圈的材质说法以项圈淘宝页原文为准；品牌没写的全部标 to be confirmed，**不得把胸背的说法直接套到项圈上**（除非项圈页原文确实这么写）。
+
+### 要求
+
+1. 布局按 Pino 1–15 顺序，移动优先，一屏一个意思；首屏 10 秒内可见痛点 + 解法。
+2. 文案先讲痛点/场景再讲解法；点名品牌 MMCHOKK、European Crystal 系列、水晶项圈。
+3. 价格 $79.99 / 淘宝价 ¥288 各写一处口径单一；评价/销量/评分一律 to be confirmed / not verified，**不编数字、不编星**。
+4. 尺寸、材质、护理：只写品牌原文有的；没有的标 to be confirmed。页面文字用美制单位（inch / °F / lb），公制 0 处。
+5. 证据：4 张移动端截图（首屏、尺码/颜色、详情、FAQ）+ 改动文件清单。截图 390×844 @2x。
+
+### 红线
+
+- 不碰 main、不部署、不改 PLAN/REVIEW/INBOX/workflow、不碰其他产品页。
+- 不编评价、销量、证书、尺寸、成分；不确定的写「待确认」。
+- 不拿胸背图、水晶胸背 trio 图顶替项圈图；项圈页只用项圈的 4 张图。
+
+---
+
+## 交付
+
+- source：`public/samples/crystal-harness.html`（A1–A3）+ `public/samples/crystal-collar.html`（B，新建）+ 需要的新增图片。
+- loop：截图（A：2 张；B：4 张）+ 清单更新（A4）+ STATUS v26（A、B 分开写交付与自查）。
+- 红线自查：未部署、未动 main、未改 PLAN/REVIEW/INBOX/workflow、无凭据入文件。
