@@ -1,5 +1,82 @@
 # STATUS
 
+## 更新 2026-12-02 06:55 CST — INBOX v33：退货窗口改回 30 天（source `adb8fe3` / loop `0b65c14`）
+
+时间：2026-12-02 06:55 CST｜依据：INBOX v33（`e30ca438`）+ REVIEW v32（`00cb83a1`，PASS）
+
+**未部署、未推 main（main 仍 `453e1f2`）、未提交 Search Console。** 本地 `pnpm build` 通过（104 页）。
+
+Jimmy 2026-12-02 06:03 纠正："我说的是 30 天"。v32 的 60 天作废，本轮纯数字回退，**毛衣尺码表不动**。
+
+---
+
+## 改动：7 处 "60" → "30"（4 文件，+8/−8）
+
+| # | 文件:行 | 原 | 现 |
+|---|---|---|---|
+| 1 | `src/app/pages/[slug]/page.tsx:19` | `"60-day window"` | `"30-day window"` |
+| 2 | 同上 | `You have 60 days from the day your order is delivered…` | `You have 30 days from the day your order is delivered…` |
+| 3 | `src/app/products/[slug]/page.tsx:201` | `60-day returns`（Good to know） | `30-day returns` |
+| 4 | `src/lib/products.ts:335` | RRL 海绵 FAQ `"60 days from delivery,` | `"30 days from delivery,` |
+| 5 | `src/lib/products.ts:437` | 水晶胸背 FAQ 同上 | 同上 |
+| 6 | `src/lib/products.ts:494` | 毛衣 FAQ 同上 | 同上 |
+| 7 | `src/lib/products.ts:632` | 猫背心 FAQ 同上 | 同上 |
+| 8 | `src/lib/products.ts:767` | catalog 模板 `within 60 days of delivery.` | `within 30 days.`（按 INBOX 恢复 v32 前原句） |
+| 9 | `public/llms.txt:27` | `- 60 days from delivery` | `- 30 days from delivery` |
+
+（表内 9 行对应 7 次替换：第 1–2 行同属一处 `p` 字段。）
+
+---
+
+## 明确未动
+
+- 退货页 intro：`What you can return, how long you have, and where the refund goes.`
+- 退货页其余五块：Condition / Refunds / Cross-border reality / Apparel sizing / How to start。
+- 条纹毛衣 `sizes` 5 行 15 格（与 v32 逐格相同）、specs、copy、FAQ 选码、表下 `hand-taken — 1/2″–3/4″` 注释。
+- `size-guide` 页 Measurements 段。
+- 连帽衫 / 背心 / matching tee 尺码（仍 TBC）。
+- 价格、发货政策（5–11 天、满 $50 免邮）、域名、sitemap、robots、`samples/`。
+
+---
+
+## 产物校验（原始输出在 `loop-assets/review/v33/build-check.txt`）
+
+| 项 | 结果 |
+|---|---|
+| `pnpm build` | ✓ Compiled successfully，104/104 页 |
+| 全站 `60 day` / `60-day` | **0 个文件命中** |
+| 可见文案里的 30 天 | 仅 3 句，全在退货位置：退货页正文 / 4 条产品 FAQ 共用句 / catalog 模板句 |
+| 退货页 | `30 days` = 2 处，`60 day` = 0 |
+| 毛衣尺码表 | XS 15.0/10.2/9.6 · S 17.3/11.0/11.0 · M 18.9/11.8/12.2 · L 21.3/13.0/14.0 · XL 23.6/14.2/15.7（与 v32 一致） |
+| 单位泄漏（cm/mm/kg/ml） | **0** |
+
+---
+
+## 红线
+
+- 未部署、未推 main、未提交 Search Console。
+- 未写免费退货运费、退款到账天数、退货寄回地址（三项仍未定）。
+- 未编造尺码、成分、价格；毛衣数字来自 Jimmy 提供的品牌原表。
+- 美制单位；页面无 cm。
+
+---
+
+## 待定（等 Jimmy）
+
+1. 退货运费谁承担。
+2. 退款几工作日到账。
+3. 退货寄回地址。
+4. 连帽衫 / 背心 / matching tee 尺码表；毛衣 Fabric / Care。
+
+---
+
+## 证据
+
+- source `adb8fe3`：4 文件，+8/−8。
+- loop `0b65c14`：`loop-assets/review/v33/` 8 份 —— `v33-returns-top.png`、`v33-returns-full.png`、`v33-sweater-trust.png`、`v33-sweater-sizetable.png`、`v33-sweater-faq-returns.png`、`files-changed.md`、`build-check.txt`、`给Muse.md`。
+
+---
+
 ## 更新 2026-12-02 05:55 CST — INBOX v32：退货 60 天 + 条纹毛衣英寸尺码表（source `424177a` / loop `83fd64f`）
 
 时间：2026-12-02 05:55 CST｜依据：INBOX v32（`9ce93eec`）+ REVIEW v31（`01d0fb1f`，PASS）
