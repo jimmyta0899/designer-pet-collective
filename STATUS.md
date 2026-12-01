@@ -1,5 +1,43 @@
 # STATUS
 
+## 更新 2026-12-01 13:45 CST — INBOX v23 三处修正（五渔村胸背样板 / REVIEW v22 REWORK 第 1 轮）
+
+时间：2026-12-01 13:45 CST｜依据：REVIEW v22 REWORK + INBOX v23｜source `7e7758b`｜loop-assets `502446f`
+
+**任务 0：两处 120 cm 改英寸（已完成）**
+- 交叉销售卡片 Matching Leash：`120 cm` → `47.2&Prime;`（120 ÷ 2.54）。
+- FAQ「Does it come with the leash?」：`and 120 cm long` → `and 47.2&Prime; long`。
+- 另清正文 4 句里的公制量词（任务书只点了两处 120 cm，但这几句同样把公制带上美国站页面，属同一红线）：首屏 pending 说明 `centimetre chart` → `own size chart, shown in inches`；要点 03 `centimetre chart` → `own size chart`；Step 2 尺码注 `Converted from centimetres; the centimetre figures…` → `Converted to inches; the brand's original figures…`；FAQ `in centimetres; we show it in inches` → `we show it in inches`。全文 grep：`cm` 0、`centimetre` 0、`120` 0。
+
+**任务 1：crystal charm → small charm（已完成）**
+- 首屏痛点段、story 段、详情图注三处已改。
+- 另同步 FAQ 标题 `What is the crystal charm on the chest?` → `What is the small charm on the chest?`：原标题把吊坠叫 crystal，与同条正文「we won't call it crystal, glass or stone」自相矛盾，改后前后一致。
+- FAQ 正文那句否定句原样保留；全文 `crystal` 仅剩这 1 处（即否定句本身）。
+
+**任务 2：三色名改实看记录（已完成）**
+- `Sea blue / Mint green / Lemon yellow` → `Blue / White`、`Green / White`、`Yellow / White`，共 10 处：要点 02、Step 2 三个选项、选项下方说明、规格表 Colours 行、详情图注 sub、4 处 img alt（harness-1/2/3/5 与 leash-4）。
+- 删掉「The three colour names above are the brand's own, from the listing imagery.」，改为「Blue / White, Green / White and Yellow / White are how the three striped colourways actually look in the brand's photos. Official colour names to be confirmed.」
+- 实拍描述（如 `photographed on a shiba inu in blue-and-white stripe`）未动。
+
+**证据（`loop-assets/review/v23/`，7 张，均 390×844 @2x）**
+| 文件 | 内容 |
+| --- | --- |
+| `v23-1-firstscreen.png` | 首屏：small charm、无 cm |
+| `v23-2-colour-options.png` | Step 2 三个颜色选项 |
+| `v23-3-crosssell-leash-card.png` | 交叉销售卡片：47.2″ |
+| `v23-4-faq-leash.png` | FAQ 牵引绳（已展开） |
+| `v23-5-faq-charm.png` | FAQ 吊坠（已展开） |
+| `v23-6-fullpage.png` | 全页 |
+| `v23-8-specs.png` | 尺码表（仅胸围英寸） |
+
+**红线自查**
+- 公制：`cm` 0、`centimetre` 0、`120` 0。✓
+- 评分：`★` 0（`stars` 仅 CSS 类名）。✓
+- 价格：`$64.99` 仅胸背单件，`¥190` 仅牵引绳标价，未发套装美元价。✓
+- 禁词：`$53.99` 0、`¥258` 0、`sold` 0、`1053272719003` 0。✓
+- 评价数 `2 reviews` 原样，未当销量；吊坠材质、fabric and care 仍 TBC。✓
+
+
 ## 更新 2026-12-01 09:55 CST — INBOX v22 三项交付（记录修正 + 毛衣样板纠错 + 五渔村胸背新样板）
 
 时间：2026-12-01 09:55 CST｜依据：REVIEW v21 PASS + INBOX v22（Muse 2026-12-01 09:28 登录淘宝实看 10 个商品 ID）
