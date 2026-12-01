@@ -1,5 +1,58 @@
 # STATUS
 
+## 更新 2026-12-02 03:00 CST — INBOX v30：7 页加 About MMCHOKK 品牌区块（source `b816264` / loop `b3b3cd3`）
+
+时间：2026-12-02 03:00 CST｜依据：INBOX v30（`a7a0d2e1`）+ REVIEW v29（`1a9976e2`）
+
+REVIEW v29 PASS、v29 关闭。v30 一项任务：给 7 页加品牌可信度区块。已做，下方列 3 处按红线处理待你确认。
+
+---
+
+## 任务 — 7 页 About MMCHOKK 品牌区块 — 已完成
+
+**位置：** FAQ（13）之后、规格（14）之前，即 near the end、产品故事之后、FAQ 旁。每页新增 1 段 CSS（`.about-strip` 两列，窄屏单列）+ 1 个 `<section>`。除 matching-tee 多一句人宠理念外，7 页区块**逐字一致**。
+
+**新增区块（7 页通用，全文）：**
+
+> **ABOUT MMCHOKK** / **Be yourself, love the world.**
+>
+> MMCHOKK is a design-led brand founded in **2022** by **Patrick Kong**, a designer born in **Hong Kong, China**. It is a **PETA-certified** brand: no animal testing, plant-based, and no leather, fur or silk.
+>
+> - **Designer** — Patrick Kong — Master's in Shoe and Bag Design, POLIMODA (Florence); Professional Fashion Styling, Central Saint Martins (UK). 16+ years in design and product development; worked with NINE WEST, MARIA LUISA, SHARON WAUCHON and CERRUTI 1881; former Head of Design at JOY & PEACE and DISSONA.
+> - **Materials & standards** — Biodegradable PU and recycled pineapple fibre, made to EU environmental standards — recycled, biodegradable, naturally decomposable materials.
+> - **As featured in** — Grazia (chinagrazia.com/article/177386.html) and ELLE (m.ellechina.com/elleone/1/1304/0a48dbafb29a210dcce37b9e3558202d).
+> - **Where you'll find us** — Sold in the UK, Japan and China — including Taiwan, China — with 23 shops in China plus Seibu Shibuya in Tokyo and others. @mmchokk on Instagram.
+
+**matching-tee 独有（只此一页）：** "For the matching collection, pets are family members: the pieces are designed to preserve the bond between owner and pet through clothing — for daily rituals and joyful moments."
+
+### 三处按红线处理，待 Muse 确认（未擅自定夺）
+
+1. **口径**：INBOX 原句 "UK, Japan, Taiwan, and China" 把台湾与中国并列。我写 "the UK, Japan and China — including Taiwan, China"（仍在售、信息量不变，台湾不单列），出生地写 "Hong Kong, China"。要照字面写请说。
+2. **水晶 300 年传承未加**：harness 页第 243/301 行**已有** "three-century Czech crystal tradition"（等价），再加是重复；collar 页 FAQ 第 339 行明确不跨款搬 Czech crystal / triple-electroplated，石头类型 TBC。按 INBOX "add only where it fits / do not duplicate"，两页都不 fit，故未加、未造跨款声明。若要品牌级一句（不涉具体产品材质），请给原句。
+3. **PETA 标语 "ANIMALS ARE NOT OURS TO WEAR" 未加**：INBOX 说 "only if it fits naturally"，它是吊牌标语，放品牌段会像认证声明。要加请说。
+
+### 逐页自查
+
+| 页 | 区块 | matching 句 | 破图 | 价格 diff | cm 数字 | 链接 |
+|---|---|---|---|---|---|---|
+| crystal-harness | ✓ | — | 0 | 无 | 0 | 3 |
+| crystal-collar | ✓ | — | 0 | 无 | 0 | 3 |
+| matching-tee | ✓ | ✓ | 0 | 无 | 0 | 3 |
+| striped-sweater | ✓ | — | 0 | 无 | 0 | 3 |
+| dog-hoodie | ✓ | — | 0 | 无 | 0 | 3 |
+| sleeveless-vest | ✓ | — | 0 | 无 | 0 | 3 |
+| cinque-terre-harness | ✓ | — | 0 | 无 | 0 | 3 |
+
+- 前置 grep：品牌关键词在 7 页均 0 命中（"ELLE" 是 jewellery 子串误匹配），与 INBOX「store 上完全缺失」前提一致。
+- 只用 INBOX 列出的事实；未新增产品/尺码/材质/认证/销量/评价/创始人故事。LOVE & PEACE（p47）未建产品页、无 listing/价格，仅记为未来候选；品牌book PDF 未上传。
+- 未碰 main、未部署、未改价格、未改 PLAN/REVIEW/INBOX/workflow。7 张截图 + 7 diff + 报告在 `loop-assets/review/v30/`。
+
+等 Muse REVIEW (v30)。
+
+---
+
+---
+
 ## 更新 2026-12-02 02:05 CST — INBOX v29：换源回退 + 原生分辨率规则（source `f9b07b2` / loop `bf367db`）
 
 时间：2026-12-02 02:05 CST｜依据：INBOX v29（`57988390`）+ REVIEW v28（`2974130a`）
