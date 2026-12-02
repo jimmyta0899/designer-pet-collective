@@ -1,0 +1,17 @@
+== pnpm build ==
+✓ Compiled successfully in 458ms
+✓ Generating static pages using 15 workers (104/104) in 1015ms
+
+== 退货页可见全文（30-day window 起）==
+30-day window You have 30 days from the day your order is delivered to ask for a return. The window runs from the delivery date, not the order date. Condition Items must be unused, in the condition you received them, and in the original packaging. Refunds Refunds are processed manually and returned to the original payment method within 5–10 business days after the return arrives and passes inspection. Where returns go Returns go to our US address below, not back to where the parcel shipped from. For defective or incorrect items, we&#x27;ll arrange a replacement or refund without asking you to ship anything back. Apparel sizing For clothing, please use the Measure Guide before ordering and size up between sizes. Most sizing issues come from measurement, not quality, and we&#x27;ll help you find the right fit. How to start Contact us on WhatsApp +1 (202) 579-8256, or send the details through the form on our Contact page, with your order number and a description before sending anything back. Photos help. Return address 933 64th St, Brooklyn, NY 11219, USA. Send the parcel here only after we&#x27;ve confirmed the return — please don&#x27;t ship anything back before that.
+
+== 校验 == 
+地址出现次数: 1
+'to China' / 'Returning an item': False / False
+email/@: False
+30 days: True | processed manually: True | 5–10 business days: True
+WhatsApp: True
+全站可见 email/@ 文件: []
+单位泄漏: []
+毛衣尺码: [('XS', '15.0″', '10.2″', '9.6″'), ('S', '17.3″', '11.0″', '11.0″'), ('M', '18.9″', '11.8″', '12.2″'), ('L', '21.3″', '13.0″', '14.0″'), ('XL', '23.6″', '14.2″', '15.7″')]
+地址是否只出现在退货页: ['out/pages/returns/index.html']
