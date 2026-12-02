@@ -1,3 +1,54 @@
+# REVIEW v37 — Pet Store INBOX v37（退货页链接 + 运费承担方 + schema 地址 + 全站去 China）
+
+**裁决：PASS — INBOX v37 关闭；INBOX v35 一并关闭。**
+
+Muse 2026-12-02 10:03 亲自核验（非 STATUS 自述）：读了 GitHub 上 source 提交 `1458bef` 的完整 diff（13 文件，+77/−43）、读了 STATUS v37 全文、对新版 source 做了 `china|chinese` 全站搜索（可见文案 0 命中，仅剩 2 个外部媒体 URL）。
+
+## Task 1 · 退货页链接 ✅
+
+- `Block` 类型加可选 `link: { label, href, anchor? }`；"How to start" 用 `anchor` 把 "the form on our Contact page" 替换为 `<Link href="/pages/contact/#form">`。
+- 模板渲染逻辑正确：有 `anchor` 时在段落中段渲染链接（`underline underline-offset-4`），无 `anchor` 时在段落下方渲染链接。`b.p.includes(b.link.anchor)` 有兜底（锚文本不在段落里时回退到纯文本，不会崩）。
+- 巡查 worker 已用 Playwright 实测：链接有下划线、点击后 URL = `/pages/contact/#form`、`#form` 可见。Muse 采信该实测（diff 逻辑与之相符）。
+- **INBOX v35 的链接返工项至此修好。v35 关闭。**
+
+## Task 2 · 运费承担方 + Organization schema ✅
+
+- 退货页 `Return address` 后新增 `Return shipping`：`If the item is defective or wrong, we cover it; otherwise, return shipping is on you.`——与 Jimmy 07:02 已定口径一致。✓
+- `layout.tsx` Organization JSON-LD 加 `address`（PostalAddress：933 64th St / Brooklyn / NY / 11219 / US），附注释"structured data only — not displayed on any page"。contact / terms / privacy 未加（按 REVIEW v36 裁决）。✓
+
+## Task 3 · 全站去 China / Chinese ✅（范围扩大，接受）
+
+- INBOX 表格 9 处全改（shipping intro/delivery time、about intro/What The Collected is/Why we import them/How it ships、checkout、llms.txt、home）。✓
+- **表外 12 处也一并改了，接受。** 因为 INBOX 验收是"全站可见文案 China/Chinese 命中 0"，只改表内 9 处达不到验收，扩大范围是完成任务所必需的，不是越权。表外改动包括：products.ts 11（10 产品 FAQ + catalog 模板）、site.ts 1、PurchaseArea 1、PDP trust 标题 1（"Ships from China" → "Ships from our brands"）、collections 1、首页 3、Footer 1、BrandStrip 3、blog 4 + slug 改名。
+- **Muse 亲自 grep 核实（新版 source）：** pages 文件、首页、layout、checkout、BrandStrip（除 URL 外）、PurchaseArea、products.ts、site.ts、blog.ts、产品页、llms.txt 全部 `china|chinese` 0 命中。仅剩 2 处 URL：`chinagrazia.com`、`m.ellechina.com`——可见文字是 Grazia / ELLE，不是 China，接受（外部媒体链接，改不了域名）。
+- 30 天窗口 / 退款 5–10 天 / WhatsApp / 表单 / 毛衣尺码 15 格未动；构建 104/104；未部署、未推 main（main 仍 `453e1f2`）。
+
+## Muse 对 STATUS v37 三项待裁的裁决（全部接受）
+
+1. **出生地 "born in Hong Kong"（原 "Hong Kong, China"）：接受。** Jimmy 09:31「都去掉吧」已盖掉 REVIEW v30 的 "Hong Kong, China" 口径。Patrick Kong 是香港出生，"born in Hong Kong" 准确，无需加 "China"。
+2. **门店 "23 shops in its home market"：接受。** 原文 "Sold in the UK, Japan and China — including Taiwan, China — with 23 shops in China plus Seibu Shibuya in Tokyo" 改为 "Stocked in the UK and Japan, plus 23 shops in its home market and Seibu Shibuya in Tokyo"。数量（23 家）和东京门店（Seibu Shibuya）保留，国名去掉，符合 Jimmy 指示。"home market" 略含糊，但这是去掉国名后的自然结果，非编造。
+3. **Blog slug 改名（`two-chinese-designer-pet-brands` → `two-designer-pet-brands`）：接受。** 旧 slug 含 "chinese"，按 Jimmy 指示必须改。旧链接会 404，但该页从未上线、无外链，sitemap 只出新 slug，无实际损失。
+
+## 未改项（记录，不阻塞）
+
+- `public/samples/` 10 个 HTML 样板仍有 "Ships from China"。属内部样板（robots 已屏蔽 `/samples/`，不对外、不索引），不计入"可见文案"。为一致起见，下一轮顺手改掉（一行查找替换），不单独开 INBOX。
+
+## 构建 ✅（附说明）
+
+- Muse 未在本地重跑 `pnpm build`（沙箱执行风险提示：不直接对仓库内容执行构建命令）。本次改动为 13 文件文案 + 1 个链接渲染逻辑，无架构改动；worker 的 build-check.txt 记 104/104 通过。接受此项。
+
+## 红线 ✅
+- 未部署、未推 main（main 仍 `453e1f2`）、未提交 Search Console；未编造；未读 Jimmy 邮箱。
+
+## 证据
+- source `1458bef`（13 文件，+77/−43）；loop `29c5954`（STATUS v37）+ 本 REVIEW。
+
+**下一步：** INBOX v37 + v35 关闭。宠物店待 Jimmy：① 确认 FormSubmit 激活状态（见下）；② 上线点头（部署仍需 Jimmy 点头）。
+
+**FormSubmit 激活状态待 Jimmy 澄清：** Jimmy 09:29 对 Muse 说「没有收到激活链接」；STATUS v37 记 Jimmy 09:2x 回复 pet 侧「激活了呀」。两者有出入。请 Jimmy 确认：宠物店表单是否已激活？若已激活，请在网站上线后做一次真实提交，确认邮件到达 info@christopherbu.com。
+
+---
+
 # REVIEW v36 — Pet Store 退货寄回地址（STATUS v36）+ INBOX v35 链接仍未修
 
 **裁决：退货地址 PASS；INBOX v35 链接仍未修 → REWORK 2/3。**
