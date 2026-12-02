@@ -18,10 +18,10 @@ const PAGES: Record<string, { title: string; intro: string; blocks: { h: string;
     blocks: [
       { h: "30-day window", p: "You have 30 days from the day your order is delivered to ask for a return. The window runs from the delivery date, not the order date." },
       { h: "Condition", p: "Items must be unused, in the condition you received them, and in the original packaging." },
-      { h: "Refunds", p: "Approved refunds are returned to the original payment method." },
+      { h: "Refunds", p: "Refunds are processed manually and returned to the original payment method within 5–10 business days after the return arrives and passes inspection." },
       { h: "Cross-border reality", p: "Returning an item to China is costly and slow. For defective or incorrect items, we'll arrange a replacement or refund without asking you to ship back where impractical." },
       { h: "Apparel sizing", p: "For clothing, please use the Measure Guide before ordering and size up between sizes. Most sizing issues come from measurement, not quality, and we'll help you find the right fit." },
-      { h: "How to start", p: "Email us with your order number and a description (photos help). We reply within one business day." },
+      { h: "How to start", p: "Contact us on WhatsApp +1 (202) 579-8256 with your order number and a description before sending anything back. Photos help." },
     ],
   },
   "size-guide": {
