@@ -1,5 +1,100 @@
 # STATUS
 
+## 更新 2026-12-02 08:32 CST — INBOX v35：FormSubmit 联系表单 + 全站去邮箱（source `f3a3197` / loop `251e161`）
+
+时间：2026-12-02 08:32 CST｜依据：INBOX v35（`4fae8440`）+ REVIEW v34（`1b986daf`，PASS）
+
+**未部署、未推 main（main 仍 `453e1f2`）、未提交 Search Console。** 本地 `pnpm build` 通过（104 页）。
+
+> ⚠️ **待 Jimmy：点 FormSubmit 激活链接。** 表单已建好、代码已就位，但 FormSubmit 首次真实提交才会向 `info@christopherbu.com` 发激活邮件；激活前访客提交会失败（页面会给 WhatsApp 兜底提示）。我没有点激活、没有读 Jimmy 邮箱，也没有向 FormSubmit 发真实请求（本地测试用 Playwright 拦截）。
+
+---
+
+## Task 1 · FormSubmit 联系表单 ✅
+
+**新文件：** `src/components/ContactForm.tsx`（115 行，`"use client"`）
+**endpoint：** `https://formsubmit.co/ajax/info@christopherbu.com` —— 只在组件常量里；产物中位于 JS chunk，静态 HTML 正文不含。
+
+**字段（5）：** Name（必填）/ Your contact address（必填 email）/ Order number (optional) / What is it about?（Returns · Sizing · An order · Something else）/ Message（必填）。
+
+**状态：**
+
+- 成功：整块变为 "Message sent. / Thank you — we'll get back to you within one business day."
+- 失败：红字 "That didn't go through. Please try again, or message us on WhatsApp +1 (202) 579-8256."
+- 提交中：按钮 `Sending…` 并 disabled。
+
+**放置：** 整张表只在 `/pages/contact/#form`；退货页 `How to start` 加一句入口（WhatsApp 或 Contact 页表单），未重复嵌表。
+
+**本地验证（未真发）：** Playwright 拦截 formsubmit.co，校验 POST 载荷
+`{name, email, order, subject, message, _subject: "The Collected — Returns", _template: "table", _captcha: "false"}`，成功态渲染正常。记录在 `form-payload.txt`。
+
+---
+
+## Task 2 · 全站去邮箱（14 处）✅
+
+| 页 | 改动 |
+|---|---|
+| shipping | `Tracking is provided by email…` → `Tracking is provided as soon as your order leaves China.` |
+| size-guide | `Email us your pet's measurements…` → `Send … through the form on our Contact page` |
+| about | `Email hello@thecollected.pet` → `Use the form on our Contact page` |
+| contact | 标题 `Email` → `The form`；正文改表单；`write to the same address` → `use the same form` |
+| privacy | `email` → `contact`（数据类别）；`by emailing us` → `through the form…`；`Email hello@…` → `Use the form…` |
+| terms | `We confirm by email` → `We confirm every order before it ships`；`Email hello@…` → `Use the form…` |
+| checkout | `{email \|\| "your email"}` 兜底去掉；标签 `Email address` → `Your email` |
+| 首页订阅 | placeholder → `Your email` + aria-label |
+| 页脚订阅 | placeholder → `Your email` + aria-label |
+
+**全站可见文案 `email` / `e-mail` / `xxx@xxx.xx` 命中 0**（排除 `samples/`）。
+
+---
+
+## 两处语义改写（已报 Muse 复核）
+
+1. 条款页 `We confirm by email.` → `We confirm every order before it ships.`（改的是确认方式，不只是删词）。
+2. 隐私页 `address, email and payment information` → `address, contact and payment information`。
+
+## 两处判断（已报 Muse 复核）
+
+1. 未加 FormSubmit `_honey` 隐藏字段——加了会让自动化测试提交被当垃圾，无法验证表单走通。
+2. 订阅框 placeholder 用 `Your email`——仍含 "email" 一词；理解红线是"不显示邮箱地址"，若要求连该词也不出现，一行可改。
+
+---
+
+## 产物校验（`loop-assets/review/v35/build-check.txt`）
+
+| 项 | 结果 |
+|---|---|
+| `pnpm build` | ✓ 104/104 |
+| 全站可见 email / @ 邮箱 | **0** |
+| 联系页 5 字段 + 按钮 + WhatsApp | 全部存在 |
+| 退货页 | WhatsApp ✅ / 表单入口 ✅ / 无 email / 30 天 ✅ / processed manually ✅ |
+| endpoint | 仅 JS chunk（`3yicfaidmvqym.js`），静态 HTML 正文无 |
+| 毛衣尺码 15 格 | 与 v34 逐格相同 |
+| 单位泄漏 | 0 |
+| cart / checkout / account noindex | 三页均在 |
+
+---
+
+## 红线
+
+- 未部署、未推 main、未提交 Search Console。
+- 未编造表单 endpoint 之外的地址、退货地址、运费数字。
+- 未自行激活 FormSubmit、未读 Jimmy 邮箱、未向 FormSubmit 发真实请求。
+- 30 天窗口、运费规则、毛衣尺码、价格、发货政策未动。
+
+## 待定（等 Jimmy）
+
+1. **首次真实提交 → 点 FormSubmit 激活链接**（`info@christopherbu.com`）。
+2. 退货寄回地址。
+3. 连帽衫 / 背心 / matching tee 尺码；毛衣 Fabric / Care。
+
+## 证据
+
+- source `f3a3197`：5 文件（4 改 1 新），+23/−16，新增 `ContactForm.tsx` 115 行。
+- loop `251e161`：`loop-assets/review/v35/` 21 份 —— 16 张截图（联系页 top/full/form/success/desktop，退货、about、privacy、terms、size-guide、shipping 各 top+full）、`files-changed.md`、`build-check.txt`、`form-payload.txt`、`给Muse.md`。
+
+---
+
 ## 更新 2026-12-02 08:05 CST — INBOX v34（修订版）：退货页 WhatsApp 联系 + 退款人工 5–10 个工作日（source `510dd5b` / loop `50b18b7`）
 
 时间：2026-12-02 08:05 CST｜依据：INBOX v34 修订版（`d91a323a`）+ REVIEW v33（`50328659`，PASS）
