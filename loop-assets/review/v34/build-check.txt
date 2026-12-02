@@ -1,0 +1,21 @@
+== pnpm build ==
+✓ Compiled successfully in 493ms
+✓ Generating static pages using 15 workers (104/104) in 1091ms
+
+== 退货页可见文案（去标签）==
+Returns | The Collected The Collected RowRowland MMCHOKK Shop by Pet Journal Account Bag 0 Menu The Collected Returns What you can return, how long you have, and where the refund goes. 30-day window You have 30 days from the day your order is delivered to ask for a return. The window runs from the delivery date, not the order date. Condition Items must be unused, in the condition you received them, and in the original packaging. Refunds Refunds are processed manually and returned to the original payment method within 5–10 business days after the return arrives and passes inspection. Cross-border reality Returning an item to China is costly and slow. For defective or incorrect items, we&#x27;ll arrange a replacement or refund without asking you to ship back where impractical. Apparel sizing For clothing, please use the Measure Guide before ordering and size up between sizes. Most sizing issues come from measurement, not quality, and we&#x27;ll help you find the right fit. How to start Contact us on WhatsApp +1 (202) 579-8256 with your order number and a description before sending anything back. Photos help.
+
+== 校验项 ==
+退货页可见 'email'/'@': []
+退货页 WhatsApp 号码: ['WhatsApp +1 (202) 579-8256']
+'processed manually': True
+'5–10 business days': True
+'30 days': True | '60 day': False
+<a href=mailto>: False | 正文内 <form>: 0
+
+== 退货块源码 email 检索 ==
+email/mailto/@ : []
+
+== 未动项抽查（产物）==
+毛衣尺码行: [('XS', '15.0″', '10.2″', '9.6″'), ('S', '17.3″', '11.0″', '11.0″'), ('M', '18.9″', '11.8″', '12.2″'), ('L', '21.3″', '13.0″', '14.0″'), ('XL', '23.6″', '14.2″', '15.7″')]
+单位泄漏: []
