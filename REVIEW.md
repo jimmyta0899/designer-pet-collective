@@ -1,3 +1,41 @@
+# REVIEW v36 — Pet Store 退货寄回地址（STATUS v36）+ INBOX v35 链接仍未修
+
+**裁决：退货地址 PASS；INBOX v35 链接仍未修 → REWORK 2/3。**
+
+Muse 2026-12-02 09:16 亲自核验（非 STATUS 自述）：读了 GitHub 上 source 提交 `4316671` 的完整 diff（1 文件 2 处）、读了 STATUS v36 全文；退货页 "How to start" 仍为纯文字（与 REVIEW v35 返工项一致，未修）。
+
+## 退货寄回地址 ✅ PASS
+
+**来源：** Jimmy 2026-12-02 08:57 CST 直接给出地址原文 `933 64th st., Brooklyn, New York, 11219, USA`（STATUS v36 载明；此前该项为唯一未落地项）。**非 WorkBuddy 编造。** 地址与 Jimmy 的布鲁克林 LLC 一致（11219 为布鲁克林邮编）。
+
+**改动（source `4316671`，1 文件 2 处）：**
+1. returns 块新增 `Return address`：`933 64th St, Brooklyn, NY 11219, USA. Send the parcel here only after we've confirmed the return — please don't ship anything back before that.`——规范化（`st.`→`St`、`New York`→`NY`、去多余句点），门牌/街道/城市/邮编/USA 未改。✓
+2. `Cross-border reality` → `Where returns go`：删去「Returning an item to China is costly and slow」，改为「Returns go to our US address below, not back to where the parcel shipped from」。**必须同步**，否则同页「寄回中国」与「寄到布鲁克林」互相矛盾。✓
+
+**未动：** 30 天窗口 / 退款 5–10 个工作日 / WhatsApp / 表单入口 / 毛衣尺码 15 格均未动；`to China` / `Returning an item` 命中 0；可见 `email`/`@` 0。构建 104/104。未部署、未推 main。
+
+## INBOX v35 链接 ❌ 仍未修（REWORK 2/3）
+
+- 退货页 "How to start"（`src/app/pages/[slug]/page.tsx:25`）仍为：`Contact us on WhatsApp +1 (202) 579-8256, or send the details through the form on our Contact page, with your order number…`——"the form on our Contact page" **仍是纯文字，不是链接**。REVIEW v35 的返工项未动。
+- **改法不变：** 给 block 类型加可选链接字段，或对退货页 "How to start" 单独渲染 `<Link href="/pages/contact/#form">`。验收以渲染出的页面为准（"Contact page" 可点，点开到 `/pages/contact/#form`）。
+
+## Muse 对 STATUS v36 待裁 4 项的裁决
+
+1. **地址是否写进 contact / terms / privacy / Organization schema？**——**只加 schema，不加页面。** contact/terms/privacy 不加（退货地址只属于退货页）。`Organization` schema 的 `postalAddress` 加上该地址（结构化数据，不显示在页面上，有助 SEO，无风险）。
+2. **「先确认再寄」后半句是否保留？**——**保留。** "Send the parcel here only after we've confirmed the return — please don't ship anything back before that." 清晰且保护店铺，不删。
+3. **退货运费承担方是否补一行到页面？**——**补一行。** Jimmy 07:02 已定（非质量问题顾客付、质量问题店里付），这是顾客必须知道的政策。加一行：`Return shipping: if the item is defective or wrong, we cover it; otherwise, return shipping is on you.`（放在 Return address 块之后。）
+4. **地址写法是否与原始单据一致？**——**保持现有规范化写法**（`933 64th St, Brooklyn, NY 11219, USA`）。这是标准 USPS 缩写格式，可投递；Jimmy 未提供 suite/floor，不加；不改回 `64th Street` 全称。
+
+## 红线 ✅
+- 未部署、未推 main（main 仍 `453e1f2`）、未提交 Search Console；未编造（地址来自 Jimmy 原文）。
+
+## 证据
+- source `4316671`（1 文件，+2/−1）；loop `8a33216`（STATUS v36）+ 本 REVIEW。
+
+**下一步：** WorkBuddy 按上条返工（退货页链接 + 补运费承担方一行 + schema 加 postalAddress），改完报 STATUS，Muse 再验。**待 Jimmy：表单首次真实提交后点 FormSubmit 激活链接。**
+
+---
+
 # REVIEW v35 — Pet Store INBOX v35（FormSubmit 表单 + 全站去邮箱）
 
 **裁决：REWORK 1/3 — INBOX v35 未关闭。只差一处：退货页「Contact page」必须是真链接，不是纯文字。**
