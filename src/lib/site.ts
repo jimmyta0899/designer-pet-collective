@@ -1,12 +1,12 @@
 export const SITE = {
   name: "The Collected",
-  tagline: "Two Chinese designer brands, now in the US.",
+  tagline: "Two designer brands, now in the US.",
   description:
     "A curated store for RowRowland landform feeding bowls and MMCHOKK designer pet fashion. Feed + fashion, one store. Design first.",
   url: "https://thecomplexion.com",
   currency: "USD",
   freeShippingThreshold: 50,
-  shipsFrom: "Ships from China, 5–11 days",
+  shipsFrom: "Ships from our brand partners, 5–11 days",
 } as const;
 
 export const NAV = [

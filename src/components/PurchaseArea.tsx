@@ -91,7 +91,7 @@ export default function PurchaseArea({ product }: { product: Product }) {
         </div>
         {!canAdd && <p className="text-[12px] mb-4" style={{ color: "var(--stone)" }}>Please select a size first.</p>}
 
-        <p className="micro-label">Ships from China, 5–11 days · Free shipping over $50</p>
+        <p className="micro-label">Ships from our brand partners, 5–11 days · Free shipping over $50</p>
 
         {/* Magnetic builder — only RowRowland bowls */}
         {product.builder && <MagneticBuilder product={product} />}

@@ -42,7 +42,7 @@ export default function Footer() {
         </div>
         <div className="border-t pt-6 flex flex-col md:flex-row justify-between gap-3 text-xs opacity-50"
           style={{ borderColor: "rgba(243,238,230,0.15)" }}>
-          <span>© {new Date().getFullYear()} The Collected. Two Chinese designer brands, now in the US.</span>
+          <span>© {new Date().getFullYear()} The Collected. Two designer brands, now in the US.</span>
           <div className="flex gap-5">
             <Link href="/pages/privacy">Privacy</Link>
             <Link href="/pages/terms">Terms</Link>

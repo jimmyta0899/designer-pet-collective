@@ -30,6 +30,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     url: SITE.url,
     // Only real, verified profiles — no placeholder socials.
     sameAs: ["https://www.instagram.com/mmchokk/"],
+    // Return address (structured data only — not displayed on any page).
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "933 64th St",
+      addressLocality: "Brooklyn",
+      addressRegion: "NY",
+      postalCode: "11219",
+      addressCountry: "US",
+    },
   };
   return (
     <html lang="en" className="h-full">

@@ -18,7 +18,7 @@ export default function CheckoutPage() {
         <h1 className="display text-5xl mb-6">Thank you.</h1>
         <p className="max-w-lg mx-auto mb-8" style={{ color: "var(--stone)" }}>
           Your order is in, {email ? `and a confirmation is on its way to ${email}. ` : ""}We&apos;ll notify our brand partners
-          and send tracking once it ships from China — typically within 5–11 days.
+          and send tracking once it ships — typically within 5–11 days.
         </p>
         <Link href="/" className="btn-ink">Continue shopping</Link>
       </div>

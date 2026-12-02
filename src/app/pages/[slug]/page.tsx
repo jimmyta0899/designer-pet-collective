@@ -2,12 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 
-const PAGES: Record<string, { title: string; intro: string; blocks: { h: string; p: string }[] }> = {
+type Block = {
+  h: string;
+  p: string;
+  /** Rendered after the paragraph; `anchor` is the exact text inside `p` that becomes the link. */
+  link?: { label: string; href: string; anchor?: string };
+};
+
+const PAGES: Record<string, { title: string; intro: string; blocks: Block[] }> = {
   shipping: {
     title: "Shipping",
-    intro: "We ship directly from our brand partners in China to customers in the United States.",
+    intro: "We ship directly from our brand partners to customers in the United States.",
     blocks: [
-      { h: "Delivery time", p: "Orders typically arrive in 5–11 business days. Tracking is provided as soon as your order leaves China. Peak periods and customs may add a few days." },
+      { h: "Delivery time", p: "Orders typically arrive in 5–11 business days. Tracking is provided as soon as your order ships. Peak periods and customs may add a few days." },
       { h: "Shipping cost", p: "Free standard shipping on orders over $50. Below that, a flat shipping fee is calculated at checkout. No surprise charges after you pay." },
       { h: "Duties and taxes", p: "Import duties and taxes may apply depending on your state and the shipment. These are the responsibility of the recipient and are not included in the item price." },
       { h: "How fulfillment works", p: "Once you order, we notify the brand partner, who ships your item directly to you and sends back a tracking number. This is why delivery takes longer than a domestic order — but it also means your piece comes straight from the designer." },
@@ -22,8 +29,9 @@ const PAGES: Record<string, { title: string; intro: string; blocks: { h: string;
       { h: "Refunds", p: "Refunds are processed manually and returned to the original payment method within 5–10 business days after the return arrives and passes inspection." },
       { h: "Where returns go", p: "Returns go to our US address below, not back to where the parcel shipped from. For defective or incorrect items, we'll arrange a replacement or refund without asking you to ship anything back." },
       { h: "Apparel sizing", p: "For clothing, please use the Measure Guide before ordering and size up between sizes. Most sizing issues come from measurement, not quality, and we'll help you find the right fit." },
-      { h: "How to start", p: "Contact us on WhatsApp +1 (202) 579-8256, or send the details through the form on our Contact page, with your order number and a description before sending anything back. Photos help." },
+      { h: "How to start", p: "Contact us on WhatsApp +1 (202) 579-8256, or send the details through the form on our Contact page, with your order number and a description before sending anything back. Photos help.", link: { label: "Contact page", href: "/pages/contact/#form", anchor: "the form on our Contact page" } },
       { h: "Return address", p: "933 64th St, Brooklyn, NY 11219, USA. Send the parcel here only after we've confirmed the return — please don't ship anything back before that." },
+      { h: "Return shipping", p: "If the item is defective or wrong, we cover it; otherwise, return shipping is on you." },
     ],
   },
   "size-guide": {
@@ -38,13 +46,13 @@ const PAGES: Record<string, { title: string; intro: string; blocks: { h: string;
   },
   about: {
     title: "About",
-    intro: "Two Chinese designer brands, now in the US. Designer pet goods, reachable prices.",
+    intro: "Two designer brands, now in the US. Designer pet goods, reachable prices.",
     blocks: [
-      { h: "What The Collected is", p: "The Collected is a US store for two Chinese designer pet brands: RowRowland and MMCHOKK. It sells designer pet goods at reachable prices — feeding bowls from one brand, pet fashion from the other — in a single place." },
+      { h: "What The Collected is", p: "The Collected is a US store for two designer pet brands: RowRowland and MMCHOKK. It sells designer pet goods at reachable prices — feeding bowls from one brand, pet fashion from the other — in a single place." },
       { h: "RowRowland — the bowls", p: "RowRowland designs magnetic landform pet bowls. Its Landform Series, by designer Wang Yuan, is shaped like terrain — Lake, Volcano, Giant Rock and Wind Erosion — and every bowl snaps onto one magnetic base, so you can swap the bowl and keep the base. The series is Pentawards-featured." },
       { h: "MMCHOKK — the fashion", p: "MMCHOKK is a PETA-certified designer pet-fashion brand founded in 2022 by Patrick Kong, who studied at POLIMODA in Florence and Central Saint Martins in the UK. It makes crystal collars and harnesses, matching human-pet outfits, and knitwear, using biodegradable PU and recycled pineapple fibre. It is featured in Grazia and ELLE." },
-      { h: "Why we import them", p: "Both brands are designed in China and were not previously sold in the US. We bring them in directly from the brands, so the pieces you buy here are the same ones their own customers get — not private-label copies." },
-      { h: "How it ships", p: "Every order ships from China and typically arrives in 5–11 days. Shipping is free on orders over $50; below that, a flat fee is shown at checkout." },
+      { h: "Why we import them", p: "Both brands were not previously sold in the US. We bring them in directly from the brands, so the pieces you buy here are the same ones their own customers get — not private-label copies." },
+      { h: "How it ships", p: "Every order ships directly from our brand partners and typically arrives in 5–11 days. Shipping is free on orders over $50; below that, a flat fee is shown at checkout." },
       { h: "Contact", p: "Questions about a piece, sizing or an order? Use the form on our Contact page — we reply within one business day." },
     ],
   },
@@ -102,7 +110,24 @@ export default async function InfoPage({ params }: { params: Promise<{ slug: str
         {p.blocks.map((b, i) => (
           <section key={i} className="mb-10">
             <h2 className="display text-3xl mb-3">{b.h}</h2>
-            <p style={{ color: "var(--stone)" }}>{b.p}</p>
+            <p style={{ color: "var(--stone)" }}>
+              {b.link && b.link.anchor && b.p.includes(b.link.anchor) ? (
+                <>
+                  {b.p.slice(0, b.p.indexOf(b.link.anchor))}
+                  <Link href={b.link.href} className="underline underline-offset-4" style={{ color: "var(--ink)" }}>
+                    {b.link.label}
+                  </Link>
+                  {b.p.slice(b.p.indexOf(b.link.anchor) + b.link.anchor.length)}
+                </>
+              ) : (
+                b.p
+              )}
+            </p>
+            {b.link && !b.link.anchor && (
+              <Link href={b.link.href} className="inline-block mt-2 text-sm underline underline-offset-4">
+                {b.link.label}
+              </Link>
+            )}
           </section>
         ))}
         {slug === "contact" && (

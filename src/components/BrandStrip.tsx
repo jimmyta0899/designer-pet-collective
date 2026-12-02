@@ -14,7 +14,7 @@ export default function BrandStrip({ brand }: { brand: "RowRowland" | "MMCHOKK" 
         <h2 className="display text-4xl mb-5">Be yourself, love the world.</h2>
         <p className="max-w-2xl mb-8" style={{ color: "var(--stone)" }}>
           MMCHOKK is a design-led brand founded in <b>2022</b> by <b>Patrick Kong</b>, a designer born in
-          Hong Kong, China. It is a <b>PETA-certified</b> brand: no animal testing, plant-based, and no
+          Hong Kong. It is a <b>PETA-certified</b> brand: no animal testing, plant-based, and no
           leather, fur or silk.
         </p>
         <dl className="grid sm:grid-cols-2 gap-x-10 gap-y-6 max-w-3xl text-sm">
@@ -44,7 +44,7 @@ export default function BrandStrip({ brand }: { brand: "RowRowland" | "MMCHOKK" 
           <div>
             <dt className="micro-label mb-2">Where you&rsquo;ll find us</dt>
             <dd style={{ color: "var(--stone)" }}>
-              Sold in the UK, Japan and China — including Taiwan, China — with 23 shops in China plus
+              Stocked in the UK and Japan, plus 23 shops in its home market and
               Seibu Shibuya in Tokyo and others. Follow{" "}
               <a className="underline" href="https://www.instagram.com/mmchokk/" rel="noopener">@mmchokk</a> on Instagram.
             </dd>
@@ -66,7 +66,7 @@ export default function BrandStrip({ brand }: { brand: "RowRowland" | "MMCHOKK" 
       <dl className="grid sm:grid-cols-2 gap-x-10 gap-y-6 max-w-3xl text-sm">
         <div>
           <dt className="micro-label mb-2">Designer</dt>
-          <dd style={{ color: "var(--stone)" }}>Wang Yuan — the Landform Series is the brand&rsquo;s signature line, designed in Hangzhou, China.</dd>
+          <dd style={{ color: "var(--stone)" }}>Wang Yuan — the Landform Series is the brand&rsquo;s signature line.</dd>
         </div>
         <div>
           <dt className="micro-label mb-2">Recognition</dt>

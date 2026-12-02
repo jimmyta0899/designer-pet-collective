@@ -102,8 +102,8 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
         <Reveal>
           <div className="max-w-2xl mx-auto mt-20 text-center">
             <h2 className="display text-3xl mb-5">About {c.title}</h2>
-            <p style={{ color: "var(--stone)" }}>{c.intro} Every piece here is chosen from two real Chinese designer
-              brands — RowRowland and MMCHOKK — with official stores and a design point of view. Ships from China
+            <p style={{ color: "var(--stone)" }}>{c.intro} Every piece here is chosen from two real designer
+              brands — RowRowland and MMCHOKK — with official stores and a design point of view. Ships from our brand partners
               in 5–11 days. Design first, always.</p>
           </div>
         </Reveal>

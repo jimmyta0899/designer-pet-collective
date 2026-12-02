@@ -138,7 +138,7 @@ export const PRODUCTS: Product[] = [
       { q: "How does the magnetic base work?", a: "Every Landform bowl snaps onto one magnetic base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
       { q: "What are the bowls made of?", a: "Food-grade ceramic, shaped like a landform. Glaze, firing and care instructions are to be confirmed with the brand." },
       { q: "Is it dishwasher safe?", a: "Care instructions are to be confirmed — the brand does not state a dishwasher or microwave rating, so we don't claim one." },
-      { q: "How long does shipping take?", a: "Ships from China, typically 5–11 days. Free shipping on orders over $50." }
+      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." }
     ],
     images: [
       photo("giant-rock-1", "Giant Rock grey bowl, front view on its base"),
@@ -189,7 +189,7 @@ export const PRODUCTS: Product[] = [
       { q: "How does the magnetic base work?", a: "Every Landform bowl snaps onto one magnetic base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
       { q: "What are the bowls made of?", a: "Food-grade ceramic, shaped like a landform. Glaze, firing and care instructions are to be confirmed with the brand." },
       { q: "Is it dishwasher safe?", a: "Care instructions are to be confirmed — the brand does not state a dishwasher or microwave rating, so we don't claim one." },
-      { q: "How long does shipping take?", a: "Ships from China, typically 5–11 days. Free shipping on orders over $50." }
+      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." }
     ],
     images: [
       photo("volcano-1", "Volcano bowl in green, round bowl on its square magnetic base"),
@@ -239,7 +239,7 @@ export const PRODUCTS: Product[] = [
       { q: "How does the magnetic base work?", a: "Every Landform bowl snaps onto one magnetic base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
       { q: "What are the bowls made of?", a: "Food-grade ceramic, shaped like a landform. Glaze, firing and care instructions are to be confirmed with the brand." },
       { q: "Is it dishwasher safe?", a: "Care instructions are to be confirmed — the brand does not state a dishwasher or microwave rating, so we don't claim one." },
-      { q: "How long does shipping take?", a: "Ships from China, typically 5–11 days. Free shipping on orders over $50." }
+      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." }
     ],
     images: [
       photo("lake-1", "Lake slow-feeder plate in purple, ridged surface on its base"),
@@ -285,7 +285,7 @@ export const PRODUCTS: Product[] = [
       { q: "How does the magnetic base work?", a: "Every Landform bowl snaps onto one magnetic base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
       { q: "What are the bowls made of?", a: "Food-grade ceramic, shaped like a landform. Glaze, firing and care instructions are to be confirmed with the brand." },
       { q: "Is it dishwasher safe?", a: "Care instructions are to be confirmed — the brand does not state a dishwasher or microwave rating, so we don't claim one." },
-      { q: "How long does shipping take?", a: "Ships from China, typically 5–11 days. Free shipping on orders over $50." }
+      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." }
     ],
     // No verified set photo exists in this batch — gift-box stacks only. Placeholder stays.
     images: [
@@ -331,7 +331,7 @@ export const PRODUCTS: Product[] = [
       { q: "How does the magnetic base work?", a: "Every Landform bowl snaps onto one magnetic base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
       { q: "What are the bowls made of?", a: "Food-grade ceramic, shaped like a landform. Glaze, firing and care instructions are to be confirmed with the brand." },
       { q: "Is it dishwasher safe?", a: "Care instructions are to be confirmed — the brand does not state a dishwasher or microwave rating, so we don't claim one." },
-      { q: "How long does shipping take?", a: "Ships from China, typically 5–11 days. Free shipping on orders over $50." },
+      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
       { q: "What is the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method. If something arrives damaged or incorrect, contact us and we'll sort it out." }
     ],
     images: [
@@ -433,7 +433,7 @@ export const PRODUCTS: Product[] = [
       { q: "How do I choose a size?", a: "The brand publishes neck and chest ranges for XS, S and M, converted to inches above. Measure the neck and chest and compare; a leash size is listed but whether one is included is to be confirmed." },
       { q: "What colours are available?", a: "Four colourways appear in the brand's imagery: pink, blue, mint and white. Those are plain colour descriptions, not the brand's names — official colour names to be confirmed." },
       { q: "How do I wash it?", a: "Care instructions to be confirmed. The brand's source does not state a care method, so this page gives none." },
-      { q: "How long does shipping take?", a: "Ships from China, typically 5–11 days. Free shipping on orders over $50." },
+      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
       { q: "What's the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method." },
     ],
     images: [
@@ -490,7 +490,7 @@ export const PRODUCTS: Product[] = [
       { q: "How do I choose a size?", a: "Offered in XS–XL, five sizes, with the brand's own measurements above — converted to inches. Measure chest girth, neck girth and back length, then compare; between two sizes, size up. The table runs from a 15.0″ chest at XS to a 23.6″ chest at XL." },
       { q: "What colours are available?", a: "Several stripe colourways appear across the brand’s photos: blue-and-yellow, green-and-pink, wine-red-and-blue, red-white-and-blue and green. Those are plain colour descriptions, not the brand’s names — official names to be confirmed." },
       { q: "How do I wash it?", a: "Care instructions to be confirmed. Until the brand states them, treat it as a delicate knit: cool wash, lay flat to dry." },
-      { q: "How long does shipping take?", a: "Ships from China, typically 5–11 days. Free shipping on orders over $50." },
+      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
       { q: "What's the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method." },
     ],
     images: [
@@ -539,7 +539,7 @@ export const PRODUCTS: Product[] = [
       { q: "What colour is it?", a: "One colourway is shown: a butter-yellow body with teal ribbed trim and a printed back panel. Official colour name to be confirmed." },
       { q: "Does the hood stay up?", a: "In the photo it stands behind the ears. We have no test data on wind or movement, so we make no claim about it staying up — treat the hood as a shape first." },
       { q: "How do I wash it?", a: "Care instructions to be confirmed. The brand's source does not state a wash method, so this page gives none — not even a general one." },
-      { q: "How long does shipping take?", a: "Ships from China, typically 5–11 days. Free shipping on orders over $50." },
+      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
     ],
     images: [photo("1083781222289", "Poodle wearing the MMCHOKK butter-yellow dog hoodie with teal trim, sitting on a stool at home")],
   },
@@ -580,7 +580,7 @@ export const PRODUCTS: Product[] = [
       { q: "How do I choose a size?", a: "The brand publishes a chest range per size; we show it in inches. If your dog measures between two sizes, size up. No neck or back measurement is published — to be confirmed." },
       { q: "What is it made of?", a: "To be confirmed. The listing describes padded webbing and a metal D-ring; the exact fibre and hardware spec are not stated, so we don’t guess." },
       { q: "How do I clean it?", a: "Care instructions to be confirmed. Until the brand states them, hand-wash cool and air-dry away from direct heat." },
-      { q: "How long does shipping take?", a: "Ships from China, typically 5–11 days. Free shipping on orders over $50." },
+      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
     ],
     images: [
       photo("cinque-terre-harness-3", "A shiba inu lying on a purple cushion wearing the Cinque Terre harness in blue-and-white stripe"),
@@ -628,7 +628,7 @@ export const PRODUCTS: Product[] = [
       { q: "What sizes are available?", a: "Two rows are published, in inches only: S (neck 11.8″, chest 18.1″, back 10.6″) and M (neck 13.0″, chest 20.1″, back 12.6″). Every other size is to be confirmed. We publish no centimetre figures." },
       { q: "What colours are available?", a: "One colourway is shown — purple with green trim. Official name to be confirmed." },
       { q: "How do I wash it?", a: "Care instructions to be confirmed. Until the brand states them, we give no wash temperature or cycle." },
-      { q: "How long does shipping take?", a: "Ships from China, typically 5–11 days. Free shipping on orders over $50." },
+      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
       { q: "What's the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method." },
     ],
     images: [
@@ -679,7 +679,7 @@ export const PRODUCTS: Product[] = [
       { q: "How do I choose a size?", a: "No size chart is published on the verified source — to be confirmed. Measure chest girth, neck girth and back length; we won't guess a number." },
       { q: "How do I wash it?", a: "Care instructions to be confirmed. The source does not state a wash method, so this page gives none — not even a general one." },
       { q: "Is the print on both sides?", a: "To be confirmed. The single verified photo shows the back print only." },
-      { q: "How long does shipping take?", a: "Ships from China, typically 5–11 days. Free shipping on orders over $50." },
+      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
     ],
     images: [photo("1084794173424", "Grey-and-white dog in an off-white tee with blue trim and a blue Ciao Ciao Ciao print, white background, MMCHOKK watermark")],
   },
@@ -760,7 +760,7 @@ function catalogToProduct(c: (typeof CATALOG)[number]): Product {
     faq: [
       {
         q: "How long does shipping take?",
-        a: "Ships from China in 5–11 business days. Free over $50.",
+        a: "Ships from our brand partners in 5–11 business days. Free over $50.",
       },
       {
         q: "What if the size is wrong?",
