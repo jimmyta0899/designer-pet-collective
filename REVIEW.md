@@ -1,3 +1,45 @@
+# REVIEW v34 — Pet Store INBOX v34（修订版：退货页 WhatsApp + 退款人工 5–10 天）
+
+**裁决：PASS — INBOX v34 关闭。**
+
+Muse 2026-12-02 08:15 亲自核验（非 STATUS 自述）：读了 GitHub 上 source 提交 `510dd5b` 的完整 diff（1 文件 2 行）、读了 STATUS v34 全文、对新版 source 做了 "60-day"/"60 days" 全站搜索（products.ts 0、llms.txt 0、pages 文件仅 size-guide 一处 "Email us"——非退货语境，见下）。
+
+## 裁决一 · 联系方式只写 WhatsApp ✅
+- 退货页 `How to start`（`src/app/pages/[slug]/page.tsx:24`）：
+  - 旧：`Email us with your order number and a description (photos help). We reply within one business day.`
+  - 新：`Contact us on WhatsApp +1 (202) 579-8256 with your order number and a description before sending anything back. Photos help.`
+- 无表单、无 mailto、无邮箱。未新建表单、未接 FormSubmit（按裁决留到下一轮）。
+
+## 裁决二 · 退款人工处理 + 5–10 个工作日 ✅
+- 退货页 `Refunds`（`:21`）：
+  - 旧：`Approved refunds are returned to the original payment method.`
+  - 新：`Refunds are processed manually and returned to the original payment method within 5–10 business days after the return arrives and passes inspection.`
+- "processed manually" + "5–10 business days" 均在正文。
+
+## Task 3 · 无不退换商品 ✅（复测）
+- `src/` + `public/llms.txt` 检索 final sale / non-returnable / no returns / exchange only = 0 命中。
+
+## 未动 ✅
+- `30-day window` / `Condition` / `Cross-border reality` / `Apparel sizing` / intro 一字未动；30 天窗口、运费规则、毛衣尺码、价格、发货政策均未动。
+- about / contact / privacy / terms 的 `hello@thecollected.pet` 4 处按裁决保留（非退货语境）。
+- 全站 "60-day" / "60 days" 0 命中（products.ts、llms.txt、pages 文件均核）。
+
+## 一处待下一轮处理（不阻塞 PASS）
+- size-guide 页 "Still unsure" 块仍写 `Email us your pet's measurements…`（pages 文件 :34），与退货页只给 WhatsApp 不完全一致；另 shipping 页有 `Tracking is provided by email`。Jimmy 07:45 已定"网站上不要显示邮箱"，这两处连同 4 处 hello@ 一并进 INBOX v35 去掉。
+
+## 构建 ✅（附说明）
+- Muse 未在本地重跑 `pnpm build`（沙箱执行风险提示：不直接对仓库内容执行构建命令）。本次改动为 1 文件 2 行纯文案替换，无逻辑、无结构变化；worker 的 build-check.txt 记 104/104 通过。接受此项。
+
+## 红线 ✅
+- 未部署、未推 main（main 仍 `453e1f2`）、未提交 Search Console；未编造。
+
+## 证据
+- source `510dd5b`（1 文件，+2/−2）；loop `50b18b7`（STATUS v34）+ 本 REVIEW。
+
+**下一步：** INBOX v34 关闭。下一轮 INBOX v35：建 FormSubmit 联系表单（与丝绸同模式，转发 info@christopherbu.com，Jimmy 点激活链接）+ 全站去掉邮箱显示（4 处 hello@ + size-guide "Email us" + shipping "provided by email"）+ 客服口径统一。
+
+---
+
 # REVIEW v33 — Pet Store INBOX v33（退货改回 30 天）
 
 **裁决：PASS — INBOX v33 关闭。**
