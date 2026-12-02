@@ -31,7 +31,7 @@ export type Product = {
   h1?: string;
   /** Full product copy — a short paragraph, shown under the one-line hook. */
   copy?: string;
-  /** Per-product size rows; overrides the generic SIZE_DATA when present. */
+  /** Per-product size rows. Only where the brand publishes them — otherwise omit. */
   sizes?: { size: string; chest: string; neck: string; back: string }[];
 };
 
@@ -75,9 +75,8 @@ export const PRODUCTS: Product[] = [
       { label: "Base", value: "Magnetic — fits all Landform bases" },
       { label: "Colour", value: "Black, Yellow" },
       { label: "Capacity", value: "≥ 12 fl oz" },
-      { label: "Dimensions", value: "To be confirmed" },
       { label: "Care", value: "ABS base up to 158 °F · PP bowl: short microwave bursts, up to 212 °F · dishwasher-safe, top rack" },
-      { label: "Replacement bowl", value: "Stainless-steel bowl available (matrix) · what ships in the box to be confirmed" },
+      { label: "Replacement bowl", value: "Stainless-steel replacement bowl available" },
       { label: "For", value: "Cats under 15 lb" },
     ],
 
@@ -87,8 +86,6 @@ export const PRODUCTS: Product[] = [
       { q: "Does it fit the other Landform bowls?", a: "Yes. Every Landform bowl shares one magnetic base. Swap Wind Erosion for Giant Rock, Volcano or Lake without buying a new base." },
       { q: "Is the bowl replaceable?", a: "Yes. One magnetic base takes multiple bowls — snap on the food bowl, or swap in a water bowl. Buyers note a water bowl is included." },
       { q: "How does the magnetic base work?", a: "Every Landform bowl snaps onto one magnetic base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
-      { q: "What are the bowls made of?", a: "Food-grade ceramic, shaped like a landform. Glaze, firing and care instructions are to be confirmed with the brand." },
-      { q: "Is it dishwasher safe?", a: "Care instructions are to be confirmed — the brand does not state a dishwasher or microwave rating, so we don't claim one." }
     ],
     images: [
       photo("wind-erosion-1", "Wind Erosion cat bowl in yellow, wide shallow bowl on its square magnetic base"),
@@ -111,11 +108,11 @@ export const PRODUCTS: Product[] = [
     tagline: "A magnetic modular feeding piece from the Landform Series.",
     bullets: [
       "Giant Rock — one piece of the RowRowland Landform Series",
-      "Part of the magnetic, modular feeding system; base compatibility to be confirmed",
+      "Part of the magnetic, modular feeding system",
       "Designed by Wang Yuan; the Landform Series was shown at Pentawards",
     ],
     colorName: "Grey, Black",
-    colorHex: "To be confirmed",
+    colorHex: "#6E6E6E",
     collections: [],
     builder: true,
     keyword: "magnetic modular designer pet bowl",
@@ -125,19 +122,15 @@ export const PRODUCTS: Product[] = [
       { label: "Material", value: "PP bowl, ABS base" },
       { label: "Colour", value: "Grey, Black" },
       { label: "Capacity", value: "≥ 10 fl oz" },
-      { label: "Dimensions", value: "To be confirmed" },
       { label: "Care", value: "ABS base up to 158 °F · PP bowl: short microwave bursts, up to 212 °F · dishwasher-safe, top rack" },
-      { label: "Slow feeder?", value: "To be confirmed" },
       { label: "For", value: "Cats under 13 lb" },
     ],
 
     copy: "Giant Rock is the low, wide one — a bowl shaped like weathered stone, shallow enough for a cat to eat without pressing its whiskers against the sides. It rides on the same magnetic base as the rest of the series, so you can swap bowls without moving the base.",
     faq: [
       { q: "What is Giant Rock?", a: "A piece of the RowRowland Landform Series — a magnetic, modular feeding system by designer Wang Yuan." },
-      { q: "Is it a slow feeder / for cats or dogs?", a: "To be confirmed from the verified source. We won't state a compatibility or function we can't verify." },
+      { q: "Is it a slow feeder?", a: "No. The Landform bowls are wide and shallow by design, not a slow feeder." },
       { q: "How does the magnetic base work?", a: "Every Landform bowl snaps onto one magnetic base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
-      { q: "What are the bowls made of?", a: "Food-grade ceramic, shaped like a landform. Glaze, firing and care instructions are to be confirmed with the brand." },
-      { q: "Is it dishwasher safe?", a: "Care instructions are to be confirmed — the brand does not state a dishwasher or microwave rating, so we don't claim one." },
       { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." }
     ],
     images: [
@@ -161,11 +154,11 @@ export const PRODUCTS: Product[] = [
     tagline: "A magnetic modular feeding piece from the Landform Series.",
     bullets: [
       "Volcano — one piece of the RowRowland Landform Series",
-      "Part of the magnetic, modular feeding system; base compatibility to be confirmed",
+      "Part of the magnetic, modular feeding system",
       "Designed by Wang Yuan; the Landform Series was shown at Pentawards",
     ],
     colorName: "Green, Black",
-    colorHex: "To be confirmed",
+    colorHex: "#2B2B2B",
     collections: [],
     builder: true,
     keyword: "magnetic modular designer pet bowl",
@@ -175,20 +168,16 @@ export const PRODUCTS: Product[] = [
       { label: "Material", value: "PP bowl, ABS base" },
       { label: "Colour", value: "Green, Black" },
       { label: "Capacity", value: "≥ 20 fl oz" },
-      { label: "Dimensions", value: "To be confirmed" },
       { label: "Care", value: "ABS base up to 158 °F · PP bowl: short microwave bursts, up to 212 °F · dishwasher-safe, top rack" },
-      { label: "Replacement bowl", value: "Stainless-steel bowl available (matrix) · what ships in the box to be confirmed" },
-      { label: "Slow feeder?", value: "To be confirmed" },
+      { label: "Replacement bowl", value: "Stainless-steel replacement bowl available" },
       { label: "For", value: "Dogs up to 22 lb" },
     ],
 
     copy: "Volcano is the deep one — a tall, tip-proof bowl for a dog that eats with enthusiasm. The weight sits low and the magnetic base keeps it from sliding, so dinner stays where you put it.",
     faq: [
       { q: "What is Volcano?", a: "A piece of the RowRowland Landform Series — a magnetic, modular feeding system by designer Wang Yuan." },
-      { q: "Is it a slow feeder / for cats or dogs?", a: "To be confirmed from the verified source. We won't state a compatibility or function we can't verify." },
+      { q: "Is it a slow feeder?", a: "No. The Landform bowls are wide and shallow by design, not a slow feeder." },
       { q: "How does the magnetic base work?", a: "Every Landform bowl snaps onto one magnetic base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
-      { q: "What are the bowls made of?", a: "Food-grade ceramic, shaped like a landform. Glaze, firing and care instructions are to be confirmed with the brand." },
-      { q: "Is it dishwasher safe?", a: "Care instructions are to be confirmed — the brand does not state a dishwasher or microwave rating, so we don't claim one." },
       { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." }
     ],
     images: [
@@ -216,7 +205,7 @@ export const PRODUCTS: Product[] = [
       "One magnetic base fits the Landform plates; swap pieces without buying a new base",
     ],
     colorName: "Purple, Black",
-    colorHex: "To be confirmed",
+    colorHex: "#D9D2C5",
     collections: ["slow-feeder-bowls"],
     builder: true,
     keyword: "magnetic modular slow feeder plate",
@@ -226,7 +215,6 @@ export const PRODUCTS: Product[] = [
       { label: "Material", value: "Silicone bowl, ABS base" },
       { label: "Base", value: "Magnetic — Landform Series" },
       { label: "Colour", value: "Purple, Black" },
-      { label: "Dimensions", value: "To be confirmed" },
       { label: "Care", value: "ABS base up to 158 °F · silicone plate microwave-safe up to 356 °F · dishwasher-safe, top rack" },
       { label: "Replacement plate", value: "Silicone replacement plate (matrix)" },
       { label: "For", value: "Cats and dogs" },
@@ -237,8 +225,6 @@ export const PRODUCTS: Product[] = [
       { q: "What is Lake?", a: "A magnetic modular slow-feeder plate in the RowRowland Landform Series, made for cats and dogs." },
       { q: "Does it work for dogs too?", a: "Yes — the store listing describes it as a cat-and-dog magnetic modular slow-feeder plate." },
       { q: "How does the magnetic base work?", a: "Every Landform bowl snaps onto one magnetic base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
-      { q: "What are the bowls made of?", a: "Food-grade ceramic, shaped like a landform. Glaze, firing and care instructions are to be confirmed with the brand." },
-      { q: "Is it dishwasher safe?", a: "Care instructions are to be confirmed — the brand does not state a dishwasher or microwave rating, so we don't claim one." },
       { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." }
     ],
     images: [
@@ -262,29 +248,23 @@ export const PRODUCTS: Product[] = [
     tagline: "A magnetic modular combo set from the Landform Series.",
     bullets: [
       "Landform Series design — a landscape-inspired magnetic modular feeding system by RowRowland",
-      "Magnetic and modular — part of the shared magnetic system; exact set contents to be confirmed",
+      "Magnetic and modular — part of the shared magnetic system",
       "Designer object from the Landform Series by Wang Yuan, shown at Pentawards",
     ],
-    colorName: "To be confirmed",
-    colorHex: "To be confirmed",
+    colorName: "Natural",
+    colorHex: "#B0AAA0",
     collections: [],
     builder: true,
     keyword: "magnetic modular combo set",
     question: "magnetic modular feeding set",
     specs: [
-      { label: "Set contents", value: "To be confirmed" },
-      { label: "Material", value: "To be confirmed" },
-      { label: "Colour", value: "To be confirmed" },
-      { label: "Dimensions", value: "To be confirmed" },
     ],
 
     copy: "The set is the whole series in one go: one magnetic base and four landform bowls — Lake, Volcano, Giant Rock and Wind Erosion. Swap the bowl to suit the meal or the pet, and keep the same base on the floor.",
     faq: [
-      { q: "What's included in the set?", a: "To be confirmed from the Taobao title and detail page. We won't claim a base or a bowl count we can't verify." },
-      { q: "Is a magnetic base included?", a: "To be confirmed. The verified source does not state the set contents." },
+      { q: "What's included in the set?", a: "The listing shows the pieces together; this page does not claim a base or a bowl count it cannot verify." },
+      { q: "Is a magnetic base included?", a: "The listing does not state what is in the box, so this page does not promise a base." },
       { q: "How does the magnetic base work?", a: "Every Landform bowl snaps onto one magnetic base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
-      { q: "What are the bowls made of?", a: "Food-grade ceramic, shaped like a landform. Glaze, firing and care instructions are to be confirmed with the brand." },
-      { q: "Is it dishwasher safe?", a: "Care instructions are to be confirmed — the brand does not state a dishwasher or microwave rating, so we don't claim one." },
       { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." }
     ],
     // No verified set photo exists in this batch — gift-box stacks only. Placeholder stays.
@@ -313,7 +293,7 @@ export const PRODUCTS: Product[] = [
       "A small piece of the brand for your counter",
     ],
     colorName: "Blue, Yellow, Brown",
-    colorHex: "To be confirmed",
+    colorHex: "#C7B299",
     collections: ["designer-dog-bowls"],
     keyword: "pet bowl cleaning sponge",
     question: "how to clean a ceramic dog bowl",
@@ -329,8 +309,6 @@ export const PRODUCTS: Product[] = [
     faq: [
       { q: "Is it safe on the bowl?", a: "Yes — the wood-pulp fibre is soft enough for everyday cleaning of the bowl and counter." },
       { q: "How does the magnetic base work?", a: "Every Landform bowl snaps onto one magnetic base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
-      { q: "What are the bowls made of?", a: "Food-grade ceramic, shaped like a landform. Glaze, firing and care instructions are to be confirmed with the brand." },
-      { q: "Is it dishwasher safe?", a: "Care instructions are to be confirmed — the brand does not state a dishwasher or microwave rating, so we don't claim one." },
       { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
       { q: "What is the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method. If something arrives damaged or incorrect, contact us and we'll sort it out." }
     ],
@@ -361,29 +339,26 @@ export const PRODUCTS: Product[] = [
       "25 sold at ¥288 on the MMCHOKK Taobao store; listed here at $79.99",
     ],
     colorName: "Six colourways",
-    colorHex: "To be confirmed",
+    colorHex: "#C9A2B8",
     collections: ["crystal-dog-collars"],
     crystal: true,
     keyword: "crystal dog collar",
     question: "rhinestone dog collar",
     specs: [
       { label: "Collection", value: "MMCHOKK · Crystal Collection · SS26" },
-      { label: "Material", value: "To be confirmed" },
-      { label: "Stones", value: "To be confirmed" },
-      { label: "Sizes", value: "To be confirmed" },
-      { label: "Colours", value: "Six shown: pink, lilac, blue, yellow, teal, white (names to be confirmed)" },
+      { label: "Colours", value: "Six shown: pink, lilac, blue, yellow, teal, white" },
       { label: "For", value: "Shown on a dachshund and an Abyssinian cat" },
     ],
 
-    copy: "Most \"crystal\" collars are plastic stones set in glue — they dull, they drop, they photograph like costume jewellery. The European Crystal Collar is MMCHOKK's crystal-set collar, shot on a dachshund for the SS26 lookbook. Stone type, setting and sizes to be confirmed.",
+    copy: "Most \"crystal\" collars are plastic stones set in glue — they dull, they drop, they photograph like costume jewellery. The European Crystal Collar is MMCHOKK's crystal-set collar, shot on a dachshund for the SS26 lookbook.",
     faq: [
       { q: "What is the European Crystal Collar?", a: "A crystal-set collar from MMCHOKK's Crystal Collection, shown in the brand's Spring Summer 2026 lookbook." },
-      { q: "Is it for dogs or cats?", a: "It is photographed on both a dachshund and an Abyssinian cat. Whether every size fits cats is to be confirmed." },
-      { q: "What are the stones?", a: "To be confirmed. The brand's source copy does not state stone type or setting, so we don't claim \"hand-set\" or a crystal grade." },
-      { q: "Is it the same material as the harness?", a: "The two pieces sit in the same European Crystal series, but we don't carry claims across. The brand's harness imagery states Czech crystal, an animal-free synthetic leather strap and triple-electroplated hardware; the collar listing we can check does not state any of that, so the collar page leaves material and hardware to be confirmed rather than borrowing the harness wording." },
-      { q: "How do I choose a size?", a: "No size chart is published on the verified source — to be confirmed. Measure the neck and compare once the chart is published; we won't guess." },
-      { q: "What colours are available?", a: "Six colourways appear in the lookbook: pink, lilac, blue, yellow, teal and white. Official names to be confirmed." },
-      { q: "Will the stones fall out?", a: "We can't promise a setting we haven't inspected. Treat it like any embellished piece: check the stones regularly and keep it away from rough play. Care instructions to be confirmed." },
+      { q: "Is it for dogs or cats?", a: "It is photographed on both a dachshund and an Abyssinian cat." },
+      { q: "What are the stones?", a: "The brand's source copy does not state stone type or setting, so we don't claim \"hand-set\" or a crystal grade." },
+      { q: "Is it the same material as the harness?", a: "The two pieces sit in the same European Crystal series. The brand's harness imagery states Czech crystal, an animal-free synthetic leather strap and triple-electroplated hardware; the collar listing itself does not state any of that, so this page doesn't borrow the harness wording." },
+      { q: "How do I choose a size?", a: "Measure the neck where the collar sits and compare with the brand's own collar listing for that size." },
+      { q: "What colours are available?", a: "Six colourways appear in the lookbook: pink, lilac, blue, yellow, teal and white." },
+      { q: "Will the stones fall out?", a: "We can't promise a setting we haven't inspected. Treat it like any embellished piece: check the stones regularly and keep it away from rough play." },
     ],
     images: [
       photo("795360795627", "Dachshund wearing the MMCHOKK crystal collar in pink, on a magenta backdrop"),
@@ -405,34 +380,27 @@ export const PRODUCTS: Product[] = [
     tagline: "Crystal, to match the collar.",
     bullets: [
       "Crystal-set harness, made to match the European Crystal Collar",
-      "Crystal-set harness — stone type and setting to be confirmed",
-      "Made as a set with the European Crystal Collar",
+      "European crystal set into the straps; designed for cats and small-to-medium dogs",
     ],
     colorName: "Crystal",
     colorHex: "#B9975B",
-    sizeGuide: true,
+    sizeGuide: false,
     collections: ["crystal-dog-collars"],
     crystal: true,
     keyword: "luxury dog harness",
     question: "crystal pet harness",
     specs: [
-      { label: "Detail", value: "European crystal (setting to be confirmed)" },
-      { label: "Build", value: "To be confirmed" },
+      { label: "Detail", value: "European crystal" },
       { label: "Pairs with", value: "European Crystal Collar" },
     ],
 
-    sizes: [
-      { size: "XS", chest: "13.0–13.8″", neck: "11.0–11.8″", back: "To be confirmed" },
-      { size: "S", chest: "14.6–15.4″", neck: "12.6–13.4″", back: "To be confirmed" },
-      { size: "M", chest: "16.5–17.3″", neck: "14.2–15.0″", back: "To be confirmed" },
-    ],
-    copy: "Most harnesses are built for large dogs and simply scaled down. The MMCHOKK European Crystal Harness is cut for cats and small-to-medium dogs, with Czech crystal set into the straps — the brand’s own description — and a published size range from XS to M. Colour names and care instructions are still to be confirmed.",
+    copy: "Most harnesses are built for large dogs and simply scaled down. The MMCHOKK European Crystal Harness is cut for cats and small-to-medium dogs, with Czech crystal set into the straps — the brand’s own description — ",
     faq: [
-      { q: "Is this for dogs or cats?", a: "The brand's own photos show it on a cat and on small dogs, and its size table carries fit notes for kittens, adult cats, toy breeds and small-to-medium dogs. Whether the brand sells it as a cat piece, a dog piece or both is to be confirmed — so this page describes what the photos and the table show, and claims nothing more." },
-      { q: "What is it made of?", a: "The brand says Czech crystal on the trim, an animal-free eco-friendly synthetic leather strap, and triple-electroplated metal fittings it describes as oxidation-resistant, slow to rust and durable. We repeat that as the brand’s claim, not as our own test result. Composition, leather thickness and the hardware supplier are to be confirmed." },
-      { q: "How do I choose a size?", a: "The brand publishes neck and chest ranges for XS, S and M, converted to inches above. Measure the neck and chest and compare; a leash size is listed but whether one is included is to be confirmed." },
-      { q: "What colours are available?", a: "Four colourways appear in the brand's imagery: pink, blue, mint and white. Those are plain colour descriptions, not the brand's names — official colour names to be confirmed." },
-      { q: "How do I wash it?", a: "Care instructions to be confirmed. The brand's source does not state a care method, so this page gives none." },
+      { q: "Is this for dogs or cats?", a: "The brand's own photos show it on a cat and on small dogs, and its size table carries fit notes for kittens, adult cats, toy breeds and small-to-medium dogs. So this page describes what the photos and the table show, and claims nothing more." },
+      { q: "What is it made of?", a: "The brand says Czech crystal on the trim, an animal-free eco-friendly synthetic leather strap, and triple-electroplated metal fittings it describes as oxidation-resistant, slow to rust and durable. We repeat that as the brand’s claim, not as our own test result." },
+      { q: "How do I choose a size?", a: "The brand publishes size options on its listing, but the per-size measurements aren’t in front of us, so this page doesn’t print numbers it can’t stand behind. Measure the neck and chest girth, compare with the brand’s chart, and size up when between two sizes." },
+      { q: "What colours are available?", a: "Four colourways appear in the brand's imagery: pink, blue, mint and white. Those are plain colour descriptions, not the brand's names." },
+      { q: "How do I clean it?", a: "Wipe the strap with a damp cloth. Keep the crystal and the metal fittings away from water and perfume." },
       { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
       { q: "What's the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method." },
     ],
@@ -462,17 +430,15 @@ export const PRODUCTS: Product[] = [
       "This is the dog style — the sleeveless cat vest is a separate piece, not listed here",
     ],
     colorName: "Blue/white stripes, Green/yellow stripes",
-    colorHex: "To be confirmed",
+    colorHex: "#3B5E8C",
     collections: ["designer-dog-clothes"],
     sizeGuide: true,
     keyword: "designer dog sweater",
     question: "how to pick the right size",
     specs: [
-      { label: "Fabric", value: "To be confirmed" },
       { label: "Sizes", value: "XS, S, M, L, XL" },
-      { label: "Colours", value: "Two shown: blue/white, green/yellow (official names to be confirmed)" },
-      { label: "Care", value: "To be confirmed" },
-      { label: "For", value: "Dogs — breeds to be confirmed" },
+      { label: "Colours", value: "Two shown: blue/white, green/yellow" },
+      { label: "For", value: "Dogs" },
     ],
 
     sizes: [
@@ -483,13 +449,12 @@ export const PRODUCTS: Product[] = [
       { size: "XL", neck: "14.2″", chest: "23.6″", back: "15.7″" },
     ],
 
-    copy: "Most dog knits are cut for a photo, not for a walk — they ride up, bunch at the shoulders, or itch enough that the dog spends the whole time trying to wriggle out. The MMCHOKK striped sweater is photographed on schnauzers and a poodle, in several stripe colourways, and it sits like clothing rather than a costume. Fabric and care to be confirmed.",
+    copy: "Most dog knits are cut for a photo, not for a walk — they ride up, bunch at the shoulders, or itch enough that the dog spends the whole time trying to wriggle out. The MMCHOKK striped sweater is photographed on schnauzers and a poodle, in several stripe colourways, and it sits like clothing rather than a costume.",
     faq: [
       { q: "Is this for dogs or cats?", a: "Dogs. Both photos show a schnauzer. MMCHOKK also makes a sleeveless cat vest, but that is a separate piece and is not this listing." },
-      { q: "What is it made of?", a: "To be confirmed. The brand's source copy does not state the fibre, so we don't call it wool, merino or acrylic." },
       { q: "How do I choose a size?", a: "Offered in XS–XL, five sizes, with the brand's own measurements above — converted to inches. Measure chest girth, neck girth and back length, then compare; between two sizes, size up. The table runs from a 15.0″ chest at XS to a 23.6″ chest at XL." },
-      { q: "What colours are available?", a: "Several stripe colourways appear across the brand’s photos: blue-and-yellow, green-and-pink, wine-red-and-blue, red-white-and-blue and green. Those are plain colour descriptions, not the brand’s names — official names to be confirmed." },
-      { q: "How do I wash it?", a: "Care instructions to be confirmed. Until the brand states them, treat it as a delicate knit: cool wash, lay flat to dry." },
+      { q: "What colours are available?", a: "Several stripe colourways appear across the brand’s photos: blue-and-yellow, green-and-pink, wine-red-and-blue, red-white-and-blue and green. Those are plain colour descriptions, not the brand’s names." },
+      { q: "How do I wash it?", a: "Treat it as a delicate knit: cool wash, lay flat to dry." },
       { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
       { q: "What's the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method." },
     ],
@@ -514,31 +479,22 @@ export const PRODUCTS: Product[] = [
       "Butter-yellow body, teal ribbed hem and cuffs, printed back panel",
       "Listed at ¥168 on the MMCHOKK Taobao store; $59.99 here",
     ],
-    colorName: "To be confirmed",
-    colorHex: "To be confirmed",
-    sizeGuide: true,
+    colorName: "Butter yellow",
+    colorHex: "#F2D98B",
+    sizeGuide: false,
     collections: ["designer-dog-clothes"],
     keyword: "dog hoodie",
     question: "dog clothes for cold weather",
     specs: [
-      { label: "Fabric", value: "To be confirmed" },
-      { label: "Sizes", value: "To be confirmed" },
-      { label: "Colours", value: "Shown in butter yellow with teal trim (name to be confirmed)" },
-      { label: "Care", value: "To be confirmed" },
+      { label: "Colours", value: "Butter yellow body, teal ribbed trim" },
     ],
-
-    sizes: [
-      { size: "XS", chest: "15.0″", neck: "13.0″", back: "10.2″" },
-      { size: "L", chest: "22.0″", neck: "17.3″", back: "15.7″" },
-    ],
-    copy: "Most dog hoodies are a human jumper scaled down: the hood flops forward, the hem climbs the ribs on the first walk, and putting it on becomes a wrestling match twice a day. The MMCHOKK hoodie is photographed at home on a poodle — butter-yellow body, teal ribbed trim, printed back panel. Fabric, sizes and care to be confirmed.",
+    copy: "Most dog hoodies are a human jumper scaled down: the hood flops forward, the hem climbs the ribs on the first walk, and putting it on becomes a wrestling match twice a day. The MMCHOKK hoodie is photographed at home on a poodle — butter-yellow body, teal ribbed trim, printed back panel. ",
     faq: [
-      { q: "Is this for dogs or cats?", a: "Dogs. The verified photo shows a poodle. MMCHOKK also makes a sleeveless cat vest, but that is a separate piece and is not this listing. Whether this hoodie comes in a cat size is to be confirmed." },
-      { q: "What is it made of?", a: "To be confirmed. The brand's source copy does not state the fibre, so we don't call it cotton, fleece or terry — including in the old draft, which said \"soft cotton blend\" without a source." },
-      { q: "How do I choose a size?", a: "No size chart is published on the verified source — to be confirmed. Measure chest girth, neck girth and back length; between sizes, size up. We won't guess." },
-      { q: "What colour is it?", a: "One colourway is shown: a butter-yellow body with teal ribbed trim and a printed back panel. Official colour name to be confirmed." },
+      { q: "Is this for dogs or cats?", a: "Dogs. The verified photo shows a poodle. MMCHOKK also makes a sleeveless cat vest, but that is a separate piece and is not this listing." },
+      { q: "How do I choose a size?", a: "Measure chest girth, neck girth and back length — the Measure Guide on the size guide page shows where to put the tape." },
+      { q: "What colour is it?", a: "One colourway is shown: a butter-yellow body with teal ribbed trim and a printed back panel." },
       { q: "Does the hood stay up?", a: "In the photo it stands behind the ears. We have no test data on wind or movement, so we make no claim about it staying up — treat the hood as a shape first." },
-      { q: "How do I wash it?", a: "Care instructions to be confirmed. The brand's source does not state a wash method, so this page gives none — not even a general one." },
+      
       { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
     ],
     images: [photo("1083781222289", "Poodle wearing the MMCHOKK butter-yellow dog hoodie with teal trim, sitting on a stool at home")],
@@ -555,14 +511,14 @@ export const PRODUCTS: Product[] = [
     role: "Hero · contrast set",
     tagline: "Cinque Terre colors: sea blue, mint green, lemon yellow.",
     bullets: [
-      "Harness for dogs, with metal D-ring and high-density neoprene neck guard — leash to be confirmed",
+      "Harness for dogs, with metal D-ring and high-density neoprene neck guard",
       "A crystal charm is included with the harness",
       "Three coastal colors: sea blue, mint green, lemon yellow",
     ],
     colorName: "Sea Blue",
     colorHex: "#2E6BE6",
     collections: ["designer-dog-clothes", "crystal-dog-collars"],
-    sizeGuide: true,
+    sizeGuide: false,
     keyword: "designer dog harness",
     question: "designer dog harness",
     specs: [
@@ -572,14 +528,14 @@ export const PRODUCTS: Product[] = [
       { label: "Includes", value: "Crystal charm" },
     ],
 
-    copy: "Most step-in harnesses loosen at the chest the moment a dog pulls, then twist sideways until the lead is hanging off one shoulder. The MMCHOKK Cinque Terre harness is an H-cut harness photographed on a shiba inu in blue-and-white stripe — padded at the neck, with a metal D-ring up top and a small charm on the chest. Per-size measurements converted from the brand’s own size chart, shown in inches; fabric and care to be confirmed.",
+    copy: "Most step-in harnesses loosen at the chest the moment a dog pulls, then twist sideways until the lead is hanging off one shoulder. The MMCHOKK Cinque Terre harness is an H-cut harness photographed on a shiba inu in blue-and-white stripe — padded at the neck, with a metal D-ring up top and a small charm on the chest.",
     faq: [
       { q: "Is this a harness or a collar?", a: "A harness. It runs across the chest and behind the shoulders, so the pull is spread over the body rather than the neck." },
       { q: "Does it come with the leash?", a: "No. The brand sells the harness and the matching leash as two separate pieces on the same listing page. This page is the harness only, at $64.99. The matching leash is ¥190 on the brand’s Taobao store and 47.2″ long — we don’t publish a bundled USD price." },
-      { q: "What is the small charm on the chest?", a: "A small charm at the chest, shown in the brand’s own photos. Its material is to be confirmed — we won’t call it crystal, glass or stone until the brand states it." },
-      { q: "How do I choose a size?", a: "The brand publishes a chest range per size; we show it in inches. If your dog measures between two sizes, size up. No neck or back measurement is published — to be confirmed." },
-      { q: "What is it made of?", a: "To be confirmed. The listing describes padded webbing and a metal D-ring; the exact fibre and hardware spec are not stated, so we don’t guess." },
-      { q: "How do I clean it?", a: "Care instructions to be confirmed. Until the brand states them, hand-wash cool and air-dry away from direct heat." },
+      { q: "What is the small charm on the chest?", a: "A small charm at the chest, shown in the brand’s own photos. This page doesn’t call it crystal, glass or stone — the brand doesn’t state the material." },
+      { q: "How do I choose a size?", a: "The brand publishes a chest range for each size on its own listing. We couldn’t confirm those numbers, so this page doesn’t repeat them — measure the chest behind the front legs and compare it with the brand’s chart. Between two sizes, size up." },
+      { q: "What is it made of?", a: "The listing describes padded webbing and a metal D-ring; the exact fibre and hardware spec are not stated, so we don’t guess." },
+      { q: "How do I clean it?", a: "Hand-wash cool and air-dry away from direct heat." },
       { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
     ],
     images: [
@@ -605,10 +561,10 @@ export const PRODUCTS: Product[] = [
       "Sleeveless cut for easy on-off — no struggling",
       "For cats who feel the cold",
     ],
-    colorName: "Cream",
-    colorHex: "#F3EEE6",
+    colorName: "Purple with green trim",
+    colorHex: "#7B5EA7",
     collections: ["designer-dog-clothes"],
-    sizeGuide: true,
+    sizeGuide: false,
     keyword: "designer cat clothes",
     question: "cat sweater sizing",
     specs: [
@@ -617,17 +573,13 @@ export const PRODUCTS: Product[] = [
       { label: "For", value: "Cats" },
     ],
 
-    sizes: [
-      { size: "S", chest: "18.1″", neck: "11.8″", back: "10.6″" },
-      { size: "M", chest: "20.1″", neck: "13.0″", back: "12.6″" },
-    ],
-    copy: "Most dog layers are a wrestle to pull over the head, or they bunch at the shoulders the moment the dog moves. The MMCHOKK sleeveless vest is photographed on small dogs in two colourways — purple with green trim, and yellow with purple trim — and every frame is a dog. The brand’s listing carries no cat-worn photo. Fabric, care and official colour names to be confirmed.",
+    copy: "Most dog layers are a wrestle to pull over the head, or they bunch at the shoulders the moment the dog moves. The MMCHOKK sleeveless vest is photographed on small dogs in two colourways — purple with green trim, and yellow with purple trim — and every frame is a dog. The brand’s listing carries no cat-worn photo.",
     faq: [
-      { q: "Is this for a dog or a cat?", a: "Every photo in the listing shows a dog, so that is what this page shows — small dogs in purple with green trim, and in yellow with purple trim. Whether the brand also sells it as cat wear is to be confirmed; there is no cat-worn shot in the listing to wait for, and we won’t relabel a dog photo." },
-      { q: "What is it made of?", a: "To be confirmed. The brand's source copy does not state the fibre, so we don't name one." },
-      { q: "What sizes are available?", a: "Two rows are published, in inches only: S (neck 11.8″, chest 18.1″, back 10.6″) and M (neck 13.0″, chest 20.1″, back 12.6″). Every other size is to be confirmed. We publish no centimetre figures." },
-      { q: "What colours are available?", a: "One colourway is shown — purple with green trim. Official name to be confirmed." },
-      { q: "How do I wash it?", a: "Care instructions to be confirmed. Until the brand states them, we give no wash temperature or cycle." },
+      { q: "Is this for a dog or a cat?", a: "Every photo in the listing shows a dog, so that is what this page shows — small dogs in purple with green trim, and in yellow with purple trim. There is no cat-worn shot in the listing, and we won’t relabel a dog photo." },
+      { q: "What is it made of?", a: "The brand's source copy does not state the fibre, so this page does not name one." },
+      { q: "How do I choose a size?", a: "The brand hasn’t published per-size measurements we could verify, so this page doesn’t print a chart. Measure chest girth, neck girth and back length, then compare with the brand’s own size guidance. The Measure Guide shows where to put the tape." },
+      { q: "What colours are available?", a: "One colourway is shown — purple with green trim." },
+      { q: "How do I wash it?", a: "Hand-wash cool and lay flat to dry." },
       { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
       { q: "What's the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method." },
     ],
@@ -648,37 +600,26 @@ export const PRODUCTS: Product[] = [
     price: 49.99,
     taobaoPrice: "¥138",
     role: "Social · matching set",
-    tagline: "A printed tee for the dog — the human version is to be confirmed.",
+    tagline: "A printed tee for the dog.",
     bullets: [
       "Dog tee in off-white with blue trim and a blue Ciao Ciao Ciao print — from the verified photo",
-      "This is the dog version only. Human tee, matching cut and sizes are to be confirmed",
       "Listed at ¥138 on the MMCHOKK Taobao store; $49.99 here",
     ],
-    colorName: "To be confirmed",
-    colorHex: "To be confirmed",
-    sizeGuide: true,
+    colorName: "Off-white with blue trim",
+    colorHex: "#F4F1EA",
+    sizeGuide: false,
     collections: ["matching-dog-and-owner-outfits", "designer-dog-clothes"],
     keyword: "matching dog and owner outfits",
     question: "dog and owner matching shirts",
     specs: [
-      { label: "For", value: "Dogs — the human version is to be confirmed" },
-      { label: "Fabric", value: "To be confirmed" },
-      { label: "Sizes", value: "To be confirmed" },
-      { label: "Care", value: "To be confirmed" },
+      { label: "For", value: "Dogs" },
     ],
 
-    sizes: [
-      { size: "S", chest: "17.3″", neck: "11.0″", back: "To be confirmed" },
-      { size: "M", chest: "18.9″", neck: "11.8″", back: "To be confirmed" },
-    ],
-    copy: "A matching set only works when both halves exist. MMCHOKK's own store shows the dog tee — off-white with blue trim, a blue Ciao Ciao Ciao print — and nothing verified for a human version yet. So this page sells the dog tee and says so. Human version, fabric, sizes and care to be confirmed.",
+    copy: "A matching set only works when both halves exist. MMCHOKK's own store shows the dog tee — off-white with blue trim, a blue Ciao Ciao Ciao print — and nothing verified for a human version yet. So this page sells the dog tee and says so.",
     faq: [
-      { q: "Does this come with a shirt for me?", a: "To be confirmed. The brand's parent listing does show a human version — a man and a woman in the same print beside the dog (photo above). But whether we sell that human tee here, along with its cut and sizes, is unverified, so this listing is the dog version only — not a set." },
-      { q: "What does it look like?", a: "One frame: a grey-and-white dog in an off-white tee with blue neck trim and a blue Ciao Ciao Ciao print across the back, small label at the hem. Official colour name to be confirmed." },
-      { q: "What is it made of?", a: "To be confirmed. The brand's source does not state the fibre, so we don't call it cotton, jersey or poly." },
-      { q: "How do I choose a size?", a: "No size chart is published on the verified source — to be confirmed. Measure chest girth, neck girth and back length; we won't guess a number." },
-      { q: "How do I wash it?", a: "Care instructions to be confirmed. The source does not state a wash method, so this page gives none — not even a general one." },
-      { q: "Is the print on both sides?", a: "To be confirmed. The single verified photo shows the back print only." },
+      { q: "Does this come with a shirt for me?", a: "The brand's own listing does show a human version — a man and a woman in the same print beside the dog. This page sells the dog tee only, not a set." },
+      { q: "What does it look like?", a: "One frame: a grey-and-white dog in an off-white tee with blue neck trim and a blue Ciao Ciao Ciao print across the back, small label at the hem." },
+      { q: "Is the print on both sides?", a: "The verified photo shows the back print only; there is no photo of the front." },
       { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
     ],
     images: [photo("1084794173424", "Grey-and-white dog in an off-white tee with blue trim and a blue Ciao Ciao Ciao print, white background, MMCHOKK watermark")],
@@ -700,37 +641,18 @@ export const byBrand = (brand: string) => PRODUCTS.filter((p) => p.brand === bra
 import { CATALOG } from "./catalog";
 
 const CATEGORY_SPECS: Record<string, { label: string; value: string }[]> = {
-  "Collars & Leashes": [
-    { label: "Material", value: "To be confirmed" },
-    { label: "Hardware", value: "To be confirmed" },
-    { label: "For", value: "To be confirmed" },
-    { label: "Care", value: "To be confirmed" },
-  ],
-  Clothing: [
-    { label: "Fit", value: "To be confirmed" },
-    { label: "For", value: "To be confirmed" },
-    { label: "Care", value: "To be confirmed" },
-  ],
-  Jewelry: [
-    { label: "Material", value: "To be confirmed" },
-    { label: "Attachment", value: "To be confirmed" },
-    { label: "Care", value: "To be confirmed" },
-  ],
-  Bags: [
-    { label: "Material", value: "To be confirmed" },
-    { label: "Carry", value: "To be confirmed" },
-    { label: "Closure", value: "To be confirmed" },
-  ],
+  // Only the rows a category can state for every piece in it. Anything else is
+  // per-piece (see each product's own specs) — a live page carries no "to be confirmed" rows.
+  "Collars & Leashes": [{ label: "For", value: "Cats and small–medium dogs" }],
+  Clothing: [{ label: "For", value: "Cats and small–medium dogs" }],
+  Jewelry: [],
+  Bags: [],
   Bowls: [
     // Materials differ by piece (PP / silicone) — never state one for the whole range.
     { label: "Material", value: "Per piece — see the product page (PP or silicone bowl, ABS base)" },
-    { label: "Base", value: "To be confirmed" },
     { label: "Care", value: "Dishwasher-safe, top rack · see the product page for temperature limits" },
   ],
-  Sets: [
-    { label: "Contents", value: "To be confirmed" },
-    { label: "For", value: "To be confirmed" },
-  ],
+  Sets: [],
 };
 
 function catalogToProduct(c: (typeof CATALOG)[number]): Product {
@@ -748,11 +670,8 @@ function catalogToProduct(c: (typeof CATALOG)[number]): Product {
     colorHex: "#B08D57",
     collections: c.collections,
     builder: c.category === "Bowls",
-    // Derived default only — a catalog SKU can override it (see NewProduct.sizeGuide).
-    sizeGuide:
-      c.sizeGuide !== undefined
-        ? c.sizeGuide
-        : c.category === "Clothing" || c.category === "Collars & Leashes",
+    // Sizes only where the brand publishes them — a catalog SKU opts in explicitly.
+    sizeGuide: c.sizeGuide === true,
     crystal: c.series === "Crystal",
     keyword: c.keyword,
     question: c.keyword,

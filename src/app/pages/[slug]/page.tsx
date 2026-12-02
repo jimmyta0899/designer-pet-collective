@@ -40,7 +40,7 @@ const PAGES: Record<string, { title: string; intro: string; blocks: Block[] }> =
     blocks: [
       { h: "How to measure", p: "Measure chest girth (around the widest part of the ribcage), neck girth (where the collar sits) and back length (from the base of the neck to the tail). Keep the tape snug, not tight." },
       { h: "Between sizes", p: "If your pet falls between two sizes, choose the larger one. A little room is better than a tight fit." },
-      { h: "Measurements", p: "Where the brand publishes a size table, the product page shows it in inches. Where a row reads \u201cTo be confirmed\u201d, the brand has not published that measurement — we don't invent numbers." },
+      { h: "Measurements", p: "Where the brand publishes a size table, the product page shows it in inches. Where the brand has not published a measurement, the table leaves that row out — we don't invent numbers." },
       { h: "Still unsure", p: "Send your pet's measurements and the product you're considering through the form on our Contact page — we'll recommend a size." },
     ],
   },

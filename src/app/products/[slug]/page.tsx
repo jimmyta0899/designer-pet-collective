@@ -5,7 +5,6 @@ import { ALL_PRODUCTS, getAnyProduct } from "@/lib/products";
 import PurchaseArea from "@/components/PurchaseArea";
 import ProductCard from "@/components/ProductCard";
 import Reveal from "@/components/Reveal";
-import { SIZE_DATA } from "@/lib/sizes";
 import BrandStrip from "@/components/BrandStrip";
 
 export function generateStaticParams() {
@@ -29,6 +28,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const product = getAnyProduct(slug);
   if (!product) notFound();
 
+  // A launch page carries no "to be confirmed" rows: a spec that isn't known is
+  // left out rather than shown as a placeholder. Same for FAQ answers and bullets.
+  const isTbc = (v: string) => /to be confirmed/i.test(v);
+  const cleanSpecs = product.specs.filter((s) => !isTbc(s.value));
+  const cleanFaq = product.faq.filter((f) => !isTbc(f.a));
+
   const related = ALL_PRODUCTS.filter((p) => p.slug !== slug && (
     p.collections.some((c) => product.collections.includes(c))
   )).slice(0, 3);
@@ -36,7 +41,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: product.faq.map((f) => ({
+    mainEntity: cleanFaq.map((f) => ({
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -133,7 +138,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <div className="micro-label mb-4">The solution</div>
               <h3 className="display text-4xl mb-8">Designed to work.</h3>
               <div className="grid md:grid-cols-3 gap-8">
-                {product.bullets.map((b, i) => (
+                {product.bullets.filter((b) => !isTbc(b)).map((b, i) => (
                   <div key={i}>
                     <div className="display text-3xl mb-3" style={{ color: "var(--brass)" }}>0{i + 1}</div>
                     <p style={{ color: "var(--stone)" }}>{b}</p>
@@ -159,13 +164,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </div>
           </section></Reveal>
 
-          {/* 5 · specs table (+ size chart for clothes) */}
+          {/* 5 · specs table (+ size chart for clothes) — omitted entirely when there is nothing verified to show */}
+          {(cleanSpecs.length > 0 || (product.sizeGuide && (product.sizes?.length ?? 0) > 0)) && (
           <Reveal><section className="section-sm">
             <div className="micro-label mb-6">Specifications</div>
             <div className="max-w-3xl">
+              {cleanSpecs.length > 0 && (
               <table className="w-full text-sm border-collapse">
                 <tbody>
-                  {product.specs.map((s) => (
+                  {cleanSpecs.map((s) => (
                     <tr key={s.label} className="border-b hairline">
                       <td className="py-4 w-1/3" style={{ color: "var(--stone)" }}>{s.label}</td>
                       <td className="py-4">{s.value}</td>
@@ -173,24 +180,24 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   ))}
                 </tbody>
               </table>
-              {product.sizeGuide && (
+              )}
+              {product.sizeGuide && (product.sizes?.length ?? 0) > 0 && (
                 <details className="mt-8">
                   <summary className="display text-2xl cursor-pointer">Full size chart</summary>
                   <table className="w-full text-sm border-collapse mt-5">
                     <thead><tr className="border-b hairline text-left"><th className="py-2">Size</th><th>Chest</th><th>Neck</th><th>Back</th></tr></thead>
                     <tbody>
-                      {(product.sizes ?? SIZE_DATA).map((s) => (
+                      {(product.sizes ?? []).map((s) => (
                         <tr key={s.size} className="border-b hairline"><td className="py-3">{s.size}</td><td>{s.chest}</td><td>{s.neck}</td><td>{s.back}</td></tr>
                       ))}
                     </tbody>
                   </table>
-                  {product.sizes && (
-                    <p className="text-xs mt-3" style={{ color: "var(--stone)" }}>Garment measurements, hand-taken — allow about 1/2″–3/4″ between pieces.</p>
-                  )}
+                  <p className="text-xs mt-3" style={{ color: "var(--stone)" }}>Garment measurements, hand-taken — allow about 1/2″–3/4″ between pieces.</p>
                 </details>
               )}
             </div>
           </section></Reveal>
+          )}
 
           {/* 6 · trust — shipping written in the open */}
           <Reveal><section className="section-sm" style={{ background: "var(--sand)", maxWidth: "none", marginInline: "calc(50% - 50vw)", paddingInline: "max(24px, calc((100vw - 1280px)/2))" }}>
@@ -209,7 +216,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <Reveal><section className="section">
             <div className="micro-label mb-6">Questions</div>
             <div className="max-w-3xl mb-16">
-              {product.faq.map((f) => (
+              {cleanFaq.map((f) => (
                 <details key={f.q} className="border-b hairline py-5 group">
                   <summary className="display text-xl cursor-pointer flex justify-between items-center">
                     {f.q}<span className="transition-transform group-open:rotate-45">+</span>

@@ -19,8 +19,10 @@ export default function PurchaseArea({ product }: { product: Product }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const needSize = product.sizeGuide;
+  const needSize = product.sizeGuide && (product.sizes?.length ?? 0) > 0;
   const canAdd = !needSize || size !== "";
+  // A launch page shows no "to be confirmed" placeholders.
+  const bullets = product.bullets.filter((b) => !/to be confirmed/i.test(b));
 
   const addToBag = () => {
     if (!canAdd) return;
@@ -36,7 +38,7 @@ export default function PurchaseArea({ product }: { product: Product }) {
         <p className="text-2xl mb-7">${product.price.toFixed(2)}</p>
 
         <ul className="space-y-3 mb-8">
-          {product.bullets.map((b, i) => (
+          {bullets.map((b, i) => (
             <li key={i} className="flex gap-3 text-[14px] leading-relaxed">
               <span style={{ color: "var(--brass)" }}>—</span><span>{b}</span>
             </li>
