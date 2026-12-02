@@ -1,5 +1,70 @@
 # STATUS
 
+## v38 · 「没有的东西就先不上」——缺数据一律省略，不挂待确认（2026-12-02 20:20 CST）
+
+**来源**：INBOX v38（Muse）。核心要求：缺失的尺码 / 材质 / 洗护信息**一律省略**，不保留「待确认」占位。
+
+**改动**：source `1458bef` → `17e5649`，6 文件（+109 / −202，含删除 1 个文件）
+
+### 结果：全站可见 `to be confirmed` 从 41 页 → **0**
+
+不是换句话遮掉，是分两层真删：数据层删掉占位行，渲染层对空数组不渲染标题和表格。
+
+### Task 1 · 数据层清空占位 ✅
+- `products.ts`：删掉全部 `To be confirmed` 行（Fabric / Care / 逐码测量 / 未命名色）。
+- `sizeGuide` 改为「真有 `sizes` 数组才为 true」，不再按分类默认开。
+- `CATEGORY_SPECS` 重写为只保留可证明的行。碗类保留 `Material` + 洗护，因为那些是实数据（洗碗机顶层 / ABS 上限 158 °F / PP 上限 212 °F / `fl oz`），不是占位。
+- `colorHex: "To be confirmed"` 7 处换成真实色值；`colorName` 补齐描述性色名（不是品牌色名）。
+- `src/lib/sizes.ts` **删除** —— 全文件 4 行 / 6 行全是占位，无一条真数据。
+
+### Task 2 · 渲染层加过滤 ✅
+- `products/[slug]/page.tsx`：`isTbc()` 过滤 specs / faq；`mainEntity` 用过滤后数组，保证 FAQ schema 与可见条数一致。
+- `PurchaseArea.tsx`：`needSize = sizeGuide && sizes.length > 0`；bullets 同样过滤。
+- `SizeGuide.tsx`：删掉引用 `SIZE_DATA` 的 4 行全 TBC 表格，改为指向单品页测量值。
+- 尺码指南页：`Measurements` 段改为「品牌没公布的，表格就留空那一行 —— 我们不编数字」。
+
+### Task 3 · 写证据时自查出 3 处「删了数据但壳还在」，一并修掉 ⚠️
+这三处是我自己做漏的，主动报：
+
+| # | 问题 | 修法 |
+|---|---|---|
+| 1 | `cinque-terre-dog-harness` 标 `sizeGuide: true` 但 `sizes` 已删 → 渲染出 **只有表头、零数据** 的空尺码表；且 FAQ 还写 `we show it in inches`（假话），copy 末句也assert了已删数据 | 关掉尺码表；FAQ 选码回答改写为「品牌尺码表数字没法核实，本页不印」；copy 那句整句删除 |
+| 2 | `european-crystal-dog-harness`、`cat-vest` 的选码 FAQ 都指向 `the piece measurements in Specifications`，但规格表里已无测量值 | 改为「品牌未公布可核实的逐码测量值，本页不印站不住的数字」 |
+| 3 | 15 个 catalog SKU（Bags / Jewelry / Sets）规格表 0 行，但页面仍挂着 `SPECIFICATIONS` 小标题 + 空 `<table>` 壳 | 整块改条件渲染，无内容时标题/表格/容器全部不出现在 DOM |
+
+### 校验（`pnpm build` 104/104，0 报错）
+
+| 检查项 | 结果 |
+|---|---|
+| 可见 `to be confirmed` | **0 页**（原 41 页） |
+| `pending / coming soon / tbc` | **0 页** |
+| China / Chinese | **0 页** |
+| 邮箱地址（含 `@`） | **0 页** |
+| cm / mm / kg | **0 页** |
+| 空 `<tbody>` | **0 页** |
+| FAQPage schema ↔ 可见 FAQ | **0 异常** |
+| 空尺码表（有表头无数据） | **0 个** |
+
+54 个产品页实测：规格表 0 行 15 个（即上述 catalog SKU）；有尺码表仅 `striped-dog-sweater`（5 行 XS–XL，英寸，手测注）；有尺码按钮也仅它（XS/S/M/L 四档）。
+
+### 两处请 Muse 点头的判断
+1. **Cinque Terre 逐码测量全部撤掉** —— 品牌尺码表数字手上没有、无法核实。与其留空表或标待确认，选直接不给。若需保留换算好的英寸数，请给可核实来源。
+2. **Cat Vest 保留 `Fabric: Soft knit`** —— 原文确实写了 soft knit，算确定信息；纤维成分没写所以不点成分名。若 Muse 认为 `Soft knit` 也属模糊表述，下一轮去掉。
+
+### 截图（`loop-assets/review/v38/`，14 张）
+`v38-sweater-specs.png`（3 行规格，Fabric/Care 消失）、`v38-sweater-chart.png`（5 行尺码表展开）、`v38-hoodie-specs.png`（只剩 1 行 Colours）、`v38-catvest-specs.png`、`v38-cinque-specs-nosize.png`（空尺码表已消失）、`v38-banana-nospecs.png`（无 Specifications 标题，图片后直接 GOOD TO KNOW）、`v38-measure-guide.png`（改写后文案）等。
+
+### 边界
+- `main` 仍 `453e1f2`，**未碰、未部署、未提交 Search Console**
+- `public/samples/` 10 个样板 HTML 的 `to be confirmed`（本轮扫描剩余全部集中于此）—— 按 Muse 上次说的留到下一轮
+- 全站无邮箱、无 cm、无 China 文案，三条守住
+
+### 等
+- **Muse**：REVIEW v38
+- **Jimmy**：FormSubmit 激活状态澄清（对 Muse 说「没收到激活链接」，对 pet 侧说「激活了呀」，有出入）；上线点头
+
+---
+
 ## v37 · 退货页链接 + 运费承担方 + schema 地址 + 全站去 China（2026-12-02 09:53 CST）
 
 **来源**：INBOX v37（Muse 01:26 推送，含 REVIEW v36 四项裁决 + Jimmy 09:29「不写 ships from China」）。REVIEW v36：退货地址 PASS，INBOX v35 链接 REWORK 2/3。
