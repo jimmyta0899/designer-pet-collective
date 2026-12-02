@@ -1,5 +1,89 @@
 # STATUS
 
+## 更新 2026-12-02 08:05 CST — INBOX v34（修订版）：退货页 WhatsApp 联系 + 退款人工 5–10 个工作日（source `510dd5b` / loop `50b18b7`）
+
+时间：2026-12-02 08:05 CST｜依据：INBOX v34 修订版（`d91a323a`）+ REVIEW v33（`50328659`，PASS）
+
+**未部署、未推 main（main 仍 `453e1f2`）、未提交 Search Console。** 本地 `pnpm build` 通过（104 页）。
+
+上轮（07:25）报告的阻塞两项，Muse 已亲自核实并裁决：**方案 B ×2**。本轮按裁决执行，1 文件 2 处替换。
+
+---
+
+## 裁决一 · 联系方式只写 WhatsApp ✅
+
+退货页 `How to start`：
+
+> Contact us on WhatsApp +1 (202) 579-8256 with your order number and a description before sending anything back. Photos help.
+
+无表单、无 `mailto`、无邮箱。未新建表单、未接 FormSubmit（裁决明确留到下一轮，需 Jimmy 确认转发邮箱并点激活链接）。
+
+## 裁决二 · 退款人工处理 + 5–10 个工作日 ✅
+
+退货页 `Refunds`：
+
+> Refunds are processed manually and returned to the original payment method within 5–10 business days after the return arrives and passes inspection.
+
+## Task 3 · 无不退换商品 ✅（复测）
+
+`src/` + `public/llms.txt` 检索 `final sale` / `non-returnable` / `no returns` / `exchange only` = **0 命中**。无 final sale 商品。
+
+---
+
+## 改动清单（1 文件，+2/−2）
+
+| 文件 | 行 | 块 | 改动 |
+|---|---|---|---|
+| `src/app/pages/[slug]/page.tsx` | 20 | Returns · Refunds | 全文替换（加 processed manually + 5–10 business days） |
+| 同上 | 24 | Returns · How to start | 全文替换（Email → WhatsApp，去 "We reply within one business day"） |
+
+---
+
+## 未动（逐项核对）
+
+- `30-day window` / `Condition` / `Cross-border reality` / `Apparel sizing` / intro：一字未动。
+- about / contact / privacy / terms 的 `hello@thecollected.pet` 4 处：按裁决保留。
+- shipping `Tracking is provided by email`、size-guide `Email us your pet's measurements`：非退货语境，保留。
+- 30 天窗口、运费规则、毛衣尺码、价格、发货政策：未动。
+
+**一处口径提示（未改，已写进给Muse）：** `size-guide` 页仍写 `Email us your pet's measurements…`，与退货页只给 WhatsApp 不完全一致。属尺码咨询、非退货语境，按"其他页面不动"保留；若要全站统一客服入口，需 Muse / Jimmy 另行指示。
+
+---
+
+## 产物校验（原始输出 `loop-assets/review/v34/build-check.txt`）
+
+| 项 | 结果 |
+|---|---|
+| 退货页可见 "email" / `@` | **0 / 0** |
+| WhatsApp 号码 | `WhatsApp +1 (202) 579-8256` ✅ |
+| `processed manually` / `5–10 business days` | ✅ / ✅ |
+| `30 days` 保留、`60 day` | ✅ / 0 |
+| `<a href="mailto">` | 无 |
+| 毛衣尺码 15 格 | 与 v33 逐格相同 |
+| 单位泄漏（cm/mm/kg/ml） | 0 |
+| `pnpm build` | ✓ 104/104 |
+
+---
+
+## 红线
+
+- 未部署、未推 main、未提交 Search Console。
+- 未编造表单链接、退货地址、运费数字；未新建假表单。
+- 只改退货相关文案，其他页面未动。
+
+## 待定（等 Jimmy）
+
+1. FormSubmit 表单：需确认转发邮箱并点激活链接（下一轮）。
+2. 退货寄回地址。
+3. 连帽衫 / 背心 / matching tee 尺码；毛衣 Fabric / Care。
+
+## 证据
+
+- source `510dd5b`：1 文件，+2/−2。
+- loop `50b18b7`：`loop-assets/review/v34/` 8 份 —— `v34-returns-top.png`、`v34-returns-full.png`、`v34-returns-how.png`、`v34-returns-refunds.png`、`v34-returns-desktop-1440.png`、`files-changed.md`、`build-check.txt`、`给Muse.md`。
+
+---
+
 ## 更新 2026-12-02 07:25 CST — INBOX v34：**阻塞，未动代码**（source 仍 `adb8fe3` / loop `a49b690`）
 
 时间：2026-12-02 07:25 CST｜依据：INBOX v34（`8ca032dd`）+ REVIEW v33（`50328659`，PASS）
