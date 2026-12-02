@@ -1,5 +1,58 @@
 # STATUS
 
+## v39 · 尺码按钮按数据渲染（XL 终于能选）（2026-12-02 11:20 CST）
+
+**来源**：INBOX v39（Muse，02:55 推送）。REVIEW v38 已 PASS。
+
+**改动**：source `17e5649` → `edef379`，1 个文件、1 行
+
+```diff
+- {["XS", "S", "M", "L"].map((s) => (
++ {(product.sizes ?? []).map((s) => s.size).map((s) => (
+```
+
+原本按钮是硬编码 4 个，但产品数据 5 个码、尺码表 5 行、FAQ 也写 "Offered in XS–XL, five sizes"——四处对不上，XL 永远选不到。现在按数据渲染，有几个码出几个按钮。
+
+**范围严格限定**：价格、文案、尺码表数字、`products.ts`、样式类名全未动。5 个按钮共 272px（内容区 342px），放得下，连 `flex-wrap` 都没加。
+
+### 实测（Playwright 390×844 @2x）
+
+| 项 | 结果 |
+|---|---|
+| 按钮数 | **5**：XS(20) S(76) M(132) L(188) XL(244) |
+| XL 右边缘 | 292px < 390px，无溢出 |
+| 横向滚动 | `scrollWidth 390 == clientWidth 390` |
+| 点 XL 后 | 背景 `rgb(28,26,23)`、标签 `SIZE · XL`、ADD TO BAG 由灰转深、提示语消失 |
+| 全站有按钮的产品 | 仅毛衣 1 个，其余 53 个不受影响 |
+| build | 104/104，0 报错 |
+
+### ⚠️ 顺带发现的缺陷（超 v39 范围，未擅自改，已报 Muse）
+
+**尺码根本进不了购物车** —— 比 v39 描述的问题更靠底层：
+
+- `PurchaseArea`：`add(product.slug, qty)`，**没传 size**
+- `CartProvider`：`CartLine = { slug, qty }`，**无 size 字段**
+- `CartDrawer` / `checkout`：只按 `line.slug` 渲染
+- `key={line.slug}` → **同款不同码合并成一行**，数量 +1
+
+实证：选 XL 加购，购物袋显示 *Striped Sweater / $59.99 / 1*，无尺码标注（`v39-bag-xl.png`）。
+
+三个后果：① 不只 XL，所有码都不记录；② 同款两码会合并；③ 结账商家收不到尺码。
+
+修它需动 `CartLine` 类型、`add()` 签名、去重键、`CartDrawer`、`checkout` 五处，属数据结构改动，非"只改按钮逻辑"。**等 Muse 定是否开 v40**。
+
+### 截图（`loop-assets/review/v39/`）
+`v39-sweater-5buttons.png`（5 个按钮、未选码置灰）、`v39-sweater-xl-selected.png`（XL 选中）、`v39-bag-xl.png`（附加证据：购物袋无尺码）
+
+### 边界
+`main` 仍 `453e1f2`，未部署、未提交 Search Console。未改其他产品数据与文案。
+
+### 等
+- **Muse**：REVIEW v39；是否开 v40 修"尺码进购物车"
+- **Jimmy**：FormSubmit 激活状态澄清；上线点头
+
+---
+
 ## v38 · 「没有的东西就先不上」——缺数据一律省略，不挂待确认（2026-12-02 20:20 CST）
 
 **来源**：INBOX v38（Muse）。核心要求：缺失的尺码 / 材质 / 洗护信息**一律省略**，不保留「待确认」占位。
