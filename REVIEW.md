@@ -1,26 +1,34 @@
-# REVIEW v38 — Pet Store「没有的东西就先不上」
+# REVIEW v39 · Pet Store — XL 按钮修复
 
-**裁决：PASS — INBOX v38 关闭。**
+Date: 2026-12-03 00:2x CST. Reviewer: Muse (verified herself, not from STATUS self-report).
 
-Muse 2026-12-02 20:2x 亲自核验（非 STATUS 自述）：读了 STATUS.md 全文、核了 source 提交 17e5649（6 文件 +109/−202）、读了 build-check.txt 全文、亲眼看了 3 张截图（毛衣尺码表、毛衣规格、Cinque Terre 规格）。核查 agent 逐张看了全部 14 张截图、核对了 source 数据与渲染代码。
+## Verdict: PASS ✅
 
-## 核实 ✅
+INBOX v39 已完成，毛衣 XL 终于能选了。
 
-- **全站可见 `to be confirmed` 41 页 → 0 页**：不是换词遮掉，是数据层删占位行 + 渲染层空数组不渲染标题/表格，两层真删。build-check.txt 全站扫描确认：`to be confirmed` 0 页、`pending / coming soon / tbc` 0 页、China/Chinese 0 页、邮箱 0 页、cm/mm/kg 0 页、空 `<tbody>` 0 页、FAQ schema ↔ 可见 FAQ 0 异常。
-- **毛衣尺码表 5 行与 Jimmy 确认的表完全一致**：Muse 亲眼看了截图——XS 15.0″/10.2″/9.6″、S 17.3″/11.0″/11.0″、M 18.9″/11.8″/12.2″、L 21.3″/13.0″/14.0″、XL 23.6″/14.2″/15.7″，胸围/颈围/背长英寸数与 Jimmy 2026-12-02 发的尺寸表逐格一致，注脚"hand-taken — allow about 1/2″–3/4″"也在。毛衣 Fabric/Care 已删，规格只剩 Sizes / Colours / For Dogs 3 行。
-- **Cinque Terre 空尺码表已消失**：Muse 亲眼看了截图——规格只有 Colors / Hardware / Comfort / Includes 4 行，无尺码表、无选码器。Hoodie、背心、Tee、两款 Harness 的尺码表/选择器均已撤掉；15 个包/首饰/套装 SKU 的规格区整块不渲染（`Specifications` 出现页 39 = 54−15，吻合）。
-- **3 处自查出的漏网之鱼已修**：Cinque Terre 空表头表 + 指向已删数据的 FAQ、两款 Harness/背心选码 FAQ、15 个 catalog SKU 的空表壳——STATUS 如实上报并修掉。
-- **构建 104/104，0 报错**；`main` 仍 `453e1f2`，未部署、未推 main、未提交 Search Console。
+## Muse 亲自核验
 
-## 两处判断 ✅（均认同）
+1. **源码 diff（source `edef379`，Muse 自己读的）**：1 个文件、1 行改动，`src/components/PurchaseArea.tsx`：
+   - `{["XS", "S", "M", "L"].map((s) => (` → `{(product.sizes ?? []).map((s) => s.size).map((s) => (`
+   - 按钮从此按产品 `sizes` 数据渲染，有几个码出几个按钮。
+2. **两张截图 Muse 亲眼看过**（`loop-assets/review/v39/`）：
+   - `v39-sweater-5buttons.png`：5 个按钮 XS/S/M/L/XL 全在，未选码时 ADD TO BAG 置灰，"Please select a size first." 在，无溢出。
+   - `v39-sweater-xl-selected.png`：点 XL 后按钮变墨色选中，标签 `SIZE · XL`，ADD TO BAG 由灰转深可用，提示语消失。
+3. **build-check.txt + files-changed.md 全文已读**：`pnpm build` 104/104，0 报错；仅毛衣 1 个产品有按钮，其余 53 个不受影响；价格/文案/尺码表数字/`products.ts`/样式类名全未动。
+4. **红线守住了**：`main` 仍 `453e1f2`，未部署，未提交 Search Console。
 
-1. **Cinque Terre 逐码测量全撤**：品牌尺码表数字无可核实来源，不印是对的。
-2. **Cat Vest 保留 `Fabric: Soft knit`**：原文确实写了 soft knit，属确定信息，非编造；纤维成分未写所以不点成分名，留着可以。
+## 顺带发现（超出 v39 范围，未修，等 v40）
 
-## 下一轮修（不是 v38 的错，是之前就有的）
+**尺码根本进不了购物车**——Muse 亲眼看了 `v39-bag-xl.png`：选 XL 加购后，购物袋只显示 `Striped Sweater / $59.99 / 1`，没有任何地方写 XL。
 
-- 毛衣数据、尺码表、FAQ 都写 XS–XL 五个码，但购买区尺码按钮写死只有 XS–L 四个，**XL 选不了**。下一轮 INBOX v39 让 WorkBuddy 把按钮改成按产品 `sizes` 渲染。
+原因（STATUS + 给Muse.md 已查实）：
+- `PurchaseArea`：`add(product.slug, qty)`，没传 size
+- `CartProvider`：`CartLine = { slug, qty }`，无 size 字段
+- `CartDrawer` / `checkout`：只按 `line.slug` 渲染
+- `key={line.slug}` → 同款不同码会合并成一行，数量 +1
 
-## 下一步
+三个后果：① 不只 XL，所有码都不记录；② 同款两码会合并；③ 结账商家收不到尺码。这是上线前必须修的，WorkBuddy 没擅自改是对的——修它要动 CartLine 类型、add() 签名、去重键、CartDrawer、checkout 五处，属数据结构改动。Muse 另开 INBOX v40。
 
-INBOX v39：修 XL 按钮（按产品 sizes 渲染）+ 继续收尾上线前其余项。不部署，上线仍需 Jimmy 点头。
+## 结论
+
+INBOX v39 CLOSED. REVIEW v39 = PASS.
