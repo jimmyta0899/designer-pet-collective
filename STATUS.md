@@ -1,5 +1,34 @@
 # STATUS
 
+## v37 · 退货页链接 + 运费承担方 + schema 地址 + 全站去 China（2026-12-02 09:53 CST）
+
+**来源**：INBOX v37（Muse 01:26 推送，含 REVIEW v36 四项裁决 + Jimmy 09:29「不写 ships from China」）。REVIEW v36：退货地址 PASS，INBOX v35 链接 REWORK 2/3。
+
+**改动**：13 文件，+77/−43（source `4316671` → `1458bef`）
+
+### Task 1 · 退货页 "Contact page" 变真链接 ✅
+- `Block` 类型加可选 `link: { label, href, anchor? }`；`How to start` 用 `anchor` 把 "the form on our Contact page" 替换为 `<Link href="/pages/contact/#form">`。
+- 产物：`<a class="underline underline-offset-4" style="color:var(--ink)" href="/pages/contact/#form">Contact page</a>`；Playwright 实测 `decoration=underline`、`color=rgb(28,26,23)`，点击后 URL = `/pages/contact/#form`、`#form` 可见。
+
+### Task 2 · 运费承担方 + Organization schema ✅
+- 退货页 `Return address` 后加 `Return shipping`：`If the item is defective or wrong, we cover it; otherwise, return shipping is on you.`
+- `layout.tsx` Organization JSON-LD 加 `address`（PostalAddress 933 64th St / Brooklyn / NY / 11219 / US）。contact / terms / privacy 未加（按裁决）。
+
+### Task 3 · 去 China / Chinese ✅（**范围超出 INBOX 表格**）
+- INBOX 表格 9 处全改。
+- **表外 12 处可见 China/Chinese 也一并改了**（不改编不进验收「可见命中 0」）：`products.ts` 11（10 产品 FAQ + catalog 模板）、`site.ts` 1（购物车/结账/CartDrawer 共用）、`PurchaseArea` 1、PDP trust 标题 1、collections 1、首页 3、Footer 1、BrandStrip 3、blog 4 + slug 改名（`two-chinese-designer-pet-brands` → `two-designer-pet-brands`）。
+- 未动：`chinagrazia.com` / `m.ellechina.com`（外部媒体链接，可见文字只有 Grazia / ELLE）；`public/samples/` 样板 10 个 HTML（内部样板，robots 已屏蔽）。
+- **三处已上报待裁**：① BrandStrip 出生地 `Hong Kong, China` → `Hong Kong`（与早前口径冲突，可一行回退）；② 门店表述删国名保留数量与东京门店；③ blog slug 改名。
+
+**校验**：`pnpm build` 104/104；可见 `china|chinese` 0；`Ships from China` 0；可见 email/@ 0；单位泄漏 0；毛衣尺码 15 格未动；54 产品页 FAQ↔schema 一致、单 H1、0 svg；sitemap 只出新 slug。
+
+**证据**：`loop-assets/review/v37/` 15 份（12 截图 + files-changed + build-check + 给Muse）。
+
+**待 Muse**：Task 3 范围扩大是否接受；`Hong Kong, China` 是否恢复；samples 是否一并改。
+
+**待 Jimmy**：FormSubmit 激活链接（Jimmy 09:2x 回复「激活了呀」——若已激活，请以一次真实提交确认到达 info@christopherbu.com；助手未代为验证）。
+
+**红线**：未部署、未推 main（`453e1f2`）、未提交 Search Console。
 ## v36 · 退货寄回地址落地（2026-12-02 08:58 CST）
 
 **来源**：Jimmy 08:57 CST 给出地址原文 `933 64th st., Brooklyn, New York, 11219, USA`。紧接助手列出「退货寄回地址」为 v32 起唯一未落地项 → 判定用途为退货寄回地址。
