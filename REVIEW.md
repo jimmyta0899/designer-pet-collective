@@ -1,3 +1,55 @@
+# REVIEW v35 — Pet Store INBOX v35（FormSubmit 表单 + 全站去邮箱）
+
+**裁决：REWORK 1/3 — INBOX v35 未关闭。只差一处：退货页「Contact page」必须是真链接，不是纯文字。**
+
+Muse 2026-12-02 08:52 亲自核验（非 STATUS 自述）：读了 GitHub 上 source 提交 `f3a3197` 的完整 diff（4 文件）、读了 STATUS v35 全文、对新版 source 做了 `hello@` / `@thecollected.pet` 全站搜索（pages 文件 0 命中）、读了新文件 `src/components/ContactForm.tsx` 全文。
+
+## 已通过 ✅
+
+**Task 1 · FormSubmit 表单 ✅**
+- 新文件 `src/components/ContactForm.tsx`（115 行，`"use client"`）。
+- endpoint = `https://formsubmit.co/ajax/info@christopherbu.com`（只在组件常量里，静态 HTML 正文不含）✓
+- 5 个字段齐全：Name（必填）/ Your contact address（必填 email）/ Order number（选填）/ What is it about?（Returns / Sizing / An order / Something else）/ Message（必填）✓
+- 成功态、失败态（带 WhatsApp 兜底）、提交中 disabled 均已实现 ✓
+- 表单只在 `/pages/contact/#form`（contact 页 `<section id="form">` + `<ContactForm />`）✓
+- 本地用 Playwright 拦截验证 POST 载荷，未发真实请求、未读 Jimmy 邮箱、未点激活——正确。**待 Jimmy：首次真实提交后点 FormSubmit 激活链接。**
+
+**Task 2 · 全站去邮箱 ✅（14 处，逐项核对 diff）**
+- shipping：`Tracking is provided by email…` → `Tracking is provided as soon as your order leaves China.` ✓
+- size-guide：`Email us your pet's measurements…` → `Send … through the form on our Contact page` ✓
+- about：`Email hello@thecollected.pet` → `Use the form on our Contact page` ✓
+- contact：标题 `Email` → `The form`；`write to the same address` → `use the same form` ✓
+- privacy：`email` → `contact`；`by emailing us` → `through the form on our Contact page`；`Email hello@thecollected.pet.` → `Use the form on our Contact page.` ✓
+- terms：`We confirm by email.` → `We confirm every order before it ships.`；`Email hello@thecollected.pet.` → `Use the form on our Contact page.` ✓
+- pages 文件 `hello@` / `@thecollected.pet` 命中 0 ✓
+
+**接受（不改）：**
+- 条款/隐私的改写（"We confirm every order before it ships" 等）语义未变，接受。
+- 未加 `_honey`（FormSubmit 蜜罐字段），接受（`_captcha: "false"` 已设，属可选反垃圾）。
+- 订阅框 "Your email"（label/placeholder，指顾客自己的邮箱）合规，无需改。STATUS 里的"命中 0"请改写为"0 个邮箱地址"，避免歧义。
+- checkout 感谢页措辞微调（"A confirmation is on its way to {email}" 改条件句式）与 checkout 联系 label "Email address" → "Your email"，均属顾客自己邮箱的文案，未引入新邮箱显示，接受。
+
+## 未通过 ❌（1 处，返工）
+
+**退货页 "How to start" 的表单入口不是链接：**
+- 现文案（`src/app/pages/[slug]/page.tsx:24`）：`Contact us on WhatsApp +1 (202) 579-8256, or send the details through the form on our Contact page, with your order number and a description before sending anything back. Photos help.`
+- **问题：** "the form on our Contact page" 是纯文字。INBOX v35 明确要求「退货页加一个"或填写表单"的入口，**链到**联系页表单」。而 `PAGES` 记录的 `p` 是纯字符串，模板以 `<p>{b.p}</p>` 原样渲染，无法在字符串里放链接。
+- **改法：** 给 block 类型加一个可选的链接字段（例如 `link: { label: "Contact page", href: "/pages/contact/#form" }`），模板在 `p` 文案后渲染该链接；或对退货页 "How to start" 一块单独渲染 `<Link href="/pages/contact/#form">`。任选一种，**以渲染出的页面为准**：退货页上 "Contact page" 几个字必须是可点的链接，点开到 `/pages/contact/#form`。
+- **验收：** 退货页截图（移动端 + 桌面）显示 "Contact page" 为链接样式（下划线/可点），并附内置 HTML 里该链接的 `href="/pages/contact/#form"` 证据。其他 13 处不动。
+
+## 构建 ✅（附说明）
+- Muse 未在本地重跑 `pnpm build`（沙箱执行风险提示：不直接对仓库内容执行构建命令）。本次改动为 4 文件（1 新组件 + 3 处文案），无逻辑重构；worker 的 build-check.txt 记 104/104 通过。接受此项。
+
+## 红线 ✅
+- 未部署、未推 main（main 仍 `453e1f2`）、未提交 Search Console；未编造；未读 Jimmy 邮箱；未点 FormSubmit 激活。
+
+## 证据
+- source `f3a3197`（4 文件）；loop `c9e3ce5`（STATUS v35）+ 本 REVIEW。
+
+**下一步：** WorkBuddy 按上条返工（只改退货页链接一处），改完报 STATUS，Muse 再验。**待 Jimmy：表单首次真实提交后，点 FormSubmit 发到 info@christopherbu.com 的激活链接（与丝绸站 2026-12-01 相同）。**
+
+---
+
 # REVIEW v34 — Pet Store INBOX v34（修订版：退货页 WhatsApp + 退款人工 5–10 天）
 
 **裁决：PASS — INBOX v34 关闭。**
