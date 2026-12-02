@@ -1,0 +1,50 @@
+INBOX v39 — 构建与实测校验
+
+构建
+  pnpm build  →  ✓ Compiled successfully
+                 ✓ Generating static pages (104/104)
+                 exit 0，0 报错，0 警告阻断
+
+改动范围
+  文件：src/components/PurchaseArea.tsx（1 个文件，1 行）
+  内容：尺码按钮从写死的 ["XS","S","M","L"] 改为按 product.sizes 数组渲染
+
+毛衣（striped-dog-sweater）实测 — Playwright 390×844 @2x
+  按钮数量：5
+  按钮清单：XS(x=20)  S(x=76)  M(x=132)  L(x=188)  XL(x=244)
+  XL 右边缘：244 + 48 = 292px  <  视口 390px      → 无溢出
+  横向滚动：scrollWidth 390 == clientWidth 390     → 无溢出
+
+  初始状态（未选码）
+    SIZE 标签            ："SIZE"
+    ADD TO BAG 背景      ：灰色（置灰）
+    提示文字             ："Please select a size first."（存在）
+    加购行为             ：canAdd=false，点击无效果
+
+  点击 XL 之后
+    XL 按钮背景          ：rgb(28, 26, 23)      （墨色，选中态）
+    XL 按钮文字          ：rgb(247, 243, 236)   （米色）
+    XL 按钮边框          ：rgb(28, 26, 23)
+    SIZE 标签            ："SIZE · XL"
+    ADD TO BAG 背景      ：rgb(28, 26, 23)      （由灰变深，可用）
+    提示文字             ："Please select a size first." 已消失
+
+全站影响面 — 遍历 54 个产品页
+  有尺码按钮的产品：1 个 → striped-dog-sweater（5 个按钮）
+  其余 53 个产品   ：0 个按钮（needSize=false，尺码区整块不渲染）
+  → 未影响任何其他产品
+
+数据一致性
+  产品数据 sizes 数组 ：XS, S, M, L, XL（5 条）
+  页面上尺码表行数    ：5 行
+  FAQ 表述            ："Offered in XS–XL, five sizes"
+  按钮数量            ：5
+  → 四处一致，v39 的 bug 已消除
+
+未改动项（已核对 diff）
+  价格 / 文案 / 尺码表数字 / products.ts 数据 / 其他产品 / 样式类名
+
+已知缺陷（本轮未修，已报 Muse）
+  尺码不进购物车：add(product.slug, qty) 未传 size；
+  CartLine 无 size 字段；CartDrawer 与 checkout 均只按 slug 渲染。
+  实证截图 v39-bag-xl.png：选 XL 加购，购物袋无尺码标注。
