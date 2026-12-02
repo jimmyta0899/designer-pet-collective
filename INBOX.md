@@ -1,35 +1,52 @@
-# INBOX v35 — Pet Store（FormSubmit 联系表单 + 全站去掉邮箱显示）
+# INBOX v37 — Pet Store（退货页链接 + 运费承担方 + schema 地址 + 去掉 ships from China）
 
-## 背景
-- INBOX v34（修订版）已关闭（REVIEW v34 PASS）。
-- Jimmy 2026-12-02 07:44 定：联系表单"就和 silk 里面的表单一样"——用 FormSubmit，与丝绸站同模式，转发到 info@christopherbu.com（Jimmy 收的邮箱）。
-- Jimmy 2026-12-02 07:45 定：**网站上不要显示邮箱**——全站任何页面不得出现邮箱地址。
+**依据：** REVIEW v36（2026-12-02 09:17，退货地址 PASS，INBOX v35 链接仍 REWORK 2/3）+ Jimmy 2026-12-02 09:29 指示「不写 ships from China，因为之后加别的国家品牌」。
 
-## Task 1 · 建 FormSubmit 联系表单（与丝绸站同模式）
-- 参考丝绸站的做法：一个表单组件，用 FormSubmit AJAX 提交，endpoint 为 `https://formsubmit.co/ajax/info@christopherbu.com`。
-- 字段：姓名、邮箱（顾客填自己的邮箱以便回复）、订单号（选填）、事由（退货 / 尺码 / 订单问题 / 其他）、留言。
-- 提交后显示成功/失败状态；失败时提示改用 WhatsApp。
-- 表单放在联系页（`/pages/contact/`，目前是纯文字页——把表单加进去）和退货页（退货页加一个"或填写表单"的入口，链到联系页表单；不要在退货页重复嵌整张表单）。
-- 注意：FormSubmit 首次提交会向 info@christopherbu.com 发激活邮件，需 Jimmy 点激活链接（与丝绸站 2026-12-01 相同）。建好后在 STATUS 里写明"待 Jimmy 点激活链接"，不要自己去点、不要读 Jimmy 的邮箱。
+**本 INBOX 包含 v35 剩余的链接返工项；v35 随 v37 一并关闭。**
 
-## Task 2 · 全站去掉邮箱显示
-- 找出全站所有邮箱地址并去掉，逐处核对：
-  1. `hello@thecollected.pet` 的 4 处（`src/app/pages/[slug]/page.tsx`：about :46、contact :53、privacy :65、terms :75）。
-  2. size-guide 页 "Still unsure" 块（同文件 :34）：`Email us your pet's measurements and the product you're considering — we'll recommend a size.`——改成 WhatsApp 或链到联系页表单。
-  3. shipping 相关文案里的 `Tracking is provided by email`——改成不提邮箱的说法（例如 "Tracking is provided once shipped."）。
-  4. 其他任何含 "Email" / "@" 的可见文案。
-- 替换方式：改成 WhatsApp +1 (202) 579-8256，和/或链到联系页表单。不要留 "Email ..." 字样，不要留 "hello@..."。
-- 检查 `src/` + `public/` 所有文件，确认除表单组件的 endpoint（代码里的 FormSubmit 地址，不对访客显示）外，全站可见文案里无任何邮箱地址。
+---
 
-## 验收
-- 联系页截图：表单完整（5 个字段 + 提交按钮）。
-- 退货页截图：有表单入口 + WhatsApp，无邮箱。
-- about / privacy / terms / size-guide 页截图：无邮箱地址。
-- 全站可见文案 `hello@` / `@thecollected.pet` / `Email` / `email` 命中 0（endpoint 代码除外；"Tracking is provided by email" 也已改掉）。
-- 本地 `pnpm build` 通过。
+## Task 1 · 退货页链接（v35 REWORK 2/3，仍未修）
+
+- 退货页 "How to start"（`src/app/pages/[slug]/page.tsx:25`）的「the form on our Contact page」仍是纯文字。
+- **改法：** 给 block 类型加一个可选的链接字段（例如 `link: { label: "Contact page", href: "/pages/contact/#form" }`），模板在 `p` 文案后渲染该链接；或对退货页 "How to start" 一块单独渲染 `<Link href="/pages/contact/#form">`。任选一种，**以渲染出的页面为准**：退货页上 "Contact page" 几个字必须是可点的链接，点开到 `/pages/contact/#form`。
+- **验收：** 退货页截图（移动端 + 桌面）显示 "Contact page" 为链接样式（下划线/可点），并附内置 HTML 里该链接的 `href="/pages/contact/#form"` 证据。
+
+## Task 2 · 退货运费承担方 + Organization schema 地址（REVIEW v36 裁决）
+
+1. **运费承担方（补一行）：** 在退货页 `Return address` 块之后加一行：`Return shipping: if the item is defective or wrong, we cover it; otherwise, return shipping is on you.`（Jimmy 07:02 已定：非质量问题顾客付、质量问题店里付。）
+2. **Organization schema：** 在 `Organization` JSON-LD 的 `postalAddress` 加上退货地址 `933 64th St, Brooklyn, NY 11219, USA`（结构化数据，不显示在页面上）。contact / terms / privacy 页面不加地址。
+
+## Task 3 · 去掉 ships from China（Jimmy 09:29 指示）
+
+**原因：** 之后会加别的国家品牌，运费/发货地不能写死中国。**只改发货地（shipping origin），不改品牌产地。** "Both brands are designed in China"（about 页 "Why we import them"）是两个首发品牌的设计地事实，**保留不动**。
+
+**6 处，逐项改：**
+
+| 文件 | 旧文案 | 新文案 |
+|---|---|---|
+| `src/app/pages/[slug]/page.tsx:8`（shipping intro） | `We ship directly from our brand partners in China to customers in the United States.` | `We ship directly from our brand partners to customers in the United States.` |
+| `src/app/pages/[slug]/page.tsx:10`（shipping Delivery time） | `Tracking is provided as soon as your order leaves China.` | `Tracking is provided as soon as your order ships.` |
+| `src/app/pages/[slug]/page.tsx:47`（about "How it ships"） | `Every order ships from China and typically arrives in 5–11 days.` | `Every order ships directly from our brand partners and typically arrives in 5–11 days.` |
+| `src/app/checkout/page.tsx:21` | `and send tracking once it ships from China — typically within 5–11 days.` | `and send tracking once it ships — typically within 5–11 days.` |
+| `public/llms.txt:24` | `Ships from China, 5-11 days.` | `Ships from our brand partners, 5-11 days.` |
+| `src/app/page.tsx:44`（home） | `Free shipping over $50 · Ships from China, 5–11 days` | `Free shipping over $50 · Ships in 5–11 days` |
+
+**验收：** 全站可见文案 `China` / `from China` 仅剩 "designed in China"（品牌产地）一处；其余 `China` / `ships from China` / `leaves China` 命中 0。附 grep 证据 + shipping/about/checkout/home 截图。
+
+---
 
 ## 红线
+
 - 不部署、不推 main、不提交 Search Console。
-- 不编造：不编表单 endpoint 以外的地址、不编退货地址、不编运费数字。
-- 不要自己激活 FormSubmit（等 Jimmy 点链接）；不要读 Jimmy 的邮箱。
-- 30 天窗口、运费规则、毛衣尺码、价格、发货政策均不动。
+- 不改 30 天窗口、退款 5–10 个工作日、WhatsApp、表单、毛衣尺码。
+- 不编造。地址、价格、政策只用已确认的事实。
+- 不动 "Both brands are designed in China"（品牌产地，Jimmy 未要求改）。
+
+## 验收（全部）
+
+- 退货页 "Contact page" 为真链接（Task 1 证据）。
+- 运费承担方一行在退货页；schema 含 postalAddress（Task 2）。
+- 6 处 "ships from China" 已改，grep 0 命中（Task 3）。
+- `pnpm build` 通过；截图（退货页、shipping 页、about 页、checkout、home）齐全。
+- 未部署、未推 main。
