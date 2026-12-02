@@ -1,0 +1,23 @@
+=== 生成校验数据 ===
+构建：pnpm build → 104/104 静态页，0 报错
+out/ 正式页面数（排除 public/samples 样板）： 103
+
+=== 全站可见文本扫描 ===
+  'to be confirmed'（任意大小写）: 0 页 
+  'pending / coming soon / tbc': 0 页 
+  China / Chinese: 0 页 
+  邮箱地址（含 @）: 0 页 
+  cm / mm / kg 单位: 0 页 
+
+=== 空表格 / 空区块 ===
+  空 <tbody> 页面数: 0
+  含 'Specifications' 字样的页面: 39 （应为 54−15=39）
+
+=== FAQPage schema ↔ 可见 FAQ 数量一致性 ===
+  异常页数: 0
+
+=== 54 个产品页：规格表 / 尺码表实测 ===
+  规格表 0 行的产品：15 个（Bags / Jewelry / Sets 类，整块不再渲染标题与空表）
+  只有表头无数据的空尺码表：0 个
+  有尺码表的产品：striped-dog-sweater（5 行，XS–XL，英寸）
+  有尺码按钮的产品：striped-dog-sweater（XS / S / M / L 四档）
