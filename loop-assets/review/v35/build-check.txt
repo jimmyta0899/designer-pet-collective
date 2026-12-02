@@ -1,0 +1,40 @@
+== pnpm build ==
+✓ Compiled successfully in 464ms
+✓ Generating static pages using 15 workers (104/104) in 1022ms
+
+== 1) 全站可见文案 email / @ 邮箱 命中（排除 samples/）==
+命中: 0
+
+== 2) 联系页表单 ==
+  'Send us a message': True
+  'Name': True
+  'Your contact address': True
+  'Order number (optional)': True
+  'What is it about?': True
+  'Message': True
+  'Send message': True
+  'Or message us on WhatsApp +1 (202) 579-8256': True
+  下拉选项: ['Returns Sizing An order Something else']
+
+== 3) 退货页 ==
+  WhatsApp: True
+  表单入口: True
+  email: False | 30 days: True | processed manually: True
+
+== 4) 其他页 ==
+  about: email=False, hello@=False
+  privacy: email=False, hello@=False
+  terms: email=False, hello@=False
+  size-guide: email=False, hello@=False
+  shipping: email=False, hello@=False
+  shipping Tracking: ['Tracking is provided as soon as your order leaves China.']
+  size-guide Still unsure: ['Send your pet&#x27;s measurements and the product you&#x27;re considering through the form on our Contact page — we&#x27;ll recommend a size.']
+
+== 5) endpoint 位置 ==
+  JS chunk: out/_next/static/chunks/3yicfaidmvqym.js
+  contact 静态 HTML 正文出现 endpoint: False
+
+== 6) 未动项 ==
+  毛衣尺码: [('XS', '15.0″', '10.2″', '9.6″'), ('S', '17.3″', '11.0″', '11.0″'), ('M', '18.9″', '11.8″', '12.2″'), ('L', '21.3″', '13.0″', '14.0″'), ('XL', '23.6″', '14.2″', '15.7″')]
+  单位泄漏: []
+  购物车/结账/账户 noindex: True

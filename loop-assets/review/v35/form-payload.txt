@@ -1,0 +1,17 @@
+== 请求（本地构建，已拦截，未真发）==
+URL    : https://formsubmit.co/ajax/info@christopherbu.com
+METHOD : POST
+BODY   :
+{
+  "name": "Test Buyer",
+  "email": "buyer@example.com",
+  "order": "TC-1001",
+  "subject": "Returns",
+  "message": "Test message from local build check.",
+  "_subject": "The Collected — Returns",
+  "_template": "table",
+  "_captcha": "false"
+}
+
+提交后成功态可见（'Message sent.'）: 1 处
+注意：本次用 Playwright route 拦截，未向 formsubmit.co 发出真实请求，故 Jimmy 的激活邮件不会被触发。
