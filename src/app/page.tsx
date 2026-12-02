@@ -244,12 +244,12 @@ export default function Home() {
         </section>
       </Reveal>
 
-      {/* 9 · Email subscribe + disclaimer */}
+      {/* 9 · Newsletter signup + disclaimer */}
       <section className="content-wrap section-sm border-t hairline text-center">
         <div className="micro-label mb-3">Stay close</div>
         <h2 className="display text-4xl mb-6">First to know. Never loud.</h2>
         <form className="flex max-w-md mx-auto border-b" style={{ borderColor: "var(--ink)" }}>
-          <input type="email" required placeholder="Your email address" className="flex-1 bg-transparent outline-none py-3 text-sm" />
+          <input type="email" required placeholder="Your email" aria-label="Your email" className="flex-1 bg-transparent outline-none py-3 text-sm" />
           <button type="submit" className="text-xs tracking-widest px-4">JOIN</button>
         </form>
       </section>

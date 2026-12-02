@@ -34,7 +34,7 @@ export default function Footer() {
             <div className="micro-label mb-5" style={{ color: "var(--brass)" }}>Stay close</div>
             <p className="text-sm opacity-70 mb-4">New drops, design notes, nothing loud.</p>
             <form className="flex border-b" style={{ borderColor: "var(--stone)" }}>
-              <input type="email" required placeholder="Email address"
+              <input type="email" required placeholder="Your email" aria-label="Your email"
                 className="bg-transparent outline-none text-sm py-2 flex-1 placeholder:opacity-50" />
               <button type="submit" className="text-xs tracking-widest py-2">JOIN</button>
             </form>

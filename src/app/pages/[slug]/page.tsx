@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ContactForm from "@/components/ContactForm";
 
 const PAGES: Record<string, { title: string; intro: string; blocks: { h: string; p: string }[] }> = {
   shipping: {
     title: "Shipping",
     intro: "We ship directly from our brand partners in China to customers in the United States.",
     blocks: [
-      { h: "Delivery time", p: "Orders typically arrive in 5–11 business days. Tracking is provided by email as soon as your order leaves China. Peak periods and customs may add a few days." },
+      { h: "Delivery time", p: "Orders typically arrive in 5–11 business days. Tracking is provided as soon as your order leaves China. Peak periods and customs may add a few days." },
       { h: "Shipping cost", p: "Free standard shipping on orders over $50. Below that, a flat shipping fee is calculated at checkout. No surprise charges after you pay." },
       { h: "Duties and taxes", p: "Import duties and taxes may apply depending on your state and the shipment. These are the responsibility of the recipient and are not included in the item price." },
       { h: "How fulfillment works", p: "Once you order, we notify the brand partner, who ships your item directly to you and sends back a tracking number. This is why delivery takes longer than a domestic order — but it also means your piece comes straight from the designer." },
@@ -21,7 +22,7 @@ const PAGES: Record<string, { title: string; intro: string; blocks: { h: string;
       { h: "Refunds", p: "Refunds are processed manually and returned to the original payment method within 5–10 business days after the return arrives and passes inspection." },
       { h: "Cross-border reality", p: "Returning an item to China is costly and slow. For defective or incorrect items, we'll arrange a replacement or refund without asking you to ship back where impractical." },
       { h: "Apparel sizing", p: "For clothing, please use the Measure Guide before ordering and size up between sizes. Most sizing issues come from measurement, not quality, and we'll help you find the right fit." },
-      { h: "How to start", p: "Contact us on WhatsApp +1 (202) 579-8256 with your order number and a description before sending anything back. Photos help." },
+      { h: "How to start", p: "Contact us on WhatsApp +1 (202) 579-8256, or send the details through the form on our Contact page, with your order number and a description before sending anything back. Photos help." },
     ],
   },
   "size-guide": {
@@ -31,7 +32,7 @@ const PAGES: Record<string, { title: string; intro: string; blocks: { h: string;
       { h: "How to measure", p: "Measure chest girth (around the widest part of the ribcage), neck girth (where the collar sits) and back length (from the base of the neck to the tail). Keep the tape snug, not tight." },
       { h: "Between sizes", p: "If your pet falls between two sizes, choose the larger one. A little room is better than a tight fit." },
       { h: "Measurements", p: "Where the brand publishes a size table, the product page shows it in inches. Where a row reads \u201cTo be confirmed\u201d, the brand has not published that measurement — we don't invent numbers." },
-      { h: "Still unsure", p: "Email us your pet's measurements and the product you're considering — we'll recommend a size." },
+      { h: "Still unsure", p: "Send your pet's measurements and the product you're considering through the form on our Contact page — we'll recommend a size." },
     ],
   },
   about: {
@@ -43,36 +44,36 @@ const PAGES: Record<string, { title: string; intro: string; blocks: { h: string;
       { h: "MMCHOKK — the fashion", p: "MMCHOKK is a PETA-certified designer pet-fashion brand founded in 2022 by Patrick Kong, who studied at POLIMODA in Florence and Central Saint Martins in the UK. It makes crystal collars and harnesses, matching human-pet outfits, and knitwear, using biodegradable PU and recycled pineapple fibre. It is featured in Grazia and ELLE." },
       { h: "Why we import them", p: "Both brands are designed in China and were not previously sold in the US. We bring them in directly from the brands, so the pieces you buy here are the same ones their own customers get — not private-label copies." },
       { h: "How it ships", p: "Every order ships from China and typically arrives in 5–11 days. Shipping is free on orders over $50; below that, a flat fee is shown at checkout." },
-      { h: "Contact", p: "Questions about a piece, sizing or an order? Email hello@thecollected.pet — we reply within one business day." },
+      { h: "Contact", p: "Questions about a piece, sizing or an order? Use the form on our Contact page — we reply within one business day." },
     ],
   },
   contact: {
     title: "Contact",
     intro: "Questions about sizing, an order, or a piece? We're here.",
     blocks: [
-      { h: "Email", p: "hello@thecollected.pet — we reply within one business day." },
+      { h: "The form", p: "Fill in the form on this page — it comes straight to us, and we reply within one business day." },
       { h: "What to include", p: "For order questions, include your order number. For sizing, include your pet's chest, neck and back measurements." },
-      { h: "Wholesale & press", p: "For wholesale, collaboration or press enquiries, write to the same address with a short note about who you are." },
+      { h: "Wholesale & press", p: "For wholesale, collaboration or press enquiries, use the same form and say who you are in the message." },
     ],
   },
   privacy: {
     title: "Privacy Policy",
     intro: "How we handle the information you share with us.",
     blocks: [
-      { h: "What we collect", p: "We collect the details you give us at checkout — name, address, email and payment information — to process and deliver your order. Payment details are handled by our payment processors and are not stored on our servers." },
+      { h: "What we collect", p: "We collect the details you give us at checkout — name, address, contact and payment information — to process and deliver your order. Payment details are handled by our payment processors and are not stored on our servers." },
       { h: "Analytics", p: "We use Google Analytics and Meta Pixel to understand how the store is used and to improve it. These may set cookies in your browser." },
-      { h: "Your data", p: "We don't sell your personal information. You can request access to or deletion of your data by emailing us." },
-      { h: "Contact", p: "Questions about privacy? Email hello@thecollected.pet." },
+      { h: "Your data", p: "We don't sell your personal information. You can request access to or deletion of your data through the form on our Contact page." },
+      { h: "Contact", p: "Questions about privacy? Use the form on our Contact page." },
     ],
   },
   terms: {
     title: "Terms of Service",
     intro: "The basics of shopping with The Collected.",
     blocks: [
-      { h: "Orders", p: "Placing an order is an offer to buy. We confirm by email. Prices are in USD and may change without notice." },
+      { h: "Orders", p: "Placing an order is an offer to buy. We confirm every order before it ships. Prices are in USD and may change without notice." },
       { h: "Products", p: "We describe each piece as accurately as we can. Colors may appear slightly different on different screens." },
       { h: "Shipping & returns", p: "See our Shipping and Returns pages, which form part of these terms." },
-      { h: "Contact", p: "Questions? Email hello@thecollected.pet." },
+      { h: "Contact", p: "Questions? Use the form on our Contact page." },
     ],
   },
 };
@@ -103,6 +104,12 @@ export default async function InfoPage({ params }: { params: Promise<{ slug: str
             <p style={{ color: "var(--stone)" }}>{b.p}</p>
           </section>
         ))}
+        {slug === "contact" && (
+          <section id="form" className="mb-12 scroll-mt-28">
+            <h2 className="display text-3xl mb-6">Send us a message</h2>
+            <ContactForm />
+          </section>
+        )}
         <div className="pt-8 border-t hairline">
           <Link href="/" className="text-sm underline underline-offset-4">Back to the store →</Link>
         </div>

@@ -17,7 +17,7 @@ export default function CheckoutPage() {
         <div className="micro-label mb-4">Order received</div>
         <h1 className="display text-5xl mb-6">Thank you.</h1>
         <p className="max-w-lg mx-auto mb-8" style={{ color: "var(--stone)" }}>
-          Your order is in. A confirmation is on its way to {email || "your email"}. We'll notify our brand partners
+          Your order is in, {email ? `and a confirmation is on its way to ${email}. ` : ""}We&apos;ll notify our brand partners
           and send tracking once it ships from China — typically within 5–11 days.
         </p>
         <Link href="/" className="btn-ink">Continue shopping</Link>
@@ -55,7 +55,7 @@ export default function CheckoutPage() {
           {/* Contact */}
           <section>
             <h2 className="display text-2xl mb-5">Contact</h2>
-            <label className="block text-sm mb-2">Email address</label>
+            <label className="block text-sm mb-2">Your email</label>
             <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
               className="w-full border hairline bg-transparent px-4 py-3 text-sm outline-none focus:border-ink" placeholder="you@example.com" />
           </section>
