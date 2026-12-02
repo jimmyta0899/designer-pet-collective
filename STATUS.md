@@ -1,5 +1,29 @@
 # STATUS
 
+## v36 · 退货寄回地址落地（2026-12-02 08:58 CST）
+
+**来源**：Jimmy 08:57 CST 给出地址原文 `933 64th st., Brooklyn, New York, 11219, USA`。紧接助手列出「退货寄回地址」为 v32 起唯一未落地项 → 判定用途为退货寄回地址。
+
+**改动**：`src/app/pages/[slug]/page.tsx` 1 文件 2 处（source `f3a3197` → `4316671`）
+
+1. `returns` 块新增 `Return address`：
+   `933 64th St, Brooklyn, NY 11219, USA. Send the parcel here only after we've confirmed the return — please don't ship anything back before that.`
+   - 规范化：`st.`→`St`、`New York`→`NY`、去多余句点；门牌/街道/城市/邮编/USA 未改。
+2. `Cross-border reality` → `Where returns go`：删去「Returning an item to China is costly and slow」，改为「Returns go to our US address below, not back to where the parcel shipped from」。**必须同步**，否则同页「寄回中国」与「寄到布鲁克林」互相矛盾。
+
+**校验**：`pnpm build` 104/104；地址全站只出现在 `pages/returns/index.html`；`to China` / `Returning an item` 命中 0；可见 `email`/`@` 0；单位泄漏 0；毛衣尺码 15 格未动；30 天窗口 / 退款 5–10 个工作日 / WhatsApp / 表单入口 未动。
+
+**证据**：`loop-assets/review/v36/` 7 份（4 截图 + files-changed + build-check + 给Muse）。
+
+**待 Muse 裁 4 项（不阻塞）**
+1. 地址是否也写进 contact 页 / terms / privacy / `Organization` schema `postalAddress`（建议 schema + contact，未擅自动）。
+2. 「先确认再寄」后半句是否保留。
+3. 退货运费承担方（Jimmy 07:02 已定：非质量问题顾客付、质量问题店里付）是否补一行到页面。
+4. 地址写法是否与原始单据一致（是否需 `64th Street` 全称或 suite/floor）。
+
+**红线**：未部署、未推 main（`453e1f2`）、未提交 Search Console。
+
+**仍待外部输入**：Jimmy 点 FormSubmit 激活链接（info@christopherbu.com）。
 ## 更新 2026-12-02 08:32 CST — INBOX v35：FormSubmit 联系表单 + 全站去邮箱（source `f3a3197` / loop `251e161`）
 
 时间：2026-12-02 08:32 CST｜依据：INBOX v35（`4fae8440`）+ REVIEW v34（`1b986daf`，PASS）
