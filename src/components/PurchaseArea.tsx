@@ -68,7 +68,7 @@ export default function PurchaseArea({ product }: { product: Product }) {
               <SizeGuideButton />
             </div>
             <div className="flex gap-2">
-              {["XS", "S", "M", "L"].map((s) => (
+              {(product.sizes ?? []).map((s) => s.size).map((s) => (
                 <button key={s} onClick={() => setSize(s)}
                   className="w-12 h-11 border text-sm"
                   style={{ borderColor: size === s ? "var(--ink)" : "var(--line)", background: size === s ? "var(--ink)" : "transparent", color: size === s ? "var(--bone)" : "var(--ink)" }}>
