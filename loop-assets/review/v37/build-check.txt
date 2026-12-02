@@ -1,0 +1,31 @@
+== pnpm build ==
+✓ Compiled successfully in 460ms
+✓ Generating static pages using 15 workers (104/104) in 1010ms
+
+== T1 退货页 Contact page 链接 ==
+锚点标签: ['<a class="underline underline-offset-4" style="color:var(--ink)" href="/pages/contact/#form">Contact page</a>']
+
+== T2 运费承担方 + schema ==
+Return shipping If the item is defective or wrong, we cover it; otherwise, return shipping is on you. Back to the store → The Collected Two designer b
+Organization.address: {"@type": "PostalAddress", "streetAddress": "933 64th St", "addressLocality": "Brooklyn", "addressRegion": "NY", "postalCode": "11219", "addressCountry": "US"}
+地址是否显示在 contact/terms/privacy 页面: []
+
+== T3 China / Chinese 全站可见文案 ==
+可见命中: 0 []
+HTML 中出现的 china 仅限域名: {'m.ellechina.com', 'chinagrazia.com'}
+'Ships from China' 残留: []
+
+== 其他 ==
+可见 email/@: []
+单位泄漏: []
+毛衣尺码: [('XS', '15.0″', '10.2″', '9.6″'), ('S', '17.3″', '11.0″', '11.0″'), ('M', '18.9″', '11.8″', '12.2″'), ('L', '21.3″', '13.0″', '14.0″'), ('XL', '23.6″', '14.2″', '15.7″')]
+新 blog slug: True
+旧 blog slug 已不存在: True
+sitemap 含旧 slug: False
+sitemap 含新 slug: True
+产品页 FAQ/H1/svg 异常: 0
+
+== T1 链接运行时验证（Playwright，390px）==
+tag=A | href=/pages/contact/#form | text-decoration: underline | color: rgb(28,26,23)（--ink，比正文 --stone 深）
+点击后 URL: http://127.0.0.1:8499/pages/contact/#form | #form 可见: True
+截图片 v37-link-target.png（跳转后落在表单处）
