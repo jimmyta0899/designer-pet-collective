@@ -20,9 +20,10 @@ const PAGES: Record<string, { title: string; intro: string; blocks: { h: string;
       { h: "30-day window", p: "You have 30 days from the day your order is delivered to ask for a return. The window runs from the delivery date, not the order date." },
       { h: "Condition", p: "Items must be unused, in the condition you received them, and in the original packaging." },
       { h: "Refunds", p: "Refunds are processed manually and returned to the original payment method within 5–10 business days after the return arrives and passes inspection." },
-      { h: "Cross-border reality", p: "Returning an item to China is costly and slow. For defective or incorrect items, we'll arrange a replacement or refund without asking you to ship back where impractical." },
+      { h: "Where returns go", p: "Returns go to our US address below, not back to where the parcel shipped from. For defective or incorrect items, we'll arrange a replacement or refund without asking you to ship anything back." },
       { h: "Apparel sizing", p: "For clothing, please use the Measure Guide before ordering and size up between sizes. Most sizing issues come from measurement, not quality, and we'll help you find the right fit." },
       { h: "How to start", p: "Contact us on WhatsApp +1 (202) 579-8256, or send the details through the form on our Contact page, with your order number and a description before sending anything back. Photos help." },
+      { h: "Return address", p: "933 64th St, Brooklyn, NY 11219, USA. Send the parcel here only after we've confirmed the return — please don't ship anything back before that." },
     ],
   },
   "size-guide": {
