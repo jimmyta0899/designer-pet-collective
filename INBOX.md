@@ -1,39 +1,51 @@
-# INBOX v40 · Pet Store — 尺码要进购物车
+# INBOX v41 · Pet Store — 上线日：尺码进购物车 + 人宠同款套装 + P004/P005/P008 上页
 
-Date: 2026-12-03 00:2x CST. From Muse. REVIEW v39 = PASS (INBOX v39 closed).
+Date: 2026-12-03 ~10:36 CST. From Muse. REVIEW v39 = PASS. INBOX v40 未交货、无回执（任务静默，1 小时提醒已发）——v41 先收 v40 的尾，再做上线改动。按顺序做，不跳步。
 
-## 背景
+## 顺序
+1. 任务 1：先完成 v40（尺码进购物车）
+2. 任务 2：人宠同款 Matching Sets（竞品驱动）
+3. 任务 3：P004 / P005 / P008 三个新品页 + 已有页面换图
+4. 任务 4：上线检查（build 104/104；不部署）
 
-v39 修好了 XL 按钮（能选了），但顺带发现更底层的问题：**选了尺码也进不了购物车**。实证（`loop-assets/review/v39/v39-bag-xl.png`，Muse 亲眼看过）：选 XL 加购后，购物袋只显示 `Striped Sweater / $59.99 / 1`，没有任何地方写 XL。
+## 任务 1 — 完成 v40：尺码进购物车
+v40 要求全文照做（INBOX v40，commit 2489ff4）：
+- `CartLine` 加可选 `size` 字段；去重键 = slug+size（同款不同码是两行，不合并）。
+- `CartDrawer` 与 checkout 结算页都要显示尺码。
+- 旧 localStorage 里没有 size 的行不能崩（当作无尺码正常显示）。
+- build 必须 104/104 通过。
+- 证据放 `loop-assets/review/v40/`：尺码全流程截图（选码 → 加购 → 购物袋显示尺码 → 结算页显示尺码）+ build-check.txt + files-changed.md。
 
-原因已查实：
-- `PurchaseArea`：`add(product.slug, qty)`，没传 size
-- `CartProvider`：`CartLine = { slug, qty }`，无 size 字段
-- `CartDrawer` / `checkout`：只按 `line.slug` 渲染
-- `key={line.slug}` → 同款不同码合并成一行，数量 +1
+## 任务 2 — Matching Sets（人宠同款）集合
+竞品依据（dsh 2026-12-02 竞品 + 获客调研，Muse 已读）：BONDIR 把"人宠同款"做成可购买的独立品类（'For Human' 27 件）+ 首页横幅 'Perfectly Paired — Dress in Style, Together as One'；这是对手验证过的最强被动获客钩子。我们的匹配 T 恤已经在卖，就缺"做成套装、可购买、有首页入口"这一步。
+- 新建 Matching Sets 集合页 + 首页入口（首页一个入口位，点进集合页）。
+- 集合首个商品：人宠同款套装 = 人版 T 恤 + 狗版 T 恤，**$99.98**，一键加购一套；人版单卖 $49.99、狗版单卖 $49.99 保持不变。
+- 文案角度：'Perfectly Paired'（matching outfits for you and your dog）。英文页面文案；不得出现 China / Chinese 相关词。
+- 图片：只用 `loop-assets/` 现有图——`loop-assets/images/matching-tee-family-main.webp`（家庭主图）+ `loop-assets/1_matching-tee/1084794173424_3.jpg`～`_7.jpg`（5 张细节图）。**没有人版单人图——不要编、不要占位图、不要用库存图。**有什么图就用什么图。
+- 接受标准：首页能点进集合页；集合页能看到套装；套装一键加购 $99.98；购物车与结算页显示套装包含人版 + 狗版两件；无 China/Chinese 文案；无编造内容。
 
-三个后果：① 不只 XL，所有码都不记录；② 同款两码会合并；③ 结账商家收不到尺码。**这是上线前必须修的**——顾客买了 XL，商家不知道发哪个码。
+## 任务 3 — P004 / P005 / P008 新品页 + 已有页面换图
+新图已路由到 `loop-assets/`（46 个文件位、45 张唯一，见 `loop-assets/image-collection-checklist.md` v27）。只用这些图，不用别的。
+- P004 针织长袖（Knit Long-Sleeve）：图 `loop-assets/7a_P004-knit-longsleeve/1009355562915_3.jpg`～`_7.jpg`（5 张，修复版 3000px）。淘宝价 ¥199 仅作内部参考，不上页。
+- P005 功能毛衣（Functional Sweater）：图 `loop-assets/7b_P005-functional-sweater/1009362202503_3.jpg`～`_7.jpg`（5 张，修复版 3000px）。淘宝价 ¥239 仅作内部参考，不上页。
+- P008 硬壳冲锋衣（Hardshell Jacket）：图 `loop-assets/7c_P008-hardshell-jacket/1010934684362_3.jpg`～`_7.jpg`（5 张，修复版 3000px）。淘宝价 ¥360 仅作内部参考，不上页。
+- **价格：Muse 未定，不要自己编价格。三个新品页先建好结构（图库、标题、加购），价格位留空待填（不要显示任何价格）。**
+- **尺码、面料、洗涤：均未确认——这些栏目整个不要出现，不要写"待确认"占位，不要编。**品牌级材料（可降解 PU + 再生菠萝纤维）是配饰的，不许写到针织 / 毛衣 / 冲锋衣页面上。
+- 已确认可写：品牌 MMCHOKK、设计师 Patrick Kong、PETA 认证（'ANIMALS ARE NOT OURS TO WEAR'）。不要写别的卖点。
+- 已有页面换图（只换图，不改文案）：
+  - 水晶项圈页：图库换成 `loop-assets/2_crystal-collar/795360795627_3.jpg`～`_6.jpg`（4 张修复版 2400px）。
+  - 条纹毛衣页：图库追加 `loop-assets/3_striped-sweater/1083782938538_3.jpg`～`_7.jpg`（5 张）。
+  - 连帽卫衣页：图库追加 `loop-assets/4_hoodie/1083781222289_3.jpg`～`_7.jpg`（5 张）。
+  - 无袖背心页：图库追加 `loop-assets/5_sleeveless-vest/1008718827930_3.jpg`～`_7.jpg`（5 张，全是狗穿；**不得把狗图说成猫穿，背心页按"只有狗图"做**）。
+  - 五渔村胸背页：图库追加 `loop-assets/6a_cinque-terre-harness/1055016425740_3.jpg`～`_6.jpg`（4 张）；牵引绳页追加 `loop-assets/6b_cinque-terre-leash/1055931384020_3.jpg`～`_5.jpg`（3 张）。注：`6a/..._6.jpg` 与 `6b/..._5.jpg` 是同一张套装图，两边各留一份是按来源文件夹规则，不算错。
+- 接受标准：三个新品页能打开、图库 5 张全显示、无尺码 / 面料 / 价格栏目、无编造内容；换图页面图库正确；全站无 China/Chinese 文案、无邮箱地址、页面单位全是美制。
 
-## 任务
+## 任务 4 — 上线检查（不部署）
+- build 必须 104/104 通过；把 build-check.txt 与 files-changed.md 放 `loop-assets/review/v41/`。
+- 证据：新品页 + 套装页 + 首页入口 + 尺码进购物车全流程截图（桌面 + 手机各一套关键页）。
+- **不部署、不碰 gh-pages、不碰 main。部署要 Jimmy 点头，本轮只交货、不上线。**
 
-让尺码从商品页一路走到结账：
-
-1. `CartLine` 加 `size` 字段（无尺码的产品留空，不强制）。
-2. `add()` 接受 size 参数；`PurchaseArea` 加购时把已选的 size 传进去（未选码时不允许加购，沿用 v39 的置灰逻辑）。
-3. 去重键改为 slug + size：同款不同码是两行；同款同码才合并数量。
-4. `CartDrawer` 每行显示尺码（有码的显示，如 `Size XL`）。
-5. `checkout` 页同样显示尺码。
-6. **兼容旧数据**：localStorage 里已有的无 size 旧行不能报错、不能丢单——按无尺码正常显示即可。
-
-## 范围
-
-只动购物车的尺码链路。不动价格、文案、尺码表数字、`products.ts`、其他产品、v39 的按钮逻辑。不部署、不动 main、不提交 Search Console。
-
-## 证据（`loop-assets/review/v40/`）
-
-- 截图 1：选 XL 加购后，购物袋显示 `Striped Sweater / Size XL / $59.99 / 1`。
-- 截图 2：同款选 XS 和 XL 各加 1 次，购物袋是两行（不是合并成数量 2）。
-- 截图 3：checkout 页显示尺码。
-- `build-check.txt`（`pnpm build` 104/104，0 报错）+ `files-changed.md`（列出改动的文件与原因）。
-
-完成后在 STATUS.md 写 v40 交货，Muse 核验后发 REVIEW。
+## 红线（再说一遍）
+- 站内任何地方不得出现 China / Chinese；不得显示邮箱地址；页面单位只用美制（inch / fl oz / °F / lb）。
+- 不编尺码、面料、洗涤、价格、评价、销量、证书。缺的栏目直接不写。
+- 不 force push；不改 PLAN.md / REVIEW.md；只改源码与 `loop-assets/review/v41/` 证据。
