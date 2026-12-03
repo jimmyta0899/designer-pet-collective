@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCart, resolveLine } from "@/components/CartProvider";
+import { useCart, resolveLine, lineKey } from "@/components/CartProvider";
 import { SITE } from "@/lib/site";
 
 export default function CartPage() {
@@ -23,21 +23,22 @@ export default function CartPage() {
               const p = resolveLine(line);
               if (!p) return null;
               return (
-                <div key={line.slug} className="flex gap-6 py-6 border-b hairline">
+                <div key={lineKey(line)} className="flex gap-6 py-6 border-b hairline">
                   <Link href={`/products/${p.slug}`}>
                     <img src={p.images[0].src} alt={p.images[0].alt} className="w-28 h-36 object-cover" style={{ background: "var(--sand)" }} />
                   </Link>
                   <div className="flex-1">
                     <div className="micro-label mb-1">{p.brand}</div>
                     <Link href={`/products/${p.slug}`} className="display text-2xl">{p.name}</Link>
+                    {line.size && <p className="text-sm mt-1">Size {line.size}</p>}
                     <p className="text-sm mt-1" style={{ color: "var(--stone)" }}>${p.price.toFixed(2)}</p>
                     <div className="flex items-center gap-4 mt-4">
                       <div className="flex items-center border hairline">
-                        <button onClick={() => setQty(line.slug, line.qty - 1)} className="w-9 h-9" aria-label="Decrease">−</button>
+                        <button onClick={() => setQty(lineKey(line), line.qty - 1)} className="w-9 h-9" aria-label="Decrease">−</button>
                         <span className="w-8 text-center text-sm">{line.qty}</span>
-                        <button onClick={() => setQty(line.slug, line.qty + 1)} className="w-9 h-9" aria-label="Increase">+</button>
+                        <button onClick={() => setQty(lineKey(line), line.qty + 1)} className="w-9 h-9" aria-label="Increase">+</button>
                       </div>
-                      <button onClick={() => remove(line.slug)} className="text-xs underline" style={{ color: "var(--stone)" }}>Remove</button>
+                      <button onClick={() => remove(lineKey(line))} className="text-xs underline" style={{ color: "var(--stone)" }}>Remove</button>
                     </div>
                   </div>
                   <div className="display text-xl">${(p.price * line.qty).toFixed(2)}</div>

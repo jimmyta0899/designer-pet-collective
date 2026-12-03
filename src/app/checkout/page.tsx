@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useCart, resolveLine } from "@/components/CartProvider";
+import { useCart, resolveLine, lineKey } from "@/components/CartProvider";
 import { SITE } from "@/lib/site";
 
 export default function CheckoutPage() {
@@ -102,8 +102,11 @@ export default function CheckoutPage() {
             const p = resolveLine(line);
             if (!p) return null;
             return (
-              <div key={line.slug} className="flex justify-between items-center py-3 border-b hairline text-sm">
-                <span>{p.name} <span style={{ color: "var(--stone)" }}>×{line.qty}</span></span>
+              <div key={lineKey(line)} className="flex justify-between items-center py-3 border-b hairline text-sm">
+                <span>
+                  {p.name} <span style={{ color: "var(--stone)" }}>×{line.qty}</span>
+                  {line.size && <span className="block text-xs" style={{ color: "var(--stone)" }}>Size {line.size}</span>}
+                </span>
                 <span>${(p.price * line.qty).toFixed(2)}</span>
               </div>
             );

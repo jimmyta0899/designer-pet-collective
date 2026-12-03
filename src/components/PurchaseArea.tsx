@@ -26,7 +26,7 @@ export default function PurchaseArea({ product }: { product: Product }) {
 
   const addToBag = () => {
     if (!canAdd) return;
-    add(product.slug, qty);
+    add(product.slug, qty, size || undefined);
   };
 
   return (

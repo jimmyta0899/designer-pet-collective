@@ -3,14 +3,20 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { PRODUCTS, type Product } from "@/lib/products";
 
-export type CartLine = { slug: string; qty: number };
+// A line is a product plus an optional size. Lines written before sizes existed
+// have no `size` key at all — they still resolve and render, just without one.
+export type CartLine = { slug: string; qty: number; size?: string };
+
+/** Identity of a line: same product in two sizes is two lines, not one. */
+export const lineKey = (line: Pick<CartLine, "slug" | "size">) => `${line.slug}::${line.size ?? ""}`;
+
 type CartCtx = {
   lines: CartLine[];
   count: number;
   subtotal: number;
-  add: (slug: string, qty?: number) => void;
-  setQty: (slug: string, qty: number) => void;
-  remove: (slug: string) => void;
+  add: (slug: string, qty?: number, size?: string) => void;
+  setQty: (key: string, qty: number) => void;
+  remove: (key: string) => void;
   clear: () => void;
   open: boolean;
   setOpen: (v: boolean) => void;
@@ -26,7 +32,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const raw = localStorage.getItem("tc-cart");
-      if (raw) setLines(JSON.parse(raw));
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        // Old carts predate the size field; some may also hold junk. Keep only
+        // rows we can render, and leave `size` undefined when it was never set.
+        if (Array.isArray(parsed)) {
+          setLines(parsed.filter((l): l is CartLine =>
+            !!l && typeof l.slug === "string" && typeof l.qty === "number"));
+        }
+      }
     } catch { /* ignore malformed cart */ }
     setHydrated(true);
   }, []);
@@ -35,18 +49,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (hydrated) localStorage.setItem("tc-cart", JSON.stringify(lines));
   }, [lines, hydrated]);
 
-  const add = (slug: string, qty = 1) => {
+  const add = (slug: string, qty = 1, size?: string) => {
+    const key = lineKey({ slug, size });
     setLines((prev) => {
-      const found = prev.find((l) => l.slug === slug);
+      const found = prev.find((l) => lineKey(l) === key);
       return found
-        ? prev.map((l) => (l.slug === slug ? { ...l, qty: l.qty + qty } : l))
-        : [...prev, { slug, qty }];
+        ? prev.map((l) => (lineKey(l) === key ? { ...l, qty: l.qty + qty } : l))
+        : [...prev, size ? { slug, qty, size } : { slug, qty }];
     });
     setOpen(true);
   };
-  const setQty = (slug: string, qty: number) =>
-    setLines((prev) => prev.map((l) => (l.slug === slug ? { ...l, qty: Math.max(0, qty) } : l)).filter((l) => l.qty > 0));
-  const remove = (slug: string) => setLines((prev) => prev.filter((l) => l.slug !== slug));
+  const setQty = (key: string, qty: number) =>
+    setLines((prev) => prev.map((l) => (lineKey(l) === key ? { ...l, qty: Math.max(0, qty) } : l)).filter((l) => l.qty > 0));
+  const remove = (key: string) => setLines((prev) => prev.filter((l) => lineKey(l) !== key));
   const clear = () => setLines([]);
 
   const count = lines.reduce((s, l) => s + l.qty, 0);

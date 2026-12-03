@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCart, resolveLine } from "./CartProvider";
+import { useCart, resolveLine, lineKey } from "./CartProvider";
 import { SITE } from "@/lib/site";
 
 export default function CartDrawer() {
@@ -28,18 +28,21 @@ export default function CartDrawer() {
             const p = resolveLine(line);
             if (!p) return null;
             return (
-              <div key={line.slug} className="flex gap-4 py-5 border-b hairline">
+              <div key={lineKey(line)} className="flex gap-4 py-5 border-b hairline">
                 <Link href={`/products/${p.slug}`} onClick={() => setOpen(false)}>
                   <img src={p.images[0].src} alt={p.images[0].alt} className="w-20 h-24 object-cover" style={{ background: "var(--sand)" }} />
                 </Link>
                 <div className="flex-1">
                   <Link href={`/products/${p.slug}`} onClick={() => setOpen(false)} className="display text-lg">{p.name}</Link>
+                  {line.size && (
+                    <div className="text-sm mt-1">Size {line.size}</div>
+                  )}
                   <div className="text-sm mt-1" style={{ color: "var(--stone)" }}>${p.price.toFixed(2)}</div>
                   <div className="flex items-center gap-3 mt-3">
-                    <button onClick={() => setQty(line.slug, line.qty - 1)} className="w-7 h-7 border hairline" aria-label="Decrease">−</button>
+                    <button onClick={() => setQty(lineKey(line), line.qty - 1)} className="w-7 h-7 border hairline" aria-label="Decrease">−</button>
                     <span className="text-sm w-5 text-center">{line.qty}</span>
-                    <button onClick={() => setQty(line.slug, line.qty + 1)} className="w-7 h-7 border hairline" aria-label="Increase">+</button>
-                    <button onClick={() => remove(line.slug)} className="ml-auto text-xs underline" style={{ color: "var(--stone)" }}>Remove</button>
+                    <button onClick={() => setQty(lineKey(line), line.qty + 1)} className="w-7 h-7 border hairline" aria-label="Increase">+</button>
+                    <button onClick={() => remove(lineKey(line))} className="ml-auto text-xs underline" style={{ color: "var(--stone)" }}>Remove</button>
                   </div>
                 </div>
               </div>
