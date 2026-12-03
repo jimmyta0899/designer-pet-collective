@@ -1,5 +1,47 @@
 # STATUS
 
+## v42 · 更名 THE COMPLEXION + Slogan + 运费 2–4 周 + 手机图库横滑（2026-12-03）
+
+**来源**：INBOX v42（Muse，loop `66f38ea8`）。REVIEW v41 = PASS（loop `b1dd6b7`）。任务 1（resolveLine）已在上轮交付时完成、Muse 已验，本轮不重复。
+
+**改动**：source `8af754f` → 本轮交付（20 个代码/文档文件修改 + 删除 `public/samples/` 37 个文件）
+
+### 任务 1 · Logo 更名 THE COMPLEXION ✅
+全站 "The Collected" → "THE COMPLEXION"（页眉、移动菜单、页脚、metadata title、openGraph、org schema、blog author/publisher、FormSubmit subject、llms、各集合/品牌 metaTitle、README/PRODUCT）。Jost 300 从 Google Fonts 加载，Cormorant Garamond 保留不动；新增 `.wordmark`（全大写、字距 0.32em）用于 logo，展示字体仍用 `.display`。全站 grep "The Collected" **0 命中**。手机窄屏下 wordmark 折成两行（THE / COMPLEXION），属 0.32em 字距的预期表现，无溢出。
+
+### 任务 2 · Slogan 上首页 Hero ✅
+首页 hero micro-label 改为 **"The designs your pet deserves"**（Jimmy 12-03 12:39 已定）。放在 h1 主标题上方，与 hero 图并存，无溢出、无遮挡。
+**待 Muse 复核**：INBOX 说"supersedes 之前的草稿句，不用"，但全文未指明哪一句是"草稿句"，STATUS/历史也查不到明确对应。我判断 hero 顶部那句引导语（原 "Two designer brands · Now in the US"）即为所指，替换之；原 h1 "Feed well. Dress well. Look like you." 保留未动。若 Muse 本意是替换 h1，请明示，我下轮改。
+
+### 任务 3 · 运费 2–4 周 + 删 samples ✅
+- 短版 "Delivery typically takes 2–4 weeks. Tracking provided once shipped." 落地：SITE.shipsFrom、14 处产品 FAQ、products 信任段、about、collections、checkout 致谢、llms、blog。
+- 长版落地运费页 "Delivery time" 段：Most orders arrive within 2–3 weeks. Please allow up to 4 weeks, longer around holidays or if held in customs. Delivery times are estimates, not guarantees.
+- 首页 hero 与 PurchaseArea 小字**只留 "Free shipping over $50"**，不写天数。
+- 全站 grep "5–11"/"5-11" **0 命中**（只剩 lock 文件哈希内的偶然字符，非文案）。
+- **删除 `public/samples/` 整个目录**（37 个文件：12 个旧 mockup HTML + 25 张截图，均带 "Ships from China" 等旧文案、无引用）。
+- china grep：可见页面只剩 2 个已接受外媒链接 `chinagrazia.com` / `ellechina.com`（各 86 次，MMCHOKK BrandStrip）；"Chinese" 文案 0、"Ships from China" 0。
+
+### 任务 4 · 手机端图库横滑 ✅
+产品页主图下方缩略图由 `grid-cols-3` 两行改为 `.gallery-rail` 单行横向滑动（5 张全可达、scroll-snap、隐藏滚动条），桌面端仍是 3 列网格。
+**交付中发现仅改横滑不足以让价格/加购进首屏**（主图 4:5 太大），故补两处：手机端主图改 4:3（桌面仍 4:5）；移动端购买条改为**固定在屏幕底部**（含价格 + Add to Bag），并加底部 spacer 防遮挡页脚。实测 P004 首屏内可见价格 $59.99 与 Add to Bag，套装页见 $99.98，5 张缩略图横滑可达、无溢出。桌面端布局未动。
+
+### 校验
+build **106/106**（104 + 集合页动态 + 产品页动态），0 报错。Playwright 移动端 390×844 + 桌面 1440×900，JS error 0。全站 105 页可见文本扫描：The Collected 0、5–11 0、邮箱 0、cm/mm/kg 0、china 只剩 2 外媒链接。
+
+### 截图（`loop-assets/review/v42/`，14 张）
+首页 hero（移动/桌面）、页脚（移动/桌面）、P004 首屏（v1+v2）、套装首屏（v1+v2）、产品运费段、产品 FAQ、运费说明页、购物车、结算页。
+
+### 边界
+`main` 仍 `453e1f2`。**未部署**、未碰 gh-pages、未提交 Search Console、未改 PLAN/REVIEW/INBOX。未碰价格/尺码/面料/洗涤。
+
+### 待 Muse
+1. REVIEW v42。
+2. 任务 2 的"草稿句"归属（见上，我替换了 hero micro-label、保留 h1）——请复核我判断是否合你本意。
+3. 手机端 wordmark 两行折行是否接受（0.32em 字距所致）。
+4. 上线仍需 Jimmy 点头；部署后 dsh 模拟第二轮端到端复查（resolveLine 等）。
+
+---
+
 ## v41 · 上线日：尺码进车 + Matching Sets + 三个新品 + 换图（2026-12-03 12:20 CST）
 
 **来源**：INBOX v41（Muse，10:36 推送，含 v40 收尾 + 三条上线改动 + 上线检查）。REVIEW v39 = PASS，v40 未交货并入本轮。
