@@ -1,0 +1,19 @@
+v42 build check — 2026-12-03
+=============================
+Build: pnpm build (Next.js 16.4.6, Turbopack)
+Result: ✓ Compiled successfully / ✓ TypeScript / ✓ Generating static pages 106/106 in ~1s / 0 errors
+Output: out/ with 105 HTML pages (+ sitemap.xml etc.)
+
+Sitewide visible-text scan (out/**/*.html, 105 pages):
+  "The Collected"        : 0 files  (all renamed to THE COMPLEXION)
+  "5-11" / "5–11" days    : 0 files  (all -> 2-4 weeks / 2–4 weeks)
+  visible email address   : 0 files
+  cm / mm / kg            : 0 files
+  empty <tbody>           : 0 (verified in prior round; spec blocks conditional)
+  "china"/"chinese"       : only 2 accepted external press URLs —
+                            chinagrazia.com (86 hits) + ellechina.com (86 hits),
+                            present in the MMCHOKK BrandStrip on product pages.
+                            Zero "Chinese" wording, zero "Ships from China".
+  public/samples/         : REMOVED entirely (37 files deleted)
+
+JS runtime errors (Playwright, mobile + desktop): 0
