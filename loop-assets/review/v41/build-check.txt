@@ -1,0 +1,67 @@
+INBOX v41 — 构建与验收校验
+
+构建
+  pnpm build  →  ✓ Compiled successfully
+                 Running TypeScript ... Finished
+                 ✓ Generating static pages (106/106)
+                 exit 0，0 报错
+  页数变化：104 → 106（新增 /collections/matching-sets + /products/perfectly-paired-set）
+
+全站扫描（105 个正式页，排除 public/samples 的 10 个旧样板）
+  to be confirmed            0 页
+  pending / coming soon / tbc 0 页
+  China / Chinese             0 页
+  邮箱地址（含 @）            0 页
+  cm / mm / kg                0 页
+  空 <tbody>                  0 页
+
+任务 1 · 尺码进购物车
+  选 XL 加购        → 购物袋 "Striped Sweater / Size XL / $59.99 / 1"
+  再加 XS           → 两行："Size XL" + "Size XS"，小计 $119.98（未合并）
+  localStorage      → [{"slug":"striped-dog-sweater","qty":1,"size":"XL"},
+                        {"slug":"striped-dog-sweater","qty":1,"size":"XS"}]
+  checkout          → 两行各带 Size XL / Size XS，PAY $119.98
+  旧数据（无 size） → 正常渲染，无尺码行，页面 JS error = 0
+
+任务 2 · Matching Sets
+  首页入口          → <a href="/collections/matching-sets/"> 文案 "MATCHING SETS |
+                      Perfectly Paired | … $99.98 for the pair | SHOP MATCHING SETS"
+  集合页            → COLLECTION · 2 PIECES / Matching Sets / 套装卡片 $99.98 排第一
+  集合页无慢食碗笔记 → true
+  套装页            → $99.98、规格 "Set includes: 1 × human tee, 1 × dog tee"、
+                      无尺码选择器、图库 6 张
+  点一次 ADD TO BAG → 购物袋两行：
+                        Matching Owner & Pet Tee  $49.99  1
+                        Matching Dog Tee          $49.99  1
+                        Subtotal $99.98
+  checkout          → 两行 $49.99 + $49.99，Subtotal / PAY 均 $99.98
+
+任务 3 · 三个新品
+  产品                          价格       主图+缩略图   TBC   尺码栏  图库张数
+  ribbed-knit-long-sleeve      $59.99     1 + 5        无    无      6
+  technical-wool-sweater       $69.99     1 + 5        无    无      6
+  alpine-shell-jacket          $119.99    1 + 5        无    无      6
+
+  违禁栏目检查（Choose a size / Full size chart / Fabric / Care / Composition /
+  Washing）：三个页面命中 0
+
+任务 3 · 换图（实测缩略图数）
+  european-crystal-dog-collar   4 张（3 缩略 + 1 主图）  ← 替换
+  striped-dog-sweater           7 张（6 + 1）            ← 追加 5
+  dog-hoodie                    6 张（5 + 1）            ← 追加 5
+  sleeveless-motion-vest        6 张（5 + 1）            ← 追加 5，全狗图
+  cinque-terre-dog-harness      7 张（6 + 1）            ← 追加 4
+  cinque-terre-leash            4 张（3 + 1）            ← 追加 3
+  perfectly-paired-set          6 张（5 + 1）            ← 新建
+
+推送前修掉的 4 个问题
+  1. resolveLine() 由 PRODUCTS 改为 ALL_PRODUCTS
+     （原本 catalog 商品加购后从购物袋消失、小计 $0.00）
+  2. 产品页图库 slice(1,4) → slice(1)
+     （原本 5 张图库只显示 3 张缩略图）
+  3. 集合页慢食碗编辑笔记加 slug 条件
+     （原本所有集合页都挂一段 "A slow feeder works because…"）
+  4. 套装色名 off-white → light blue with red print（按家庭图取色 #7AB6EB）
+
+边界
+  main 仍 453e1f2；未部署、未碰 gh-pages、未提交 Search Console；未改 PLAN/REVIEW/INBOX
