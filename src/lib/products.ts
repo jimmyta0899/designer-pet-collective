@@ -33,6 +33,9 @@ export type Product = {
   copy?: string;
   /** Per-product size rows. Only where the brand publishes them — otherwise omit. */
   sizes?: { size: string; chest: string; neck: string; back: string }[];
+  /** A set: adding it puts one of each listed product in the bag, at their own
+   *  prices. Used by Perfectly Paired. */
+  bundle?: string[];
 };
 
 // Image provenance: placeholders carry NO photographer credit. Per the red-line
@@ -361,10 +364,10 @@ export const PRODUCTS: Product[] = [
       { q: "Will the stones fall out?", a: "We can't promise a setting we haven't inspected. Treat it like any embellished piece: check the stones regularly and keep it away from rough play." },
     ],
     images: [
-      photo("795360795627", "Dachshund wearing the MMCHOKK crystal collar in pink, on a magenta backdrop"),
-      photo("1010032161097", "Crystal collar in pink on an Abyssinian cat"),
-      photo("1076046091723", "Crystal collar in blue on an Abyssinian cat, at home"),
-      photo("1076034111055", "Six crystal collars stacked: pink, lilac, blue, yellow, teal and white"),
+      photo("795360795627_3", "Crystal collar by MMCHOKK — view 1"),
+      photo("795360795627_4", "Crystal collar by MMCHOKK — view 2"),
+      photo("795360795627_5", "Crystal collar by MMCHOKK — view 3"),
+      photo("795360795627_6", "Crystal collar by MMCHOKK — view 4"),
     ],
   },
   {
@@ -461,6 +464,11 @@ export const PRODUCTS: Product[] = [
     images: [
       photo("1053272719003", "Schnauzer wearing the blue-and-white striped MMCHOKK dog sweater on yellow steps"),
       photo("1083782938538", "Schnauzer wearing the green-and-yellow striped MMCHOKK dog sweater on a sofa"),
+      photo("1083782938538_3", "Striped dog sweater by MMCHOKK — view 3"),
+      photo("1083782938538_4", "Striped dog sweater by MMCHOKK — view 4"),
+      photo("1083782938538_5", "Striped dog sweater by MMCHOKK — view 5"),
+      photo("1083782938538_6", "Striped dog sweater by MMCHOKK — view 6"),
+      photo("1083782938538_7", "Striped dog sweater by MMCHOKK — view 7"),
     ],
   },
   {
@@ -497,7 +505,14 @@ export const PRODUCTS: Product[] = [
       
       { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
     ],
-    images: [photo("1083781222289", "Poodle wearing the MMCHOKK butter-yellow dog hoodie with teal trim, sitting on a stool at home")],
+    images: [
+      photo("1083781222289", "Poodle wearing the MMCHOKK butter-yellow dog hoodie with teal trim, sitting on a stool at home"),
+      photo("1083781222289_3", "Dog hoodie by MMCHOKK — view 3"),
+      photo("1083781222289_4", "Dog hoodie by MMCHOKK — view 4"),
+      photo("1083781222289_5", "Dog hoodie by MMCHOKK — view 5"),
+      photo("1083781222289_6", "Dog hoodie by MMCHOKK — view 6"),
+      photo("1083781222289_7", "Dog hoodie by MMCHOKK — view 7"),
+    ],
   },
   {
     slug: "cinque-terre-dog-harness",
@@ -542,6 +557,10 @@ export const PRODUCTS: Product[] = [
       photo("cinque-terre-harness-3", "A shiba inu lying on a purple cushion wearing the Cinque Terre harness in blue-and-white stripe"),
       photo("cinque-terre-harness-4", "Blue harness worn by a shiba inu on a green sofa"),
       photo("cinque-terre-harness-5", "Green / White harness shown next to the matching leash"),
+      photo("1055016425740_3", "Cinque Terre harness by MMCHOKK — view 3"),
+      photo("1055016425740_4", "Cinque Terre harness by MMCHOKK — view 4"),
+      photo("1055016425740_5", "Cinque Terre harness by MMCHOKK — view 5"),
+      photo("1055016425740_6", "Cinque Terre harness by MMCHOKK — view 6"),
     ],
   },
   {
@@ -615,14 +634,60 @@ export const PRODUCTS: Product[] = [
       { label: "For", value: "Dogs" },
     ],
 
-    copy: "A matching set only works when both halves exist. MMCHOKK's own store shows the dog tee — off-white with blue trim, a blue Ciao Ciao Ciao print — and nothing verified for a human version yet. So this page sells the dog tee and says so.",
+    copy: "A matching set only works when both halves exist. This page is the dog tee on its own — off-white with blue trim, a blue Ciao Ciao Ciao print. The human tee is its own listing, and the two together are sold as the Perfectly Paired set.",
     faq: [
-      { q: "Does this come with a shirt for me?", a: "The brand's own listing does show a human version — a man and a woman in the same print beside the dog. This page sells the dog tee only, not a set." },
+      { q: "Does this come with a shirt for me?", a: "Not on this page — this listing is the dog tee alone. The human tee is sold separately, and Perfectly Paired puts one of each in your bag as a single set." },
       { q: "What does it look like?", a: "One frame: a grey-and-white dog in an off-white tee with blue neck trim and a blue Ciao Ciao Ciao print across the back, small label at the hem." },
       { q: "Is the print on both sides?", a: "The verified photo shows the back print only; there is no photo of the front." },
       { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
     ],
     images: [photo("1084794173424", "Grey-and-white dog in an off-white tee with blue trim and a blue Ciao Ciao Ciao print, white background, MMCHOKK watermark")],
+  },
+  {
+    slug: "perfectly-paired-set",
+    name: "Perfectly Paired Set",
+    h1: "Perfectly Paired",
+    metaTitle: "Perfectly Paired — Matching Set for You and Your Dog",
+    metaDescription: "One print, two sizes. A human tee and a dog tee in one set, $99.98. Matching outfits for you and your dog.",
+    brand: "MMCHOKK",
+    series: "Matching Set",
+    price: 99.98,
+    taobaoPrice: "—",
+    role: "Social · matching set",
+    tagline: "Dress in style, together as one.",
+    bullets: [
+      "A human tee and a dog tee in the same print — one set",
+      "Adding the set puts both pieces in your bag, $49.99 each",
+      "Designed by Patrick Kong for MMCHOKK",
+    ],
+    colorName: "Light blue with red print",
+    colorHex: "#7AB6EB",
+    sizeGuide: false,
+    collections: ["matching-sets", "matching-dog-and-owner-outfits"],
+    keyword: "matching dog and owner outfits",
+    question: "matching set for dog and owner",
+    specs: [
+      { label: "Set includes", value: "1 × human tee, 1 × dog tee" },
+      { label: "Set price", value: "$99.98 — the two pieces bought separately" },
+    ],
+
+    copy: "Two halves of the same photograph. The set pairs a human tee with the dog tee in the same Ciao Ciao Ciao print, so the picture works the first time you take it. Ordered as one set, added to your bag as two pieces.",
+    faq: [
+      { q: "What exactly is in the set?", a: "One human tee and one dog tee, in the print shown in the photos. The set price of $99.98 is the two pieces at their own prices — $49.99 each — with nothing added on top." },
+      { q: "How does it get added to my bag?", a: "One click on this page adds both pieces. Your bag shows them as two lines, so you can change or remove either one on its own." },
+      { q: "Do the sizes match?", a: "The dog tee and the human tee are sized separately, and neither size chart is published for this print — the Measure Guide shows where to put the tape." },
+      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
+      { q: "What\'s the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method." },
+    ],
+    images: [
+      photo("matching-tee-family-main", "A man, a woman and a grey dog, seen from behind, all wearing the same light-blue top with a red Ciao Ciao Ciao print"),
+      photo("1084794173424_3", "Matching set by MMCHOKK — view 3"),
+      photo("1084794173424_4", "Matching set by MMCHOKK — view 4"),
+      photo("1084794173424_5", "Matching set by MMCHOKK — view 5"),
+      photo("1084794173424_6", "Matching set by MMCHOKK — view 6"),
+      photo("1084794173424_7", "Matching set by MMCHOKK — view 7"),
+    ],
+    bundle: ["matching-owner-pet-long-sleeve-tee", "matching-dog-and-owner-tee"],
   },
 ];
 
@@ -686,7 +751,10 @@ function catalogToProduct(c: (typeof CATALOG)[number]): Product {
         a: "Check the Measure Guide before ordering. Between sizes, size up — returns accepted within 30 days.",
       },
     ],
-    images: [{ src: asset(c.image), alt: `${c.name} by ${c.brand}` }],
+    images: [
+      { src: asset(c.image), alt: `${c.name} by ${c.brand}` },
+      ...(c.images ?? []).map((src, i) => ({ src: asset(src), alt: `${c.name} by ${c.brand} — view ${i + 2}` })),
+    ],
   };
 }
 

@@ -76,8 +76,10 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
           {products.map((p, i) => (
             <div key={p.slug}>
               <ProductCard product={p} index={i} />
-              {/* Editorial cell after the first product */}
-              {i === 0 && (
+              {/* Editorial cell after the first product — only on the collection
+                  whose guide it actually talks about, otherwise every collection
+                  inherits a slow-feeder essay. */}
+              {i === 0 && slug === "slow-feeder-bowls" && (
                 <div className="col-span-1 md:col-span-3 my-4 p-10 grid md:grid-cols-2 gap-8 items-center"
                   style={{ background: "var(--sand)" }}>
                   <div>

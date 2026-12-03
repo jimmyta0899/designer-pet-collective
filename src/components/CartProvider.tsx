@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { PRODUCTS, type Product } from "@/lib/products";
+import { ALL_PRODUCTS, type Product } from "@/lib/products";
 
 // A line is a product plus an optional size. Lines written before sizes existed
 // have no `size` key at all — they still resolve and render, just without one.
@@ -66,7 +66,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const count = lines.reduce((s, l) => s + l.qty, 0);
   const subtotal = lines.reduce((s, l) => {
-    const p = PRODUCTS.find((x) => x.slug === l.slug);
+    const p = ALL_PRODUCTS.find((x) => x.slug === l.slug);
     return s + (p ? p.price * l.qty : 0);
   }, 0);
 
@@ -84,5 +84,7 @@ export function useCart() {
 }
 
 export function resolveLine(line: CartLine): Product | undefined {
-  return PRODUCTS.find((p) => p.slug === line.slug);
+  // Must search the same list the product pages come from — the 45 catalog SKUs
+  // are only in ALL_PRODUCTS, and a line that cannot resolve disappears from the bag.
+  return ALL_PRODUCTS.find((p) => p.slug === line.slug);
 }

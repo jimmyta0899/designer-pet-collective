@@ -175,6 +175,31 @@ export default function Home() {
         </section>
       </Reveal>
 
+      {/* 5b · MATCHING SETS — the passive-acquisition hook */}
+      <Reveal>
+        <section className="content-wrap section-sm">
+          <Link href="/collections/matching-sets" className="block group">
+            <div className="grid md:grid-cols-2 items-center gap-10">
+              <div className="aspect-[16/11] overflow-hidden" style={{ background: "var(--sand)" }}>
+                <img src={asset("/products/matching-tee-family-main.webp")}
+                  alt="A man, a woman and a dog in the same off-white tee with a blue print"
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              </div>
+              <div>
+                <div className="micro-label mb-4">Matching Sets</div>
+                <h2 className="display text-4xl md:text-5xl mb-5 leading-tight">Perfectly Paired</h2>
+                <p className="mb-7 max-w-md" style={{ color: "var(--stone)" }}>
+                  One print, two sizes. A tee for you and a tee for the dog — bought as one set,
+                  $99.98 for the pair.
+                </p>
+                <span className="btn-ink inline-block">Shop Matching Sets</span>
+              </div>
+            </div>
+          </Link>
+        </section>
+      </Reveal>
+
       {/* 6 · COMPLETE THE LOOK */}
       <Reveal>
         <section className="content-wrap section">

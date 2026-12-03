@@ -78,7 +78,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </div>
             {product.images.length > 1 && (
               <div className="grid grid-cols-3 gap-3 mt-3">
-                {product.images.slice(1, 4).map((im, i) => (
+                {/* Every shot, not just the first three — a page with a 5-shot
+                    library should show 5, not silently drop the tail. */}
+                {product.images.slice(1).map((im, i) => (
                   <div key={i} className="aspect-square overflow-hidden" style={{ background: "var(--sand)" }}>
                     <img src={im.src} alt={im.alt} loading="lazy" className="w-full h-full object-cover" />
                   </div>

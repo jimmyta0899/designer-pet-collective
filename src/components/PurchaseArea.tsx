@@ -26,6 +26,12 @@ export default function PurchaseArea({ product }: { product: Product }) {
 
   const addToBag = () => {
     if (!canAdd) return;
+    // A set adds one of each piece; the bag shows them as separate lines so the
+    // buyer can still change or drop either half.
+    if (product.bundle?.length) {
+      product.bundle.forEach((slug) => add(slug, 1));
+      return;
+    }
     add(product.slug, qty, size || undefined);
   };
 
