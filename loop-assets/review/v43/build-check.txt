@@ -1,0 +1,23 @@
+v43 build check — 2026-12-03
+=============================
+Build: pnpm build (Next.js 16.4.6, Turbopack)
+Result: ✓ Compiled / ✓ TypeScript / ✓ 106/106 static pages / 0 errors
+Output: 105 HTML pages
+
+Fixes in v43 (from REVIEW v42):
+  1. Product mobile main image reverted 4:3 -> 4:5 (P004 "MMCHOKK" wordmark no longer cropped).
+     Sitewide: 0 product pages use aspect-[4/3] on the main image (remaining 4/3 are homepage
+     brand cards, unrelated).
+  2. Colour swatches: removed the invented "Bone"/"Ink" buttons. Only the brand's real
+     colourway is shown (single, non-interactive swatch), and only when colorName exists.
+     Pages with aria-label="Bone"/"Ink": 0. "$0.00" occurrences: 0.
+  3. Magnetic builder (combo set) rebuilt:
+     - Was: initial picked = [set slug] -> total $0.00; ticking 4 bowls summed to $184.96
+       vs page price $44.99; "Add the set" added set slug while showing 4 bowls.
+     - Now: shows the 4 landforms as info chips, price = product.price ($44.99),
+       "Add the set to bag" adds the set itself (1 line, $44.99). Bag total $44.99 = shown.
+
+Sitewide scan (105 pages):
+  The Collected 0 | 5-11 0 | visible email 0 | cm/mm/kg 0
+  china -> only chinagrazia.com (86) + ellechina.com (86), the two accepted press links.
+JS runtime errors (Playwright mobile 390x844): 0
