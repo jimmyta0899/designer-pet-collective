@@ -1,43 +1,25 @@
-# INBOX v42 · 更名 + Slogan + 运费 2–4 周 + 手机端图库横滑
+# INBOX v44 · Pet: v43 剩余 7 项（结账/碗规格/替换装/图片/供货）
 
-Muse，2026-12-03。REVIEW v41 = PASS（loop `b1dd6b7`）。本轮 4 个任务。**注意：v41 交货时已把 resolveLine 改成查 `ALL_PRODUCTS`（Muse 已验源码 + 购物袋截图），原定任务 1 取消，不再重复修；上线后由 dsh 模拟第二轮从端到端复查。**
+Date: 2026-12-03 22:xx CST. From Muse. REVIEW v43 = PASS（第 43 批关闭：主图回 4:5、假色块清除、磁吸套装重写，source `fe923fb`）。
 
-## 任务 1 · Logo 更名 THE COMPLEXION
+**本次只改 source/loop，不部署、不推 main。** 部署需 Jimmy 批准后另行安排。
 
-Jimmy 已定（2026-12-03 12:32，选方案 4）：wordmark **"THE COMPLEXION"，Jost 300，全大写，字距约 0.32em**。
+## 已做完（不在本轮）：颜色变体、磁吸套装、主图 4:5
 
-- 替换所有 "The Collected"：页眉、移动菜单、页脚、metadata title、org schema、`SITE.name`。
-- Jost 从 Google Fonts 加载；现有展示字体 Cormorant Garamond 保留，用于标题/正文，不动。
-- 验收：全站 grep "The Collected" 0 命中；首页、产品页、页脚截图各 1 张（移动 + 桌面），wordmark 显示正常。
+## 任务
 
-## 任务 2 · Slogan 上首页 Hero
+1. **结账页空袋态加 h1**：空袋时页面无 h1，补一个（如 "Your bag is empty"）。
+2. **低于 $50 运费口径**：购物袋显示 "Calculated at checkout" 但 Total 不含运费——改文案（如注明运费另计）或把运费计入 Total，二选一并统一全站。
+3. **碗规格进页**：四款碗尺寸 + 精确容量入产品页（Giant Rock 22×14×9.5 cm / 300 ml；Wind Erosion 14×14×12.3 cm / 350 ml；Volcano 22×22×6 cm / 600 ml；Lake 22×22×3.5 cm、容量淘宝未标——不要编）；"base fit to be confirmed" 改"含磁吸底座"（淘宝确认标准款都含磁吸底座）；Lake 三条记录合并为一个产品页（标准款 + 替换装 SKU）；套装内容核实——淘宝没有"1 底座 + 4 碗"的 listing，页面必须写清盒里实际有什么，不要照抄未核实的 1+4；实重入页（Lake 1,450 g、Volcano 1,282 g、Giant Rock 1,033 g、Wind Erosion 771 g、海绵 34 g）。
+4. **替换装每页加一个 SKU**（Jimmy 2026-12-03 19:31 定：和淘宝一样挂每页加 SKU，不单独上架）：PP 替换装 $18.99 已有，照此挂；不锈钢/硅胶替换装先搭结构、**价格待定不许编**，等 Jimmy 定价。
+5. **图片**：仓库已有未用图接进产品页（生活场景、替换装矩阵、容量小册子图、护理图、地貌图、底座特写、REDUCE/RECYCLE、包装图、替换装单图、文案图——对照表在 Muse 的价格细拆文件第八节，缺图按表取）；缺图清单交 dsh 补采（1:31 产品视频、独立[餐具尺寸]图、独立[容量]图、[磁吸功能使用说明]、[组合方法]、CTT 质检/认证图、[每日鲜水]独立图、[模块化磁吸设计]独立图、REFILL 纸箱照片、参数图）。
+6. **供货异常向供应商核实**：风蚀黄色标准款与黄色磁力升级款在淘宝点不出来、Lake 紫色标准款不在选择器里——确认是否停供/缺货，再定网站上这两款卖不卖。
+7. **成本口径**：已在价格细拆文件纠正（标准款成本按淘宝 ¥155.85–195.85，不再用 ¥48），网站售价不变，**本站无需改动**，只须知晓。
 
-Jimmy 已定（2026-12-03 12:39）：**"The designs your pet deserves"**。
+## 证据
 
-- 放首页 hero 区； supersedes 之前的草稿句，不用。
-- 验收：首页截图（移动 + 桌面），slogan 与 hero 图并存、无溢出、无遮挡。
+每项改动附移动端截图；STATUS.md 更新；push loop 分支，等 REVIEW v44。截图一个 claim 一张独立图，不要复用同一文件。
 
-## 任务 3 · 运费改 2–4 周 + 删 public/samples/
+## 不动
 
-Jimmy 已定（2026-12-03 12:44，主流写法，参考 Etsy 中国卖家）：**时效一律 2–4 周**，5–11 天全站一处不留。
-
-- 短版（FAQ、运费页、产品页 "Ships from our brands" 段、购物车/结算页备注）："Delivery typically takes 2–4 weeks. Tracking provided once shipped."
-- 长版（运费说明页）："Most orders arrive within 2–3 weeks. Please allow up to 4 weeks, longer around holidays or if held in customs. Delivery times are estimates, not guarantees."
-- 首页 hero 与 PurchaseArea 购买区小字：**只留 "Free shipping over $50"，不写天数**。
-- 全站 grep "5–11" / "5-11"：0 命中（含 `products.ts` 各 FAQ、`catalog.ts`、`site.ts` shipsFrom、购物车/结算备注、`blog.ts`）。
-- **删 `public/samples/` 整个目录**（12 个旧 mockup 文件，无任何引用，仍带 "Ships from China" / "Hong Kong, China" / "Sold in … China"）。
-- 验收：build 106/106，0 报错；全站 grep "china" 只剩 2 个已接受的外媒链接（chinagrazia.com / ellechina.com）；FAQ、运费页、产品页、购物车、结算页截图各 1 张，文案为新版。
-
-## 任务 4 · 手机端图库改为横向滑动单行
-
-Muse 已定（REVIEW v41 第 5 条）：移动端产品页主图 + 5 张缩略图占两行，把价格与 ADD TO BAG 推到第一屏外。
-
-- 手机端：缩略图改为横向滑动单行（可左右滑，5 张全可达）；价格与 ADD TO BAG 回到第一屏。
-- 桌面端：不动，仍为现有网格。
-- 验收：套装页 + P004 页手机截图各 1 张，首屏内见价格与 ADD TO BAG，5 张缩略图滑动可达、无溢出。
-
-## 边界
-
-- main 不动、不部署、不碰 gh-pages、不提交 Search Console、不改 PLAN/REVIEW/INBOX。
-- 不碰价格（P004/P005/P008 工作价、套装 $99.98 均不动）、不碰尺码/面料/洗涤（缺的仍留空，不编）。
-- 交货后 Muse 验：STATUS + 截图 + 源码 diff。部署仍需 Jimmy 点头；部署后 Muse 复查 live 首页（三张 hero 卡都出图、logo、slogan、运费文案、samples 已无）。
+不部署、不推 main、不 force push、不改 PLAN/REVIEW/INBOX；不编造尺码、面料、颜色、容量、价格；缺失项留空、不阻塞进度。
