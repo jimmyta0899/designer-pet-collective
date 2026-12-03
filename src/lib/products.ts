@@ -69,7 +69,6 @@ export const PRODUCTS: Product[] = [
     colorName: "Black / Yellow",
     colorHex: "#262626",
     collections: ["designer-cat-bowls", "magnetic-modular-bowls"],
-    builder: true,
     keyword: "magnetic modular cat bowl",
     question: "cat whisker fatigue",
     specs: [
@@ -117,7 +116,6 @@ export const PRODUCTS: Product[] = [
     colorName: "Grey, Black",
     colorHex: "#6E6E6E",
     collections: [],
-    builder: true,
     keyword: "magnetic modular designer pet bowl",
     question: "designer pet bowl",
     specs: [
@@ -163,7 +161,6 @@ export const PRODUCTS: Product[] = [
     colorName: "Green, Black",
     colorHex: "#2B2B2B",
     collections: [],
-    builder: true,
     keyword: "magnetic modular designer pet bowl",
     question: "designer pet bowl",
     specs: [
@@ -210,7 +207,6 @@ export const PRODUCTS: Product[] = [
     colorName: "Purple, Black",
     colorHex: "#D9D2C5",
     collections: ["slow-feeder-bowls"],
-    builder: true,
     keyword: "magnetic modular slow feeder plate",
     question: "cat eats too fast",
     specs: [
@@ -734,7 +730,10 @@ function catalogToProduct(c: (typeof CATALOG)[number]): Product {
     colorName: "",
     colorHex: "#B08D57",
     collections: c.collections,
-    builder: c.category === "Bowls",
+    // The magnetic-set module belongs to the set page only. Catalog SKUs are
+    // individual bowls — showing "the set · 4 landforms + base" there would
+    // promise four pieces while the button adds one.
+    builder: false,
     // Sizes only where the brand publishes them — a catalog SKU opts in explicitly.
     sizeGuide: c.sizeGuide === true,
     crystal: c.series === "Crystal",
