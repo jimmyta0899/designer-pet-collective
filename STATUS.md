@@ -1,5 +1,49 @@
 # STATUS
 
+## v41 · 上线日：尺码进车 + Matching Sets + 三个新品 + 换图（2026-12-03 12:20 CST）
+
+**来源**：INBOX v41（Muse，10:36 推送，含 v40 收尾 + 三条上线改动 + 上线检查）。REVIEW v39 = PASS，v40 未交货并入本轮。
+
+**改动**：source `edef379` → `ac09e7d`（11 个代码文件 + 47 张图片）
+
+### 任务 1 · 尺码进购物车（收 v40）✅
+`CartLine` 加 `size`，全部操作按 `slug::size`：同款两码两行、同码合并、无尺码产品行为不变。抽屉 / cart 页 / checkout 均显示 `Size XL`。旧 localStorage 无 size 行正常渲染、垃圾行过滤、JS error 0。
+实测 XL+XS → 两行 $119.98。
+
+### 任务 2 · Matching Sets ✅
+新建集合 `matching-sets` + 套装 `perfectly-paired-set`（$99.98，`bundle` 指人版+狗版）。首页 Perfectly Paired 横幅 → 集合页。
+一键加购 → 购物袋两行 `Matching Owner & Pet Tee $49.99` + `Matching Dog Tee $49.99`，小计 **$99.98**；checkout 同步。图片只用 loop-assets 现有（无单人版人图，人版页首图用家庭图，未编未占位）。
+
+### 任务 3 · 三个新品 + 换图 ✅
+P004 $59.99 / P005 $69.99 / P008 $119.99，各 5 张细节图，**无尺码、无面料、无洗涤、无 TBC**；卖点只用已确认项（品类 + Patrick Kong + PETA）。
+换图：水晶项圈 4（替换）、毛衣 7、卫衣 6、背心 6（全狗图）、胸背 7、牵引绳 4。
+
+### 交付中修掉的 4 个问题（非 INBOX 点名，但不修过不了验收）
+| # | 问题 | 影响 |
+|---|---|---|
+| 1 | `resolveLine` 查 `PRODUCTS` 而非 `ALL_PRODUCTS` | 套装人版行消失；15 个 catalog SKU 加购后购物袋空白、小计 $0.00 |
+| 2 | 图库 `slice(1,4)` | 5 张图库只显示 3 张缩略图，不满足"5 张全显示" |
+| 3 | 集合页硬编码慢食碗笔记 | Matching Sets 页会挂一段讲慢食碗的文章 |
+| 4 | 套装色名写 off-white | 家庭图实为浅蓝+红字，已按图改为 `Light blue with red print`（#7AB6EB） |
+
+### 校验
+build **106/106**（104 + 集合页 + 套装页），0 报错。全站 105 页扫描：`to be confirmed` 0、`pending/coming soon/tbc` 0、China/Chinese 0、邮箱 0、cm/mm/kg 0、空 `<tbody>` 0。三个新品违禁栏目各 0。
+
+### 截图（`loop-assets/review/v41/`，15 张 + 3 份文档）
+首页入口（移动/桌面）、集合页（移动/桌面）、套装页（移动/桌面）、套装购物袋（移动/桌面）、套装结算、套装购买区、P004/P005/P008 首屏、水晶项圈与毛衣图库。
+
+### 边界
+`main` 仍 `453e1f2`。**未部署**、未碰 gh-pages、未提交 Search Console、未改 PLAN/REVIEW/INBOX。
+
+### 待 Muse
+1. REVIEW v41
+2. 移动端首屏因"图库 5 张全显示"变长，价格与加购按钮落到第一屏外 —— 是否改手机端横向滑动单行？
+
+### 待 Jimmy
+上线点头；FormSubmit 激活状态澄清。
+
+---
+
 ## v39 · 尺码按钮按数据渲染（XL 终于能选）（2026-12-02 11:20 CST）
 
 **来源**：INBOX v39（Muse，02:55 推送）。REVIEW v38 已 PASS。
