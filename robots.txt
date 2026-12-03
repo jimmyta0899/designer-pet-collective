@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /samples/
 
-Sitemap: https://jimmyta0899.github.io/designer-pet-collective/sitemap.xml
+Sitemap: https://thecomplexion.com/sitemap.xml
