@@ -9,7 +9,6 @@ import type { Product } from "@/lib/products";
 export default function PurchaseArea({ product }: { product: Product }) {
   const { add } = useCart();
   const [qty, setQty] = useState(1);
-  const [color, setColor] = useState(product.colorName);
   const [size, setSize] = useState("");
 
   const needSize = product.sizeGuide && (product.sizes?.length ?? 0) > 0;
@@ -44,20 +43,17 @@ export default function PurchaseArea({ product }: { product: Product }) {
           ))}
         </ul>
 
-        {/* Colour selector — swatch squares for MMCHOKK, dots for RowRowland */}
-        <div className="mb-6">
-          <div className="micro-label mb-3">Colour · {color}</div>
-          <div className="flex gap-2">
-            {[product.colorName, "Bone", "Ink"].map((c, i) => {
-              const hex = i === 0 ? product.colorHex : c === "Bone" ? "#F7F3EC" : "#1C1A17";
-              return (
-                <button key={c} onClick={() => setColor(c)} aria-label={c}
-                  className={needSize ? "w-9 h-9 border-2" : "w-8 h-8 rounded-full border-2"}
-                  style={{ background: hex, borderColor: color === c ? "var(--ink)" : "var(--line)" }} />
-              );
-            })}
+        {/* Colour — the brand's actual colourway. No invented Bone/Ink swatches:
+            these products ship in the one colour named below, not a choosable set. */}
+        {product.colorName && (
+          <div className="mb-6">
+            <div className="micro-label mb-3">Colour · {product.colorName}</div>
+            <div className="flex items-center gap-2">
+              <span className="w-8 h-8 rounded-full border-2" aria-hidden="true"
+                style={{ background: product.colorHex, borderColor: "var(--line)" }} />
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Size selector + Measure Guide BEFORE the add button (UI guide §9) */}
         {needSize && (

@@ -73,7 +73,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <section className="content-wrap pt-10 md:pt-14">
         <div className="grid md:grid-cols-2 gap-10 md:gap-16">
           <div>
-            <div className="aspect-[4/3] md:aspect-[4/5] overflow-hidden" style={{ background: "var(--sand)" }}>
+            <div className="aspect-[4/5] overflow-hidden" style={{ background: "var(--sand)" }}>
               <img src={product.images[0].src} alt={product.images[0].alt} className="w-full h-full object-cover" />
             </div>
             {product.images.length > 1 && (
