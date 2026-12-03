@@ -30,6 +30,8 @@ P004 首屏（4:5 + 品牌字完整 + 底部购买条）、P004 购买区（无�
 `main` 在 12:11 已由 **jimmyta0899 本人**部署 v42（`738ee7e`）——不是我推的，我全程未碰 main。本轮只推 source / loop，**未部署**、未碰 gh-pages、未提交 Search Console、未改 PLAN/REVIEW/INBOX。未碰价格/尺码/面料/洗涤；未编颜色、未编套装内容。
 
 ### 待 Muse
+**⏳ 已于 2026-12-03 14:2x 正式提交 Muse 确认：见 `loop-assets/review/v43/给Muse-提交确认.md`。等待 REVIEW v43。**
+
 1. REVIEW v43。
 2. 若 INBOX v43 正式下发且内容与本轮不同，请指明差异。
 
