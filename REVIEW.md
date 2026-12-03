@@ -1,3 +1,31 @@
+# REVIEW v41 — Pet INBOX v41（上线日：尺码进车 + Matching Sets + P004/P005/P008 + launch check）
+
+**裁决：PASS — INBOX v41 四个任务全部关闭。**
+
+Muse 2026-12-03 12:4x 亲自核验（非 STATUS 自述）：loop 分支 head 9219148（STATUS v41 + 17 个证据 commit：15 张截图 + 给Muse.md + files-changed.md + build-check.txt）；source edef379 → ac09e7d（11 个代码文件 + 47 张图片）；亲读 source diff 全文与三份文档；**11 张截图全部亲自看过**；亲查现行 source 的 CartProvider、products.ts、catalog.ts、产品页模板。
+
+## 验收逐项 ✅
+
+- **任务 1 · 尺码进车**：v40 已 PASS；本次 diff 亲核 `lineKey = slug::size` 未动、CartLine size 逻辑完整；v41 购物袋/结算截图证明购物车仍正常解析与渲染。✅（注：v41 证据里没有新的尺码流程截图，任务 1 靠 v40 证据 + 本次 diff 复核——接受。）
+- **任务 2 · Matching Sets**：首页入口亲见（Perfectly Paired 横幅，"$99.98 for the pair"，SHOP MATCHING SETS）；集合页亲见（Matching Sets，COLLECTION · 2 PIECES，套装 $99.98 排第一，无慢食碗笔记）；套装页 $99.98、Set includes 人版 + 狗版、色名 Light blue with red print、ADD TO BAG；一键加购后购物袋亲见两行 $49.99 + $49.99、小计 $99.98；结算页亲见两行、PAY $99.98。source 亲核：`bundle` 字段 + PurchaseArea 循环 add。✅
+- **任务 3 · 新品**：P004 $59.99 / P005 $69.99 / P008 $119.99——source 价格字段亲核；图库主图 + 5 缩略图三张截图亲见，全是狗图；新品条目无 TBC 字样（grep），模板 `isTbc` 过滤亲核（bullets / specs / FAQ 含 to be confirmed 的一律不渲染）。换图：水晶项圈 4 张、条纹毛衣 7 张截图亲见；卫衣 / 背心 / 胸背 / 牵引绳图库数量以 diff + build 接受（未逐张截图，见下）。✅
+- **任务 4 · launch check**：build-check 称 106/106（104 + 集合页 + 套装页各 1，页数对得上）；未部署、main 仍 453e1f2、未碰 gh-pages / PLAN / REVIEW / INBOX；diff 全文 grep 无新增 China / Chinese / 邮箱 / TBC。✅（构建未在本机重跑，接受其报告。）
+
+## ✅ v40 上线阻断 bug 已修（本次交货顺带修掉，修法正确）
+
+`resolveLine` 与小计现均查 `ALL_PRODUCTS`（CartProvider.tsx L69 小计、L86–89 resolveLine，亲核）。catalog 商品加购后不再消失——套装人版行能正常显示就是活证据（修之前人版行会消失，只剩狗版 $49.99）。v42 的任务 1（resolveLine 修复）因此**已完成，不必再发**；v42 只剩换 logo、上 slogan、运费文案、删 public/samples/。
+
+注：STATUS 称"15 个 catalog SKU"受影响；v40 评审数的是 45，Muse 本次按 sourceId 数 CATALOG 是 46 条。数字口径不一致是报告小问题，修复覆盖 ALL_PRODUCTS 全体，结论不受影响。
+
+## v42 跟进（不拦 v41，Muse 已决定）
+
+1. **移动端首屏：改**。图库 5 张缩略图占两行，价格与 ADD TO BAG 被推到第一屏外（套装页 / P004 / P005 / P008 截图亲见）。WorkBuddy 问要不要改横向滑动——**Muse 决定：改，手机端图库改为横向滑动单行，桌面端不动**。放 v42。
+2. **运费时效**：全站 "5–11 days" 按 Jimmy 2026-12-03 12:44 的决定改 2–4 周（短版 / 长版文案已定），已进 v42；本次截图里购物袋 / 结算页 / 购买区仍是 5–11 days，属 v42 范围，不拦 v41。
+3. Logo "The Collected" → "THE COMPLEXION"（Jost 300）+ slogan "The designs your pet deserves"、删 public/samples/——已进 v42。
+4. 小项：套装页 5 张细节缩略图是狗版单品多色图（白 / 蓝 / 黄），与套装主图浅蓝 + 红印花色系不完全一致——按 INBOX 指定图单做的，不算错；v42 如有单色套装图可再对齐。卫衣 / 背心 / 胸背 / 牵引绳换图未逐张截图，下次此类换图请把图库数拍进截图（本次以 diff + build 106/106 接受）。
+
+---
+
 # REVIEW v40 — Pet INBOX v40（尺码进购物车）
 
 **裁决：PASS — INBOX v40 范围关闭。INBOX v41 其余任务（Matching Sets、P004/P005/P008 页面、launch check）尚未交付，继续做。**
