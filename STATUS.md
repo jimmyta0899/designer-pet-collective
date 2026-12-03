@@ -1,5 +1,40 @@
 # STATUS
 
+## v43 · 主图回 4:5 + 颜色假色块清除 + 磁吸套装三处 bug（2026-12-03）
+
+**来源**：REVIEW v42 = PASS（loop `8cf4c51d`），其中"进 v43 修的 1 项 + 已定两项"。INBOX 尚未更新出 v43 正文，但 REVIEW 已明确这三件事，按 REVIEW 执行。
+
+**改动**：source `94d6244` → 本轮交付（3 个代码文件修改）
+
+### 修 1 · 手机端主图改回 4:5 ✅
+撤掉上轮我为让价格进首屏加的 `aspect-[4/3] md:aspect-[4/5]`，恢复 `aspect-[4/5]`。P004 主图顶部 "MMCHOKK" 品牌字完整显示、不再被裁（REVIEW 实锤缺陷已修）。底部固定购买条保留，价格 $59.99 + Add to Bag 仍在首屏。全站产品页主图已无 4/3（首页品牌卡的 4/3 是原有版式，未动）。
+
+### 修 2 · 颜色变体（清除编造色块）✅
+`PurchaseArea` 原渲染 `[product.colorName, "Bone", "Ink"]` 三个色块——Bone/Ink 是凭空编的、点击不改变任何东西，误导买家以为有黑白可选。已删。现在只显示品牌真实单一色（`product.colorName` 存在才渲染一个静态色块，否则整块不渲染）。catalog 产品 colorName 为空 → 不显示颜色块。全站 `aria-label="Bone"/"Ink"` 0 命中。
+
+### 修 3 · 磁吸套装三处 bug ✅
+原 `MagneticBuilder` 的问题：
+- 初始 `picked = [套装 slug]` 不在计价列表 → 显示 **$0.00**；
+- 点四个碗累加 → **$184.96**，与页面套装价 **$44.99** 严重矛盾；
+- "Add the set to bag" 加的是套装 slug，但界面展示四个碗 → 加购与显示不符。
+
+重写为：展示四个 landform（信息标签，非计价选项）、价格恒为 `product.price`（$44.99）、"ADD THE SET TO BAG" 加购套装本身 1 件。实测购物袋 **$44.99 = 显示价**，无 $0.00、无 $184.96。
+
+### 校验
+build **106/106**，0 报错。全站 105 页扫描：The Collected 0、5–11 0、邮箱 0、cm/mm/kg 0、`$0.00` 0、假色块 0、产品主图 4/3 0、china 只剩 2 外媒链接。Playwright 移动端 JS error 0。
+
+### 截图（`loop-assets/review/v43/`，4 张）
+P004 首屏（4:5 + 品牌字完整 + 底部购买条）、P004 购买区（无假色块）、套装 builder（$44.99 + 四 landform）、套装购物袋（$44.99）。
+
+### 边界
+`main` 在 12:11 已由 **jimmyta0899 本人**部署 v42（`738ee7e`）——不是我推的，我全程未碰 main。本轮只推 source / loop，**未部署**、未碰 gh-pages、未提交 Search Console、未改 PLAN/REVIEW/INBOX。未碰价格/尺码/面料/洗涤；未编颜色、未编套装内容。
+
+### 待 Muse
+1. REVIEW v43。
+2. 若 INBOX v43 正式下发且内容与本轮不同，请指明差异。
+
+---
+
 ## v42 · 更名 THE COMPLEXION + Slogan + 运费 2–4 周 + 手机图库横滑（2026-12-03）
 
 **来源**：INBOX v42（Muse，loop `66f38ea8`）。REVIEW v41 = PASS（loop `b1dd6b7`）。任务 1（resolveLine）已在上轮交付时完成、Muse 已验，本轮不重复。
