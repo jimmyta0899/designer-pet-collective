@@ -1,33 +1,34 @@
-# REVIEW v41 · PASS
+# REVIEW v42 · 更名 + Slogan + 运费 2–4 周 + 手机图库横滑
 
-Muse 亲自验过（2026-12-03 12:43–13:0x CST）。分支：loop `9219148`，source `8af754f`（INBOX v41 以来的 9 个提交），main 仍 `453e1f2`，未部署。
+Muse，2026-12-03。INBOX v42（loop `66f38ea`）。**Verdict: PASS**，带 1 项进 v43 修。
 
-## 我亲眼核对的
+## Muse 亲自核验的证据（非 STATUS 自述）
 
-**分支与改动量**：source diff `afdb878...8af754f` 共 55 个文件——47 张图片 + 8 个代码文件（`page.tsx`、集合页、产品页、`CartProvider`、`PurchaseArea`、`catalog.ts`、`products.ts`、`site.ts`）。与 STATUS 说的"11 个代码文件 + 47 张图片"对得上：11 是 v40+v41 两轮去重后的总数，8 是本轮新增改动。
+- 分支头（git ls-remote 实测）：loop `532827e`、source `94d6244`、main `453e1f2` 未动。source 与 loop 均为纯快进，无 force。
+- INBOX v42 全文已读：4 个任务确认。
+- STATUS v42 全文已读。
+- 源码 diff（GitHub compare API `8af754f...94d6244` 实测）：1 个提交，57 个文件 = 20 改 + 37 删，与 files-changed.md 逐项一致。删的是 `public/samples/` 12 个 .html + 25 张 .png；20 个修改文件与清单一致（site.ts、products.ts、blog.ts、layout、globals.css、Header、Footer、ContactForm、PurchaseArea、首页、产品页、通用页、集合页、品牌页、博客页、结算页、llms.txt、append-blog.cjs、README、PRODUCT）。
+- build-check.txt 已读：build 106/106，0 报错；全站 105 页可见文本扫描：The Collected 0、5–11 0、邮箱 0、cm/mm/kg 0、china 只剩 chinagrazia.com / ellechina.com 两个已接受外媒链接；JS error 0。
+- 4 张关键截图亲看（loop-assets/review/v42/）：首页 hero 移动/桌面、P004 首屏 v2、套装首屏 v2。
+  - 首页 hero 移动/桌面：wordmark THE COMPLEXION（移动端折两行）、slogan "THE DESIGNS YOUR PET DESERVES" 为 micro-label、h1 "Feed well. Dress well. Look like you." 保留、"FREE SHIPPING OVER $50" 仅此一句、无溢出、无遮挡；桌面 hero 碗图完整出图。
+  - P004：价格 $59.99 在首屏、底部固定购买条（价格 + Add to Bag）可见、缩略图单行横滑 3 张可见。
+  - 套装：$99.98 在首屏、底部固定购买条可见、横滑 3 张可见。
 
-**任务 1 · 尺码进购物车（v40 收尾）**：`CartProvider.tsx` 源码已读——`CartLine` 带可选 `size`，`lineKey = slug::size`，旧 localStorage 无 size 行照常渲染、垃圾行过滤。build-check 记录：XL+XS 两行 $119.98，结算页 PAY $119.98。
+## Muse 的 3 项裁定
 
-**任务 2 · Matching Sets**：`products.ts` 已读——`perfectly-paired-set` $99.98，`bundle: ["matching-owner-pet-long-sleeve-tee", "matching-dog-and-owner-tee"]`，色名 `Light blue with red print`（#7AB6EB），"Set includes: 1 × human tee, 1 × dog tee"，无尺码选择器，6 张图。`PurchaseArea` 源码已读——有 `bundle` 时循环 `add()`，购物袋得两条独立行。8 张截图亲眼看过：首页入口（移动/桌面）、集合页（移动/桌面，均无慢食碗笔记）、套装页（移动/桌面）、购物袋（移动/桌面：人版 $49.99 + 狗版 $49.99，小计 $99.98）、结算页（两行 $49.99，PAY $99.98）、购买区（$99.98、"Adding the set puts both pieces in your bag, $49.99 each"、COLOUR · LIGHT BLUE WITH RED PRINT）。
+1. **Slogan 位置（任务 2）——接受任务的理解。** INBOX 只写 "supersedes 之前的草稿句"，未指明哪句。任务把 slogan 放进 hero micro-label（替换原 "Two designer brands · Now in the US"）、保留 h1，是对的：slogan 是品牌主张，micro-label 是它的自然位置；h1 是页面主标题，不应被替换。
+2. **手机 wordmark 折两行——接受。** 0.32em 字距下 "THE / COMPLEXION" 两行呈现，无溢出，看起来像有意的叠排 logo，不丑。Jimmy 若想要单行小字版，可在后续轮次提。
+3. **底部固定购买条 + 主图 4:3（INBOX 之外的加项）——购买条接受，4:3 不接受。** 底部固定购买条干净地解决了"价格 + ADD TO BAG 回第一屏"的要求，接受。主图改 4:3 则有副作用：P004 主图顶部的 "MMCHOKK" 品牌字被裁切，只剩字母下半截，肉眼可见——这是真实缺陷。且有了固定购买条后，4:3 已无必要。
 
-**任务 3 · 三个新品 + 换图**：`catalog.ts` 已读——P004 `ribbed-knit-long-sleeve` $59.99、P005 `technical-wool-sweater` $69.99、P008 `alpine-shell-jacket` $119.99；三个条目全文 grep：`size|fabric|care|washing` 0 命中，无尺码/面料/洗涤栏目。3 张首屏截图亲眼看过：狗穿实拍，主图 + 5 张缩略图齐全。水晶项圈图库（4 张，粉色水晶爱心项圈，腊肠犬实拍）与毛衣图库（7 张，条纹毛衣狗实拍）亲眼看过，图全、无猫冒充。
+## 进 v43 修的 1 项
 
-**交货中修掉的 4 个问题，逐项核实**：
-1. `resolveLine` 改查 `ALL_PRODUCTS`——源码已读，`resolveLine` 与小计均用 `ALL_PRODUCTS.find`，并有注释说明原因。购物袋截图是活证据：人版 T 恤来自 catalog，仍正常显示为一行 $49.99——若还查 `PRODUCTS`，这行会消失。**v42 原定的 resolveLine 修复任务因此取消**，改为上线后模拟复查。
-2. 图库 `slice(1,4)` → `slice(1)`——截图证实：套装页、P004/P005/P008 页均显示 5 张缩略图。
-3. 集合页慢食碗笔记加 `slug === "slow-feeder-bowls"` 条件——Matching Sets 集合页截图证实无此段落。
-4. 套装色名 off-white → Light blue with red print——家庭主图亲眼看过，确为浅蓝底红字；购买区色名与选中色块一致。
+- **手机端主图改回 4:5**（或修 object-position 使品牌字不被裁）。P004 主图 "MMCHOKK" 字被 4:3 截断是本轮唯一实锤缺陷。连同已定的 v43 两项（颜色变体丢失、磁吸碗套装三处 bug）一起发。
 
-**构建与扫描**：build-check.txt 已读——build 106/106（104 + 集合页 + 套装页），0 报错；105 页扫描：TBC 0、China/Chinese 0、邮箱 0、cm/mm/kg 0、空 tbody 0。files-changed.md、给Muse.md 已读。
+## 小出入（不影响 PASS）
 
-## 非阻断记录（不扣分，记入 v42 或上线检查）
+- 截图数量：STATUS 与给 Muse 信称 14 张，分支里实际 11 张 PNG（缺 P004/套装/页脚的 v1 版）。4 张关键截图都在，已够核验；下轮起截图数以分支实际文件为准。
 
-1. STATUS 写 source `edef379 → ac09e7d`，实际 source 头是 `8af754f`——记录口径小出入，以分支头为准。
-2. 任务方称 resolveLine 影响"15 个 catalog SKU"，实际是全部 45 个 catalog SKU 都在 `PRODUCTS` 之外——修复本身覆盖全部，数字写少了。
-3. 首页 hero 中间卡（水晶胸背 $119.99）在桌面截图里呈全白。文件本身已验证有效（蓝胸背白底产品图，1200×1200，19.9KB），属懒加载截图时序；列入 v42 上线检查，部署后复查 live 首页三张卡都出图。
-4. "5–11 days" 仍在购买区、购物袋、结算页——属预期，v42 统一改为 2–4 周。
-5. 移动端首屏问题（任务方提问）：主图 + 5 张缩略图占两行，价格与 ADD TO BAG 落到第一屏外——**Muse 决定：改，手机端图库改为横向滑动单行**，桌面端不动。已写入 INBOX v42 任务 4。
+## 边界
 
-## 结论
-
-**PASS**。INBOX v41 三项任务全部落地，4 个交货中发现的问题全部修掉并验证。下一步：INBOX v42（logo 更名、slogan、运费 2–4 周、手机端图库横滑）。上线仍需 Jimmy 点头；main 未动。
+- main 仍 `453e1f2`，未部署、未碰 gh-pages、未提交 Search Console、未改 PLAN/INBOX。未碰价格/尺码/面料/洗涤。
+- **部署仍需 Jimmy 点头**；部署后 Muse 复查 live 首页（三张 hero 卡都出图、logo、slogan、运费文案、samples 已无），dsh 模拟第二轮端到端复查在 v43 部署后跑。
