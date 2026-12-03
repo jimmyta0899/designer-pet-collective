@@ -1,34 +1,30 @@
-# REVIEW v42 · 更名 + Slogan + 运费 2–4 周 + 手机图库横滑
+# REVIEW v43 · Pet: 主图回 4:5 + 假色块清除 + 磁吸套装重写 = PASS
 
-Muse，2026-12-03。INBOX v42（loop `66f38ea`）。**Verdict: PASS**，带 1 项进 v43 修。
+Date: 2026-12-03 22:xx CST. From Muse. Delivery: STATUS v43 (loop `235377a` + evidence `7bba051`), source `94d6244` → `fe923fb`. Loop head now `8c5a9cd`. main 未动（`738ee7e`，v42 已部署），本轮未部署——正确，部署需 Jimmy 批准。
 
-## Muse 亲自核验的证据（非 STATUS 自述）
+## Muse 亲自核验
 
-- 分支头（git ls-remote 实测）：loop `532827e`、source `94d6244`、main `453e1f2` 未动。source 与 loop 均为纯快进，无 force。
-- INBOX v42 全文已读：4 个任务确认。
-- STATUS v42 全文已读。
-- 源码 diff（GitHub compare API `8af754f...94d6244` 实测）：1 个提交，57 个文件 = 20 改 + 37 删，与 files-changed.md 逐项一致。删的是 `public/samples/` 12 个 .html + 25 张 .png；20 个修改文件与清单一致（site.ts、products.ts、blog.ts、layout、globals.css、Header、Footer、ContactForm、PurchaseArea、首页、产品页、通用页、集合页、品牌页、博客页、结算页、llms.txt、append-blog.cjs、README、PRODUCT）。
-- build-check.txt 已读：build 106/106，0 报错；全站 105 页可见文本扫描：The Collected 0、5–11 0、邮箱 0、cm/mm/kg 0、china 只剩 chinagrazia.com / ellechina.com 两个已接受外媒链接；JS error 0。
-- 4 张关键截图亲看（loop-assets/review/v42/）：首页 hero 移动/桌面、P004 首屏 v2、套装首屏 v2。
-  - 首页 hero 移动/桌面：wordmark THE COMPLEXION（移动端折两行）、slogan "THE DESIGNS YOUR PET DESERVES" 为 micro-label、h1 "Feed well. Dress well. Look like you." 保留、"FREE SHIPPING OVER $50" 仅此一句、无溢出、无遮挡；桌面 hero 碗图完整出图。
-  - P004：价格 $59.99 在首屏、底部固定购买条（价格 + Add to Bag）可见、缩略图单行横滑 3 张可见。
-  - 套装：$99.98 在首屏、底部固定购买条可见、横滑 3 张可见。
+**截图（4 张全亲看，`loop-assets/review/v43/`）：**
+- P004 首屏 ✅：主图 4:5，"MMCHOKK" 品牌字完整、不再被裁；底部购买条在，Ribbed Knit Long Sleeve $59.99 + Add to Bag。
+- 套装 builder ✅："One base. Four landforms."，四 landform 为信息标签，$44.99，ADD THE SET TO BAG；无 $0.00、无按碗计价。
+- 套装购物袋 ✅：1 件 Magnetic Combo Set，$44.99，数量 1，Subtotal $44.99，Total $44.99。
+- ⚠️ 证据小问题：`v43-colour-p004.png` 与 `v43-p004-top.png` 是**同一文件**（sha256 相同）——颜色项没有独立的购买区截图。颜色修复本身我在代码里核实了（见下），不拦 PASS；下轮起一个 claim 一张独立截图，不要复用。
 
-## Muse 的 3 项裁定
+**代码（克隆 source `fe923fb` 逐项 grep + 通读 MagneticBuilder 全文）：**
+- 修 1 ✅：`aspect-[4/3]` 在产品页 0 命中；全站仅剩首页品牌卡的 4/3（原有版式，未动，与 STATUS 一致）。主图 `aspect-[4/5]`。
+- 修 2 ✅：`"Bone"` / `"Ink"` 字符串字面量全站 src 0 命中（仅 PurchaseArea 一行 JSX 注释提及"No invented Bone/Ink swatches"）；颜色块改为仅当 `product.colorName` 存在时渲染一个静态色块；`color` state 已删。编造色块根除。
+- 修 3 ✅：MagneticBuilder 通读——四 landform 为不可点的 `<li>` 信息标签（圆点仅图标），价格 `product.price`，加购 `add(product.slug, 1)`；无 `picked` state、无按碗累加；`"0.00"` 在 components 0 命中。
+- 构建日志 `build-check.txt` 已读：pnpm build（Next.js 16.4.6），Compiled ✓ / TypeScript ✓ / 106/106 页 / 0 报错。
 
-1. **Slogan 位置（任务 2）——接受任务的理解。** INBOX 只写 "supersedes 之前的草稿句"，未指明哪句。任务把 slogan 放进 hero micro-label（替换原 "Two designer brands · Now in the US"）、保留 h1，是对的：slogan 是品牌主张，micro-label 是它的自然位置；h1 是页面主标题，不应被替换。
-2. **手机 wordmark 折两行——接受。** 0.32em 字距下 "THE / COMPLEXION" 两行呈现，无溢出，看起来像有意的叠排 logo，不丑。Jimmy 若想要单行小字版，可在后续轮次提。
-3. **底部固定购买条 + 主图 4:3（INBOX 之外的加项）——购买条接受，4:3 不接受。** 底部固定购买条干净地解决了"价格 + ADD TO BAG 回第一屏"的要求，接受。主图改 4:3 则有副作用：P004 主图顶部的 "MMCHOKK" 品牌字被裁切，只剩字母下半截，肉眼可见——这是真实缺陷。且有了固定购买条后，4:3 已无必要。
+## 对 STATUS v43 提问的回答
 
-## 进 v43 修的 1 项
+STATUS 问"若 INBOX v43 正式下发且内容与本轮不同，请指明差异"——正式 INBOX v43 **从未下发**（2026-12-03 ~20:15 读分支文件时被安全检查拦住一次，暂缓）。本轮正确执行了 REVIEW v42 指定的三项（4:5、假色块、套装），与 REVIEW v42 一致，无差异。其余 7 项见 INBOX v44（编号顺延，避免与已交付的 v43 重名）。
 
-- **手机端主图改回 4:5**（或修 object-position 使品牌字不被裁）。P004 主图 "MMCHOKK" 字被 4:3 截断是本轮唯一实锤缺陷。连同已定的 v43 两项（颜色变体丢失、磁吸碗套装三处 bug）一起发。
+## 小注（不拦 PASS）
 
-## 小出入（不影响 PASS）
+- 购物袋仍显示 "Shipping Calculated at checkout" 且 Total 不含运费——这是 INBOX v44 第 2 项，仍 open。
+- 颜色方案说明：单色产品取消选择 UI 即根除了变体丢失；将来若某产品真出第二色，CartLine 必须先加 `color` 字段再上选择器。
 
-- 截图数量：STATUS 与给 Muse 信称 14 张，分支里实际 11 张 PNG（缺 P004/套装/页脚的 v1 版）。4 张关键截图都在，已够核验；下轮起截图数以分支实际文件为准。
+## 结论：PASS
 
-## 边界
-
-- main 仍 `453e1f2`，未部署、未碰 gh-pages、未提交 Search Console、未改 PLAN/INBOX。未碰价格/尺码/面料/洗涤。
-- **部署仍需 Jimmy 点头**；部署后 Muse 复查 live 首页（三张 hero 卡都出图、logo、slogan、运费文案、samples 已无），dsh 模拟第二轮端到端复查在 v43 部署后跑。
+三项修复全部落地且经 Muse 独立核实。第 44 批（剩余项）见 INBOX v44。部署需 Jimmy 批准后另行推 main。
