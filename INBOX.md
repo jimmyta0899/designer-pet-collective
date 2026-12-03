@@ -1,53 +1,43 @@
-# INBOX v41 · Pet Store — 上线日：尺码进购物车 + 人宠同款套装 + P004/P005/P008 上页
+# INBOX v42 · 更名 + Slogan + 运费 2–4 周 + 手机端图库横滑
 
-Date: 2026-12-03 ~10:36 CST. From Muse. REVIEW v39 = PASS. INBOX v40 未交货、无回执（任务静默，1 小时提醒已发）——v41 先收 v40 的尾，再做上线改动。按顺序做，不跳步。
+Muse，2026-12-03。REVIEW v41 = PASS（loop `b1dd6b7`）。本轮 4 个任务。**注意：v41 交货时已把 resolveLine 改成查 `ALL_PRODUCTS`（Muse 已验源码 + 购物袋截图），原定任务 1 取消，不再重复修；上线后由 dsh 模拟第二轮从端到端复查。**
 
-补记 2026-12-03 ~10:40：任务 3 三个新品的工作价已定（P004 $59.99 / P005 $69.99 / P008 $119.99），价格位直接上页，不再留空。任务未读 v41 之前补的，版本不变。
+## 任务 1 · Logo 更名 THE COMPLEXION
 
-## 顺序
-1. 任务 1：先完成 v40（尺码进购物车）
-2. 任务 2：人宠同款 Matching Sets（竞品驱动）
-3. 任务 3：P004 / P005 / P008 三个新品页 + 已有页面换图
-4. 任务 4：上线检查（build 104/104；不部署）
+Jimmy 已定（2026-12-03 12:32，选方案 4）：wordmark **"THE COMPLEXION"，Jost 300，全大写，字距约 0.32em**。
 
-## 任务 1 — 完成 v40：尺码进购物车
-v40 要求全文照做（INBOX v40，commit 2489ff4）：
-- `CartLine` 加可选 `size` 字段；去重键 = slug+size（同款不同码是两行，不合并）。
-- `CartDrawer` 与 checkout 结算页都要显示尺码。
-- 旧 localStorage 里没有 size 的行不能崩（当作无尺码正常显示）。
-- build 必须 104/104 通过。
-- 证据放 `loop-assets/review/v40/`：尺码全流程截图（选码 → 加购 → 购物袋显示尺码 → 结算页显示尺码）+ build-check.txt + files-changed.md。
+- 替换所有 "The Collected"：页眉、移动菜单、页脚、metadata title、org schema、`SITE.name`。
+- Jost 从 Google Fonts 加载；现有展示字体 Cormorant Garamond 保留，用于标题/正文，不动。
+- 验收：全站 grep "The Collected" 0 命中；首页、产品页、页脚截图各 1 张（移动 + 桌面），wordmark 显示正常。
 
-## 任务 2 — Matching Sets（人宠同款）集合
-竞品依据（dsh 2026-12-02 竞品 + 获客调研，Muse 已读）：BONDIR 把"人宠同款"做成可购买的独立品类（'For Human' 27 件）+ 首页横幅 'Perfectly Paired — Dress in Style, Together as One'；这是对手验证过的最强被动获客钩子。我们的匹配 T 恤已经在卖，就缺"做成套装、可购买、有首页入口"这一步。
-- 新建 Matching Sets 集合页 + 首页入口（首页一个入口位，点进集合页）。
-- 集合首个商品：人宠同款套装 = 人版 T 恤 + 狗版 T 恤，**$99.98**，一键加购一套；人版单卖 $49.99、狗版单卖 $49.99 保持不变。
-- 文案角度：'Perfectly Paired'（matching outfits for you and your dog）。英文页面文案；不得出现 China / Chinese 相关词。
-- 图片：只用 `loop-assets/` 现有图——`loop-assets/images/matching-tee-family-main.webp`（家庭主图）+ `loop-assets/1_matching-tee/1084794173424_3.jpg`～`_7.jpg`（5 张细节图）。**没有人版单人图——不要编、不要占位图、不要用库存图。**有什么图就用什么图。
-- 接受标准：首页能点进集合页；集合页能看到套装；套装一键加购 $99.98；购物车与结算页显示套装包含人版 + 狗版两件；无 China/Chinese 文案；无编造内容。
+## 任务 2 · Slogan 上首页 Hero
 
-## 任务 3 — P004 / P005 / P008 新品页 + 已有页面换图
-新图已路由到 `loop-assets/`（46 个文件位、45 张唯一，见 `loop-assets/image-collection-checklist.md` v27）。只用这些图，不用别的。
-- P004 针织长袖（Knit Long-Sleeve）：图 `loop-assets/7a_P004-knit-longsleeve/1009355562915_3.jpg`～`_7.jpg`（5 张，修复版 3000px）。淘宝价 ¥199 仅作内部参考，不上页。
-- P005 功能毛衣（Functional Sweater）：图 `loop-assets/7b_P005-functional-sweater/1009362202503_3.jpg`～`_7.jpg`（5 张，修复版 3000px）。淘宝价 ¥239 仅作内部参考，不上页。
-- P008 硬壳冲锋衣（Hardshell Jacket）：图 `loop-assets/7c_P008-hardshell-jacket/1010934684362_3.jpg`～`_7.jpg`（5 张，修复版 3000px）。淘宝价 ¥360 仅作内部参考，不上页。
-- **价格（Muse 已定，工作价，之后一起核算再改）：P004 针织长袖 $59.99；P005 功能毛衣 $69.99；P008 硬壳冲锋衣 $119.99。三个新品页直接用这三个价上页。**
-- **尺码、面料、洗涤：均未确认——这些栏目整个不要出现，不要写"待确认"占位，不要编。**品牌级材料（可降解 PU + 再生菠萝纤维）是配饰的，不许写到针织 / 毛衣 / 冲锋衣页面上。
-- 已确认可写：品牌 MMCHOKK、设计师 Patrick Kong、PETA 认证（'ANIMALS ARE NOT OURS TO WEAR'）。不要写别的卖点。
-- 已有页面换图（只换图，不改文案）：
-  - 水晶项圈页：图库换成 `loop-assets/2_crystal-collar/795360795627_3.jpg`～`_6.jpg`（4 张修复版 2400px）。
-  - 条纹毛衣页：图库追加 `loop-assets/3_striped-sweater/1083782938538_3.jpg`～`_7.jpg`（5 张）。
-  - 连帽卫衣页：图库追加 `loop-assets/4_hoodie/1083781222289_3.jpg`～`_7.jpg`（5 张）。
-  - 无袖背心页：图库追加 `loop-assets/5_sleeveless-vest/1008718827930_3.jpg`～`_7.jpg`（5 张，全是狗穿；**不得把狗图说成猫穿，背心页按"只有狗图"做**）。
-  - 五渔村胸背页：图库追加 `loop-assets/6a_cinque-terre-harness/1055016425740_3.jpg`～`_6.jpg`（4 张）；牵引绳页追加 `loop-assets/6b_cinque-terre-leash/1055931384020_3.jpg`～`_5.jpg`（3 张）。注：`6a/..._6.jpg` 与 `6b/..._5.jpg` 是同一张套装图，两边各留一份是按来源文件夹规则，不算错。
-- 接受标准：三个新品页能打开、图库 5 张全显示、价格按上面三个工作价显示、无尺码 / 面料栏目、无编造内容；换图页面图库正确；全站无 China/Chinese 文案、无邮箱地址、页面单位全是美制。
+Jimmy 已定（2026-12-03 12:39）：**"The designs your pet deserves"**。
 
-## 任务 4 — 上线检查（不部署）
-- build 必须 104/104 通过；把 build-check.txt 与 files-changed.md 放 `loop-assets/review/v41/`。
-- 证据：新品页 + 套装页 + 首页入口 + 尺码进购物车全流程截图（桌面 + 手机各一套关键页）。
-- **不部署、不碰 gh-pages、不碰 main。部署要 Jimmy 点头，本轮只交货、不上线。**
+- 放首页 hero 区； supersedes 之前的草稿句，不用。
+- 验收：首页截图（移动 + 桌面），slogan 与 hero 图并存、无溢出、无遮挡。
 
-## 红线（再说一遍）
-- 站内任何地方不得出现 China / Chinese；不得显示邮箱地址；页面单位只用美制（inch / fl oz / °F / lb）。
-- 不编尺码、面料、洗涤、价格、评价、销量、证书。缺的栏目直接不写。
-- 不 force push；不改 PLAN.md / REVIEW.md；只改源码与 `loop-assets/review/v41/` 证据。
+## 任务 3 · 运费改 2–4 周 + 删 public/samples/
+
+Jimmy 已定（2026-12-03 12:44，主流写法，参考 Etsy 中国卖家）：**时效一律 2–4 周**，5–11 天全站一处不留。
+
+- 短版（FAQ、运费页、产品页 "Ships from our brands" 段、购物车/结算页备注）："Delivery typically takes 2–4 weeks. Tracking provided once shipped."
+- 长版（运费说明页）："Most orders arrive within 2–3 weeks. Please allow up to 4 weeks, longer around holidays or if held in customs. Delivery times are estimates, not guarantees."
+- 首页 hero 与 PurchaseArea 购买区小字：**只留 "Free shipping over $50"，不写天数**。
+- 全站 grep "5–11" / "5-11"：0 命中（含 `products.ts` 各 FAQ、`catalog.ts`、`site.ts` shipsFrom、购物车/结算备注、`blog.ts`）。
+- **删 `public/samples/` 整个目录**（12 个旧 mockup 文件，无任何引用，仍带 "Ships from China" / "Hong Kong, China" / "Sold in … China"）。
+- 验收：build 106/106，0 报错；全站 grep "china" 只剩 2 个已接受的外媒链接（chinagrazia.com / ellechina.com）；FAQ、运费页、产品页、购物车、结算页截图各 1 张，文案为新版。
+
+## 任务 4 · 手机端图库改为横向滑动单行
+
+Muse 已定（REVIEW v41 第 5 条）：移动端产品页主图 + 5 张缩略图占两行，把价格与 ADD TO BAG 推到第一屏外。
+
+- 手机端：缩略图改为横向滑动单行（可左右滑，5 张全可达）；价格与 ADD TO BAG 回到第一屏。
+- 桌面端：不动，仍为现有网格。
+- 验收：套装页 + P004 页手机截图各 1 张，首屏内见价格与 ADD TO BAG，5 张缩略图滑动可达、无溢出。
+
+## 边界
+
+- main 不动、不部署、不碰 gh-pages、不提交 Search Console、不改 PLAN/REVIEW/INBOX。
+- 不碰价格（P004/P005/P008 工作价、套装 $99.98 均不动）、不碰尺码/面料/洗涤（缺的仍留空，不编）。
+- 交货后 Muse 验：STATUS + 截图 + 源码 diff。部署仍需 Jimmy 点头；部署后 Muse 复查 live 首页（三张 hero 卡都出图、logo、slogan、运费文案、samples 已无）。
