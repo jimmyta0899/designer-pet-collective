@@ -1,4 +1,4 @@
-# The Collected — Designer Pet Goods
+# THE COMPLEXION — Designer Pet Goods
 
 US-facing independent storefront for two Chinese designer pet brands: RowRowland
 (landform feeding bowls) and MMCHOKK (pet fashion & crystal accessories).

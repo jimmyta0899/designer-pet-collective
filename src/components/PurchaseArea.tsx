@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useCart } from "@/components/CartProvider";
 import { SizeGuideButton } from "@/components/SizeGuide";
 import MagneticBuilder from "@/components/MagneticBuilder";
@@ -11,13 +11,6 @@ export default function PurchaseArea({ product }: { product: Product }) {
   const [qty, setQty] = useState(1);
   const [color, setColor] = useState(product.colorName);
   const [size, setSize] = useState("");
-  const [stuck, setStuck] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setStuck(window.scrollY > 520);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const needSize = product.sizeGuide && (product.sizes?.length ?? 0) > 0;
   const canAdd = !needSize || size !== "";
@@ -99,25 +92,23 @@ export default function PurchaseArea({ product }: { product: Product }) {
         </div>
         {!canAdd && <p className="text-[12px] mb-4" style={{ color: "var(--stone)" }}>Please select a size first.</p>}
 
-        <p className="micro-label">Ships from our brand partners, 5–11 days · Free shipping over $50</p>
+        <p className="micro-label">Free shipping over $50</p>
 
         {/* Magnetic builder — only RowRowland bowls */}
         {product.builder && <MagneticBuilder product={product} />}
       </div>
 
-      {/* Sticky buy bar — appears after first screen */}
-      {stuck && (
-        <div className="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-5 py-3 border-b hairline shy-shadow md:hidden"
-          style={{ background: "var(--bone)" }}>
-          <div>
-            <div className="text-sm">{product.name}</div>
-            <div className="text-xs" style={{ color: "var(--stone)" }}>${product.price.toFixed(2)}</div>
-          </div>
-          <button onClick={addToBag} className="px-5 py-2 text-xs tracking-widest" style={{ background: "var(--ink)", color: "var(--bone)" }} disabled={!canAdd}>
-            Add to Bag
-          </button>
+      {/* Mobile fixed buy bar — price + Add to Bag always on screen (first screen included). */}
+      <div className="fixed bottom-0 left-0 right-0 z-30 flex items-center justify-between px-5 py-3 border-t hairline shy-shadow md:hidden"
+        style={{ background: "var(--bone)" }}>
+        <div>
+          <div className="text-sm">{product.name}</div>
+          <div className="text-xs" style={{ color: "var(--stone)" }}>${product.price.toFixed(2)}</div>
         </div>
-      )}
+        <button onClick={addToBag} className="px-5 py-2 text-xs tracking-widest" style={{ background: "var(--ink)", color: "var(--bone)" }} disabled={!canAdd}>
+          Add to Bag
+        </button>
+      </div>
     </>
   );
 }

@@ -8,11 +8,11 @@ import Analytics from "@/components/Analytics";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { default: "The Collected — Designer Pet Goods", template: "%s | The Collected" },
+  title: { default: "THE COMPLEXION — Designer Pet Goods", template: "%s | THE COMPLEXION" },
   description: SITE.description,
   metadataBase: new URL(SITE.url),
   openGraph: {
-    title: "The Collected — Designer Pet Goods",
+    title: "THE COMPLEXION — Designer Pet Goods",
     description: SITE.description,
     type: "website",
     images: [{ url: `${SITE.url}/og-image.png`, width: 1200, height: 630 }],
@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   const orgSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "The Collected",
+    name: "THE COMPLEXION",
     description: SITE.description,
     url: SITE.url,
     // Only real, verified profiles — no placeholder socials.
@@ -45,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300&display=swap" rel="stylesheet" />
       </head>
       <body className="min-h-full flex flex-col">
         <CartProvider>

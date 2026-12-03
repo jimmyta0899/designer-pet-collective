@@ -11,6 +11,7 @@
   --color-cream: #F3EEE6;
   --color-brass: #B9975B;
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-wordmark: "Jost", Arial, sans-serif;
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
 }
 
@@ -44,6 +45,7 @@
   --foreground: var(--ink);
 
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-wordmark: "Jost", Arial, sans-serif;
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
 
   --content: 1280px;
@@ -68,6 +70,15 @@ body {
   font-weight: 400;
   letter-spacing: -0.01em;
   line-height: 1.05;
+}
+
+/* Brand wordmark — Jost 300, all caps, generous tracking (Jimmy 2026-12-03). */
+.wordmark {
+  font-family: var(--font-wordmark);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  line-height: 1.1;
 }
 
 .micro-label {
@@ -276,3 +287,30 @@ body {
   font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
 }
 
+/* ---------- Product gallery: mobile swipe rail / desktop grid ---------- */
+/* Mobile: one horizontally-swipeable row, all thumbs reachable, keeps the
+   buy box (price + Add to Bag) inside the first screen. */
+.gallery-rail {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
+}
+.gallery-rail::-webkit-scrollbar { display: none; }
+.gallery-thumb {
+  flex: 0 0 30%;
+  scroll-snap-align: start;
+}
+@media (min-width: 768px) {
+  .gallery-rail {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  .gallery-thumb { flex: initial; }
+}

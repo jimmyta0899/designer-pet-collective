@@ -134,7 +134,7 @@ export const PRODUCTS: Product[] = [
       { q: "What is Giant Rock?", a: "A piece of the RowRowland Landform Series — a magnetic, modular feeding system by designer Wang Yuan." },
       { q: "Is it a slow feeder?", a: "No. The Landform bowls are wide and shallow by design, not a slow feeder." },
       { q: "How does the magnetic base work?", a: "Every Landform bowl snaps onto one magnetic base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
-      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." }
+      { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." }
     ],
     images: [
       photo("giant-rock-1", "Giant Rock grey bowl, front view on its base"),
@@ -181,7 +181,7 @@ export const PRODUCTS: Product[] = [
       { q: "What is Volcano?", a: "A piece of the RowRowland Landform Series — a magnetic, modular feeding system by designer Wang Yuan." },
       { q: "Is it a slow feeder?", a: "No. The Landform bowls are wide and shallow by design, not a slow feeder." },
       { q: "How does the magnetic base work?", a: "Every Landform bowl snaps onto one magnetic base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
-      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." }
+      { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." }
     ],
     images: [
       photo("volcano-1", "Volcano bowl in green, round bowl on its square magnetic base"),
@@ -228,7 +228,7 @@ export const PRODUCTS: Product[] = [
       { q: "What is Lake?", a: "A magnetic modular slow-feeder plate in the RowRowland Landform Series, made for cats and dogs." },
       { q: "Does it work for dogs too?", a: "Yes — the store listing describes it as a cat-and-dog magnetic modular slow-feeder plate." },
       { q: "How does the magnetic base work?", a: "Every Landform bowl snaps onto one magnetic base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
-      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." }
+      { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." }
     ],
     images: [
       photo("lake-1", "Lake slow-feeder plate in purple, ridged surface on its base"),
@@ -268,7 +268,7 @@ export const PRODUCTS: Product[] = [
       { q: "What's included in the set?", a: "The listing shows the pieces together; this page does not claim a base or a bowl count it cannot verify." },
       { q: "Is a magnetic base included?", a: "The listing does not state what is in the box, so this page does not promise a base." },
       { q: "How does the magnetic base work?", a: "Every Landform bowl snaps onto one magnetic base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
-      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." }
+      { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." }
     ],
     // No verified set photo exists in this batch — gift-box stacks only. Placeholder stays.
     images: [
@@ -312,7 +312,7 @@ export const PRODUCTS: Product[] = [
     faq: [
       { q: "Is it safe on the bowl?", a: "Yes — the wood-pulp fibre is soft enough for everyday cleaning of the bowl and counter." },
       { q: "How does the magnetic base work?", a: "Every Landform bowl snaps onto one magnetic base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
-      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
+      { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." },
       { q: "What is the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method. If something arrives damaged or incorrect, contact us and we'll sort it out." }
     ],
     images: [
@@ -404,7 +404,7 @@ export const PRODUCTS: Product[] = [
       { q: "How do I choose a size?", a: "The brand publishes size options on its listing, but the per-size measurements aren’t in front of us, so this page doesn’t print numbers it can’t stand behind. Measure the neck and chest girth, compare with the brand’s chart, and size up when between two sizes." },
       { q: "What colours are available?", a: "Four colourways appear in the brand's imagery: pink, blue, mint and white. Those are plain colour descriptions, not the brand's names." },
       { q: "How do I clean it?", a: "Wipe the strap with a damp cloth. Keep the crystal and the metal fittings away from water and perfume." },
-      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
+      { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." },
       { q: "What's the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method." },
     ],
     images: [
@@ -458,7 +458,7 @@ export const PRODUCTS: Product[] = [
       { q: "How do I choose a size?", a: "Offered in XS–XL, five sizes, with the brand's own measurements above — converted to inches. Measure chest girth, neck girth and back length, then compare; between two sizes, size up. The table runs from a 15.0″ chest at XS to a 23.6″ chest at XL." },
       { q: "What colours are available?", a: "Several stripe colourways appear across the brand’s photos: blue-and-yellow, green-and-pink, wine-red-and-blue, red-white-and-blue and green. Those are plain colour descriptions, not the brand’s names." },
       { q: "How do I wash it?", a: "Treat it as a delicate knit: cool wash, lay flat to dry." },
-      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
+      { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." },
       { q: "What's the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method." },
     ],
     images: [
@@ -503,7 +503,7 @@ export const PRODUCTS: Product[] = [
       { q: "What colour is it?", a: "One colourway is shown: a butter-yellow body with teal ribbed trim and a printed back panel." },
       { q: "Does the hood stay up?", a: "In the photo it stands behind the ears. We have no test data on wind or movement, so we make no claim about it staying up — treat the hood as a shape first." },
       
-      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
+      { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." },
     ],
     images: [
       photo("1083781222289", "Poodle wearing the MMCHOKK butter-yellow dog hoodie with teal trim, sitting on a stool at home"),
@@ -551,7 +551,7 @@ export const PRODUCTS: Product[] = [
       { q: "How do I choose a size?", a: "The brand publishes a chest range for each size on its own listing. We couldn’t confirm those numbers, so this page doesn’t repeat them — measure the chest behind the front legs and compare it with the brand’s chart. Between two sizes, size up." },
       { q: "What is it made of?", a: "The listing describes padded webbing and a metal D-ring; the exact fibre and hardware spec are not stated, so we don’t guess." },
       { q: "How do I clean it?", a: "Hand-wash cool and air-dry away from direct heat." },
-      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
+      { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." },
     ],
     images: [
       photo("cinque-terre-harness-3", "A shiba inu lying on a purple cushion wearing the Cinque Terre harness in blue-and-white stripe"),
@@ -599,7 +599,7 @@ export const PRODUCTS: Product[] = [
       { q: "How do I choose a size?", a: "The brand hasn’t published per-size measurements we could verify, so this page doesn’t print a chart. Measure chest girth, neck girth and back length, then compare with the brand’s own size guidance. The Measure Guide shows where to put the tape." },
       { q: "What colours are available?", a: "One colourway is shown — purple with green trim." },
       { q: "How do I wash it?", a: "Hand-wash cool and lay flat to dry." },
-      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
+      { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." },
       { q: "What's the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method." },
     ],
     images: [
@@ -639,7 +639,7 @@ export const PRODUCTS: Product[] = [
       { q: "Does this come with a shirt for me?", a: "Not on this page — this listing is the dog tee alone. The human tee is sold separately, and Perfectly Paired puts one of each in your bag as a single set." },
       { q: "What does it look like?", a: "One frame: a grey-and-white dog in an off-white tee with blue neck trim and a blue Ciao Ciao Ciao print across the back, small label at the hem." },
       { q: "Is the print on both sides?", a: "The verified photo shows the back print only; there is no photo of the front." },
-      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
+      { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." },
     ],
     images: [photo("1084794173424", "Grey-and-white dog in an off-white tee with blue trim and a blue Ciao Ciao Ciao print, white background, MMCHOKK watermark")],
   },
@@ -676,7 +676,7 @@ export const PRODUCTS: Product[] = [
       { q: "What exactly is in the set?", a: "One human tee and one dog tee, in the print shown in the photos. The set price of $99.98 is the two pieces at their own prices — $49.99 each — with nothing added on top." },
       { q: "How does it get added to my bag?", a: "One click on this page adds both pieces. Your bag shows them as two lines, so you can change or remove either one on its own." },
       { q: "Do the sizes match?", a: "The dog tee and the human tee are sized separately, and neither size chart is published for this print — the Measure Guide shows where to put the tape." },
-      { q: "How long does shipping take?", a: "Ships from our brand partners, typically 5–11 days. Free shipping on orders over $50." },
+      { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." },
       { q: "What\'s the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method." },
     ],
     images: [
@@ -744,7 +744,7 @@ function catalogToProduct(c: (typeof CATALOG)[number]): Product {
     faq: [
       {
         q: "How long does shipping take?",
-        a: "Ships from our brand partners in 5–11 business days. Free over $50.",
+        a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped.",
       },
       {
         q: "What if the size is wrong?",

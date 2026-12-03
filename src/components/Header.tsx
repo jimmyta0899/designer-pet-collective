@@ -29,8 +29,8 @@ export default function Header() {
       <header className={`sticky top-0 z-40 transition-all ${scrolled ? "py-2 shy-shadow" : "py-5"}`}
         style={{ background: "var(--bone)" }}>
         <nav className="content-wrap flex items-center justify-between">
-          <Link href="/" aria-label="The Collected home" className="display text-2xl tracking-tight">
-            The Collected
+          <Link href="/" aria-label="THE COMPLEXION home" className="wordmark text-xl">
+            THE COMPLEXION
           </Link>
 
           <div className="hidden md:flex items-center gap-9">
@@ -55,7 +55,7 @@ export default function Header() {
       {menu && (
         <div className="fixed inset-0 z-50 flex flex-col p-8" style={{ background: "var(--bone)" }}>
           <div className="flex justify-between items-center">
-            <span className="display text-2xl">The Collected</span>
+            <span className="wordmark text-xl">THE COMPLEXION</span>
             <button onClick={() => setMenu(false)} className="text-sm tracking-widest">CLOSE</button>
           </div>
           <div className="flex flex-col gap-6 mt-20">

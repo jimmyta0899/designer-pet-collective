@@ -58,8 +58,8 @@ function FieldNote() {
     description: JOURNAL_POST.excerpt,
     datePublished: JOURNAL_POST.date,
     mainEntityOfPage: `https://thecomplexion.com/blogs/guides/${FIELD_NOTE_SLUG}/`,
-    author: { "@type": "Organization", name: "The Collected" },
-    publisher: { "@type": "Organization", name: "The Collected", url: "https://thecomplexion.com" },
+    author: { "@type": "Organization", name: "THE COMPLEXION" },
+    publisher: { "@type": "Organization", name: "THE COMPLEXION", url: "https://thecomplexion.com" },
   };
 
   return (
@@ -159,8 +159,8 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
     description: post.intro,
     datePublished: post.date,
     mainEntityOfPage: `https://thecomplexion.com/blogs/guides/${post.slug}/`,
-    author: { "@type": "Organization", name: "The Collected" },
-    publisher: { "@type": "Organization", name: "The Collected", url: "https://thecomplexion.com" },
+    author: { "@type": "Organization", name: "THE COMPLEXION" },
+    publisher: { "@type": "Organization", name: "THE COMPLEXION", url: "https://thecomplexion.com" },
   };
 
   return (

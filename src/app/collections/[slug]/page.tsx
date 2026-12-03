@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // collections carry them); fall back to the display title/intro.
   const meta = c as { metaTitle?: string; metaDescription?: string };
   return {
-    title: { absolute: meta.metaTitle ?? `${c.title} | The Collected` },
+    title: { absolute: meta.metaTitle ?? `${c.title} | THE COMPLEXION` },
     description: meta.metaDescription ?? c.intro,
   };
 }
@@ -105,8 +105,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
           <div className="max-w-2xl mx-auto mt-20 text-center">
             <h2 className="display text-3xl mb-5">About {c.title}</h2>
             <p style={{ color: "var(--stone)" }}>{c.intro} Every piece here is chosen from two real designer
-              brands — RowRowland and MMCHOKK — with official stores and a design point of view. Ships from our brand partners
-              in 5–11 days. Design first, always.</p>
+              brands — RowRowland and MMCHOKK — with official stores and a design point of view. Delivery typically takes 2–4 weeks. Tracking provided once shipped. Design first, always.</p>
           </div>
         </Reveal>
 

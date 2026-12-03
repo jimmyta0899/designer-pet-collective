@@ -36,7 +36,7 @@ export default function ContactForm() {
           order: form.order || "—",
           subject: form.subject,
           message: form.message,
-          _subject: `The Collected — ${form.subject}`,
+          _subject: `THE COMPLEXION — ${form.subject}`,
           _template: "table",
           _captcha: "false",
         }),

@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="content-wrap">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-12 pb-14">
           <div className="col-span-2 md:col-span-1">
-            <div className="display text-3xl mb-4">The Collected</div>
+            <div className="wordmark text-2xl mb-4">THE COMPLEXION</div>
             <p className="text-sm leading-relaxed opacity-70 max-w-xs">{SITE.tagline}</p>
           </div>
           <div>
@@ -42,7 +42,7 @@ export default function Footer() {
         </div>
         <div className="border-t pt-6 flex flex-col md:flex-row justify-between gap-3 text-xs opacity-50"
           style={{ borderColor: "rgba(243,238,230,0.15)" }}>
-          <span>© {new Date().getFullYear()} The Collected. Two designer brands, now in the US.</span>
+          <span>© {new Date().getFullYear()} THE COMPLEXION. Two designer brands, now in the US.</span>
           <div className="flex gap-5">
             <Link href="/pages/privacy">Privacy</Link>
             <Link href="/pages/terms">Terms</Link>

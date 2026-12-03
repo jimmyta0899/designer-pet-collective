@@ -67,7 +67,7 @@ const more = [
     ["Start with the everyday", "A beautiful bowl is a gift they'll use at every meal. Our Wind Erosion slow feeder is both sculptural and genuinely useful."],
     ["Give room to grow", "A modular magnetic set lets a new owner add bowls as their dog's needs change — one purchase, long life."],
     ["Add a style piece", "A designer collar or knit sweater makes the gift feel personal rather than practical-only."],
-    ["Keep it honest", "Include a note about shipping time — these pieces come from China and take 5–11 days. Set expectations and the gift lands better."],
+    ["Keep it honest", "Include a note about shipping time — these pieces take 2–4 weeks to arrive. Set expectations and the gift lands better."],
   ]],
   ["best-gifts-cat-owners-hate-ugly-pet-stuff", "Best Gifts for Cat Owners Who Hate Ugly Pet Stuff", "GIFTS", "gifts for cat owners", "2026-11-01", ["giant-rock-cat-bowl", "lake-slow-feeder-cat-bowl"], [
     ["A bowl that belongs", "Cats with discerning owners deserve a bowl that doesn't look like it came from a supermarket. Giant Rock is wide, low and quietly sculptural."],

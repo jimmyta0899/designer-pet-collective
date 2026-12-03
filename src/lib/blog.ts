@@ -313,7 +313,7 @@ export const POSTS: Post[] = [
       { h: "Start with the everyday", p: "A beautiful bowl is a gift they'll use at every meal. Our Wind Erosion slow feeder is both sculptural and genuinely useful." },
       { h: "Give room to grow", p: "A modular magnetic set lets a new owner add bowls as their dog's needs change — one purchase, long life." },
       { h: "Add a style piece", p: "A designer collar or knit sweater makes the gift feel personal rather than practical-only." },
-      { h: "Keep it honest", p: "Include a note about shipping time — these pieces take 5–11 days to arrive. Set expectations and the gift lands better." },
+      { h: "Keep it honest", p: "Include a note about shipping time — these pieces take 2–4 weeks to arrive. Set expectations and the gift lands better." },
     ],
   },
   {

@@ -20,7 +20,7 @@ const journal = [
 ];
 
 export const metadata: Metadata = {
-  title: { absolute: "Designer Pet Goods — RowRowland & MMCHOKK | The Collected" },
+  title: { absolute: "Designer Pet Goods — RowRowland & MMCHOKK | THE COMPLEXION" },
   description:
     "Two designer brands, now in the US. RowRowland landform bowls and MMCHOKK pet fashion — PETA-certified, crystal, matching outfits. Feed + fashion.",
 };
@@ -32,7 +32,7 @@ export default function Home() {
       <section className="relative overflow-hidden" style={{ background: "var(--sand)" }}>
         <div className="content-wrap grid md:grid-cols-2 items-center gap-12 py-24 md:py-32">
           <div className="max-w-xl">
-            <div className="micro-label mb-6">Two designer brands · Now in the US</div>
+            <div className="micro-label mb-6">The designs your pet deserves</div>
             <h1 className="display text-6xl md:text-7xl leading-[1.02] mb-6">
               Feed well.<br />Dress well.<br /><em className="italic">Look like you.</em>
             </h1>
@@ -41,7 +41,7 @@ export default function Home() {
               harnesses and matching human-pet outfits. One store, now in the US.
             </p>
             <Link href="/collections/designer-dog-bowls" className="btn-ink">Shop the Collection</Link>
-            <p className="micro-label mt-6">Free shipping over $50 · Ships in 5–11 days</p>
+            <p className="micro-label mt-6">Free shipping over $50</p>
           </div>
           <div className="relative aspect-[4/5] max-h-[620px]">
             <img src={asset("/products/wind-erosion-1.webp")} alt="Landform ceramic slow feeder bowl, the store's signature piece"

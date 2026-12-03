@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!p) return {};
   return {
     // Absolute: the draft titles already carry the brand suffix, so the
-    // layout's "%s | The Collected" template must not add a second one.
+    // layout's "%s | THE COMPLEXION" template must not add a second one.
     title: { absolute: p.metaTitle ?? `${p.name} — ${p.brand}` },
     description: p.metaDescription ?? `${p.tagline} ${p.bullets[0]}`,
   };
@@ -73,15 +73,17 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <section className="content-wrap pt-10 md:pt-14">
         <div className="grid md:grid-cols-2 gap-10 md:gap-16">
           <div>
-            <div className="aspect-[4/5] overflow-hidden" style={{ background: "var(--sand)" }}>
+            <div className="aspect-[4/3] md:aspect-[4/5] overflow-hidden" style={{ background: "var(--sand)" }}>
               <img src={product.images[0].src} alt={product.images[0].alt} className="w-full h-full object-cover" />
             </div>
             {product.images.length > 1 && (
-              <div className="grid grid-cols-3 gap-3 mt-3">
+              <div className="gallery-rail">
                 {/* Every shot, not just the first three — a page with a 5-shot
-                    library should show 5, not silently drop the tail. */}
+                    library should show 5, not silently drop the tail. Mobile is a
+                    single swipeable row so the price + Add to Bag stay on screen 1;
+                    desktop keeps the 3-column grid. */}
                 {product.images.slice(1).map((im, i) => (
-                  <div key={i} className="aspect-square overflow-hidden" style={{ background: "var(--sand)" }}>
+                  <div key={i} className="gallery-thumb aspect-square overflow-hidden" style={{ background: "var(--sand)" }}>
                     <img src={im.src} alt={im.alt} loading="lazy" className="w-full h-full object-cover" />
                   </div>
                 ))}
@@ -205,7 +207,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <Reveal><section className="section-sm" style={{ background: "var(--sand)", maxWidth: "none", marginInline: "calc(50% - 50vw)", paddingInline: "max(24px, calc((100vw - 1280px)/2))" }}>
             <div className="micro-label mb-4">Good to know</div>
             <div className="grid md:grid-cols-3 gap-8">
-              <div><h4 className="display text-2xl mb-2">Ships from our brands</h4><p className="text-sm" style={{ color: "var(--stone)" }}>Delivery typically 5–11 days. Tracking provided once shipped.</p></div>
+              <div><h4 className="display text-2xl mb-2">Ships from our brands</h4><p className="text-sm" style={{ color: "var(--stone)" }}>Delivery typically takes 2–4 weeks. Tracking provided once shipped.</p></div>
               <div><h4 className="display text-2xl mb-2">Free over $50</h4><p className="text-sm" style={{ color: "var(--stone)" }}>Flat shipping below the threshold. No surprise at checkout.</p></div>
               <div><h4 className="display text-2xl mb-2">30-day returns</h4><p className="text-sm" style={{ color: "var(--stone)" }}>See our returns policy for cross-border details.</p></div>
             </div>
@@ -236,6 +238,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
       </div>
 
+      {/* Spacer for the mobile fixed buy bar so it never covers the footer. */}
+      <div className="h-16 md:hidden" aria-hidden="true" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
