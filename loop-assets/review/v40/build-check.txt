@@ -1,0 +1,71 @@
+INBOX v40 — 构建与全流程校验
+
+构建
+  pnpm build  →  ✓ Compiled successfully in 974ms
+                 Running TypeScript ... Finished TypeScript in 1489ms
+                 ✓ Generating static pages (104/104)
+                 exit 0，0 报错
+
+改动文件（4 个，+?/-?）
+  src/components/CartProvider.tsx    CartLine.size、lineKey()、add/setQty/remove、旧数据净化
+  src/components/PurchaseArea.tsx    add() 传 size
+  src/components/CartDrawer.tsx      key/setQty/remove 用 lineKey，显示 Size
+  src/app/cart/page.tsx              同上
+  src/app/checkout/page.tsx          订单摘要显示 Size
+
+去重键
+  lineKey = `${slug}::${size ?? ""}`
+  同款不同码 → 不同键 → 两行
+  同款同码   → 同键   → 合并数量
+  无尺码产品 → `slug::` → 与改动前行为一致
+
+全流程实测 — Playwright
+
+  [1] 选 XL 加购
+      购物袋 innerText：
+        Your Bag / CLOSE / You've unlocked free shipping.
+        Striped Sweater
+        Size XL
+        $59.99
+        −  1  +  Remove
+        Subtotal $59.99
+      → 尺码显示正确
+
+  [2] 再加 XS（同款两码）
+      购物袋 innerText：
+        Striped Sweater / Size XL / $59.99 / 1
+        Striped Sweater / Size XS / $59.99 / 1
+        Subtotal $119.98
+      → 两行，未合并为数量 2
+      localStorage：
+        [{"slug":"striped-dog-sweater","qty":1,"size":"XL"},
+         {"slug":"striped-dog-sweater","qty":1,"size":"XS"}]
+
+  [3] checkout 页订单摘要：
+        Striped Sweater ×1 / Size XL / $59.99
+        Striped Sweater ×1 / Size XS / $59.99
+        Subtotal $119.98
+        Shipping Free
+        PAY $119.98
+      → 尺码显示正确
+
+  [4] 旧 localStorage 数据兼容（无 size 字段）
+      写入 [{"slug":"striped-dog-sweater","qty":2},{"slug":"bucket-bag","qty":1}]
+      checkout 渲染：
+        Striped Sweater ×2 / $119.98
+        Subtotal $119.98
+      → 不崩、不丢单，按无尺码正常显示
+      → 页面 JS error 数量：0
+
+尺寸断点
+  移动 390×844 @2x：单列，购物袋宽 390，两行完整显示
+  桌面 1440×900：结算页右栏订单摘要正常
+
+未改动
+  价格 / 文案 / 尺码表数字 / products.ts / 其他产品 / v39 按钮逻辑
+
+另发现（未修，已报）
+  resolveLine() 只查 PRODUCTS，未查 ALL_PRODUCTS（含 CATALOG 15 个 SKU）
+  → bucket-bag / banana-bag-black 等 catalog 商品加购后购物袋无该行、小计 $0.00
+  实测：bucket-bag → 空行 $0.00；banana-bag-black → 空行 $0.00；
+        giant-rock-cat-bowl（手写产品）→ 正常 $44.99
