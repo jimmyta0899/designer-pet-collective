@@ -106,17 +106,18 @@ export default function CheckoutPage() {
                 <span>
                   {p.name} <span style={{ color: "var(--stone)" }}>×{line.qty}</span>
                   {line.size && <span className="block text-xs" style={{ color: "var(--stone)" }}>Size {line.size}</span>}
+                  {line.variant && <span className="block text-xs" style={{ color: "var(--stone)" }}>Landform {line.variant}</span>}
                 </span>
                 <span>${(p.price * line.qty).toFixed(2)}</span>
               </div>
             );
           })}
-          <div className="flex justify-between mt-5 mb-2"><span>Subtotal</span><span>${subtotal.toFixed(2)}</span></div>
-          <div className="flex justify-between mb-1" style={{ color: "var(--stone)" }}><span>Shipping</span><span>{subtotal >= SITE.freeShippingThreshold ? "Free" : "Calculated at checkout"}</span></div>
+          <div className="flex justify-between mt-5 mb-2"><span>Total before shipping</span><span>${subtotal.toFixed(2)}</span></div>
+          <div className="flex justify-between mb-1" style={{ color: "var(--stone)" }}><span>Shipping</span><span>{subtotal >= SITE.freeShippingThreshold ? "Free" : "Charged separately"}</span></div>
           <p className="text-xs mb-6" style={{ color: "var(--stone)" }}>
             {subtotal >= SITE.freeShippingThreshold
               ? `${SITE.shipsFrom} · Duties may apply`
-              : "Shipping is added at checkout and is not included in the subtotal. Duties may apply."}
+              : "Shipping is charged separately and confirmed before payment. Duties may apply."}
           </p>
           <button type="submit" className="btn-ink w-full">Place order · ${subtotal.toFixed(2)}</button>
           <p className="text-[11px] mt-4 text-center" style={{ color: "var(--stone)" }}>

@@ -4,12 +4,20 @@ import { useState } from "react";
 import { useCart } from "@/components/CartProvider";
 import { SizeGuideButton } from "@/components/SizeGuide";
 import MagneticBuilder from "@/components/MagneticBuilder";
-import type { Product } from "@/lib/products";
+import { getCartProduct, type Product } from "@/lib/products";
 
 export default function PurchaseArea({ product }: { product: Product }) {
   const { add } = useCart();
   const [qty, setQty] = useState(1);
   const [size, setSize] = useState("");
+  // "standard" = the bowl with its base; a refill slug = the replacement SKU.
+  const [format, setFormat] = useState("standard");
+  const chosen = format === "standard" ? product : getCartProduct(format);
+  const chosenPrice = chosen?.price ?? product.price;
+  const refills = product.refills ?? [];
+  // The set's landform is chosen in the builder below; the main buy button uses
+  // the same value so both add paths put the same thing in the bag.
+  const [landform, setLandform] = useState("Wind Erosion");
 
   const needSize = product.sizeGuide && (product.sizes?.length ?? 0) > 0;
   const canAdd = !needSize || size !== "";
@@ -24,6 +32,14 @@ export default function PurchaseArea({ product }: { product: Product }) {
       product.bundle.forEach((slug) => add(slug, 1));
       return;
     }
+    if (product.builder) {
+      add(product.slug, qty, undefined, landform);
+      return;
+    }
+    if (format !== "standard" && chosen) {
+      add(chosen.slug, qty);
+      return;
+    }
     add(product.slug, qty, size || undefined);
   };
 
@@ -33,7 +49,7 @@ export default function PurchaseArea({ product }: { product: Product }) {
         <div className="micro-label mb-3">{product.brand} · {product.series}</div>
         <h1 className="display text-5xl mb-3 leading-tight">{product.h1 ?? product.name}</h1>
         <p className="display text-xl mb-4" style={{ color: "var(--stone)" }}>{product.tagline}</p>
-        <p className="text-2xl mb-7">${product.price.toFixed(2)}</p>
+        <p className="text-2xl mb-7">${chosenPrice.toFixed(2)}</p>
 
         <ul className="space-y-3 mb-8">
           {bullets.map((b, i) => (
@@ -75,7 +91,40 @@ export default function PurchaseArea({ product }: { product: Product }) {
           </div>
         )}
 
-        {/* Qty + Add */}
+        {/* Format / refill SKU — a replacement is sold under the same page, never
+            as a standalone listing. A null price is shown but cannot be bought. */}
+        {refills.length > 0 && (
+          <div className="mb-6">
+            <div className="micro-label mb-3">Format</div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                onClick={() => setFormat("standard")}
+                className="px-4 py-2.5 border text-sm text-left"
+                style={{ borderColor: format === "standard" ? "var(--ink)" : "var(--line)", background: format === "standard" ? "var(--ink)" : "transparent", color: format === "standard" ? "var(--bone)" : "var(--ink)" }}>
+                Standard · with magnetic base — ${product.price.toFixed(2)}
+              </button>
+              {refills.map((r) => {
+                const available = r.price !== null && r.slug;
+                const selected = format === r.slug;
+                return (
+                  <button
+                    key={r.label}
+                    onClick={() => available && setFormat(r.slug!)}
+                    disabled={!available}
+                    className="px-4 py-2.5 border text-sm text-left disabled:opacity-45"
+                    style={{ borderColor: selected ? "var(--ink)" : "var(--line)", background: selected ? "var(--ink)" : "transparent", color: selected ? "var(--bone)" : "var(--ink)" }}>
+                    {r.label} — {r.price !== null ? `$${r.price.toFixed(2)}` : "price to be confirmed"}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+        {product.builder && (
+          <p className="text-[12px] mb-3" style={{ color: "var(--stone)" }}>
+            Set includes 1 base + 1 bowl · Landform: <span style={{ color: "var(--ink)" }}>{landform}</span> (choose below)
+          </p>
+        )}
         <div className="flex items-center gap-4 mb-4">
           <div className="flex items-center border hairline">
             <button onClick={() => setQty(Math.max(1, qty - 1))} className="w-10 h-12" aria-label="Decrease">−</button>
@@ -91,7 +140,7 @@ export default function PurchaseArea({ product }: { product: Product }) {
         <p className="micro-label">Free shipping over $50</p>
 
         {/* Magnetic builder — only RowRowland bowls */}
-        {product.builder && <MagneticBuilder product={product} />}
+        {product.builder && <MagneticBuilder product={product} landform={landform} onLandform={setLandform} />}
       </div>
 
       {/* Mobile fixed buy bar — price + Add to Bag always on screen (first screen included). */}
@@ -99,7 +148,7 @@ export default function PurchaseArea({ product }: { product: Product }) {
         style={{ background: "var(--bone)" }}>
         <div>
           <div className="text-sm">{product.name}</div>
-          <div className="text-xs" style={{ color: "var(--stone)" }}>${product.price.toFixed(2)}</div>
+          <div className="text-xs" style={{ color: "var(--stone)" }}>${chosenPrice.toFixed(2)}</div>
         </div>
         <button onClick={addToBag} className="px-5 py-2 text-xs tracking-widest" style={{ background: "var(--ink)", color: "var(--bone)" }} disabled={!canAdd}>
           Add to Bag

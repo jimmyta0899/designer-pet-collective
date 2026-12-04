@@ -3,18 +3,20 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { ALL_PRODUCTS, type Product } from "@/lib/products";
 
-// A line is a product plus an optional size. Lines written before sizes existed
-// have no `size` key at all — they still resolve and render, just without one.
-export type CartLine = { slug: string; qty: number; size?: string };
+// A line is a product plus an optional size and/or variant (a set's landform).
+// Lines written before these fields existed have no key at all — they still
+// resolve and render, just without one.
+export type CartLine = { slug: string; qty: number; size?: string; variant?: string };
 
-/** Identity of a line: same product in two sizes is two lines, not one. */
-export const lineKey = (line: Pick<CartLine, "slug" | "size">) => `${line.slug}::${line.size ?? ""}`;
+/** Identity of a line: same product in two sizes/variants is two lines. */
+export const lineKey = (line: Pick<CartLine, "slug" | "size" | "variant">) =>
+  `${line.slug}::${line.size ?? ""}::${line.variant ?? ""}`;
 
 type CartCtx = {
   lines: CartLine[];
   count: number;
   subtotal: number;
-  add: (slug: string, qty?: number, size?: string) => void;
+  add: (slug: string, qty?: number, size?: string, variant?: string) => void;
   setQty: (key: string, qty: number) => void;
   remove: (key: string) => void;
   clear: () => void;
@@ -49,13 +51,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (hydrated) localStorage.setItem("tc-cart", JSON.stringify(lines));
   }, [lines, hydrated]);
 
-  const add = (slug: string, qty = 1, size?: string) => {
-    const key = lineKey({ slug, size });
+  const add = (slug: string, qty = 1, size?: string, variant?: string) => {
+    const key = lineKey({ slug, size, variant });
     setLines((prev) => {
       const found = prev.find((l) => lineKey(l) === key);
-      return found
-        ? prev.map((l) => (lineKey(l) === key ? { ...l, qty: l.qty + qty } : l))
-        : [...prev, size ? { slug, qty, size } : { slug, qty }];
+      if (found) return prev.map((l) => (lineKey(l) === key ? { ...l, qty: l.qty + qty } : l));
+      const line: CartLine = { slug, qty };
+      if (size) line.size = size;
+      if (variant) line.variant = variant;
+      return [...prev, line];
     });
     setOpen(true);
   };

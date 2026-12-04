@@ -27,15 +27,19 @@ export default function CartDrawer() {
           {lines.map((line) => {
             const p = resolveLine(line);
             if (!p) return null;
+            const href = `/products/${p.parentSlug ?? p.slug}`;
             return (
               <div key={lineKey(line)} className="flex gap-4 py-5 border-b hairline">
-                <Link href={`/products/${p.slug}`} onClick={() => setOpen(false)}>
+                <Link href={href} onClick={() => setOpen(false)}>
                   <img src={p.images[0].src} alt={p.images[0].alt} className="w-20 h-24 object-cover" style={{ background: "var(--sand)" }} />
                 </Link>
                 <div className="flex-1">
-                  <Link href={`/products/${p.slug}`} onClick={() => setOpen(false)} className="display text-lg">{p.name}</Link>
+                  <Link href={href} onClick={() => setOpen(false)} className="display text-lg">{p.name}</Link>
                   {line.size && (
                     <div className="text-sm mt-1">Size {line.size}</div>
+                  )}
+                  {line.variant && (
+                    <div className="text-sm mt-1">Landform {line.variant}</div>
                   )}
                   <div className="text-sm mt-1" style={{ color: "var(--stone)" }}>${p.price.toFixed(2)}</div>
                   <div className="flex items-center gap-3 mt-3">
@@ -55,7 +59,7 @@ export default function CartDrawer() {
           </div>
           <Link href="/checkout" onClick={() => setOpen(false)}
             className="btn-ink w-full">Checkout</Link>
-          <p className="text-xs mt-3 text-center" style={{ color: "var(--stone)" }}>{SITE.shipsFrom} · Taxes calculated at checkout</p>
+          <p className="text-xs mt-3 text-center" style={{ color: "var(--stone)" }}>Shipping and taxes calculated at checkout.</p>
         </div>
       </aside>
     </div>

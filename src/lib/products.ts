@@ -36,6 +36,13 @@ export type Product = {
   /** A set: adding it puts one of each listed product in the bag, at their own
    *  prices. Used by Perfectly Paired. */
   bundle?: string[];
+  /** Replacement SKUs sold under this product page, never listed on their own.
+   *  `price: null` means the price is not set yet — show the option, don't sell it. */
+  refills?: { label: string; slug?: string; price: number | null }[];
+  /** Hidden SKUs resolve in the bag but have no page and no listing. */
+  hidden?: boolean;
+  /** For a hidden refill, the page it belongs to (bag links back to it). */
+  parentSlug?: string;
 };
 
 // Image provenance: placeholders carry NO photographer credit. Per the red-line
@@ -45,8 +52,8 @@ import { asset } from "./assets";
 
 /** A real photograph from the brand's own store library (colour as shot). */
 const photo = (file: string, alt: string) => ({ src: asset(`/products/${file}.webp`), alt });
-/** Neutral SVG placeholder — only where no verified photograph exists yet. */
-const img = (slug: string, alt: string) => ({ src: asset(`/products/${slug}.svg`), alt });
+/** A photograph already carrying its own extension (the N-series source files). */
+const art = (file: string, alt: string) => ({ src: asset(`/products/${file}`), alt });
 
 export const PRODUCTS: Product[] = [
   // ── RowRowland · Landform Series ────────────────────────────────────────
@@ -63,7 +70,7 @@ export const PRODUCTS: Product[] = [
     tagline: "A wide, shallow magnetic bowl that keeps whiskers clear.",
     bullets: [
       "Wide, shallow food-grade PP bowl that keeps a cat's whiskers from pressing the sides",
-      "Magnetic base snaps onto any Landform base — one base, multiple replaceable bowls",
+      "Comes with its magnetic base — every Landform bowl shares the same fit",
       "Food-grade PP, tested by CTT (MA / CNAS); buyers note a water bowl is included",
     ],
     colorName: "Black / Yellow",
@@ -74,12 +81,18 @@ export const PRODUCTS: Product[] = [
     specs: [
       { label: "Material", value: "Food-grade PP bowl, ABS base" },
       { label: "Shape", value: "Wide, shallow, whisker-friendly" },
-      { label: "Base", value: "Magnetic — fits all Landform bases" },
+      { label: "Base", value: "Magnetic base included — the standard bowl ships with its base" },
       { label: "Colour", value: "Black, Yellow" },
-      { label: "Capacity", value: "≥ 12 fl oz" },
+      { label: "Dimensions", value: "14 × 14 × 12.3 cm" },
+      { label: "Capacity", value: "350 ml (≈ 12 fl oz)" },
+      { label: "Weight", value: "771 g" },
       { label: "Care", value: "ABS base up to 158 °F · PP bowl: short microwave bursts, up to 212 °F · dishwasher-safe, top rack" },
-      { label: "Replacement bowl", value: "Stainless-steel replacement bowl available" },
+      { label: "Replacement bowl", value: "PP and stainless-steel replacement bowls available" },
       { label: "For", value: "Cats under 15 lb" },
+    ],
+    refills: [
+      { label: "PP replacement bowl", slug: "landform-wind-erosion-cat", price: 18.99 },
+      { label: "Stainless-steel replacement bowl", price: null },
     ],
 
     copy: "Wind erodes rock into ridges, and this bowl borrows the shape. The ridged surface is a slow feeder in the literal sense — food has to be worked out of the grooves, so a fast eater slows down without a puzzle gimmick. The bowl sits on a square magnetic base that holds it steady while your pet works.",
@@ -95,6 +108,13 @@ export const PRODUCTS: Product[] = [
       photo("wind-erosion-2", "Wind Erosion cone bowl on its base, three-quarter view"),
       photo("wind-erosion-5", "Wind Erosion in black, whole piece on its square base"),
       photo("wind-erosion-3", "Wind Erosion base from above, marked ABS"),
+      art("N009-landscape.png", "Eroded rock and water — the landscape that gives Wind Erosion its shape"),
+      art("N094-panel.png", "Wind Erosion base close-up in yellow, marked ABS"),
+      art("N024-combo-set.png", "Landform refill matrix — each landform with its PP, silicone or stainless-steel refill"),
+      art("N013-info.png", "Row Row Land care and precautions card, covering base, PP, silicone and stainless steel"),
+      art("N097-info.png", "The four Landform bowls shown side by side, low to tall"),
+      art("N025-package.png", "Wind Erosion module box, packaging detail"),
+      art("N007-info.png", "REDUCE / RECYCLE card — recycled and recyclable materials"),
     ],
   },
   {
@@ -110,7 +130,7 @@ export const PRODUCTS: Product[] = [
     tagline: "A magnetic modular feeding piece from the Landform Series.",
     bullets: [
       "Giant Rock — one piece of the RowRowland Landform Series",
-      "Part of the magnetic, modular feeding system",
+      "Comes with its magnetic base — every Landform bowl shares the same fit",
       "Designed by Wang Yuan; the Landform Series was shown at Pentawards",
     ],
     colorName: "Grey, Black",
@@ -121,10 +141,17 @@ export const PRODUCTS: Product[] = [
     specs: [
       { label: "Type", value: "Magnetic modular feeding piece" },
       { label: "Material", value: "PP bowl, ABS base" },
+      { label: "Base", value: "Magnetic base included — the standard bowl ships with its base" },
       { label: "Colour", value: "Grey, Black" },
-      { label: "Capacity", value: "≥ 10 fl oz" },
+      { label: "Dimensions", value: "22 × 14 × 9.5 cm" },
+      { label: "Capacity", value: "300 ml (≈ 10 fl oz)" },
+      { label: "Weight", value: "1,033 g" },
       { label: "Care", value: "ABS base up to 158 °F · PP bowl: short microwave bursts, up to 212 °F · dishwasher-safe, top rack" },
+      { label: "Replacement bowl", value: "PP replacement bowl available; no stainless-steel refill for this shape" },
       { label: "For", value: "Cats under 13 lb" },
+    ],
+    refills: [
+      { label: "PP replacement bowl", slug: "landform-giant-rock", price: 18.99 },
     ],
 
     copy: "Giant Rock is the low, wide one — a bowl shaped like weathered stone, shallow enough for a cat to eat without pressing its whiskers against the sides. It rides on the same magnetic base as the rest of the series, so you can swap bowls without moving the base.",
@@ -140,6 +167,13 @@ export const PRODUCTS: Product[] = [
       photo("giant-rock-3", "Giant Rock bowl in grey, oval bowl on its rectangular magnetic base"),
       photo("giant-rock-5", "Giant Rock in black, whole piece on its rectangular base"),
       photo("giant-rock-4", "Giant Rock base from above, marked ABS"),
+      art("N031-landscape.png", "A weathered rock butte — the landform behind Giant Rock"),
+      art("N039-panel.png", "Giant Rock base close-up in grey, marked ABS"),
+      art("N092-giant-rock.jpg", "Giant Rock in grey with the brand's note on its height and depth for cats"),
+      art("N111-giant-rock.png", "Giant Rock bowls in grey and black, side by side on their bases"),
+      art("N024-combo-set.png", "Landform refill matrix — each landform with its PP, silicone or stainless-steel refill"),
+      art("N013-info.png", "Row Row Land care and precautions card, covering base, PP, silicone and stainless steel"),
+      art("N057-package.png", "Giant Rock module box, packaging detail"),
     ],
   },
   {
@@ -155,7 +189,7 @@ export const PRODUCTS: Product[] = [
     tagline: "A magnetic modular feeding piece from the Landform Series.",
     bullets: [
       "Volcano — one piece of the RowRowland Landform Series",
-      "Part of the magnetic, modular feeding system",
+      "Comes with its magnetic base — every Landform bowl shares the same fit",
       "Designed by Wang Yuan; the Landform Series was shown at Pentawards",
     ],
     colorName: "Green, Black",
@@ -166,11 +200,18 @@ export const PRODUCTS: Product[] = [
     specs: [
       { label: "Type", value: "Magnetic modular feeding piece" },
       { label: "Material", value: "PP bowl, ABS base" },
+      { label: "Base", value: "Magnetic base included — the standard bowl ships with its base" },
       { label: "Colour", value: "Green, Black" },
-      { label: "Capacity", value: "≥ 20 fl oz" },
+      { label: "Dimensions", value: "22 × 22 × 6 cm" },
+      { label: "Capacity", value: "600 ml (≈ 20 fl oz)" },
+      { label: "Weight", value: "1,282 g" },
       { label: "Care", value: "ABS base up to 158 °F · PP bowl: short microwave bursts, up to 212 °F · dishwasher-safe, top rack" },
-      { label: "Replacement bowl", value: "Stainless-steel replacement bowl available" },
+      { label: "Replacement bowl", value: "PP and stainless-steel replacement bowls available" },
       { label: "For", value: "Dogs up to 22 lb" },
+    ],
+    refills: [
+      { label: "PP replacement bowl", slug: "landform-volcano", price: 18.99 },
+      { label: "Stainless-steel replacement bowl", price: null },
     ],
 
     copy: "Volcano is the deep one — a tall, tip-proof bowl for a dog that eats with enthusiasm. The weight sits low and the magnetic base keeps it from sliding, so dinner stays where you put it.",
@@ -186,6 +227,13 @@ export const PRODUCTS: Product[] = [
       photo("volcano-3", "Volcano bowls in green and black, side by side"),
       photo("volcano-5", "Volcano in black, whole piece on its square base"),
       photo("volcano-4", "Volcano green bowl with the RowRowland Landform banner"),
+      art("N076-landscape.png", "A volcanic crater — the landform behind Volcano"),
+      art("N004-panel.png", "Volcano base close-up in green, marked ABS"),
+      art("N081-wind-erosion.jpg", "A stainless-steel refill seated in a Landform base — refill sold separately"),
+      art("N107-life.png", "A cat eating from a Volcano bowl at home"),
+      art("N024-combo-set.png", "Landform refill matrix — each landform with its PP, silicone or stainless-steel refill"),
+      art("N013-info.png", "Row Row Land care and precautions card, covering base, PP, silicone and stainless steel"),
+      art("N067-package.png", "Volcano module box, packaging detail"),
     ],
   },
   {
@@ -202,21 +250,26 @@ export const PRODUCTS: Product[] = [
     bullets: [
       "Magnetic modular slow-feeder plate from the Landform Series — made for pets that eat too fast",
       "For cats and dogs, per the RowRowland store listing",
-      "One magnetic base fits the Landform plates; swap pieces without buying a new base",
+      "Comes with its magnetic base — swap plates without buying a new base",
     ],
     colorName: "Purple, Black",
-    colorHex: "#D9D2C5",
+    colorHex: "#9B8EC4",
     collections: ["slow-feeder-bowls"],
     keyword: "magnetic modular slow feeder plate",
     question: "cat eats too fast",
     specs: [
       { label: "Type", value: "Magnetic modular slow-feeder plate" },
-      { label: "Material", value: "Silicone bowl, ABS base" },
-      { label: "Base", value: "Magnetic — Landform Series" },
+      { label: "Material", value: "Silicone plate, ABS base" },
+      { label: "Base", value: "Magnetic base included — the standard plate ships with its base" },
       { label: "Colour", value: "Purple, Black" },
+      { label: "Dimensions", value: "22 × 22 × 3.5 cm" },
+      { label: "Weight", value: "1,450 g" },
       { label: "Care", value: "ABS base up to 158 °F · silicone plate microwave-safe up to 356 °F · dishwasher-safe, top rack" },
-      { label: "Replacement plate", value: "Silicone replacement plate (matrix)" },
+      { label: "Replacement plate", value: "Silicone replacement plate; price to be confirmed" },
       { label: "For", value: "Cats and dogs" },
+    ],
+    refills: [
+      { label: "Silicone replacement plate", price: null },
     ],
 
     copy: "Lake is a slow-feeder plate: a wide, ripple surface that spreads food into shallow pools and makes a fast cat work for each bite. The gentle ridges are whisker-friendly — no narrow tunnel, no pressed whiskers.",
@@ -232,6 +285,14 @@ export const PRODUCTS: Product[] = [
       photo("lake-3", "Lake plates in black and purple, side by side"),
       photo("lake-5", "Lake slow-feeder plate in black from above"),
       photo("lake-4", "Lake base in purple from above, marked ABS"),
+      art("N060-landscape.png", "Rippled water — the landform behind Lake"),
+      art("N086-panel.png", "Lake base close-up in purple, marked ABS"),
+      art("N005-lake.png", "The Lake plate being rinsed under a tap"),
+      art("N070-lake.png", "A cat eating from a Lake slow-feeder plate on the floor"),
+      art("N090-lake.png", "Lake plates in black and purple, side by side"),
+      art("N024-combo-set.png", "Landform refill matrix — each landform with its PP, silicone or stainless-steel refill"),
+      art("N013-info.png", "Row Row Land care and precautions card, covering base, PP, silicone and stainless steel"),
+      art("N054-package.png", "Lake module box, packaging detail"),
     ],
   },
   {
@@ -246,9 +307,9 @@ export const PRODUCTS: Product[] = [
     role: "Set",
     tagline: "A magnetic modular combo set from the Landform Series.",
     bullets: [
-      "Landform Series design — a landscape-inspired magnetic modular feeding system by RowRowland",
-      "Magnetic and modular — part of the shared magnetic system",
-      "Designer object from the Landform Series by Wang Yuan, shown at Pentawards",
+      "One magnetic base and one Landform bowl — choose Wind Erosion, Giant Rock, Volcano or Lake",
+      "The other three landforms are separate bowls, not extra pieces in this box",
+      "Designed by Wang Yuan for RowRowland, shown at Pentawards",
     ],
     colorName: "Natural",
     colorHex: "#B0AAA0",
@@ -257,12 +318,15 @@ export const PRODUCTS: Product[] = [
     keyword: "magnetic modular combo set",
     question: "magnetic modular feeding set",
     specs: [
+      { label: "Set includes", value: "1 × magnetic base, 1 × Landform bowl" },
+      { label: "Landform", value: "Choose one: Wind Erosion, Giant Rock, Volcano or Lake" },
+      { label: "Base", value: "Magnetic — every Landform bowl shares the same fit" },
     ],
 
-    copy: "The set is the whole series in one go: one magnetic base and four landform bowls — Lake, Volcano, Giant Rock and Wind Erosion. Swap the bowl to suit the meal or the pet, and keep the same base on the floor.",
+    copy: "One base, one bowl. The set pairs a magnetic base with the Landform bowl you choose — Wind Erosion, Giant Rock, Volcano or Lake. The other three landforms are sold as their own bowls; they are not extra pieces in this box. Swap the bowl later and keep the same base.",
     faq: [
-      { q: "What's included in the set?", a: "The listing shows the pieces together; this page does not claim a base or a bowl count it cannot verify." },
-      { q: "Is a magnetic base included?", a: "The listing does not state what is in the box, so this page does not promise a base." },
+      { q: "What exactly is in the box?", a: "One magnetic base and one Landform bowl, in the landform you choose. It is not a four-bowl set — the other three landforms are sold separately." },
+      { q: "Can I change the landform?", a: "Yes — pick the landform on this page before adding the set to your bag. Every Landform bowl shares the same base, so a replacement bowl can be swapped in later." },
       { q: "How does the magnetic base work?", a: "Every Landform bowl snaps onto one magnetic base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
       { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." }
     ],
@@ -273,6 +337,11 @@ export const PRODUCTS: Product[] = [
       photo("lake-1", "Lake slow-feeder plate on its magnetic base"),
       photo("volcano-1", "Volcano bowl on its magnetic base"),
       photo("giant-rock-1", "Giant Rock bowl on its magnetic base"),
+      art("N024-combo-set.png", "Landform refill matrix — each landform with its PP, silicone or stainless-steel refill"),
+      art("N059-combo-set.png", "The four Landform bowls with their refills, shown as a matrix"),
+      art("N013-info.png", "Row Row Land care and precautions card, covering base, PP, silicone and stainless steel"),
+      art("N105-package.png", "The Landform module boxes stacked, packaging detail"),
+      art("N002-life.png", "Row Row Land Season 01 poster — a cat beside the Landform Dining Series wordmark"),
     ],
   },
   {
@@ -300,6 +369,7 @@ export const PRODUCTS: Product[] = [
       { label: "Material", value: "Wood-pulp fibre" },
       { label: "Standard", value: "Q/3209 23YKS002-2023 (hang tag)" },
       { label: "Dimensions", value: "3.3 × 2.8 × 1.2 inch (single sponge)" },
+      { label: "Weight", value: "34 g" },
       { label: "Barcode", value: "6824010188019" },
       { label: "Use", value: "Bowl and counter cleaning" },
     ],
@@ -317,6 +387,8 @@ export const PRODUCTS: Product[] = [
       photo("felt-sponge-6", "RRL wood-pulp sponge in blue, letter form, studio shot"),
       photo("felt-sponge-1", "RRL letter-shaped wood-pulp sponges in blue, yellow and brown"),
       photo("felt-sponge-2", "RRL sponges stacked, showing the letter forms and colours"),
+      art("N001-sponge.png", "The RRL letter-form sponges in blue, yellow and purple, with their module box"),
+      art("N109-sponge-hero.png", "A purple RRL letter-form sponge, studio shot"),
     ],
   },
 
@@ -754,15 +826,23 @@ function catalogToProduct(c: (typeof CATALOG)[number]): Product {
       { src: asset(c.image), alt: `${c.name} by ${c.brand}` },
       ...(c.images ?? []).map((src, i) => ({ src: asset(src), alt: `${c.name} by ${c.brand} — view ${i + 2}` })),
     ],
+    hidden: c.hidden,
+    parentSlug: c.parentSlug,
   };
 }
 
-/** All products: the 13 hand-written pieces first, then the 45 scraped SKUs */
+/** All products, including hidden refill SKUs (needed by the bag). */
 export const ALL_PRODUCTS: Product[] = [...PRODUCTS, ...CATALOG.map(catalogToProduct)];
 
-export const getAnyProduct = (slug: string) => ALL_PRODUCTS.find((p) => p.slug === slug);
+/** Everything that gets a page, a sitemap entry or a listing. */
+export const LISTED_PRODUCTS: Product[] = ALL_PRODUCTS.filter((p) => !p.hidden);
+
+export const getAnyProduct = (slug: string) => LISTED_PRODUCTS.find((p) => p.slug === slug);
+
+/** Bag lookup — hidden refills still resolve here. */
+export const getCartProduct = (slug: string) => ALL_PRODUCTS.find((p) => p.slug === slug);
 
 export const anyByCollection = (slug: string) =>
-  ALL_PRODUCTS.filter((p) => p.collections.includes(slug));
+  LISTED_PRODUCTS.filter((p) => p.collections.includes(slug));
 
-export const anyByBrand = (brand: string) => ALL_PRODUCTS.filter((p) => p.brand === brand);
+export const anyByBrand = (brand: string) => LISTED_PRODUCTS.filter((p) => p.brand === brand);

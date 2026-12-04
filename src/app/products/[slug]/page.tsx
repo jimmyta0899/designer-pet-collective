@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ALL_PRODUCTS, getAnyProduct } from "@/lib/products";
+import { LISTED_PRODUCTS, getAnyProduct } from "@/lib/products";
 import PurchaseArea from "@/components/PurchaseArea";
 import ProductCard from "@/components/ProductCard";
 import Reveal from "@/components/Reveal";
 import BrandStrip from "@/components/BrandStrip";
 
 export function generateStaticParams() {
-  return ALL_PRODUCTS.map((p) => ({ slug: p.slug }));
+  return LISTED_PRODUCTS.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -34,7 +34,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const cleanSpecs = product.specs.filter((s) => !isTbc(s.value));
   const cleanFaq = product.faq.filter((f) => !isTbc(f.a));
 
-  const related = ALL_PRODUCTS.filter((p) => p.slug !== slug && (
+  const related = LISTED_PRODUCTS.filter((p) => p.slug !== slug && (
     p.collections.some((c) => product.collections.includes(c))
   )).slice(0, 3);
 
@@ -208,7 +208,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <div className="micro-label mb-4">Good to know</div>
             <div className="grid md:grid-cols-3 gap-8">
               <div><h4 className="display text-2xl mb-2">Ships from our brands</h4><p className="text-sm" style={{ color: "var(--stone)" }}>Delivery typically takes 2–4 weeks. Tracking provided once shipped.</p></div>
-              <div><h4 className="display text-2xl mb-2">Free over $50</h4><p className="text-sm" style={{ color: "var(--stone)" }}>Flat shipping below the threshold. No surprise at checkout.</p></div>
+              <div><h4 className="display text-2xl mb-2">Free over $50</h4><p className="text-sm" style={{ color: "var(--stone)" }}>Flat shipping below the threshold, shown at checkout. The bag total is before shipping.</p></div>
               <div><h4 className="display text-2xl mb-2">30-day returns</h4><p className="text-sm" style={{ color: "var(--stone)" }}>See our returns policy for cross-border details.</p></div>
             </div>
           </section></Reveal>

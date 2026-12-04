@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { ALL_PRODUCTS } from "@/lib/products";
+import { LISTED_PRODUCTS } from "@/lib/products";
 import { COLLECTIONS } from "@/lib/site";
 import { POSTS } from "@/lib/blog";
 
@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/", 1.0),
     entry("/cart/", 0.3),
     entry("/blogs/guides/", 0.6),
-    ...ALL_PRODUCTS.map((p) => entry(`/products/${p.slug}/`, 0.8)),
+    ...LISTED_PRODUCTS.map((p) => entry(`/products/${p.slug}/`, 0.8)),
     ...COLLECTIONS.map((c) => entry(`/collections/${c.slug}/`, 0.7)),
     ...BRAND_SLUGS.map((b) => entry(`/brands/${b}/`, 0.7)),
     ...POSTS.map((p) => entry(`/blogs/guides/${p.slug}/`, 0.5)),

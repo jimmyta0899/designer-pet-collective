@@ -24,6 +24,10 @@ export type NewProduct = {
   images?: string[];
   /** Optional per-SKU override — e.g. a piece with no published size chart. */
   sizeGuide?: boolean;
+  /** Sold only as a replacement under another product — no page, no listing. */
+  hidden?: boolean;
+  /** The product page a hidden refill belongs to. */
+  parentSlug?: string;
 };
 
 const T = "https://item.taobao.com/item.htm?id=";
@@ -850,43 +854,47 @@ export const CATALOG: NewProduct[] = [
   // ═══════════ Tableware · RowRowLand ═══════════
   {
     slug: "landform-giant-rock",
-    name: "Giant Rock Bowl — Water Bowl",
+    name: "Giant Rock PP Replacement Bowl",
     brand: "RowRowland",
     series: "Landform",
     price: 18.99,
     taobaoPrice: "¥48",
     sourceId: "829651606160",
     sourceUrl: T + "829651606160",
-    tagline: "Wide and low, a piece of the Landform Series.",
+    tagline: "The PP refill for Giant Rock — sold under the bowl page.",
     bullets: [
-      "Wide, low-profile bowl for comfortable eating",
-      "Depth and capacity — to be confirmed",
-      "Part of the Landform magnetic system — base fit to be confirmed",
+      "PP replacement bowl for Giant Rock",
+      "Snaps into the same magnetic base",
+      "Refill only — base not included",
     ],
     collections: ["designer-dog-bowls"],
     category: "Bowls",
-    keyword: "wide low cat bowl",
-    image: "/products/829651606160.webp",
+    keyword: "giant rock replacement bowl",
+    image: "/products/giant-rock-1.webp",
+    hidden: true,
+    parentSlug: "giant-rock-cat-bowl",
   },
   {
     slug: "landform-wind-erosion-cat",
-    name: "Wind Erosion Bowl — Cat",
+    name: "Wind Erosion PP Replacement Bowl",
     brand: "RowRowland",
     series: "Landform",
     price: 18.99,
     taobaoPrice: "¥48",
     sourceId: "830032492874",
     sourceUrl: T + "830032492874",
-    tagline: "Erosion patterns, in a wide magnetic bowl.",
+    tagline: "The PP refill for Wind Erosion — sold under the bowl page.",
     bullets: [
-      "Ridge-patterned wide bowl",
-      "Part of the Landform magnetic system — base fit to be confirmed",
-      "Material — see the product page (PP or silicone bowl, ABS base)"
+      "PP replacement bowl for Wind Erosion",
+      "Snaps into the same magnetic base",
+      "Refill only — base not included",
     ],
     collections: ["designer-dog-bowls", "slow-feeder-bowls"],
     category: "Bowls",
-    keyword: "slow feeder cat bowl",
-    image: "/products/830032492874.webp",
+    keyword: "wind erosion replacement bowl",
+    image: "/products/wind-erosion-1.webp",
+    hidden: true,
+    parentSlug: "wind-erosion-slow-feeder-dog-bowl",
   },
   {
     slug: "landform-slow-feeder-plate",
@@ -907,6 +915,8 @@ export const CATALOG: NewProduct[] = [
     category: "Bowls",
     keyword: "slow feeder enrichment plate",
     image: "/products/914738725123.webp",
+    hidden: true,
+    parentSlug: "lake-slow-feeder-cat-bowl",
   },
   {
     slug: "landform-lake",
@@ -927,26 +937,30 @@ export const CATALOG: NewProduct[] = [
     category: "Bowls",
     keyword: "wide ceramic water bowl",
     image: "/products/830026700504.webp",
+    hidden: true,
+    parentSlug: "lake-slow-feeder-cat-bowl",
   },
   {
     slug: "landform-volcano",
-    name: "Volcano Bowl — Pet Bowl",
+    name: "Volcano PP Replacement Bowl",
     brand: "RowRowland",
     series: "Landform",
     price: 18.99,
     taobaoPrice: "¥48",
     sourceId: "829649014200",
     sourceUrl: T + "829649014200",
-    tagline: "Deep, tip-proof, built for enthusiastic eaters.",
+    tagline: "The PP refill for Volcano — sold under the bowl page.",
     bullets: [
-      "Deep bowl for dogs that push food around",
-      "Part of the Landform magnetic system — base fit to be confirmed",
-      "Material — see the product page (PP or silicone bowl, ABS base)"
+      "PP replacement bowl for Volcano",
+      "Snaps into the same magnetic base",
+      "Refill only — base not included",
     ],
     collections: ["designer-dog-bowls"],
     category: "Bowls",
-    keyword: "deep ceramic dog bowl",
-    image: "/products/829649014200.webp",
+    keyword: "volcano replacement bowl",
+    image: "/products/volcano-1.webp",
+    hidden: true,
+    parentSlug: "volcano-dog-bowl",
   },
   {
     slug: "landform-cleaning-sponge",
