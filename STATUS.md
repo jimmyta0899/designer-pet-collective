@@ -1,5 +1,37 @@
 # STATUS
 
+## v44 · 结账 h1 + 运费口径 + 碗规格/套装/Lake 合并 + 替换装 + 图片接线（2026-12-04 09:05 CST）
+
+**来源**：INBOX v44（loop `fda33e1` 之后）。REVIEW v43 = PASS。**本轮只改 source / loop，未部署、未推 main。**
+
+**改动**：source `fd6cd41` → 本轮提交（10 个代码文件 + 3 份 v44 文档 + 8 张截图）。
+
+### 7 项执行
+
+1. **结账空袋 h1** ✅ `/checkout/` 空袋 `<p>` → `<h1>Your bag is empty.</h1>`，实测 h1 存在。
+2. **低于 $50 运费** ✅ 选「改文案」：购物袋 Total → `Total before shipping` + “Shipping is calculated at checkout and is not included in this total.”；抽屉/结算/产品信任段统一为运费另计；未编运费金额。
+3. **碗规格** ✅ 四款尺寸/容量/实重入 specs；`Base` 统一为 `Magnetic base included`，`base fit to be confirmed` 清零；Lake 容量不写；海绵 34 g；**套装改为 1 base + 1 bowl（四选一）**，删除 1+4；Lake 三条记录合并（隐藏 `landform-lake`、`landform-slow-feeder-plate`，旧 URL 404）。
+4. **替换装 SKU** ✅ Wind Erosion / Giant Rock / Volcano 挂 PP refill $18.99（已有 SKU，改为隐藏、不单独上架）；不锈钢（Wind/Volcano）与硅胶（Lake）选项搭好但 **price to be confirmed、按钮禁用**；实测 PP refill $18.99 独立进袋。
+5. **图片** ✅ 每页接 7–8 张未用图（地貌、底座、替换装矩阵、护理卡、容量对比、包装、生活、文案、替换装单图）；缺图 10 项见 `dsh-缺图清单.md`，需人工转交 dsh。
+6. **供货异常** ⏳ 淘宝未登录看不到 SKU 选择器，无供应商线程；三款颜色未凭猜测改动。问题原文见 `supplier-availability-check.md`，等 Muse/Jimmy 转供应商回复。
+7. **成本口径** ✅ 已知晓，网站售价未改。
+
+### 校验
+
+- build **101/101**，0 报错（v43 106；本轮隐藏 5 个碗 SKU）。
+- Playwright 390×844：checkout h1 = "Your bag is empty."；购物袋 `Total before shipping` + 运费说明各 1；Giant Rock 四项规格全部命中；Lake 硅胶 refill 按钮 disabled=true；`landform-lake` 404；Wind PP refill 选后价 $18.99、袋内行 $18.99；Volcano 图库 11 张可横滑；套装袋内 `variant: Volcano`；pageerror 0。
+- 截图 8 张 + build-check.txt 在 `loop-assets/review/v44/`。
+
+### 请 Muse 定
+
+1. 套装是否确为 **1 base + 1 bowl**（我按同价与无 1+4 listing 判断）；若不对请给盒内实际内容。
+2. 隐藏的 5 个旧 URL 直接 404（静态导出无 301），是否需要保留跳转页。
+3. 供应商三款颜色待回复；回复前保持现状。
+
+### 边界
+
+未部署、main 仍 `c85d2fbd`、未 force push、未改 PLAN/REVIEW/INBOX；未编不锈钢/硅胶价格、Lake 容量、尺码/面料/颜色。
+
 ## v43 部署 · main `738ee7ec` → `c85d2fbd`（2026-12-04 07:19 CST）
 
 **结果：部署成功，live 已验。** `https://thecomplexion.com/` 更新到 v43。

@@ -1,0 +1,68 @@
+
+> designer-pet-collective@0.1.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 42ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 690ms
+  Running TypeScript ...
+  Finished TypeScript in 2.6s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/101) ...
+  Generating static pages using 7 workers (25/101) 
+  Generating static pages using 7 workers (50/101) 
+  Generating static pages using 7 workers (75/101) 
+✓ Generating static pages using 7 workers (101/101) in 1201ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /account
+├ ○ /blogs/guides
+├   /blogs/guides/[slug]
+│ ├ ● /blogs/guides/how-to-slow-down-a-dog-that-eats-too-fast
+│ ├ ● /blogs/guides/slow-feeder-bowl-for-fast-eating-dogs
+│ ├ ● /blogs/guides/cat-eats-too-fast-ceramic-slow-feeder
+│ └ ● [+20 more paths]
+├   /brands/[slug]
+│ ├ ● /brands/rowrowland
+│ └ ● /brands/mmchokk
+├ ○ /cart
+├ ○ /checkout
+├   /collections/[slug]
+│ ├ ● /collections/designer-dog-bowls
+│ ├ ● /collections/slow-feeder-bowls
+│ ├ ● /collections/crystal-dog-collars
+│ └ ● [+7 more paths]
+├   /pages/[slug]
+│ ├ ● /pages/shipping
+│ ├ ● /pages/returns
+│ ├ ● /pages/size-guide
+│ └ ● [+4 more paths]
+├   /products/[slug]
+│ ├ ● /products/wind-erosion-slow-feeder-dog-bowl
+│ ├ ● /products/giant-rock-cat-bowl
+│ ├ ● /products/volcano-dog-bowl
+│ └ ● [+47 more paths]
+└ ○ /sitemap.xml
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+=== Mobile verification (390×844, Playwright) ===
+checkout-empty-h1: "Your bag is empty."
+cart-total-label: 1
+cart-shipping-note: 1
+giant-specs: [["22 × 14 × 9.5 cm",true],["300 ml (≈ 10 fl oz)",true],["1,033 g",true],["Magnetic base included",true]]
+lake-refill: {"label":1,"disabled":true}
+lake-dupe-status: 404
+wind-price-after-refill: "$18.99"
+refill-bag: [{"slug":"landform-wind-erosion-cat","qty":1}]
+volcano-gallery: {"thumbs":11,"scroll":[350,1275]}
+set-copy: 2
+set-bag: [{"slug":"landform-magnetic-bowl-set","qty":1,"variant":"Volcano"}]
+pageerrors: "none"
