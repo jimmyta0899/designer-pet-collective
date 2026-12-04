@@ -1,0 +1,56 @@
+
+> designer-pet-collective@0.1.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 44ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 575ms
+  Running TypeScript ...
+  Finished TypeScript in 2.4s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/102) ...
+  Generating static pages using 7 workers (25/102) 
+  Generating static pages using 7 workers (50/102) 
+  Generating static pages using 7 workers (76/102) 
+✓ Generating static pages using 7 workers (102/102) in 1167ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /account
+├ ○ /blogs/guides
+├   /blogs/guides/[slug]
+│ ├ ● /blogs/guides/how-to-slow-down-a-dog-that-eats-too-fast
+│ ├ ● /blogs/guides/slow-feeder-bowl-for-fast-eating-dogs
+│ ├ ● /blogs/guides/cat-eats-too-fast-ceramic-slow-feeder
+│ └ ● [+20 more paths]
+├   /brands/[slug]
+│ ├ ● /brands/rowrowland
+│ └ ● /brands/mmchokk
+├ ○ /cart
+├ ○ /checkout
+├   /collections/[slug]
+│ ├ ● /collections/designer-dog-bowls
+│ ├ ● /collections/slow-feeder-bowls
+│ ├ ● /collections/crystal-dog-collars
+│ └ ● [+7 more paths]
+├   /pages/[slug]
+│ ├ ● /pages/shipping
+│ ├ ● /pages/returns
+│ ├ ● /pages/size-guide
+│ └ ● [+4 more paths]
+├ ○ /pages/gift-guide
+├   /products/[slug]
+│ ├ ● /products/wind-erosion-slow-feeder-dog-bowl
+│ ├ ● /products/giant-rock-cat-bowl
+│ ├ ● /products/volcano-dog-bowl
+│ └ ● [+47 more paths]
+└ ○ /sitemap.xml
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+

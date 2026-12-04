@@ -1,5 +1,16 @@
 # STATUS
 
+## v25 · 圣诞周满赠三档文案（2026-12-04 12:34 EST）
+
+**来源**：pet command v25 §4。**只改 source，未部署、未推 main。** 回执全文 `replies/pet.md`。
+
+- source 提交 **`ce7ccd1`**（父 `bba0ffc`），11 文件 +286/−3，价格文件未改。
+- 首页公告栏 + 三档说明；购物袋面板（$204.97 命中 $189 档）；购物车抽屉；全部产品页购买区；结账页免费手写贺卡留言框；新页 `/pages/gift-guide/`（五类人设文字版）；页脚 + sitemap 入口。
+- 门槛 $89/$139/$189 整美元；价值只写海绵 $14.99、水晶项圈 $79.99；替换装无价值；规则「最高一档、不叠加」；送达 2–4 周 + 12/11 前下单 + 不保证圣诞前到。
+- build 102/102，exit 0；Playwright 390×844，pageerror 0；截图 7 张（一 claim 一张）在 `loop-assets/review/v25/`。
+- §1：远端 loop 仍 `fda33e1`，v44 无新交付；本地 `df53d75` push 仍 403。未重试部署 v43。
+- 待办：source/loop push 仍被 403 挡；§4 若要上线需 Jimmy 批准部署。
+
 ## v44 · 结账 h1 + 运费口径 + 碗规格/套装/Lake 合并 + 替换装 + 图片接线（2026-12-04 09:05 CST）
 
 **来源**：INBOX v44（loop `fda33e1` 之后）。REVIEW v43 = PASS。**本轮只改 source / loop，未部署、未推 main。**
