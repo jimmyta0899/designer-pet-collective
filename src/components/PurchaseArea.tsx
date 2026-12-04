@@ -5,6 +5,7 @@ import { useCart } from "@/components/CartProvider";
 import { SizeGuideButton } from "@/components/SizeGuide";
 import MagneticBuilder from "@/components/MagneticBuilder";
 import { getCartProduct, type Product } from "@/lib/products";
+import { HOLIDAY } from "@/lib/holiday";
 
 export default function PurchaseArea({ product }: { product: Product }) {
   const { add } = useCart();
@@ -138,6 +139,13 @@ export default function PurchaseArea({ product }: { product: Product }) {
         {!canAdd && <p className="text-[12px] mb-4" style={{ color: "var(--stone)" }}>Please select a size first.</p>}
 
         <p className="micro-label">Free shipping over $50</p>
+
+        <div id="christmas-gift-note" className="mt-4 space-y-2 text-[12px] leading-relaxed" style={{ color: "var(--stone)" }}>
+          <p>{HOLIDAY.giftBox}</p>
+          <p>
+            {HOLIDAY.kicker} · {HOLIDAY.dates}: a free gift at $89, $139 and $189, one per order. {HOLIDAY.delivery}
+          </p>
+        </div>
 
         {/* Magnetic builder — only RowRowland bowls */}
         {product.builder && <MagneticBuilder product={product} landform={landform} onLandform={setLandform} />}

@@ -59,7 +59,10 @@ export default function CartDrawer() {
           </div>
           <Link href="/checkout" onClick={() => setOpen(false)}
             className="btn-ink w-full">Checkout</Link>
-          <p className="text-xs mt-3 text-center" style={{ color: "var(--stone)" }}>Shipping and taxes calculated at checkout.</p>
+          <p className="text-xs mt-3 text-center" style={{ color: "var(--stone)" }}>
+            Gift box + handwritten card included. Christmas gifts at $89 / $139 / $189, Dec 5–11.
+          </p>
+          <p className="text-xs mt-1.5 text-center" style={{ color: "var(--stone)" }}>Shipping and taxes calculated at checkout.</p>
         </div>
       </aside>
     </div>

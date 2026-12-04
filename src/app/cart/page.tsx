@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCart, resolveLine, lineKey } from "@/components/CartProvider";
+import HolidayGifts from "@/components/HolidayGifts";
 import { SITE } from "@/lib/site";
 
 export default function CartPage() {
@@ -18,6 +19,8 @@ export default function CartPage() {
           <Link href="/collections/designer-dog-bowls" className="btn-ink">Shop the Collection</Link>
         </div>
       ) : (
+        <>
+        <HolidayGifts compact subtotal={subtotal} />
         <div className="grid md:grid-cols-[1fr_380px] gap-12">
           <div>
             {lines.map((line) => {
@@ -62,6 +65,7 @@ export default function CartPage() {
             <p className="text-xs mt-4 text-center" style={{ color: "var(--stone)" }}>{SITE.shipsFrom}</p>
           </aside>
         </div>
+        </>
       )}
     </div>
   );

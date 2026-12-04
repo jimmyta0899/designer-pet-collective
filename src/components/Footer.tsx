@@ -18,6 +18,7 @@ export default function Footer() {
               <li><Link href="/collections/designer-dog-bowls" className="hover:opacity-60">Dog Bowls</Link></li>
               <li><Link href="/collections/designer-dog-clothes" className="hover:opacity-60">Dog Clothes</Link></li>
               <li><Link href="/collections/crystal-dog-collars" className="hover:opacity-60">Crystal Collars</Link></li>
+              <li><Link href="/pages/gift-guide" className="hover:opacity-60">Gift Guide</Link></li>
             </ul>
           </div>
           <div>

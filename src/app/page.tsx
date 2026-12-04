@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import ProductCard from "@/components/ProductCard";
+import HolidayBanner from "@/components/HolidayBanner";
+import HolidayGifts from "@/components/HolidayGifts";
 import { ALL_PRODUCTS } from "@/lib/products";
 import { asset } from "@/lib/assets";
 
@@ -28,6 +30,9 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
+      {/* 0 · Christmas Week announcement — one line, above the hero */}
+      <HolidayBanner />
+
       {/* 1 · HERO — one button only, no brand ultimatum */}
       <section className="relative overflow-hidden" style={{ background: "var(--sand)" }}>
         <div className="content-wrap grid md:grid-cols-2 items-center gap-12 py-24 md:py-32">
@@ -110,6 +115,9 @@ export default function Home() {
           </div>
         </section>
       </Reveal>
+
+      {/* 3b · CHRISTMAS WEEK GIFTS — three tiers, one gift per order */}
+      <HolidayGifts />
 
       {/* 4 · Brand story band — the store's reason for being */}
       <section className="content-wrap section" style={{ background: "var(--paper)", maxWidth: "none", paddingInline: "max(24px, calc((100vw - 1280px)/2))" }}>

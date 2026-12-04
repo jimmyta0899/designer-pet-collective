@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 
 /** Must stay in sync with the static params in brands/[slug]/page.tsx and pages/[slug]/page.tsx */
 const BRAND_SLUGS = ["rowrowland", "mmchokk"];
-const PAGE_SLUGS = ["shipping", "returns", "about", "contact", "privacy", "terms"];
+const PAGE_SLUGS = ["shipping", "returns", "about", "contact", "privacy", "terms", "gift-guide"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://thecomplexion.com";

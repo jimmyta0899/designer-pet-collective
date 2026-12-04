@@ -4,12 +4,14 @@ import { useState } from "react";
 import Link from "next/link";
 import { useCart, resolveLine, lineKey } from "@/components/CartProvider";
 import { SITE } from "@/lib/site";
+import { HOLIDAY } from "@/lib/holiday";
 
 export default function CheckoutPage() {
   const { lines, subtotal, clear } = useCart();
   const [pay, setPay] = useState<"card" | "paypal">("card");
   const [done, setDone] = useState(false);
   const [email, setEmail] = useState("");
+  const [giftNote, setGiftNote] = useState("");
 
   if (done) {
     return (
@@ -42,7 +44,7 @@ export default function CheckoutPage() {
     clear();
     try {
       const orders = JSON.parse(localStorage.getItem("tc-orders") || "[]");
-      orders.push({ id: `TC-${Date.now()}`, lines, subtotal, email, pay, ts: Date.now() });
+      orders.push({ id: `TC-${Date.now()}`, lines, subtotal, email, pay, giftNote, ts: Date.now() });
       localStorage.setItem("tc-orders", JSON.stringify(orders));
     } catch { /* ignore */ }
   };
@@ -58,6 +60,16 @@ export default function CheckoutPage() {
             <label className="block text-sm mb-2">Your email</label>
             <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
               className="w-full border hairline bg-transparent px-4 py-3 text-sm outline-none focus:border-ink" placeholder="you@example.com" />
+
+            <div id="christmas-card-message">
+            <label className="block text-sm mt-6 mb-2">Handwritten card message (free)</label>
+            <textarea value={giftNote} onChange={(e) => setGiftNote(e.target.value)} rows={3}
+              className="w-full border hairline bg-transparent px-4 py-3 text-sm outline-none focus:border-ink"
+              placeholder="What should we write on the card?" />
+            <p className="text-xs mt-2" style={{ color: "var(--stone)" }}>
+              Christmas Week orders are gift-boxed with the price left off. Leave this blank if you&apos;d rather write the card yourself.
+            </p>
+            </div>
           </section>
 
           {/* Shipping */}
@@ -119,6 +131,7 @@ export default function CheckoutPage() {
               ? `${SITE.shipsFrom} · Duties may apply`
               : "Shipping is charged separately and confirmed before payment. Duties may apply."}
           </p>
+          <p className="text-xs mb-6" style={{ color: "var(--stone)" }}>{HOLIDAY.delivery}</p>
           <button type="submit" className="btn-ink w-full">Place order · ${subtotal.toFixed(2)}</button>
           <p className="text-[11px] mt-4 text-center" style={{ color: "var(--stone)" }}>
             Demo checkout — no real charge. Stripe + PayPal go live once merchant accounts are verified.
