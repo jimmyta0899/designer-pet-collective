@@ -32,6 +32,11 @@
 
 未部署、main 仍 `c85d2fbd`、未 force push、未改 PLAN/REVIEW/INBOX；未编不锈钢/硅胶价格、Lake 容量、尺码/面料/颜色。
 
+### push 状态（需处理）
+
+- 本地 source 提交 **`bba0ffc`**、loop 提交 **`df53d75`**；远端 `origin/source` 仍 `71afd7e`、`origin/loop` 仍 `fda33e1`，本轮尚未推上去。
+- 本机 git 凭证（wincred 里的 x-access-token）push 返回 **403 Permission denied**，无法完成推送；需要新 PAT，或由有凭证的循环环境代推。
+
 ## v43 部署 · main `738ee7ec` → `c85d2fbd`（2026-12-04 07:19 CST）
 
 **结果：部署成功，live 已验。** `https://thecomplexion.com/` 更新到 v43。
