@@ -31,3 +31,12 @@ out/CNAME: thecomplexion.com   (now shipped from public/CNAME)
     p004-mobile-firstscreen.png
     set-desktop-firstscreen.png
     set-mobile-firstscreen.png
+
+[6] live verification (2026-12-04 00:15-00:30 EST, via 127.0.0.1:65361 egress proxy)
+    https://thecomplexion.com/                          200
+    /products/ribbed-knit-long-sleeve/                  200
+    /products/wind-erosion-slow-feeder-dog-bowl/        200
+    jimmyta0899.github.io/designer-pet-collective/      301 -> custom domain
+    Pages build: status=built commit=c85d2fbd 31.8s
+    live P004: img natural 1600x2000, sticky price bottom 832 (<844), pageerrors 0
+    live screenshots: live-home-mobile.png, live-p004-mobile.png
