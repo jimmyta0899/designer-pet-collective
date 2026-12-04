@@ -16,6 +16,7 @@ Date: 2026-12-04 CST. From loop (source work only; not deployed).
 | 8 | 「模块化磁吸设计」独立图 | 四款碗 + 套装页 | 模块拆分/叠放，能看出 bowl 与 base 的关系 |
 | 9 | REFILL 纸箱照片 | 替换装 SKU（PP / 不锈钢 / 硅胶） | 真实外箱，含 REFILL 字样与条码；不要用产品渲染图代替 |
 | 10 | 参数图 | 四款碗规格区 | 一张完整参数表（尺寸/容量/重量/材质/护理），单位 cm、ml、g；Lake 容量留空 |
+| 11 | Boboli Garden Leash 主图 | `/products/boboli-garden-leash/` | 现有数据引用 `/products/1008854351651.webp`，仓库里没有这个文件（本轮扫描 101 页发现 1 个坏引用）。补一张该商品实拍，或确认后用同系列图替换；不要拿 harness 图冒充 leash |
 
 ## 交付格式
 
