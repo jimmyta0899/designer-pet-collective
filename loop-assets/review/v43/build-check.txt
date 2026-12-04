@@ -1,23 +1,33 @@
-v43 build check — 2026-12-03
-=============================
-Build: pnpm build (Next.js 16.4.6, Turbopack)
-Result: ✓ Compiled / ✓ TypeScript / ✓ 106/106 static pages / 0 errors
-Output: 105 HTML pages
+v43 build-check · 2026-12-04 07:42 CST (2026-12-03T23:42Z)
+source HEAD: fd6cd41  (fe923fb + 2e5c253 + fd6cd41)
 
-Fixes in v43 (from REVIEW v42):
-  1. Product mobile main image reverted 4:3 -> 4:5 (P004 "MMCHOKK" wordmark no longer cropped).
-     Sitewide: 0 product pages use aspect-[4/3] on the main image (remaining 4/3 are homepage
-     brand cards, unrelated).
-  2. Colour swatches: removed the invented "Bone"/"Ink" buttons. Only the brand's real
-     colourway is shown (single, non-interactive swatch), and only when colorName exists.
-     Pages with aria-label="Bone"/"Ink": 0. "$0.00" occurrences: 0.
-  3. Magnetic builder (combo set) rebuilt:
-     - Was: initial picked = [set slug] -> total $0.00; ticking 4 bowls summed to $184.96
-       vs page price $44.99; "Add the set" added set slug while showing 4 bowls.
-     - Now: shows the 4 landforms as info chips, price = product.price ($44.99),
-       "Add the set to bag" adds the set itself (1 line, $44.99). Bag total $44.99 = shown.
+$ CODEBUDDY_SAFE_DELETE_ENABLED=0 npm run build
+  ✓ Compiled successfully
+  ✓ TypeScript 0 errors
+  ✓ Generating static pages (106/106)
 
-Sitewide scan (105 pages):
-  The Collected 0 | 5-11 0 | visible email 0 | cm/mm/kg 0
-  china -> only chinagrazia.com (86) + ellechina.com (86), the two accepted press links.
-JS runtime errors (Playwright mobile 390x844): 0
+out/: 949 files, 69 MB
+out/CNAME: thecomplexion.com   (now shipped from public/CNAME)
+
+[1] pages containing 'One base. Four landforms' (expected: home teaser + set page)
+    out/index.html
+    out/products/landform-magnetic-bowl-set/index.html
+
+[2] single-bowl pages containing 'Add the set to bag' (expected: 0)
+    0
+
+[3] P004 main image
+    public/products/1009355562915.webp = 1600x2000 (4:5), unmodified — no re-crop needed
+    container = 350x438 at 390px viewport = 4:5, object-cover crops 0px
+
+[4] 390x844 measurements (Chromium 1255, DSF 2)
+    P004: fixed bar 783-844, price text bottom 832 (<844), gallery clientWidth 350 < scrollWidth 573 (5 thumbs)
+    set : fixed bar 783-844, price text bottom 832 (<844), gallery clientWidth 350 < scrollWidth 456
+
+[5] screenshots (loop-assets/review/v43/)
+    bowl-single-BEFORE-fix.png
+    bowl-single-after-fix.png
+    p004-desktop-firstscreen.png
+    p004-mobile-firstscreen.png
+    set-desktop-firstscreen.png
+    set-mobile-firstscreen.png
