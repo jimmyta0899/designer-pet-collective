@@ -51,7 +51,11 @@ export default function CartPage() {
             <div className="flex justify-between mb-3"><span>Subtotal</span><span>${subtotal.toFixed(2)}</span></div>
             <div className="flex justify-between mb-3" style={{ color: "var(--stone)" }}><span>Shipping</span><span>{subtotal >= SITE.freeShippingThreshold ? "Free" : "Calculated at checkout"}</span></div>
             {remaining > 0 && <p className="text-xs mb-4" style={{ color: "var(--brass)" }}>Add ${remaining.toFixed(2)} for free shipping.</p>}
-            <div className="flex justify-between pt-4 border-t hairline mb-6"><span className="display text-xl">Total</span><span className="display text-xl">${subtotal.toFixed(2)}</span></div>
+            <div className="flex justify-between pt-4 border-t hairline mb-2"><span className="display text-xl">Total before shipping</span><span className="display text-xl">${subtotal.toFixed(2)}</span></div>
+            {subtotal < SITE.freeShippingThreshold && (
+              <p className="text-xs mb-4" style={{ color: "var(--stone)" }}>Shipping is calculated at checkout and is not included in this total.</p>
+            )}
+            {subtotal >= SITE.freeShippingThreshold && <div className="mb-4" />}
             <Link href="/checkout" className="btn-ink w-full">Checkout</Link>
             <p className="text-xs mt-4 text-center" style={{ color: "var(--stone)" }}>{SITE.shipsFrom}</p>
           </aside>

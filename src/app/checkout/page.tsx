@@ -28,7 +28,7 @@ export default function CheckoutPage() {
   if (lines.length === 0) {
     return (
       <div className="content-wrap py-24 text-center min-h-[70vh]">
-        <p className="display text-2xl mb-6">Your bag is empty.</p>
+        <h1 className="display text-2xl mb-6">Your bag is empty.</h1>
         <Link href="/collections/designer-dog-bowls" className="btn-ink">Shop the Collection</Link>
       </div>
     );
@@ -112,9 +112,13 @@ export default function CheckoutPage() {
             );
           })}
           <div className="flex justify-between mt-5 mb-2"><span>Subtotal</span><span>${subtotal.toFixed(2)}</span></div>
-          <div className="flex justify-between mb-1" style={{ color: "var(--stone)" }}><span>Shipping</span><span>{subtotal >= SITE.freeShippingThreshold ? "Free" : "Calculated"}</span></div>
-          <p className="text-xs mb-6" style={{ color: "var(--stone)" }}>{SITE.shipsFrom} · Duties may apply</p>
-          <button type="submit" className="btn-ink w-full">Pay ${subtotal.toFixed(2)}</button>
+          <div className="flex justify-between mb-1" style={{ color: "var(--stone)" }}><span>Shipping</span><span>{subtotal >= SITE.freeShippingThreshold ? "Free" : "Calculated at checkout"}</span></div>
+          <p className="text-xs mb-6" style={{ color: "var(--stone)" }}>
+            {subtotal >= SITE.freeShippingThreshold
+              ? `${SITE.shipsFrom} · Duties may apply`
+              : "Shipping is added at checkout and is not included in the subtotal. Duties may apply."}
+          </p>
+          <button type="submit" className="btn-ink w-full">Place order · ${subtotal.toFixed(2)}</button>
           <p className="text-[11px] mt-4 text-center" style={{ color: "var(--stone)" }}>
             Demo checkout — no real charge. Stripe + PayPal go live once merchant accounts are verified.
           </p>
