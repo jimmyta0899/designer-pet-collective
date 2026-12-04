@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/2-05cch4n0rs5.css","style"]
-:HL["https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400&display=swap","style"]
+:HL["/_next/static/chunks/1wmkfgez3xrhr.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300&display=swap","style"]
 :HL["/products/1009355562915.webp","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"ribbed-knit-long-sleeve","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"products","h":64,"c":"$Q2"}]]
-0:{"b":"eOBX_yyWP3H4SGzyEt1wr","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"j7Gg1a3MEQlIelcU7PWTp","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
