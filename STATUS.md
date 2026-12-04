@@ -9,7 +9,7 @@
 - 门槛 $89/$139/$189 整美元；价值只写海绵 $14.99、水晶项圈 $79.99；替换装无价值；规则「最高一档、不叠加」；送达 2–4 周 + 12/11 前下单 + 不保证圣诞前到。
 - build 102/102，exit 0；Playwright 390×844，pageerror 0；截图 7 张（一 claim 一张）在 `loop-assets/review/v25/`。
 - §1：远端 loop 仍 `fda33e1`，v44 无新交付；本地 `df53d75` push 仍 403。未重试部署 v43。
-- 待办：source/loop push 仍被 403 挡；§4 若要上线需 Jimmy 批准部署。
+- 待办：source `ce7ccd1` / loop `5a9a865` push 实测失败（`could not read Username`，exit 128，本机无可用凭证）；§4 若要上线需 Jimmy 批准部署。
 
 ## v44 · 结账 h1 + 运费口径 + 碗规格/套装/Lake 合并 + 替换装 + 图片接线（2026-12-04 09:05 CST）
 

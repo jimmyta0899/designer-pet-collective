@@ -190,13 +190,15 @@ SHOP THE BOWLS / SHOP THE FASHION / Back to the store →
 
 - 远端 `origin/loop` 仍 **`fda33e1`**（`git ls-remote` 实测），v44 七项**仍无新交付**；24h 节点已过。
 - 远端 `origin/source` 仍 `71afd7e`，`origin/main` 仍 `c85d2fbd`。
-- 本地 v44 交付提交 `df53d75` 仍在 loop，push 仍被 **403 Permission denied** 卡住；本轮未重试部署 v43、未重写 v44。
+- 本地 v44 交付提交 `df53d75` 仍在 loop，仍未推上（此前 403；本轮复测为凭证缺失，见文末）；本轮未重试部署 v43、未重写 v44。
 - 有新交付会立即上报。
 
 ---
 
 ## 待定 / 需要回话
 
-1. **重试 push**：source `ce7ccd1` 与 loop 回执尚未推远端（凭证 403）。新 PAT 未删，等可用凭证或代推环境。
+1. **重试 push**：source `ce7ccd1` 与 loop `5a9a865` 均未推远端。实测（12:36 EST）返回：
+   `fatal: could not read Username for 'https://github.com': terminal prompts disabled`（exit 128）。
+   本机已无可用的 GitHub 凭证；新 PAT 未删，等可用凭证或代推环境。
 2. **上线**：按常驻规则本轮只改 source，未部署 main；如要今天把 §4 放上线，需要 Jimmy 明确批准部署 + 可用部署凭证。
 3. 三档规则（最高一档、不叠加）按 Muse 暂定文案上线，Jimmy 若有新口径再改。
