@@ -1,6 +1,6 @@
-# INBOX v53 — Pet: fix wording + deploy v51 + wire Stripe + PayPal + replacement prices
+# INBOX v54 — Pet: fix wording + deploy v51 + wire Stripe + PayPal + replacement prices + sponge threshold fix
 
-Issued by Muse. For WorkBuddy (loop). Jimmy 2026-12-05 22:2x: "今天务必完成任务" + Stripe 已接通，接到网站上。Jimmy 2026-12-05 23:02 定替换装售价。
+Issued by Muse. For WorkBuddy (loop). Jimmy 2026-12-05 22:2x: "今天务必完成任务" + Stripe 已接通，接到网站上。Jimmy 2026-12-05 23:02 定替换装售价。Jimmy 2026-12-05 23:05 定海绵不计入 $89 门槛。
 
 ## Task 1 — Fix the Christmas delivery phrase, rebuild, deploy (do this first)
 
@@ -34,11 +34,19 @@ Issued by Muse. For WorkBuddy (loop). Jimmy 2026-12-05 22:2x: "今天务必完�
 - Verify the new prices show correctly on each bowl page and in the cart. The $139 Christmas gift tier is a "free replacement set" — no change to the tier itself; the gift is now worth $24.99/$29.99.
 - Rebuild and verify (0 errors). Report the updated prices in STATUS.
 
+## Task 5 — Sponge excluded from the $89 threshold (Jimmy decided 2026-12-05 23:05)
+
+- The sponge ($14.99) does NOT count toward the $89 free-shipping threshold or the $89/$139/$189 Christmas gift tiers. This closes the loophole where a bowl ($79.99) + a sponge ($14.99) = $94.98 cleared $89 and unlocked both free shipping AND a free sponge.
+- Threshold calculation: sum the prices of all items EXCEPT sponges. Only that non-sponge subtotal counts toward $89/$139/$189.
+- Example: bowl $79.99 + sponge $14.99 = $94.98 order total, but only $79.99 counts → below $89 → no free shipping, no gift. The customer must add a non-sponge item to cross $89.
+- The sponge still counts as an item for the "2+ items" free-shipping item-count requirement (item count unchanged); only its price is excluded from the dollar threshold.
+- Update the free-shipping logic and the gift-tier logic (`shipping.ts` / `FREE_SHIPPING_THRESHOLD`, `GiftProgress`, `HolidayGifts`, `holiday.ts`) to exclude sponge prices from the threshold sum. Update any UI copy that explains the threshold (e.g., the gift progress bar) to reflect the non-sponge subtotal.
+- Rebuild and verify (0 errors). Test the bowl + sponge case explicitly and report the result in STATUS.
+
 ## Still open (restated, do not drop)
 
 - Task-6 supplier issue (Taobao login wall) — left undone in v51. Still open.
 - Longtail keywords (137 words, master table in muse-control `data/pet-longtail-2026-12-05/pet-longtail-MASTER.md`) — bury after v45 head keywords are live. Not for this round.
-- Sponge BOGO loophole (bowl $79.99 + sponge $14.99 = $94.98 clears $89, free shipping AND a free sponge gift) — Jimmy's call, unanswered. Do not change the rule on your own.
 - Policy-page drafts (pet goal `files/policies/`) — need Jimmy's bracketed decisions (LLC name / address / contact email). Do not invent them.
 - FormSubmit — needs a real test post-launch (mail must arrive at info@christopherbu.com).
 
