@@ -9,6 +9,7 @@ import BrandStrip from "@/components/BrandStrip";
 import UsageFilm from "@/components/UsageFilm";
 import MagneticSquares from "@/components/MagneticSquares";
 import GiftProgress from "@/components/GiftProgress";
+import BuyerPhotos from "@/components/BuyerPhotos";
 
 export function generateStaticParams() {
   return LISTED_PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -215,6 +216,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               )}
             </div>
           </section></Reveal>
+          )}
+
+          {/* 5b · buyer photos from the brands' Taobao stores */}
+          {product.buyerPhotos && product.buyerPhotos.length > 0 && (
+            <Reveal><BuyerPhotos photos={product.buyerPhotos} /></Reveal>
           )}
 
           {/* 6 · trust — shipping written in the open */}

@@ -42,6 +42,9 @@ export type Product = {
   /** Replacement SKUs sold under this product page, never listed on their own.
    *  `price: null` means the price is not set yet — show the option, don't sell it. */
   refills?: { label: string; slug?: string; price: number | null }[];
+  /** Real buyer photos from the brands' Taobao stores. Caption what the photo
+   *  shows only — no quotes, names or ratings were supplied. */
+  buyerPhotos?: { src: string; alt: string; caption: string }[];
   /** Hidden SKUs resolve in the bag but have no page and no listing. */
   hidden?: boolean;
   /** For a hidden refill, the page it belongs to (bag links back to it). */
@@ -57,6 +60,8 @@ import { asset } from "./assets";
 const photo = (file: string, alt: string) => ({ src: asset(`/products/${file}.webp`), alt });
 /** A photograph already carrying its own extension (the N-series source files). */
 const art = (file: string, alt: string) => ({ src: asset(`/products/${file}`), alt });
+/** A buyer photo from the brands' Taobao stores, imported locally. */
+const buyer = (file: string, alt: string, caption: string) => ({ src: asset(`/reviews/${file}.png`), alt, caption });
 
 export const PRODUCTS: Product[] = [
   // ── RowRowland · Landform Series ────────────────────────────────────────
@@ -108,6 +113,13 @@ export const PRODUCTS: Product[] = [
       { q: "Does it fit the other Landform bowls?", a: "Yes. Every Landform bowl shares one Magnet Square base. Swap Wind Erosion for Boulder, Volcano or Lake without buying a new base." },
       { q: "Is the bowl replaceable?", a: "Yes. One Magnet Square base takes multiple bowls — snap on the food bowl, or swap in a water bowl. Buyers note a water bowl is included." },
       { q: "How does the Magnet Square base work?", a: "Every Landform bowl snaps onto one Magnet Square base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
+      { q: "Will the bowl tip or slide while my pet eats?", a: "The magnet holds the bowl on the square ABS base, which keeps it steady during normal eating. It is not a lock — a determined pet can still lift the bowl off." },
+      { q: "Can I join more than one base?", a: "Yes. The square bases are designed to sit next to each other and join as needed, so you can extend the feeding area." },
+    ],
+    buyerPhotos: [
+      buyer("R05", "A buyer's cat standing beside a black Wind Erosion bowl", "A buyer's cat standing beside the Wind Erosion bowl."),
+      buyer("R06", "A buyer holding a black Wind Erosion bowl", "A buyer holding the black Wind Erosion bowl."),
+      buyer("R07", "A buyer's cat beside a black Wind Erosion bowl", "A buyer's cat beside the Wind Erosion bowl."),
     ],
     images: [
       photo("wind-erosion-1", "Magnetic Wind Erosion Bowl in yellow, wide shallow bowl on its Magnet Square base"),
@@ -170,6 +182,8 @@ export const PRODUCTS: Product[] = [
       { q: "What is Boulder?", a: "A piece of the RowRowland Landform Series — a magnetic, modular feeding system by designer Wang Yuan." },
       { q: "Is it a slow feeder?", a: "No. The Landform bowls are wide and shallow by design, not a slow feeder." },
       { q: "How does the Magnet Square base work?", a: "Every Landform bowl snaps onto one Magnet Square base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
+      { q: "Will the bowl tip or slide while my pet eats?", a: "The magnet holds the bowl on the square ABS base, which keeps it steady during normal eating. It is not a lock — a determined pet can still lift the bowl off." },
+      { q: "Can I join more than one base?", a: "Yes. The square bases are designed to sit next to each other and join as needed, so you can extend the feeding area." },
       { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." }
     ],
     images: [
@@ -234,7 +248,13 @@ export const PRODUCTS: Product[] = [
       { q: "What is Volcano?", a: "A piece of the RowRowland Landform Series — a magnetic, modular feeding system by designer Wang Yuan." },
       { q: "Is it a slow feeder?", a: "No. The Landform bowls are wide and shallow by design, not a slow feeder." },
       { q: "How does the Magnet Square base work?", a: "Every Landform bowl snaps onto one Magnet Square base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
+      { q: "Will the bowl tip or slide while my pet eats?", a: "The magnet holds the bowl on the square ABS base, which keeps it steady during normal eating. It is not a lock — a determined pet can still lift the bowl off." },
+      { q: "Can I join more than one base?", a: "Yes. The square bases are designed to sit next to each other and join as needed, so you can extend the feeding area." },
       { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." }
+    ],
+    buyerPhotos: [
+      buyer("R01", "A buyer's white dog eating from a green Volcano bowl", "A buyer's dog eating from the Volcano bowl."),
+      buyer("R02", "A buyer's black and green Volcano bowls side by side on a mat", "Two Volcano bowls, black and green, side by side on a mat."),
     ],
     images: [
       photo("volcano-1", "Magnetic Volcano Bowl in green, round bowl on its Magnet Square base"),
@@ -284,7 +304,7 @@ export const PRODUCTS: Product[] = [
       { label: "Dimensions", value: "22 × 22 × 3.5 cm" },
       { label: "Weight", value: "1,450 g" },
       { label: "Care", value: "ABS base up to 158 °F · silicone plate microwave-safe up to 356 °F · dishwasher-safe, top rack" },
-      { label: "Replacement plate", value: "Silicone replacement plate; price to be confirmed" },
+      { label: "Replacement plate", value: "Silicone replacement plate, $29.99" },
       { label: "For", value: "Cats and dogs" },
     ],
     refills: [
@@ -296,6 +316,8 @@ export const PRODUCTS: Product[] = [
       { q: "What is Lake?", a: "The Magnetic Lake Bowl — a magnetic modular slow-feeder plate in the RowRowland Landform Series, made for cats and dogs." },
       { q: "Does it work for dogs too?", a: "Yes — the store listing describes it as a cat-and-dog magnetic modular slow-feeder plate." },
       { q: "How does the Magnet Square base work?", a: "Every Landform bowl snaps onto one Magnet Square base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
+      { q: "Will the plate tip or slide while my pet eats?", a: "The magnet holds the plate on the square ABS base, which keeps it steady during normal eating. It is not a lock — a determined pet can still lift the plate off." },
+      { q: "Can I join more than one base?", a: "Yes. The square bases are designed to sit next to each other and join as needed, so you can extend the feeding area." },
       { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." }
     ],
     images: [
@@ -347,7 +369,15 @@ export const PRODUCTS: Product[] = [
       { q: "What exactly is in the box?", a: "One Magnet Square magnetic base and one Landform bowl, in the landform you choose. It is not a four-bowl set — the other three landforms are sold separately." },
       { q: "Can I change the landform?", a: "Yes — pick the landform on this page before adding the set to your bag. Every Landform bowl shares the same base, so a replacement bowl can be swapped in later." },
       { q: "How does the magnetic base work?", a: "Every Landform bowl snaps onto one Magnet Square base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
+      { q: "Will the bowl tip or slide while my pet eats?", a: "The magnet holds the bowl on the square ABS base, which keeps it steady during normal eating. It is not a lock — a determined pet can still lift the bowl off." },
+      { q: "Can I join more than one base?", a: "Yes. The square bases are designed to sit next to each other and join as needed, so you can extend the feeding area." },
       { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." }
+    ],
+    buyerPhotos: [
+      buyer("R09", "A buyer's white dog eating from a green bowl", "A buyer's dog eating from a green Landform bowl."),
+      buyer("R04", "A buyer's own feeding setup, with a water dispenser alongside the bowls", "A buyer's own feeding setup, with a water dispenser alongside the bowls."),
+      buyer("R03", "A buyer's unboxing photo of the RowRowland packaging", "A buyer's unboxing photo of the RowRowland packaging."),
+      buyer("R08", "A buyer's own feeding corner, with bowls and a water dispenser", "A buyer's own feeding corner, with bowls and a water dispenser."),
     ],
     // No verified set photo exists in this batch — gift-box stacks only. Placeholder stays.
     images: [
@@ -557,6 +587,10 @@ export const PRODUCTS: Product[] = [
       { q: "How does the Magnet Square base work?", a: "Every Landform bowl snaps onto one Magnet Square base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
       { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." },
       { q: "What is the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method. If something arrives damaged or incorrect, contact us and we'll sort it out." }
+    ],
+    buyerPhotos: [
+      buyer("R10", "A buyer holding a blue RRL sponge", "A buyer holding the blue sponge."),
+      buyer("R11", "A buyer holding an orange RRL sponge", "A buyer holding the orange sponge."),
     ],
     images: [
       photo("felt-sponge-4", "RRL wood-pulp sponge in purple, letter form, studio shot"),

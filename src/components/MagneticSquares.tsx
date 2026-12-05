@@ -8,16 +8,17 @@ export default function MagneticSquares({ compact = false }: { compact?: boolean
   if (compact) {
     return (
       <section className="py-12 border-t hairline">
-        <div className="grid md:grid-cols-[0.8fr_1.2fr] gap-8 items-center">
+        <div className="grid md:grid-cols-[0.8fr_1.2fr] gap-8 items-start">
           <div>
             <div className="micro-label mb-3">The design philosophy</div>
             <h2 className="display text-3xl md:text-4xl">Magnetic Squares</h2>
           </div>
           <div>
+            <div className="micro-label mb-2">How it works</div>
             <p className="text-sm leading-relaxed" style={{ color: "var(--stone)" }}>
-              RowRowland&apos;s square magnetic bases connect infinitely — build any configuration you want.
-              Square base + ABS + magnet for a stable, tip-proof piece that won&apos;t slide. An original
-              design philosophy running through the whole line, not a feature added on.
+              Square base + ABS + magnet = stable, tip-proof, won&apos;t slide. Bases join as needed,
+              as many as wanted. An original design philosophy running through the whole line, not a
+              feature added on.
             </p>
             <div className="mt-5 aspect-[16/7] max-h-40 overflow-hidden" style={{ background: "var(--sand)" }}>
               <video autoPlay muted loop playsInline preload="metadata" className="w-full h-full object-cover">
