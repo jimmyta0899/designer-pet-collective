@@ -98,8 +98,8 @@ export const PRODUCTS: Product[] = [
       { label: "For", value: "Cats under 15 lb" },
     ],
     refills: [
-      { label: "PP replacement bowl", slug: "landform-wind-erosion-cat", price: 18.99 },
-      { label: "Stainless-steel replacement bowl", price: null },
+      { label: "PP replacement bowl", slug: "landform-wind-erosion-cat", price: 24.99 },
+      { label: "Stainless-steel replacement bowl", slug: "wind-erosion-stainless-refill", price: 29.99 },
     ],
 
     copy: "A magnetic dog bowl that borrows its shape from eroded rock: the ridged surface is a slow feeder in the literal sense — food has to be worked out of the grooves, so a fast eater slows down without a puzzle gimmick. The bowl sits on the Magnet Square base — the square magnetic base every Landform bowl shares.",
@@ -162,7 +162,7 @@ export const PRODUCTS: Product[] = [
       { label: "For", value: "Cats under 13 lb" },
     ],
     refills: [
-      { label: "PP replacement bowl", slug: "landform-giant-rock", price: 18.99 },
+      { label: "PP replacement bowl", slug: "landform-giant-rock", price: 24.99 },
     ],
 
     copy: "Boulder is the low, wide one — a bowl shaped like weathered stone, shallow enough for a cat to eat without pressing its whiskers against the sides. It rides on the Magnet Square base, the same base as the rest of the series, so you can swap bowls without moving it.",
@@ -225,8 +225,8 @@ export const PRODUCTS: Product[] = [
       { label: "For", value: "Dogs up to 22 lb" },
     ],
     refills: [
-      { label: "PP replacement bowl", slug: "landform-volcano", price: 18.99 },
-      { label: "Stainless-steel replacement bowl", price: null },
+      { label: "PP replacement bowl", slug: "landform-volcano", price: 24.99 },
+      { label: "Stainless-steel replacement bowl", slug: "volcano-stainless-refill", price: 29.99 },
     ],
 
     copy: "Volcano is the deep one — a tall, tip-proof bowl for a dog that eats with enthusiasm. The weight sits low and the Magnet Square base keeps it from sliding, so dinner stays where you put it.",
@@ -288,7 +288,7 @@ export const PRODUCTS: Product[] = [
       { label: "For", value: "Cats and dogs" },
     ],
     refills: [
-      { label: "Silicone replacement plate", price: null },
+      { label: "Silicone replacement plate", slug: "lake-silicone-refill", price: 29.99 },
     ],
 
     copy: "Lake is a whisker-friendly cat bowl and slow-feeder plate: a wide, ripple surface that spreads food into shallow pools and makes a fast cat work for each bite. The gentle ridges are whisker-friendly — no narrow tunnel, no pressed whiskers. It sits on the same Magnet Square base as every Landform bowl.",

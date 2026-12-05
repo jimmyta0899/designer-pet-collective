@@ -2,9 +2,10 @@
 
 import { useCart } from "./CartProvider";
 import HolidayGifts from "./HolidayGifts";
+import { thresholdSubtotalFor } from "@/lib/shipping";
 
 /** Live basket-aware gift tier for server-rendered product pages. */
 export default function GiftProgress() {
-  const { subtotal } = useCart();
-  return <HolidayGifts compact subtotal={subtotal} />;
+  const { lines } = useCart();
+  return <HolidayGifts compact subtotal={thresholdSubtotalFor(lines)} />;
 }

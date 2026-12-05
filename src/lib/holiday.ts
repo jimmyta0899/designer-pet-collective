@@ -39,7 +39,7 @@ export const HOLIDAY = {
       detail: "The European Crystal Collar from the MMCHOKK line.",
     },
   ] satisfies GiftTier[],
-  rule: "One gift per order, at the highest tier you reach. Tiers do not stack — a $189 order gets the crystal collar, not all three.",
+  rule: "One gift per order, at the highest tier you reach. Tiers do not stack — a $189 order gets the crystal collar, not all three. Sponges do not count toward these thresholds.",
   giftBox:
     "Christmas Week orders ship in a gift box with the price left off, and a handwritten card is included free. Leave your message at checkout.",
   delivery: "Order by Dec 11 for the best chance before Christmas",

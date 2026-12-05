@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useCart, resolveLine, lineKey } from "@/components/CartProvider";
 import HolidayGifts from "@/components/HolidayGifts";
-import { shippingFor, FREE_SHIPPING_THRESHOLD } from "@/lib/shipping";
+import { shippingFor, thresholdSubtotalFor, FREE_SHIPPING_THRESHOLD } from "@/lib/shipping";
 import { SITE } from "@/lib/site";
 
 export default function CartPage() {
   const { lines, subtotal, count, setQty, remove } = useCart();
   const shipping = shippingFor(lines);
-  const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+  const thresholdSubtotal = thresholdSubtotalFor(lines);
+  const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - thresholdSubtotal);
   const total = subtotal + shipping.amount;
 
   return (
@@ -23,7 +24,7 @@ export default function CartPage() {
         </div>
       ) : (
         <>
-        <HolidayGifts compact subtotal={subtotal} />
+        <HolidayGifts compact subtotal={thresholdSubtotal} />
         <div className="grid md:grid-cols-[1fr_380px] gap-12">
           <div>
             {lines.map((line) => {
@@ -72,7 +73,7 @@ export default function CartPage() {
             <div className="flex justify-between pt-4 border-t hairline mb-2"><span className="display text-xl">Total</span><span className="display text-xl">${total.toFixed(2)}</span></div>
             {!shipping.free && (
               <p className="text-xs mb-4" style={{ color: "var(--stone)" }}>
-                Free shipping on 2+ items over $89. Orders of tees and sponges only ship for $5.99; all other orders below the threshold ship for $9.99.
+                Free shipping on 2+ items over $89; sponges do not count toward the $89 threshold. Orders of tees and sponges only ship for $5.99; all other orders below the threshold ship for $9.99.
               </p>
             )}
             <Link href="/checkout" className="btn-ink w-full">Checkout</Link>

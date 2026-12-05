@@ -7,9 +7,11 @@ import { SizeGuideButton } from "@/components/SizeGuide";
 import MagneticBuilder from "@/components/MagneticBuilder";
 import { getCartProduct, type Product } from "@/lib/products";
 import { HOLIDAY, giftTierFor } from "@/lib/holiday";
+import { thresholdSubtotalFor } from "@/lib/shipping";
 
 export default function PurchaseArea({ product }: { product: Product }) {
-  const { add, subtotal } = useCart();
+  const { add, lines } = useCart();
+  const thresholdSubtotal = thresholdSubtotalFor(lines);
   const [qty, setQty] = useState(1);
   const [size, setSize] = useState("");
   // "standard" = the bowl with its base; a refill slug = the replacement SKU.
@@ -22,8 +24,8 @@ export default function PurchaseArea({ product }: { product: Product }) {
   const [landform, setLandform] = useState("Wind Erosion");
   // Each colourway is its own SKU; the chosen one rides on the cart line.
   const [color, setColor] = useState(product.colorOptions?.[0]?.name ?? "");
-  const gift = giftTierFor(subtotal);
-  const toFreeSponge = Math.max(0, HOLIDAY.tiers[0].threshold - subtotal);
+  const gift = giftTierFor(thresholdSubtotal);
+  const toFreeSponge = Math.max(0, HOLIDAY.tiers[0].threshold - thresholdSubtotal);
 
   const needSize = product.sizeGuide && (product.sizes?.length ?? 0) > 0;
   const canAdd = !needSize || size !== "";

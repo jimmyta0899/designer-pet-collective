@@ -16,6 +16,20 @@ export function isTeeOrSponge(slug: string): boolean {
   return SMALL_ITEM.test(slug);
 }
 
+/** Sponges count as items, but their price never counts toward $89/$139/$189. */
+export function isSponge(slug: string): boolean {
+  return /(?:^|-)sponge(?:$|-)/i.test(slug);
+}
+
+/** Dollar sum used for free-shipping and gift-tier thresholds (sponges excluded). */
+export function thresholdSubtotalFor(lines: ShipLine[]): number {
+  return lines.reduce((sum, line) => {
+    if (isSponge(line.slug)) return sum;
+    const product = getCartProduct(line.slug);
+    return sum + (product ? product.price * line.qty : 0);
+  }, 0);
+}
+
 export type ShippingQuote = {
   amount: number;
   free: boolean;
@@ -38,7 +52,8 @@ export function shippingFor(lines: ShipLine[]): ShippingQuote {
     return { amount: 0, free: false, smallOnly: false, count, subtotal, label: "$0.00" };
   }
 
-  const free = count >= 2 && subtotal >= FREE_SHIPPING_THRESHOLD;
+  const thresholdSubtotal = thresholdSubtotalFor(lines);
+  const free = count >= 2 && thresholdSubtotal >= FREE_SHIPPING_THRESHOLD;
   const smallOnly = lines.every((line) => isTeeOrSponge(line.slug));
   const amount = free ? 0 : smallOnly ? SMALL_ITEM_SHIPPING : STANDARD_SHIPPING;
 

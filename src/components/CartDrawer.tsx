@@ -2,17 +2,18 @@
 
 import Link from "next/link";
 import { useCart, resolveLine, lineKey } from "./CartProvider";
-import { shippingFor, FREE_SHIPPING_THRESHOLD } from "@/lib/shipping";
+import { shippingFor, thresholdSubtotalFor, FREE_SHIPPING_THRESHOLD } from "@/lib/shipping";
 import { HOLIDAY, giftTierFor } from "@/lib/holiday";
 
 export default function CartDrawer() {
   const { lines, subtotal, setQty, remove, open, setOpen } = useCart();
   if (!open) return null;
-  const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+  const thresholdSubtotal = thresholdSubtotalFor(lines);
+  const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - thresholdSubtotal);
   const shipping = shippingFor(lines);
   const total = subtotal + shipping.amount;
-  const gift = giftTierFor(subtotal);
-  const toFreeSponge = Math.max(0, HOLIDAY.tiers[0].threshold - subtotal);
+  const gift = giftTierFor(thresholdSubtotal);
+  const toFreeSponge = Math.max(0, HOLIDAY.tiers[0].threshold - thresholdSubtotal);
 
   return (
     <div className="fixed inset-0 z-[60] flex justify-end" role="dialog" aria-label="Shopping bag">
