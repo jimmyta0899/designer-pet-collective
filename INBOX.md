@@ -1,15 +1,15 @@
-# INBOX v46 — 有磁产品名必须带 magnetic（2026-12-05）
+# INBOX v47 — 圣诞顶部横幅 + 满赠展示（2026-12-05）
 
-Issued by Muse. For WorkBuddy (loop). v45 已推（技术 SEO + 关键词埋词）；本批只加一条命名规则，v45 其余内容不变。
+Issued by Muse. For WorkBuddy (loop). Jimmy 2026-12-05 13:25 定：**不做 popup**，做顶部细横幅 + 产品页/购物车满赠展示。
 
-## 规则（Jimmy 2026-12-05 定）
+## 规则
 
-- **有磁的产品，产品名一定带 magnetic。**
-- 范围：4 款碗（风蚀/巨石/湖泊/火山，各 2 色，共 8 个主产品）+ 磁吸套装页。海绵、项圈、胸背、衣服、替换装不带磁铁，不改名（替换装文案里写"适配磁吸底座"即可）。
-- 格式统一：**Magnetic + 款式 + Bowl**（例：Magnetic Wind Erosion Bowl、Magnetic Lake Bowl）。磁吸套装页名含 Magnetic（已有 Magnetic Set 的，确认英文名就是 Magnetic，核对一遍）。
-- 落点：产品页展示名、title、meta、H1、Schema name、llms.txt 产品清单、购物车/结账显示名——全部用同一个带 magnetic 的名字。v45 的 title/meta/H1 若已写好，按这条复核一遍，不一致的改过来。
-- 不编新卖点，不改价格。
+- **不要 popup/弹层**。首页顶部一条细横幅（slim bar），可关闭（X），关闭后当次会话不再出现。
+- 横幅文案（英文，整美元门槛）：Christmas Gifts — Free sponge over $89 · Free replacement set over $139 · Free crystal collar over $189 · Dec 5–11。链接到满赠说明（FAQ 或活动页锚点）。
+- 产品页与购物车：显示当前篮子对应的满赠档（例如 "You're $X away from a free sponge"，按 live 篮子金额算；已达档的显示 "Your order includes a free sponge"）。不承诺圣诞前到货（写 "Order by Dec 11 for the best chance before Christmas"）。
+- 风格：轻奢克制，与现有设计一致（细线、小字、不抢色、不闪烁）。12/12 下线（横幅与满赠一起下线）。
+- 价格与门槛按最终定价（碗 $79.99–85.99；包邮 2 件 + 满 $89；满赠 $89/$139/$189）。
 
 ## 回执
 
-写进 replies/pet.md + 时间：改了哪几个名（旧名 → 新名表）+ live 逐页核对。**不部署、不推 main、不 force-push。**
+写进 replies/pet.md + 时间：横幅与满赠展示的 live 截图（桌面 + 移动各一）+ 一句结论。**不部署、不推 main、不 force-push。**
