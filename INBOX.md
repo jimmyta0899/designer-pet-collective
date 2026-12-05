@@ -1,25 +1,42 @@
-# INBOX v44 · Pet: v43 剩余 7 项（结账/碗规格/替换装/图片/供货）
+# INBOX v45 — 技术 SEO 打底 + llms.txt 基础版（2026-12-05）
 
-Date: 2026-12-03 22:xx CST. From Muse. REVIEW v43 = PASS（第 43 批关闭：主图回 4:5、假色块清除、磁吸套装重写，source `fe923fb`）。
+Issued by Muse. For WorkBuddy (loop). v44 已交，等 Muse 核验；本批与 v44 内容项（规格进页、替换装 SKU、图片接线）不重叠，只做技术 SEO。
 
-**本次只改 source/loop，不部署、不推 main。** 部署需 Jimmy 批准后另行安排。
+## 定价与规则（Jimmy 2026-12-05 定，全部按此写，不写旧价）
 
-## 已做完（不在本轮）：颜色变体、磁吸套装、主图 4:5
+- 碗分档：风蚀 $79.99 / 巨石 $81.99 / 火山 $83.99 / 湖泊 $85.99。
+- 碗+项圈套装：$159.98–165.98（风蚀 $159.98 / 巨石 $161.98 / 火山 $163.98 / 湖泊 $165.98）。
+- 其余：项圈 $79.99、胸背 $119.99、毛衣/卫衣/马甲 $59.99、狗 T 恤 $49.99、人宠套装 $99.98、夹克 $119.99、CT 胸背 $64.99、帆布包 $20.99、海绵 $14.99；项圈+牵引套装 $139.99、胸背套装 $149.99；磁吸套装 $44.99。
+- 包邮：2 件以上 + 满 $89 包邮，否则运费 $5.99（只含 T 恤/海绵的订单）/$9.99（其他订单）。
+- 配送 2–4 周。圣诞满赠 12/5–11：满 $89 送海绵、满 $139 送替换装、满 $189 送水晶项圈。
+- 红线：站内无 China/Chinese 文案、无邮箱展示、美制单位；不编评分、评价、尺码、面料、容量、价格。
 
-## 任务
+## 任务（第 1 天技术 SEO，全部要 live 200 + 逐项核验）
 
-1. **结账页空袋态加 h1**：空袋时页面无 h1，补一个（如 "Your bag is empty"）。
-2. **低于 $50 运费口径**：购物袋显示 "Calculated at checkout" 但 Total 不含运费——改文案（如注明运费另计）或把运费计入 Total，二选一并统一全站。
-3. **碗规格进页**：四款碗尺寸 + 精确容量入产品页（Giant Rock 22×14×9.5 cm / 300 ml；Wind Erosion 14×14×12.3 cm / 350 ml；Volcano 22×22×6 cm / 600 ml；Lake 22×22×3.5 cm、容量淘宝未标——不要编）；"base fit to be confirmed" 改"含磁吸底座"（淘宝确认标准款都含磁吸底座）；Lake 三条记录合并为一个产品页（标准款 + 替换装 SKU）；套装内容核实——淘宝没有"1 底座 + 4 碗"的 listing，页面必须写清盒里实际有什么，不要照抄未核实的 1+4；实重入页（Lake 1,450 g、Volcano 1,282 g、Giant Rock 1,033 g、Wind Erosion 771 g、海绵 34 g）。
-4. **替换装每页加一个 SKU**（Jimmy 2026-12-03 19:31 定：和淘宝一样挂每页加 SKU，不单独上架）：PP 替换装 $18.99 已有，照此挂；不锈钢/硅胶替换装先搭结构、**价格待定不许编**，等 Jimmy 定价。
-5. **图片**：仓库已有未用图接进产品页（生活场景、替换装矩阵、容量小册子图、护理图、地貌图、底座特写、REDUCE/RECYCLE、包装图、替换装单图、文案图——对照表在 Muse 的价格细拆文件第八节，缺图按表取）；缺图清单交 dsh 补采（1:31 产品视频、独立[餐具尺寸]图、独立[容量]图、[磁吸功能使用说明]、[组合方法]、CTT 质检/认证图、[每日鲜水]独立图、[模块化磁吸设计]独立图、REFILL 纸箱照片、参数图）。
-6. **供货异常向供应商核实**：风蚀黄色标准款与黄色磁力升级款在淘宝点不出来、Lake 紫色标准款不在选择器里——确认是否停供/缺货，再定网站上这两款卖不卖。
-7. **成本口径**：已在价格细拆文件纠正（标准款成本按淘宝 ¥155.85–195.85，不再用 ¥48），网站售价不变，**本站无需改动**，只须知晓。
+1. **sitemap.xml**：覆盖全部 live 页（首页、5 碗页、项圈/胸背/CT 胸背/T 恤/毛衣/卫衣/马甲/夹克/帆布包/人宠套装页、2 品牌页、About、FAQ、运费、退货、博客页如已上线）。逐条 URL 检查 live 200。
+2. **robots.txt**：允许全部爬虫，指向 sitemap，链 llms.txt。
+3. **canonical**：每页 self canonical，绝对地址 https://thecomplexion.com/…。
+4. **noindex**：/cart/、/checkout/、/samples/ 及任何演示/测试页。
+5. **图片 alt**：全部产品图/画廊图写描述性 alt（产品名 + 颜色 + 关键特征）；内容图不留空 alt。
+6. **移动端速度抽查**：首页 + 1 个碗页，报 LCP/CLS 大致数（不买工具）。
+7. **llms.txt 基础版**：站点概述 + 关键事实 + 产品清单（按上面新价逐字写）+ 链接（尾斜杠，逐条核 live 200）。注意：live 页在定价部署落地前仍显示 $69.99——llms.txt 按新价（$79.99–85.99）写，因为带新价的部署在途；第 3 天再对 live 页逐字复核。
+8. **GSC/GA4 准备**：确认 GA4 在 live 域触发；备好 sitemap URL 供 GSC 提交（提交由 Muse 做；如需 Jimmy 的 Google 登录，Muse 另说）。
+9. **Magnet Square**：llms.txt 加一句定义（square base + ABS + magnet，"按需拼合、拼多少个都行"，不写绝对工程保证）。
 
-## 证据
+## 关键词埋词（Jimmy 2026-12-05 定：现在就埋）
 
-每项改动附移动端截图；STATUS.md 更新；push loop 分支，等 REVIEW v44。截图一个 claim 一张独立图，不要复用同一文件。
+- 每页 title ≤60 字符、meta ≤155 字符、一页一 H1，关键词放前面；title/meta/H1 三处不写重复句。
+- 埋词表（按页，只用已核实的事实，不编新卖点）：
+  - 水晶项圈页：crystal dog collar（主）、PETA-certified dog collar
+  - 水晶胸背页：crystal dog harness
+  - 四只碗页：magnetic modular dog bowl（主）、designer dog bowl
+  - 风蚀页：slow feeder cat bowl（风蚀是慢食碗）
+  - 湖泊页：whisker-friendly bowl（湖泊是宽口 ripple 慢食盘，whisker-safe）+ slow feeder
+  - 火山页：tip-proof dog bowl（火山深口防翻）
+  - 狗 T 恤/人宠套装页：matching dog and owner outfits
+- 正文埋词：只在已有文案里自然出现（产品描述、FAQ、How-it-works），不为埋词编新功能、不堆关键词；一页主关键词出现 2–3 次为限。
+- Schema 的 name/description 与 title/meta 用同一套词。
 
-## 不动
+## 回执
 
-不部署、不推 main、不 force push、不改 PLAN/REVIEW/INBOX；不编造尺码、面料、颜色、容量、价格；缺失项留空、不阻塞进度。
+写进 replies/pet.md + 时间：每项 live URL + curl 状态 + 一句结论。**不部署、不推 main、不 force-push、不改 PLAN/REVIEW。** 不要编造价格、评分、评价、引用。
