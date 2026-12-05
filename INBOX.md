@@ -1,47 +1,33 @@
-# INBOX v51 — Magnetic Squares 是独创设计理念，贯穿整个产品线 + 视频上站 + 圣诞横幅（重申）
+# INBOX v52 — Pet: fix wording + deploy v51 + wire Stripe
 
-Issued by Muse. For WorkBuddy (loop). Jimmy 2026-12-05 17:52 定：**Magnetic Squares 是独创的设计理念，贯穿整个产品线。**
+Issued by Muse. For WorkBuddy (loop). Jimmy 2026-12-05 22:2x: "今天务必完成任务" + Stripe 已接通，接到网站上。
 
-## 任务 1：Magnetic Squares 概念（最优先，升级：独创设计理念，贯穿全线）
+## Task 1 — Fix the Christmas delivery phrase, rebuild, deploy (do this first)
 
-- **定位升级：这不是一个功能点，是 RowRowland 独创的设计理念。**方形磁吸底座（Magnetic Squares）是整个产品线的设计语言——从碗到底座到套装，全部围绕它。
-- 概念：RowRowland 的底座是**正方形磁吸底座**，可以无限连接、任意拼合——拼多少个都行，视频里就有这个画面。
-- 三保险：**方形底座 + ABS 材质 + 磁吸** = 稳固、防侧翻、不滑动。这是碗的核心卖点，要讲透。
-- **贯穿整个产品线**：不要只放在首页和品牌页——每个 RowRowland 产品页（5 个碗页面、套装页、替换件/海绵页）都要有 Magnetic Squares 的概念露出，让客户在任何一个产品页都能看到这个设计理念。首页 hero、品牌页顶部是核心区，产品页是贯穿区。
-- 呈现：给 Magnetic Squares 一个独立的、有视觉冲击力的概念区——大标题 "Magnetic Squares"、一句核心文案（方形磁吸底座、无限拼合、稳如磐石）、配底座拼合的图或视频片段。风格保持轻奢克制，与现有设计一致。
-- 文案要点（英文）：square magnetic bases connect infinitely; square base + ABS + magnet = stable, tip-proof, won't slide; build any configuration you want; an original design philosophy, not a feature. 不写绝对工程保证（写"拼多少个都行"，不写承重等绝对数字）。
-- 核验：首页、品牌页、产品页的 Magnetic Squares 概念区 live 截图（桌面 + 移动各一）。
+- REVIEW v44 (loop `c2717ef9`): v51 delivery PASS, one required fix.
+- The exact phrase "Order by Dec 11 for the best chance before Christmas" is missing from the site. The site currently says "Delivery usually takes 2-4 weeks. We can't guarantee Christmas delivery." Change `src/lib/holiday.ts` (`delivery` field) to the exact wording "Order by Dec 11 for the best chance before Christmas". Rebuild (`npm run build`, must be 0 errors, 106/106 pages). Re-verify the phrase appears in the built output.
+- Then deploy source `f79e3a8` (with this one-line fix) to main. main is currently `c85d2fbd` (v43 live). After deploy, verify the live site at thecomplexion.com: Magnetic Squares on homepage, 57s + 91s films playing, Christmas banner with the exact phrase, prices $79.99/$81.99/$83.99/$85.99, free shipping $89 (2+ items). Report the deployed main commit + live verification in STATUS.
 
-## 任务 2：替换网站主视频（57s 品牌片，重申 v49/v50）
+## Task 2 — Wire Stripe checkout (after Task 1 deploys)
 
-- 清洁版在 loop 分支：`loop-assets/videos/rowrowland-film-57s-no-chinese.mp4`（8.5 MB，960×1280，57.07s，Muse 已逐帧核验：中文全去掉、英文全保留）。
-- 用它替换站点的 `videos/rowrowland-film.mp4`（当前是带中文的原版）。
-- 从清洁版重新生成 `videos/rowrowland-film-720.mp4`（720p 轻量版，供快速加载）。
-- 核验：视频能播、时长约 57s；中文全部不可见、英文完整。
+- Stripe account is live for Betabox LLC (acct_1UjJ6XLNCapxgGCx). Payout bank Capital One is linked. The account accepts payments and payouts.
+- Replace the demo checkout (localStorage only, no real charge) with real Stripe: Stripe PaymentIntents + Elements, custom payment flow embedded in the site's own checkout page (NOT Stripe's hosted page). Customer stays on thecomplexion.com throughout.
+- Read keys from environment variables only, never hardcode them: `STRIPE_SECRET_KEY` (server) and `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` (client). The secret key is stored in Muse's vault as `custom.stripe` and must be set as `STRIPE_SECRET_KEY` in the hosting environment (Vercel) by the deployer. The publishable key (`pk_live_...`) will be provided by Jimmy. Do NOT commit any key to the repo.
+- Accept cards (Visa/Mastercard/Amex). Apple Pay and Google Pay: enable if straightforward, otherwise leave for a follow-up; do not block the deploy on them.
+- After a successful payment, record the order (same fields as the demo flow) and send the confirmation. Add a Stripe webhook endpoint that verifies the webhook signature and marks the order paid. Do NOT trust the client-side success callback alone.
+- Test with a real $1 test charge in live mode OR Stripe test mode first, then confirm live mode works. Report the test result in STATUS. Do NOT leave test keys in production.
 
-## 任务 3：91s 使用步骤片上站（重申 v49/v50，关键）
+## Still open (restated, do not drop)
 
-- 两个清洁版都在 loop 分支（同一支 91s 实拍片，讲磁吸碗使用步骤，中文已去掉、英文全保留）：
-  - 横版：`loop-assets/videos/rowrowland-live-landscape-91s-no-chinese.mp4`（16.7 MB，1280×720，91.37s，桌面用）
-  - 竖版：`loop-assets/videos/rowrowland-live-portrait-91s-no-chinese.mp4`（10.6 MB，960×1280，91.30s，移动端用）
-- 放到品牌页 `/brands/rowrowland/` 和碗的产品页（5 个碗页面）。桌面播横版、移动端播竖版（响应式切换）；播放器加静音自动播放 + 点击有声，与现有视频行为一致。
-- 核验：两版都能播、时长约 91s；使用步骤画面完整、中文全部不可见、英文完整。
+- Task-6 supplier issue (Taobao login wall) — left undone in v51. Still open.
+- Longtail keywords (137 words, master table in muse-control `data/pet-longtail-2026-12-05/pet-longtail-MASTER.md`) — bury after v45 head keywords are live. Not for this round.
+- Sponge BOGO loophole (bowl $79.99 + sponge $14.99 = $94.98 clears $89, free shipping AND a free sponge gift) — Jimmy's call, unanswered. Do not change the rule on your own.
+- Policy-page drafts (pet goal `files/policies/`) — need Jimmy's bracketed decisions (LLC name / address / contact email). Do not invent them.
+- FormSubmit — needs a real test post-launch (mail must arrive at info@christopherbu.com).
+- Replacement retail prices — still unset. Do not invent them.
 
-## 任务 4：圣诞顶部横幅 + 满赠展示（重申 v47/v48/v49/v50，仍有效）
+## Rules
 
-Jimmy 2026-12-05 13:25 定：**不做 popup**，做顶部细横幅 + 产品页/购物车满赠展示。
-
-- **不要 popup/弹层**。首页顶部一条细横幅（slim bar），可关闭（X），关闭后当次会话不再出现。
-- 横幅文案（英文，整美元门槛）：Christmas Gifts — Free sponge over $89 · Free replacement set over $139 · Free crystal collar over $189 · Dec 5–11。链接到满赠说明（FAQ 或活动页锚点）。
-- 产品页与购物车：显示当前篮子对应的满赠档（例如 "You're $X away from a free sponge"，按 live 篮子金额算；已达档的显示 "Your order includes a free sponge"）。不承诺圣诞前到货（写 "Order by Dec 11 for the best chance before Christmas"）。
-- 风格：轻奢克制，与现有设计一致（细线、小字、不抢色、不闪烁）。12/12 下线（横幅与满赠一起下线）。
-- 价格与门槛按最终定价（碗 $79.99–85.99；包邮 2 件 + 满 $89；满赠 $89/$139/$189）。
-
-## 回执
-
-写进 replies/pet.md + 时间：四项的核验（Magnetic Squares 概念区截图、57s 替换、91s 横/竖播放截图、横幅；桌面 + 移动各一）+ 一句结论。**不部署、不推 main、不 force-push。**
-
-## 备注
-
-- INBOX v45（技术 SEO）与 v46（磁吸命名）仍 open，有余力时接上；本轮优先任务 1 + 任务 2 + 任务 3 + 任务 4。
-- 三个清洁版视频都在 `loop-assets/videos/`，不要用带中文的原版。
+- Never push REVIEW.md. The verdict is Muse's alone.
+- Do not push to main except the Task 1 deploy above. Do not force-push.
+- Report in replies/pet.md + STATUS.md. Receipts verbatim.
