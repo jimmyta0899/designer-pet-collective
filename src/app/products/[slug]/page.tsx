@@ -208,7 +208,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <div className="micro-label mb-4">Good to know</div>
             <div className="grid md:grid-cols-3 gap-8">
               <div><h4 className="display text-2xl mb-2">Ships from our brands</h4><p className="text-sm" style={{ color: "var(--stone)" }}>Delivery typically takes 2–4 weeks. Tracking provided once shipped.</p></div>
-              <div><h4 className="display text-2xl mb-2">Free over $50</h4><p className="text-sm" style={{ color: "var(--stone)" }}>Flat shipping below the threshold, shown at checkout. The bag total is before shipping.</p></div>
+              <div><h4 className="display text-2xl mb-2">Free over $89</h4><p className="text-sm" style={{ color: "var(--stone)" }}>Flat shipping below the threshold, shown at checkout. The bag total is before shipping.</p></div>
               <div><h4 className="display text-2xl mb-2">30-day returns</h4><p className="text-sm" style={{ color: "var(--stone)" }}>See our returns policy for cross-border details.</p></div>
             </div>
           </section></Reveal>

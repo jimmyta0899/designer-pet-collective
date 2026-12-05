@@ -5,7 +5,7 @@ export const SITE = {
     "A curated store for RowRowland landform feeding bowls and MMCHOKK designer pet fashion. Feed + fashion, one store. Design first.",
   url: "https://thecomplexion.com",
   currency: "USD",
-  freeShippingThreshold: 50,
+  freeShippingThreshold: 89,
   shipsFrom: "Delivery typically takes 2–4 weeks. Tracking provided once shipped.",
 } as const;
 

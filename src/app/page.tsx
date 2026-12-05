@@ -46,7 +46,7 @@ export default function Home() {
               harnesses and matching human-pet outfits. One store, now in the US.
             </p>
             <Link href="/collections/designer-dog-bowls" className="btn-ink">Shop the Collection</Link>
-            <p className="micro-label mt-6">Free shipping over $50</p>
+            <p className="micro-label mt-6">Free shipping over $89</p>
           </div>
           <div className="relative aspect-[4/5] max-h-[620px]">
             <img src={asset("/products/wind-erosion-1.webp")} alt="Landform ceramic slow feeder bowl, the store's signature piece"

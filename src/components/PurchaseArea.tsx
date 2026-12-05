@@ -138,7 +138,7 @@ export default function PurchaseArea({ product }: { product: Product }) {
         </div>
         {!canAdd && <p className="text-[12px] mb-4" style={{ color: "var(--stone)" }}>Please select a size first.</p>}
 
-        <p className="micro-label">Free shipping over $50</p>
+        <p className="micro-label">Free shipping over $89</p>
 
         <div id="christmas-gift-note" className="mt-4 space-y-2 text-[12px] leading-relaxed" style={{ color: "var(--stone)" }}>
           <p>{HOLIDAY.giftBox}</p>

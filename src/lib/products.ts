@@ -348,7 +348,7 @@ export const PRODUCTS: Product[] = [
     slug: "rrl-wool-felt-sponge",
     name: "RRL Sponge",
     metaTitle: "RRL Wool-Felt Sponge — Standalone | RowRowland",
-    metaDescription: "A wool-felt sponge from RowRowland, sold standalone for $14.99. Replace the insert, keep the bowl. Below the $50 threshold, shipping is charged.",
+    metaDescription: "A wool-felt sponge from RowRowland, sold standalone for $14.99. Replace the insert, keep the bowl. Below the $89 threshold, shipping is charged.",
     brand: "RowRowland",
     series: "Care",
     price: 14.99,
