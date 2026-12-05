@@ -1,6 +1,6 @@
-# INBOX v52 — Pet: fix wording + deploy v51 + wire Stripe
+# INBOX v53 — Pet: fix wording + deploy v51 + wire Stripe + PayPal + replacement prices
 
-Issued by Muse. For WorkBuddy (loop). Jimmy 2026-12-05 22:2x: "今天务必完成任务" + Stripe 已接通，接到网站上。
+Issued by Muse. For WorkBuddy (loop). Jimmy 2026-12-05 22:2x: "今天务必完成任务" + Stripe 已接通，接到网站上。Jimmy 2026-12-05 23:02 定替换装售价。
 
 ## Task 1 — Fix the Christmas delivery phrase, rebuild, deploy (do this first)
 
@@ -13,8 +13,12 @@ Issued by Muse. For WorkBuddy (loop). Jimmy 2026-12-05 22:2x: "今天务必完�
 - Stripe account is live for Betabox LLC (acct_1UjJ6XLNCapxgGCx). Payout bank Capital One is linked. The account accepts payments and payouts.
 - Replace the demo checkout (localStorage only, no real charge) with real Stripe: Stripe PaymentIntents + Elements, custom payment flow embedded in the site's own checkout page (NOT Stripe's hosted page). Customer stays on thecomplexion.com throughout.
 - Read keys from environment variables only, never hardcode them: `STRIPE_SECRET_KEY` (server) and `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` (client). The secret key is stored in Muse's vault as `custom.stripe` and must be set as `STRIPE_SECRET_KEY` in the hosting environment (Vercel) by the deployer. The publishable key is `pk_live_51UjJ6XLNCapxgGCxFyqhCRv046Wpg8XbYjY9dKBviHcOpZWB7Ha1Eh9QkgTHNlJPiliJjHSRyyw0aPLAqizIFBuD00e1pjfgF9` (provided by Jimmy, public-safe). Do NOT commit the secret key to the repo.
+- Accept cards (Visa/Mastercard/Amex). Apple Pay and Google Pay: enable if straightforward, otherwise leave for a follow-up; do not block the deploy on them.
+- After a successful payment, record the order (same fields as the demo flow) and send the confirmation. Add a Stripe webhook endpoint that verifies the webhook signature and marks the order paid. Do NOT trust the client-side success callback alone.
+- Test with a real $1 test charge in live mode OR Stripe test mode first, then confirm live mode works. Report the test result in STATUS. Do NOT leave test keys in production.
 
-### Task 3 — Wire PayPal Checkout (standard PayPal Checkout, NOT Expanded Checkout)
+## Task 3 — Wire PayPal Checkout (standard PayPal Checkout, NOT Expanded Checkout)
+
 - Add a PayPal Checkout button to the site's checkout using the PayPal JS SDK. This is the STANDARD PayPal Checkout integration (PayPal button + Venmo + Pay Later only). Cards stay on Stripe (Task 2); do NOT use PayPal for card processing, custom card fields, or Expanded Checkout.
 - PayPal Live Client ID (public-safe, provided by Jimmy): `BAAVxgjP8zg7LdxnKmYU4gnvXd3WVnXf0l_2-cf6hKoIrpC7_SMue1FhblmkwRcAl1Hsjeg3nKyy1_n4Kg`. Use it as `NEXT_PUBLIC_PAYPAL_CLIENT_ID` (client-side).
 - PayPal Live Secret: must be set as `PAYPAL_CLIENT_SECRET` in the hosting environment (Vercel) by the deployer — Jimmy holds the value; it is NOT in the vault and NOT in this INBOX. Do NOT commit it to the repo.
@@ -22,9 +26,13 @@ Issued by Muse. For WorkBuddy (loop). Jimmy 2026-12-05 22:2x: "今天务必完�
 - Test with the Sandbox credentials first, then confirm the Live integration with a real small payment; report the test result.
 - Record the order + confirmation after payment, same as Stripe.
 - PayPal business account: bank (Capital One Checking ••6601) already linked via Plaid; the account's public business name is being set to "The Complexion" and the legal business name to "BetaBox LLC" (Jimmy is fixing this in the PayPal dashboard).
-- Accept cards (Visa/Mastercard/Amex). Apple Pay and Google Pay: enable if straightforward, otherwise leave for a follow-up; do not block the deploy on them.
-- After a successful payment, record the order (same fields as the demo flow) and send the confirmation. Add a Stripe webhook endpoint that verifies the webhook signature and marks the order paid. Do NOT trust the client-side success callback alone.
-- Test with a real $1 test charge in live mode OR Stripe test mode first, then confirm live mode works. Report the test result in STATUS. Do NOT leave test keys in production.
+
+## Task 4 — Replacement prices (Jimmy decided 2026-12-05 23:02)
+
+- PP replacement/refill: **$18.99 → $24.99**. Update everywhere it is listed (Wind Erosion / Giant Rock / Volcano bowl pages).
+- Silicone/stainless replacement: **set to $29.99** (was unset, buttons disabled with "price to be confirmed"). Enable the buttons now that the price is set. Applies to Lake (silicone) and Wind Erosion / Volcano (stainless) where listed.
+- Verify the new prices show correctly on each bowl page and in the cart. The $139 Christmas gift tier is a "free replacement set" — no change to the tier itself; the gift is now worth $24.99/$29.99.
+- Rebuild and verify (0 errors). Report the updated prices in STATUS.
 
 ## Still open (restated, do not drop)
 
@@ -33,7 +41,6 @@ Issued by Muse. For WorkBuddy (loop). Jimmy 2026-12-05 22:2x: "今天务必完�
 - Sponge BOGO loophole (bowl $79.99 + sponge $14.99 = $94.98 clears $89, free shipping AND a free sponge gift) — Jimmy's call, unanswered. Do not change the rule on your own.
 - Policy-page drafts (pet goal `files/policies/`) — need Jimmy's bracketed decisions (LLC name / address / contact email). Do not invent them.
 - FormSubmit — needs a real test post-launch (mail must arrive at info@christopherbu.com).
-- Replacement retail prices — still unset. Do not invent them.
 
 ## Rules
 
