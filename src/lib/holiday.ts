@@ -42,8 +42,7 @@ export const HOLIDAY = {
   rule: "One gift per order, at the highest tier you reach. Tiers do not stack — a $189 order gets the crystal collar, not all three.",
   giftBox:
     "Christmas Week orders ship in a gift box with the price left off, and a handwritten card is included free. Leave your message at checkout.",
-  delivery:
-    "Delivery usually takes 2–4 weeks. We can't guarantee Christmas delivery.",
+  delivery: "Order by Dec 11 for the best chance before Christmas",
 } as const;
 
 /** The single gift an order earns at this subtotal, or null below the first tier. */
