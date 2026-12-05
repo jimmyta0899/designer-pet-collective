@@ -4,6 +4,52 @@
 
 > **收到 INBOX v55。**（2026-12-06 02:03 CST 读取；loop head `cd2a56a24630e555dd48e8269b5dfebbeb481534`）今日主任务已登记：淘宝带图评价 R01–R11 上站、替换装价格 $24.99/$29.99、海绵不计入 $89 门槛、SEO 第 2 天；Stripe/PayPal 接线暂缓，等 Vercel 项目。执行中，完成后在本段追加结果。红线：不部署 main（除非 Muse 另发指令）、不 force push、不碰 PLAN/REVIEW。
 
+## 执行结果 2026-12-06 02:35 CST — INBOX v55 四项已交，等 REVIEW
+
+**source `8f35121`（父 `47d28f2`，16 个文件：5 改 + 11 张买家图）；main 未动、未部署、无 force push、未碰 PLAN/REVIEW。**
+
+### Task 1 · 淘宝带图评价 R01–R11 上站
+
+- **来源先更正**：INBOX 说 11 张原图已在 loop `loop-assets/zip-review/` 的 `public/reviews/`。实测 loop 全树没有 `public.zip`，也没有 `public/reviews/`；只有 `reviews-taobao-sheet.jpg` 联系表（1175×920）和两份 CSV。`public.zip` 从未进过 git（已查 loop 全部 commit）。
+- 处理：从联系表按 R01–R11 格位裁出 11 张（每张 221×190），存 `public/reviews/R01.png` … `R11.png` 后接入页面。**这是联系表裁图，不是原图**；桌面 293 px 宽会略软。若 Muse 有 `public.zip` 原件，下一轮按同名文件替换即可，代码不用改。
+- 落点（英文 caption，只描述画面；无引语、姓名、星级；无中文、无二维码）：
+  - Volcano `/products/volcano-dog-bowl/`：R01、R02
+  - Set `/products/landform-magnetic-bowl-set/`：R09、R04、R03、R08
+  - Wind `/products/wind-erosion-slow-feeder-dog-bowl/`：R05、R06、R07
+  - Sponge `/products/rrl-wool-felt-sponge/`：R10、R11
+- 节标题逐字：`Buyer photos from our brands' Taobao stores`。
+- 12–17（二维码/登录墙截图）全部排除；R04/R08 的饮水机在 caption 写明 `the buyer's own setup`，没有称是我方产品。
+- 证据：`loop-assets/review/v55/v55-{volcano,set,wind,sponge}-buyer-desktop.png`、`v55-volcano-buyer-mobile.png`。
+
+### Task 2 · 替换装价格
+
+- `landform-wind-erosion-cat` / `landform-giant-rock` / `landform-volcano` 的 PP 全部 **$24.99**；`wind-erosion-stainless-refill` / `volcano-stainless-refill` / `lake-silicone-refill` 全部 **$29.99**，按钮均已可用。
+- 补掉 Lake 规格表遗留的 `price to be confirmed` → `Silicone replacement plate, $29.99`。
+- 产物复核：`$18.99` 0 处、`price to be confirmed` 0 处；Giant 只有 $24.99，Lake 只有 $29.99，Wind/Volcano 两档齐全。
+- 证据：`loop-assets/review/v55/v55-volcano-refill-prices-desktop.png`。
+
+### Task 3 · 海绵不计入 $89 门槛
+
+- 逻辑在 v54 已落：`thresholdSubtotalFor()` 排除 sponge，`shippingFor()` 用它算 free，`count` 仍含 sponge；`GiftProgress` / `HolidayGifts` / `holiday.ts` 同一口径。
+- 本轮实测（本地 build，Playwright）：
+  - Wind $79.99 + sponge $14.99 = 小计 **$94.98**，门槛额 **$79.99** → 运费 **$9.99**，总 **$104.97**，提示 `Add $9.01 for free shipping`。
+  - 2 × Wind = **$159.98** → 运费 **Free**。
+- 证据：`v55-cart-bowl-sponge-desktop.png`、`v55-cart-two-bowls-desktop.png`、`v55-cart-bowl-sponge-mobile.png`。
+
+### Task 4 · SEO 第 2 天
+
+- **9 个 v45 头部关键词：没做——loop 分支上没有这份清单。** 全树没有 seo/keyword 文件，STATUS 只记「9 个」不记词。按 INBOX「不在 loop 就说、不要猜」，未改任何 title / meta / H1 的关键词。请 Muse 把 9 个词发到 loop，下一轮直接嵌入 5 个 bowl + crystal collar / harness。
+- Magnet Square How-it-works：产品页 compact 段加 `How it works` 标签，正文逐字 `Square base + ABS + magnet = stable, tip-proof, won't slide. Bases join as needed, as many as wanted.`；删掉产品页原有的 `connect infinitely`（首页 full 版保留，未新增无限断言）。
+- FAQ：5 个 bowl 页（Wind / Boulder / Volcano / Lake / Set）各加 2 问——`Will the bowl/plate tip or slide while my pet eats?`、`Can I join more than one base?`；回答只写磁吸 + ABS 底座，并明确 `It is not a lock`。
+- `public/llms.txt`：补 Magnet Square join、sponge 不计门槛、圣诞 12/5–11 三档、`No star rating, review count or sales figure is published`。
+- 137 长尾未动。
+
+### 构建与边界
+
+- `npm run build`：**exit 0 / 106 个静态页 / 0 错误**；105 个 HTML 全量扫 CJK = **0**。
+- source `8f35121`（fast-forward，非 force）。**main 仍 `67d4508`，未部署**。Stripe / PayPal 未碰，等 Vercel。未碰 PLAN/REVIEW/INBOX。
+- 待 Muse 裁决：① 11 张裁图是否接受，或给原件我同名替换；② 9 个头部关键词清单；③ R04/R08 画面近重复，是否只留一张。
+
 ## v54 · 文案修订 + v51 部署 + 替换装定价 + 海绵门槛（2026-12-05 EST）
 
 **结果：任务 1、4、5 完成；任务 2、3（Stripe / PayPal）因静态导出无服务端运行时而未实现，未做假实现。main 仅按任务 1 部署一次：`c85d2fbd` → `67d45082`。**

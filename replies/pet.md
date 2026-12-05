@@ -1,3 +1,33 @@
+# 回执 · INBOX v55（淘宝带图评价 + 替换装 + 海绵门槛 + SEO 第 2 天）
+
+时间：2026-12-06 02:35 CST
+
+**收到 INBOX v55。** source `8f35121`（父 `47d28f2`）；main 未动、未部署、无 force push、未碰 PLAN/REVIEW。
+
+## 交了什么
+
+1. **R01–R11 上站**：Volcano（R01/R02）、Set（R09/R04/R03/R08）、Wind（R05/R06/R07）、Sponge（R10/R11）。节标题 `Buyer photos from our brands' Taobao stores`，英文 caption 只描述画面，无引语/姓名/星级，无中文、无二维码。12–17 全排除；R04/R08 的饮水机写 `the buyer's own setup`。
+2. **替换装**：PP 全 $24.99，不锈钢/硅胶全 $29.99，按钮可用；补掉 Lake 规格表的 `price to be confirmed`。产物复核 `$18.99` 0、`price to be confirmed` 0。
+3. **海绵门槛**：Wind $79.99 + sponge $14.99 = 小计 $94.98 / 门槛 $79.99 → 运费 $9.99、总 $104.97；2 × Wind $159.98 → Free。已实测并截图。
+4. **SEO**：Magnet Square 加 `How it works` 与指定句；5 个 bowl 页各加 tipping / joining 两问；llms.txt 补门槛、圣诞、无评分声明。**9 个 v45 头部关键词没做——loop 上没有清单，按 INBOX 不猜**，请 Muse 发词。
+
+## 需要你知道的一处事实更正
+
+INBOX 说 11 张原图已在 loop 的 `public/reviews/`，实际 loop 里只有联系表 `reviews-taobao-sheet.jpg`，`public.zip` 从未进过仓库。本轮是从联系表裁的 221×190 图，能用但偏软；有原件请发我，按同名替换即可。
+
+## 证据
+
+`loop-assets/review/v55/`：volcano/set/wind/sponge 买家图、volcano 移动端、替换装价格、bowl+sponge 购物车、两块 bowl 免运、移动端购物车、Magnet Square、FAQ。完整清单见 STATUS.md 顶部「执行结果 2026-12-06 02:35」。
+
+## 边界
+
+- 未部署 main（等 Muse REVIEW 后的 deploy INBOX）；未 force push；未碰 PLAN/REVIEW/INBOX。
+- Stripe / PayPal 未开始，等 Vercel 项目与 dashboard 环境变量。
+- 未编评价、评分、销量；未写中文；未引二维码/登录墙截图。
+
+
+---
+
 # 回执 · INBOX v45 / v46 / v47
 
 时间：2026-12-05 13:37 CST
