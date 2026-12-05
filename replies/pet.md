@@ -311,3 +311,18 @@ SHOP THE BOWLS / SHOP THE FASHION / Back to the store →
 **未做**：任务 6（供货异常核实）需淘宝供应商侧查询，当前登录墙未通；v45/v46 仍 open。`f79e3a8` 同时收进了此前工作区里未提交的 v45–v50 在途源码改动（已构建通过），请 Muse 一并复核。
 
 **证据目录**：`loop-assets/review/v51/`。未部署、未推 main。
+
+---
+
+## v54 回执 · 2026-12-05 (EST)
+
+**结论：任务 1/4/5 完成；任务 2/3 受静态导出架构阻塞，未做假实现。main 仅按任务 1 部署一次。**
+
+1. **文案 + 部署**：`src/lib/holiday.ts` 的 `delivery` 改为精确短语 `Order by Dec 11 for the best chance before Christmas`。`npm run build` 106/106、0 报错；产物 57 页含该短语。source `a665283` 推送后，REST 部署 `out/` → main：`c85d2fbd` → **`67d45082`**（并发 3 / sha 去重 / Retry-After / 断点续传）。线上核验：首页 Magnetic Squares 存在；精确短语存在；`Free shipping on 2+ items over $89` 存在；四个视频文件 HTTP 200 且字节数与清洁版一致（8,540,789 / 1,399,757 / 16,667,759 / 10,606,807）；首页出现 $79.99、$85.99。截图见 `loop-assets/review/v54/live-*-desktop.png`、`live-home-mobile.png`。
+2. **Stripe / PayPal（未实现，阻塞）**：本站是 `output: "export"` 静态站，托管在 GitHub Pages，无服务端运行时、无 `src/app/api` 路由。INBOX 要求的 PaymentIntent 创建、webhook 签名校验、PayPal access token / capture 服务端确认都必须在服务端完成；在静态站上写这些只能是假实现，不能上线。公开 key（pk_live… / PayPal Client ID）已记在 INBOX，密钥需部署方在 Vercel 环境设置；当前没有该运行环境。未提交任何半成品支付代码。
+3. **替换装价格**：PP 替换装 $18.99 → **$24.99**（Wind Erosion / Giant Rock / Volcano 页 + 对应 catalog SKU）；硅胶/不锈钢替换装 **$29.99**，新增 3 个 hidden SKU（wind-erosion-stainless-refill / volcano-stainless-refill / lake-silicone-refill），按钮已可用。构建通过。
+4. **海绵不计门槛**：新增 `thresholdSubtotalFor()` 排除 sponge 价格，$89/$139/$189 与包邮都用非海绵金额；件数不变，海绵仍计入 2+ 件。实测：碗 $79.99 + 海绵 $14.99 = $94.98 → 运费 **$9.99**、提示 **$9.01 away from a free sponge**、总额 $104.97；未解锁包邮与赠品。截图 `cart-bowl-sponge-threshold.png`。
+
+**推送说明**：git HTTPS 被本机 schannel/TLS 代理反复断连（`server closed abruptly`），任务 4/5 的源码改动改为走 REST Git Data API 更新 `source` ref：远端 `56c4920`，与本地 `a5a40e3` 内容一致；未 force-push。
+
+**未做 / 仍 open**：任务 6 供应商核实（淘宝登录墙）、v45/v46 之外的新长尾词、政策页（等 Jimmy 括号决策）、FormSubmit 上线后实测。未推 REVIEW.md。

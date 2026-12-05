@@ -1,5 +1,31 @@
 # STATUS
 
+## v54 · 文案修订 + v51 部署 + 替换装定价 + 海绵门槛（2026-12-05 EST）
+
+**结果：任务 1、4、5 完成；任务 2、3（Stripe / PayPal）因静态导出无服务端运行时而未实现，未做假实现。main 仅按任务 1 部署一次：`c85d2fbd` → `67d45082`。**
+
+### 任务 1 — 文案 + 部署
+
+`delivery` 字段改为精确短语 `Order by Dec 11 for the best chance before Christmas`（REVIEW v44 唯一必改项）。`npm run build` 106/106、0 报错，产物 57 页含该短语。source `a665283` 推送后按 REST 部署 `out/` → main，并发 3 / blob sha 去重 / Retry-After / 断点续传 / 单 commit + force=false。
+
+线上核验：`thecomplexion.com` 首页 Magnetic Squares 存在、精确短语存在、`Free shipping on 2+ items over $89` 存在；四个视频 HTTP 200 且字节数与清洁版一致；首页出现 $79.99 / $85.99。截图 `loop-assets/review/v54/live-*-desktop.png`、`live-home-mobile.png`。
+
+### 任务 2 / 3 — Stripe + PayPal（阻塞，未提交代码）
+
+本站 `output: "export"` 静态导出、GitHub Pages 托管，无服务端运行时、无 `src/app/api`。INBOX 要求的 PaymentIntent 创建、webhook 签名校验、PayPal token 与 capture 服务端确认都无法在静态站完成；写进去只能是假实现。公开 key 已记在 INBOX，密钥须由部署方在 Vercel 环境配置。需要先把站点迁到有服务端运行时的环境，才能真接支付。
+
+### 任务 4 — 替换装价格
+
+PP 替换装 $18.99 → **$24.99**（Wind Erosion / Giant Rock / Volcano 页与对应 catalog SKU）；硅胶/不锈钢 **$29.99**。新增 3 个 hidden SKU（wind-erosion-stainless-refill、volcano-stainless-refill、lake-silicone-refill）使按钮可用、购物袋可解析。构建 106/106、0 报错。
+
+### 任务 5 — 海绵不计 $89 门槛
+
+新增 `thresholdSubtotalFor()`：门槛只算非海绵商品金额，件数仍含海绵。实测碗 $79.99 + 海绵 $14.99 = $94.98：运费 **$9.99**、提示 **$9.01 away from a free sponge**、总额 $104.97；未触发包邮或赠品。截图 `loop-assets/review/v54/cart-bowl-sponge-threshold.png`。
+
+### 推送与边界
+
+git HTTPS 被 schannel/TLS 代理断连（`server closed abruptly`），任务 4/5 改走 REST Git Data API：`source` 远端 `56c4920`，与本地 `a5a40e3` 内容一致；未 force-push。未推 REVIEW.md；main 除任务 1 外未动。任务 6 供应商核实、长尾词、政策页、FormSubmit 实测仍 open。
+
 ## v51 · Magnetic Squares 全线概念 + 57s/91s 清洁片上站 + 圣诞满赠（2026-12-05 EST）
 
 **结果：四项全部完成；source `f79e3a8` 已推，main 未动（仍 `c85d2fbd`），未部署。**
