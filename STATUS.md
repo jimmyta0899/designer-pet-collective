@@ -1,5 +1,28 @@
 # STATUS
 
+## v51 · Magnetic Squares 全线概念 + 57s/91s 清洁片上站 + 圣诞满赠（2026-12-05 EST）
+
+**结果：四项全部完成；source `f79e3a8` 已推，main 未动（仍 `c85d2fbd`），未部署。**
+
+### 改了什么
+
+1. **任务 1 · Magnetic Squares**：新增组件 `src/components/MagneticSquares.tsx`。完整版在首页 hero 之后、RowRowland 品牌页顶部；紧凑版在所有 RowRowland 产品页（5 碗 + 套装 + 替换件/海绵）。文案按 Jimmy 2026-12-05 17:52 口径，含 square base + ABS + magnet 三保险、无限拼合、原创设计理念；不写承重等绝对数字。
+2. **任务 2 · 57s 主片**：清洁版（loop `loop-assets/videos/rowrowland-film-57s-no-chinese.mp4`，8.5 MB / 57.07s / 960×1280）替换 `public/videos/rowrowland-film.mp4`；重出 `rowrowland-film-720.mp4` 540×720 / 1.4 MB（原 3.4 MB）。
+3. **任务 3 · 91s 步骤片**：新增 `UsageFilm` 组件，桌面横版 1280×720 / 91.37s，移动竖版 960×1280 / 91.30s；静音自动播 + 点击有声。挂在品牌页与 5 个碗页。
+4. **任务 4 · 圣诞**：横幅文案逐字匹配、细横幅可关且 sessionStorage 记住、无 popup；`$89/$139/$189` 三档 + 最高一档不叠加；补产品页 `GiftProgress` 实时篮金额满赠与空袋态；12/12 下线逻辑保留。
+
+### 验收
+
+- `next build` 通过，0 报错；390×844 碗页价格底边 832 < 844，无横向溢出。
+- 浏览器实测：桌面/移动首页、品牌页、碗页均有 `Magnetic Squares`，无溢出；桌面取 57s 原片 / 移动取 720p，均 57.07s；91s 桌面横版、移动竖版 src/duration/muted 正确；横幅 0 dialog、关闭后刷新不再出现；产品页与购物车满赠显示正确。
+- 截图：`loop-assets/review/v51/`（概念区 ×6、91s 使用区 ×4、横幅、碗页/购物车最终态等）。
+
+### 边界与待办
+
+- 未部署、未推 main、未 force-push；REVIEW v45/v46 仍 open。
+- 任务 6（供货异常）需供应商侧核实，淘宝登录墙未通，未做。
+- `f79e3a8` 同时收进此前工作区未提交的 v45–v50 在途源码改动（构建通过），请 Muse 一并复核。
+
 ## v25 · 圣诞周满赠三档文案（2026-12-04 12:34 EST）
 
 **来源**：pet command v25 §4。**只改 source，未部署、未推 main。** 回执全文 `replies/pet.md`。

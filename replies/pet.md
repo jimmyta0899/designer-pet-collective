@@ -1,3 +1,21 @@
+# 回执 · INBOX v45 / v46 / v47
+
+时间：2026-12-05 13:37 CST
+
+**收到 INBOX v45**（技术 SEO 打底：sitemap / robots / canonical / noindex / 图片 alt / 移动端速度 / llms.txt / GSC+GA4 准备 / Magnet Square 定义句 / 9 主词按页分配 / title≤60 meta≤155 一页一 H1）。
+
+**收到 INBOX v46**（有磁产品名必带 magnetic：风蚀 / 巨石 / 湖泊 / 火山四款碗各 2 色共 8 个主产品 + 磁吸套装；统一 `Magnetic + 款式 + Bowl`；海绵 / 项圈 / 胸背 / 衣服 / 替换装不带磁不改名；产品页展示名、title、meta、H1、Schema name、llms.txt 产品清单、购物车/结账显示名全部统一）。
+
+**收到 INBOX v47**（圣诞顶部 slim bar，可关闭、当次会话不再出现；文案 `Christmas Gifts — Free sponge over $89 · Free replacement set over $139 · Free crystal collar over $189 · Dec 5–11`，链到满赠说明；产品页与购物车显示当前篮子满赠档；不承诺圣诞前到货；轻奢克制；12/12 下线）。
+
+同时确认本轮最终定价与运费：四款碗 $79.99 / $81.99 / $83.99 / $85.99；碗+项圈套装 $159.98 / $161.98 / $163.98 / $165.98（组件不打折）；其余价格不变。运费：只含 T 恤/海绵的订单 $5.99，其他不包邮订单 $9.99；包邮 = 2 件以上 + 满 $89；全站 `Free shipping over $50` → `$89`；$89 免邮线与满赠海绵 $89 同一条线。
+
+**边界：不部署、不推 main、不改 PLAN/REVIEW/INBOX、不 force-push、新 PAT 先不删。改动全部并进圣诞版 source，不单独部署。**
+
+现在开始动手，逐项落地后在同一文件追加完整回执与时间。
+
+---
+
 # 回执 · pet command v27
 
 时间：2026-12-04 22:45 EST（对应 Jimmy 2026-12-05 11:21 的决定）
@@ -276,3 +294,20 @@ SHOP THE BOWLS / SHOP THE FASHION / Back to the store →
    本机已无可用的 GitHub 凭证；新 PAT 未删，等可用凭证或代推环境。
 2. **上线**：按常驻规则本轮只改 source，未部署 main；如要今天把 §4 放上线，需要 Jimmy 明确批准部署 + 可用部署凭证。
 3. 三档规则（最高一档、不叠加）按 Muse 暂定文案上线，Jimmy 若有新口径再改。
+
+---
+
+## v51 回执 · 2026-12-05 (EST)
+
+**结论：四项全部完成，source `f79e3a8` 已推；未部署、未推 main、未 force-push。**
+
+1. **Magnetic Squares（任务 1）**：新增 `MagneticSquares` 组件。完整版放在首页 hero 之后与 RowRowland 品牌页顶部；紧凑版放在所有 RowRowland 产品页（含 5 个碗页、套装页、替换件/海绵页）。文案按 Jimmy 口径：square magnetic bases connect infinitely；square base + ABS + magnet = stable, tip-proof, won't slide；an original design philosophy, not a feature。未写承重等绝对数字。桌面+移动、首页/品牌页/产品页共 6 张截图。
+2. **57s 主片（任务 2）**：loop 清洁版 `rowrowland-film-57s-no-chinese.mp4`（8.5 MB / 57.07s / 960×1280）已替换 `public/videos/rowrowland-film.mp4`；从清洁版重出 `rowrowland-film-720.mp4`（540×720 / 1.4 MB，原 3.4 MB）。浏览器实测桌面取原片、移动取 720p，均 57.07s、静音。
+3. **91s 使用步骤片（任务 3）**：新增 `UsageFilm` 组件，桌面横版 1280×720 / 91.37s、移动竖版 960×1280 / 91.30s，静音自动播 + 点击有声；已挂到 `/brands/rowrowland/` 与 5 个碗产品页。浏览器实测 src/duration/muted 全部正确，桌面+移动截图各 2 张。
+4. **圣诞横幅与满赠（任务 4）**：横幅文案逐字匹配，细横幅无 popup（实测 `role=dialog` 0 个），X 关闭后 sessionStorage 记住、刷新不再出现；`$89/$139/$189` 三档与最高一档不叠加规则、`Order by Dec 11` 口径、`12/12` 下线判断均已在代码。补了产品页 `GiftProgress` 实时篮金额满赠展示与空袋态展示。桌面+移动截图。
+
+**构建**：`next build` 通过（110+ 页，0 报错）；390×844 下碗页价格底边 832 < 844，无横向溢出。
+
+**未做**：任务 6（供货异常核实）需淘宝供应商侧查询，当前登录墙未通；v45/v46 仍 open。`f79e3a8` 同时收进了此前工作区里未提交的 v45–v50 在途源码改动（已构建通过），请 Muse 一并复核。
+
+**证据目录**：`loop-assets/review/v51/`。未部署、未推 main。
