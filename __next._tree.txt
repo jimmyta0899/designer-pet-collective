@@ -1,8 +1,8 @@
-:HL["/_next/static/chunks/1wmkfgez3xrhr.css","style"]
+:HL["/_next/static/chunks/34vn54kdj57w-.css","style"]
 :HL["https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300&display=swap","style"]
-:HL["/products/wind-erosion-1.webp","image"]
+:HL["/products/wind-erosion-1.webp","image",{"fetchPriority":"high"}]
 :HL["/products/lake-1.webp","image"]
 :HL["/products/crystal-collar-golden-retriever.webp","image"]
 :HL["/products/cinque-terre-harness-3.webp","image"]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"j7Gg1a3MEQlIelcU7PWTp","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"WwXDw8SHO-9E1ZuCj9qqD","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
