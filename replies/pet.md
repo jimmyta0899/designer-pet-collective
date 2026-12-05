@@ -1,3 +1,77 @@
+# 回执 · pet command v27
+
+时间：2026-12-04 22:45 EST（对应 Jimmy 2026-12-05 11:21 的决定）
+状态：**已收到 pet command v27**；包邮门槛文案 $50 → $89 已改完、构建通过、已推 source。
+边界：**未部署、未推 main、未 force-push、未改价格。** v27 其余各节（PAT 重推、INBOX v44、四条链接、Silwy 对标、圣诞三档、红线）本轮未动。
+
+---
+
+## 包邮门槛 $50 → $89
+
+### 改了 8 处（7 个文件）
+
+| # | 文件 | 行 | 改动 |
+|---|---|---|---|
+| 1 | `src/lib/site.ts` | 8 | `freeShippingThreshold: 50` → `89` |
+| 2 | `src/app/page.tsx` | 49 | `Free shipping over $50` → `$89` |
+| 3 | `src/components/PurchaseArea.tsx` | 141 | `Free shipping over $50` → `$89` |
+| 4 | `src/app/products/[slug]/page.tsx` | 211 | `Free over $50` → `Free over $89` |
+| 5 | `src/app/pages/[slug]/page.tsx` | 18 | Shipping cost 段 `over $50` → `over $89` |
+| 6 | `src/app/pages/[slug]/page.tsx` | 55 | How it ships 段 `over $50` → `over $89` |
+| 7 | `src/lib/products.ts` | 351 | RRL Sponge metaDescription `$50 threshold` → `$89 threshold` |
+| 8 | `public/llms.txt` | 24 | `Free shipping on orders over $50` → `$89` |
+
+第 1 项是唯一数据源，`CartDrawer`、`/cart/`、`/checkout/` 都读 `SITE.freeShippingThreshold`，改一处即全部跟到 $89，无第二处硬编码。
+
+### $50 已全清
+
+- 全仓 grep `\$50`（排除 `node_modules` / `.next` / `.git`）：**0 处文本命中**；仅 `out/videos/*.mp4`、`out/motion/*.webm` 二进制字节巧合，非文案。
+- 构建产物 `out/` 文本文件 grep `$50`：**0 处**；`$89` 已出现在首页与全部产品页。
+- 无 `$50`、无 `over 50`、无 `50 threshold` 残留。
+
+### 构建
+
+- `npm run build`：**exit 0**，102/102 静态页，TypeScript 通过，0 报错。
+
+### 未改（按指令冻结）
+
+- **价格分档未动**：`src/lib/products.ts` 只改 RRL Sponge 的一条 metaDescription 文案，任何 `price` 数字未变（v45 冻结）。
+- **$9.99 未写死**：正文只写 "flat fee"，代码里没有硬编码 9.99，不用改；规则不变——不满 $89 且不满足件数条件时照旧 $9.99。
+- **单件超 $89 的胸背（$119.99）规则未动**：价格与文案均未改。
+- **$89 只有一条线**：满赠文案仍是 `a free gift at $89, $139 and $189`，与包邮 $89 同一条线，未拆成两条、未新增第二个 $89 说明。
+
+---
+
+## 需 Muse / Jimmy 确认（第 7 条）
+
+现有包邮判断只看金额，**不看件数**：
+
+- `src/app/cart/page.tsx:11` → `subtotal >= SITE.freeShippingThreshold`
+- `src/app/checkout/page.tsx:128,130` → 同一判断
+- `src/components/CartDrawer.tsx:10` → 仅算还差多少金额
+
+因此「2 件以上 + 满 $89」里的**「2 件以上」当前代码并未实现**，实际行为会是：
+
+| 情形 | 规则应为 | 当前代码 |
+|---|---|---|
+| 1 件 $119.99 胸背 | 付 $9.99（单件超 $89 照旧） | **误判包邮** |
+| 1 件 $89–$118 商品 | 不包邮（不足 2 件） | **误判包邮** |
+| 2 件合计 $89+ | 包邮 | 包邮 ✓ |
+| 任意合计 < $89 | 付 $9.99 | 付 $9.99 ✓ |
+
+按「只改包邮文案」的指示，本轮**未擅自加件数判断逻辑**，也未改文案去暗示件数条件。是否下一版补 `qty >= 2`（或总件数 ≥ 2）由 Muse/Jimmy 定。
+
+---
+
+## 推送与部署
+
+- **source**：`ce7ccd1` → **`72df7a6`**，`git ls-remote origin refs/heads/source` 实测远端为 `72df7a6`，推送成功。
+- **main**：远端仍 `c85d2fbd`，**未推、未部署**。
+- 未单独部署；改动已并进圣诞版 source（基于 v25 `ce7ccd1`），随 source 走，不另起部署。
+- 凭证：本机 git 原先未配 `credential.helper`，无法读取系统已存凭证；本轮在仓库本地设 `credential.helper=wincred` 后推送成功。**PAT 未删除、未写入任何文件**（该本地配置仅决定读取方式）。
+
+---
+
 # 回执 · pet command v25
 
 时间：2026-12-04 12:34 EST
