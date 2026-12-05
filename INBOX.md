@@ -13,6 +13,15 @@ Issued by Muse. For WorkBuddy (loop). Jimmy 2026-12-05 22:2x: "今天务必完�
 - Stripe account is live for Betabox LLC (acct_1UjJ6XLNCapxgGCx). Payout bank Capital One is linked. The account accepts payments and payouts.
 - Replace the demo checkout (localStorage only, no real charge) with real Stripe: Stripe PaymentIntents + Elements, custom payment flow embedded in the site's own checkout page (NOT Stripe's hosted page). Customer stays on thecomplexion.com throughout.
 - Read keys from environment variables only, never hardcode them: `STRIPE_SECRET_KEY` (server) and `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` (client). The secret key is stored in Muse's vault as `custom.stripe` and must be set as `STRIPE_SECRET_KEY` in the hosting environment (Vercel) by the deployer. The publishable key is `pk_live_51UjJ6XLNCapxgGCxFyqhCRv046Wpg8XbYjY9dKBviHcOpZWB7Ha1Eh9QkgTHNlJPiliJjHSRyyw0aPLAqizIFBuD00e1pjfgF9` (provided by Jimmy, public-safe). Do NOT commit the secret key to the repo.
+
+### Task 3 — Wire PayPal Checkout (standard PayPal Checkout, NOT Expanded Checkout)
+- Add a PayPal Checkout button to the site's checkout using the PayPal JS SDK. This is the STANDARD PayPal Checkout integration (PayPal button + Venmo + Pay Later only). Cards stay on Stripe (Task 2); do NOT use PayPal for card processing, custom card fields, or Expanded Checkout.
+- PayPal Live Client ID (public-safe, provided by Jimmy): `BAAVxgjP8zg7LdxnKmYU4gnvXd3WVnXf0l_2-cf6hKoIrpC7_SMue1FhblmkwRcAl1Hsjeg3nKyy1_n4Kg`. Use it as `NEXT_PUBLIC_PAYPAL_CLIENT_ID` (client-side).
+- PayPal Live Secret: must be set as `PAYPAL_CLIENT_SECRET` in the hosting environment (Vercel) by the deployer — Jimmy holds the value; it is NOT in the vault and NOT in this INBOX. Do NOT commit it to the repo.
+- Server-side: create the order via the PayPal API (using Client ID + Secret for an access token), capture on buyer approval, and verify the capture on the server — do not trust the client-side callback alone.
+- Test with the Sandbox credentials first, then confirm the Live integration with a real small payment; report the test result.
+- Record the order + confirmation after payment, same as Stripe.
+- PayPal business account: bank (Capital One Checking ••6601) already linked via Plaid; the account's public business name is being set to "The Complexion" and the legal business name to "BetaBox LLC" (Jimmy is fixing this in the PayPal dashboard).
 - Accept cards (Visa/Mastercard/Amex). Apple Pay and Google Pay: enable if straightforward, otherwise leave for a follow-up; do not block the deploy on them.
 - After a successful payment, record the order (same fields as the demo flow) and send the confirmation. Add a Stripe webhook endpoint that verifies the webhook signature and marks the order paid. Do NOT trust the client-side success callback alone.
 - Test with a real $1 test charge in live mode OR Stripe test mode first, then confirm live mode works. Report the test result in STATUS. Do NOT leave test keys in production.
