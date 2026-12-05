@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 
 /** Must stay in sync with the static params in brands/[slug]/page.tsx and pages/[slug]/page.tsx */
 const BRAND_SLUGS = ["rowrowland", "mmchokk"];
-const PAGE_SLUGS = ["shipping", "returns", "about", "contact", "privacy", "terms", "gift-guide"];
+const PAGE_SLUGS = ["shipping", "returns", "size-guide", "about", "contact", "privacy", "terms", "gift-guide"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://thecomplexion.com";
@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     entry("/", 1.0),
-    entry("/cart/", 0.3),
+    // Transactional pages (/cart/, /checkout/, /account/) are noindex and stay out.
     entry("/blogs/guides/", 0.6),
     ...LISTED_PRODUCTS.map((p) => entry(`/products/${p.slug}/`, 0.8)),
     ...COLLECTIONS.map((c) => entry(`/collections/${c.slug}/`, 0.7)),

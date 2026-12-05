@@ -60,7 +60,7 @@ export default function BrandStrip({ brand }: { brand: "RowRowland" | "MMCHOKK" 
       <h2 className="display text-4xl mb-5">Bowls shaped like land.</h2>
       <p className="max-w-2xl mb-8" style={{ color: "var(--stone)" }}>
         RowRowland designs magnetic landform pet bowls, led by designer <b>Wang Yuan</b>. The Landform
-        Series — <b>Lake</b>, <b>Volcano</b>, <b>Giant Rock</b> and <b>Wind Erosion</b> — is shaped like
+        Series — <b>Lake</b>, <b>Volcano</b>, <b>Boulder</b> and <b>Wind Erosion</b> — is shaped like
         terrain and built around one magnetic base: swap the bowl, keep the base.
       </p>
       <dl className="grid sm:grid-cols-2 gap-x-10 gap-y-6 max-w-3xl text-sm">

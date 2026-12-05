@@ -5,9 +5,12 @@ import Link from "next/link";
 import { useCart, resolveLine, lineKey } from "@/components/CartProvider";
 import { SITE } from "@/lib/site";
 import { HOLIDAY } from "@/lib/holiday";
+import { shippingFor } from "@/lib/shipping";
 
 export default function CheckoutPage() {
   const { lines, subtotal, clear } = useCart();
+  const shipping = shippingFor(lines);
+  const total = subtotal + shipping.amount;
   const [pay, setPay] = useState<"card" | "paypal">("card");
   const [done, setDone] = useState(false);
   const [email, setEmail] = useState("");
@@ -118,6 +121,7 @@ export default function CheckoutPage() {
                 <span>
                   {p.name} <span style={{ color: "var(--stone)" }}>×{line.qty}</span>
                   {line.size && <span className="block text-xs" style={{ color: "var(--stone)" }}>Size {line.size}</span>}
+                  {line.color && <span className="block text-xs" style={{ color: "var(--stone)" }}>Colour {line.color}</span>}
                   {line.variant && <span className="block text-xs" style={{ color: "var(--stone)" }}>Landform {line.variant}</span>}
                 </span>
                 <span>${(p.price * line.qty).toFixed(2)}</span>
@@ -125,14 +129,15 @@ export default function CheckoutPage() {
             );
           })}
           <div className="flex justify-between mt-5 mb-2"><span>Total before shipping</span><span>${subtotal.toFixed(2)}</span></div>
-          <div className="flex justify-between mb-1" style={{ color: "var(--stone)" }}><span>Shipping</span><span>{subtotal >= SITE.freeShippingThreshold ? "Free" : "Charged separately"}</span></div>
+          <div className="flex justify-between mb-1" style={{ color: "var(--stone)" }}><span>Shipping</span><span>{shipping.label}</span></div>
+          <div className="flex justify-between mb-4 pt-3 border-t hairline"><span className="display text-xl">Total</span><span className="display text-xl">${total.toFixed(2)}</span></div>
           <p className="text-xs mb-6" style={{ color: "var(--stone)" }}>
-            {subtotal >= SITE.freeShippingThreshold
+            {shipping.free
               ? `${SITE.shipsFrom} · Duties may apply`
-              : "Shipping is charged separately and confirmed before payment. Duties may apply."}
+              : `Free shipping on 2+ items over $89. ${shipping.smallOnly ? "Tees and sponges only: $5.99." : "Flat $9.99."} Duties may apply.`}
           </p>
           <p className="text-xs mb-6" style={{ color: "var(--stone)" }}>{HOLIDAY.delivery}</p>
-          <button type="submit" className="btn-ink w-full">Place order · ${subtotal.toFixed(2)}</button>
+          <button type="submit" className="btn-ink w-full">Place order · ${total.toFixed(2)}</button>
           <p className="text-[11px] mt-4 text-center" style={{ color: "var(--stone)" }}>
             Demo checkout — no real charge. Stripe + PayPal go live once merchant accounts are verified.
           </p>

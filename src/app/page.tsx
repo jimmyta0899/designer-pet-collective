@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import ProductCard from "@/components/ProductCard";
-import HolidayBanner from "@/components/HolidayBanner";
 import HolidayGifts from "@/components/HolidayGifts";
+import MagneticSquares from "@/components/MagneticSquares";
 import { ALL_PRODUCTS } from "@/lib/products";
 import { asset } from "@/lib/assets";
 
@@ -24,15 +24,13 @@ const journal = [
 export const metadata: Metadata = {
   title: { absolute: "Designer Pet Goods — RowRowland & MMCHOKK | THE COMPLEXION" },
   description:
-    "Two designer brands, now in the US. RowRowland landform bowls and MMCHOKK pet fashion — PETA-certified, crystal, matching outfits. Feed + fashion.",
+    "Designer pet goods from two brands, now in the US. RowRowland magnetic bowls and MMCHOKK pet fashion — crystal, matching outfits. Feed + fashion.",
+  alternates: { canonical: "/" },
 };
 
 export default function Home() {
   return (
     <>
-      {/* 0 · Christmas Week announcement — one line, above the hero */}
-      <HolidayBanner />
-
       {/* 1 · HERO — one button only, no brand ultimatum */}
       <section className="relative overflow-hidden" style={{ background: "var(--sand)" }}>
         <div className="content-wrap grid md:grid-cols-2 items-center gap-12 py-24 md:py-32">
@@ -46,16 +44,19 @@ export default function Home() {
               harnesses and matching human-pet outfits. One store, now in the US.
             </p>
             <Link href="/collections/designer-dog-bowls" className="btn-ink">Shop the Collection</Link>
-            <p className="micro-label mt-6">Free shipping over $89</p>
+            <p className="micro-label mt-6">Free shipping on 2+ items over $89</p>
           </div>
           <div className="relative aspect-[4/5] max-h-[620px]">
-            <img src={asset("/products/wind-erosion-1.webp")} alt="Landform ceramic slow feeder bowl, the store's signature piece"
-              className="w-full h-full object-cover" style={{ background: "var(--paper)" }} />
+            <img src={asset("/products/wind-erosion-1.webp")} alt="Magnetic Wind Erosion Bowl on its Magnet Square base — RowRowland's signature piece"
+              loading="eager" fetchPriority="high" className="w-full h-full object-cover" style={{ background: "var(--paper)" }} />
           </div>
         </div>
       </section>
 
-      {/* 2 · Bento brand entries + bestseller */}
+      {/* 2 · Magnetic Squares — the design philosophy behind the whole line */}
+      <MagneticSquares />
+
+      {/* 3 · Bento brand entries + bestseller */}
       <section className="content-wrap py-16 md:py-24">
         <div className="grid md:grid-cols-4 gap-4">
           <Link href="/brands/rowrowland" className="group relative aspect-[4/3] md:aspect-[3/4] overflow-hidden md:col-span-1"
@@ -83,9 +84,9 @@ export default function Home() {
                 className="h-full w-32 object-cover transition-transform duration-500 group-hover:scale-105" />
               <div>
                 <div className="micro-label mb-1">Bestseller</div>
-                <div className="display text-2xl">Wind Erosion Bowl</div>
+                <div className="display text-2xl">Magnetic Wind Erosion Bowl</div>
                 <p className="text-sm mt-1" style={{ color: "var(--stone)" }}>The slow feeder that looks like art.</p>
-                <p className="mt-2">$44.99</p>
+                <p className="mt-2">$79.99</p>
               </div>
             </Link>
             <Link href="/brands/rowrowland" className="group flex items-center justify-between p-8"

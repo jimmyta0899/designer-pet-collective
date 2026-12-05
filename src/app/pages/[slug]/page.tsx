@@ -14,8 +14,8 @@ const PAGES: Record<string, { title: string; intro: string; blocks: Block[] }> =
     title: "Shipping",
     intro: "We ship directly from our brand partners to customers in the United States.",
     blocks: [
-      { h: "Delivery time", p: "Most orders arrive within 2–3 weeks. Please allow up to 4 weeks, longer around holidays or if held in customs. Delivery times are estimates, not guarantees." },
-      { h: "Shipping cost", p: "Free standard shipping on orders over $89. Below that, a flat shipping fee is calculated at checkout. No surprise charges after you pay." },
+      { h: "Delivery time", p: "Most orders arrive within 2–4 weeks. Please allow up to 4 weeks, longer around holidays or if held in customs. Delivery times are estimates, not guarantees." },
+      { h: "Shipping cost", p: "Free standard shipping on orders of 2+ items over $89. Orders containing only tees or sponges ship for $5.99; all other orders below the free threshold ship for $9.99. The fee is shown in the bag and at checkout — no surprise charges after you pay." },
       { h: "Duties and taxes", p: "Import duties and taxes may apply depending on your state and the shipment. These are the responsibility of the recipient and are not included in the item price." },
       { h: "How fulfillment works", p: "Once you order, we notify the brand partner, who ships your item directly to you and sends back a tracking number. This is why delivery takes longer than a domestic order — but it also means your piece comes straight from the designer." },
     ],
@@ -49,10 +49,10 @@ const PAGES: Record<string, { title: string; intro: string; blocks: Block[] }> =
     intro: "Two designer brands, now in the US. Designer pet goods, reachable prices.",
     blocks: [
       { h: "What THE COMPLEXION is", p: "THE COMPLEXION is a US store for two designer pet brands: RowRowland and MMCHOKK. It sells designer pet goods at reachable prices — feeding bowls from one brand, pet fashion from the other — in a single place." },
-      { h: "RowRowland — the bowls", p: "RowRowland designs magnetic landform pet bowls. Its Landform Series, by designer Wang Yuan, is shaped like terrain — Lake, Volcano, Giant Rock and Wind Erosion — and every bowl snaps onto one magnetic base, so you can swap the bowl and keep the base. The series is Pentawards-featured." },
+      { h: "RowRowland — the bowls", p: "RowRowland designs magnetic landform pet bowls. Its Landform Series, by designer Wang Yuan, is shaped like terrain — Lake, Volcano, Boulder and Wind Erosion — and every bowl snaps onto one Magnet Square base, so you can swap the bowl and keep the base. The series is Pentawards-featured." },
       { h: "MMCHOKK — the fashion", p: "MMCHOKK is a PETA-certified designer pet-fashion brand founded in 2022 by Patrick Kong, who studied at POLIMODA in Florence and Central Saint Martins in the UK. It makes crystal collars and harnesses, matching human-pet outfits, and knitwear, using biodegradable PU and recycled pineapple fibre. It is featured in Grazia and ELLE." },
       { h: "Why we import them", p: "Both brands were not previously sold in the US. We bring them in directly from the brands, so the pieces you buy here are the same ones their own customers get — not private-label copies." },
-      { h: "How it ships", p: "Every order ships directly from our brand partners and most orders arrive within 2–3 weeks. Please allow up to 4 weeks, longer around holidays or if held in customs. Delivery times are estimates, not guarantees. Shipping is free on orders over $89; below that, a flat fee is shown at checkout." },
+      { h: "How it ships", p: "Every order ships directly from our brand partners and most orders arrive within 2–4 weeks. Please allow up to 4 weeks, longer around holidays or if held in customs. Delivery times are estimates, not guarantees. Shipping is free on orders of 2+ items over $89; tees and sponges only ship for $5.99, and other orders below the threshold ship for $9.99." },
       { h: "Contact", p: "Questions about a piece, sizing or an order? Use the form on our Contact page — we reply within one business day." },
     ],
   },
@@ -94,7 +94,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = PAGES[slug];
-  return p ? { title: p.title, description: p.intro } : {};
+  return p ? { title: p.title, description: p.intro, alternates: { canonical: `/pages/${slug}/` } } : {};
 }
 
 export default async function InfoPage({ params }: { params: Promise<{ slug: string }> }) {

@@ -18,19 +18,19 @@ export default function HolidayGifts({ compact = false, subtotal }: Props) {
         <h2 className="display text-2xl mb-3">Gifts with your order</h2>
         {earned ? (
           <p className="text-sm mb-4" style={{ color: "var(--ink)" }}>
-            Your order qualifies for <strong>{earned.gift}</strong>
+            Your order includes a free {earned.gift}
             {earned.value ? ` — value ${earned.value}.` : "."}
           </p>
         ) : (
           <p className="text-sm mb-4" style={{ color: "var(--brass)" }}>
-            Spend ${toFirst.toFixed(2)} more to reach the first gift — $89.
+            You&apos;re ${toFirst.toFixed(2)} away from a free sponge.
           </p>
         )}
         <ul className="text-sm space-y-2 mb-5">
           {HOLIDAY.tiers.map((t) => (
             <li key={t.threshold} className="flex gap-3">
               <span className="w-16 shrink-0" style={{ color: "var(--brass)" }}>${t.threshold}</span>
-              <span>
+              <span className="capitalize">
                 {t.gift}
                 {t.value ? <span style={{ color: "var(--stone)" }}> · value {t.value}</span> : null}
               </span>
@@ -58,7 +58,7 @@ export default function HolidayGifts({ compact = false, subtotal }: Props) {
         {HOLIDAY.tiers.map((t) => (
           <div key={t.threshold} className="p-6" style={{ background: "var(--bone)" }}>
             <div className="display text-4xl mb-2" style={{ color: "var(--brass)" }}>Spend ${t.threshold}</div>
-            <div className="display text-2xl mb-2">{t.gift}</div>
+            <div className="display text-2xl mb-2 capitalize">{t.gift}</div>
             <p className="text-sm" style={{ color: "var(--stone)" }}>{t.detail}</p>
             {t.value ? <div className="micro-label mt-5">Gift value {t.value}</div> : null}
           </div>

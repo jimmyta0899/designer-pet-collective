@@ -38,10 +38,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   if (slug === FIELD_NOTE_SLUG) {
-    return { title: JOURNAL_POST.title, description: JOURNAL_POST.excerpt };
+    return { title: JOURNAL_POST.title, description: JOURNAL_POST.excerpt, alternates: { canonical: `/blogs/guides/${FIELD_NOTE_SLUG}/` } };
   }
   const p = POSTS.find((x) => x.slug === slug);
-  return p ? { title: p.title, description: p.intro } : {};
+  return p ? { title: p.metaTitle ?? p.title, description: p.intro, alternates: { canonical: `/blogs/guides/${p.slug}/` } } : {};
 }
 
 function FieldNote() {

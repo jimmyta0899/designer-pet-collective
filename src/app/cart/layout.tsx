@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 // export metadata, so the noindex lives in this server layout.
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
+  alternates: { canonical: "/cart/" },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

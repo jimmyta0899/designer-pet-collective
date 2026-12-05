@@ -6,17 +6,17 @@ import { ALL_PRODUCTS, type Product } from "@/lib/products";
 // A line is a product plus an optional size and/or variant (a set's landform).
 // Lines written before these fields existed have no key at all — they still
 // resolve and render, just without one.
-export type CartLine = { slug: string; qty: number; size?: string; variant?: string };
+export type CartLine = { slug: string; qty: number; size?: string; variant?: string; color?: string };
 
-/** Identity of a line: same product in two sizes/variants is two lines. */
-export const lineKey = (line: Pick<CartLine, "slug" | "size" | "variant">) =>
-  `${line.slug}::${line.size ?? ""}::${line.variant ?? ""}`;
+/** Identity of a line: same product in two sizes/variants/colours is two lines. */
+export const lineKey = (line: Pick<CartLine, "slug" | "size" | "variant" | "color">) =>
+  `${line.slug}::${line.size ?? ""}::${line.variant ?? ""}::${line.color ?? ""}`;
 
 type CartCtx = {
   lines: CartLine[];
   count: number;
   subtotal: number;
-  add: (slug: string, qty?: number, size?: string, variant?: string) => void;
+  add: (slug: string, qty?: number, size?: string, variant?: string, color?: string) => void;
   setQty: (key: string, qty: number) => void;
   remove: (key: string) => void;
   clear: () => void;
@@ -51,14 +51,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (hydrated) localStorage.setItem("tc-cart", JSON.stringify(lines));
   }, [lines, hydrated]);
 
-  const add = (slug: string, qty = 1, size?: string, variant?: string) => {
-    const key = lineKey({ slug, size, variant });
+  const add = (slug: string, qty = 1, size?: string, variant?: string, color?: string) => {
+    const key = lineKey({ slug, size, variant, color });
     setLines((prev) => {
       const found = prev.find((l) => lineKey(l) === key);
       if (found) return prev.map((l) => (lineKey(l) === key ? { ...l, qty: l.qty + qty } : l));
       const line: CartLine = { slug, qty };
       if (size) line.size = size;
       if (variant) line.variant = variant;
+      if (color) line.color = color;
       return [...prev, line];
     });
     setOpen(true);

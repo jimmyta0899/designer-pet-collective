@@ -6,6 +6,9 @@ import PurchaseArea from "@/components/PurchaseArea";
 import ProductCard from "@/components/ProductCard";
 import Reveal from "@/components/Reveal";
 import BrandStrip from "@/components/BrandStrip";
+import UsageFilm from "@/components/UsageFilm";
+import MagneticSquares from "@/components/MagneticSquares";
+import GiftProgress from "@/components/GiftProgress";
 
 export function generateStaticParams() {
   return LISTED_PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -20,6 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     // layout's "%s | THE COMPLEXION" template must not add a second one.
     title: { absolute: p.metaTitle ?? `${p.name} — ${p.brand}` },
     description: p.metaDescription ?? `${p.tagline} ${p.bullets[0]}`,
+    alternates: { canonical: `/products/${p.slug}/` },
   };
 }
 
@@ -74,7 +78,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <div className="grid md:grid-cols-2 gap-10 md:gap-16">
           <div>
             <div className="aspect-[4/5] overflow-hidden" style={{ background: "var(--sand)" }}>
-              <img src={product.images[0].src} alt={product.images[0].alt} className="w-full h-full object-cover" />
+              <img src={product.images[0].src} alt={product.images[0].alt} loading="eager" fetchPriority="high" className="w-full h-full object-cover" />
             </div>
             {product.images.length > 1 && (
               <div className="gallery-rail">
@@ -96,6 +100,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       {/* Lower half — seven narrative sections */}
       <div className="mt-24">
+        <div className="content-wrap"><GiftProgress /></div>
         {/* Dark feature for crystal line only — second of only two dark blocks site-wide */}
         {product.crystal && (
           <section className="on-dark py-20" style={{ background: "var(--espresso)", color: "var(--cream)" }}>
@@ -111,6 +116,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               </div>
             </div>
           </section>
+        )}
+
+        {product.brand === "RowRowland" && (
+          <div className="content-wrap">
+            <MagneticSquares compact />
+            {["wind-erosion-slow-feeder-dog-bowl", "giant-rock-cat-bowl", "volcano-dog-bowl", "lake-slow-feeder-cat-bowl", "landform-magnetic-bowl-set"].includes(product.slug) && (
+              <UsageFilm />
+            )}
+          </div>
         )}
 
         {/* Narrative segments 1–7 */}
@@ -208,7 +222,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <div className="micro-label mb-4">Good to know</div>
             <div className="grid md:grid-cols-3 gap-8">
               <div><h4 className="display text-2xl mb-2">Ships from our brands</h4><p className="text-sm" style={{ color: "var(--stone)" }}>Delivery typically takes 2–4 weeks. Tracking provided once shipped.</p></div>
-              <div><h4 className="display text-2xl mb-2">Free over $89</h4><p className="text-sm" style={{ color: "var(--stone)" }}>Flat shipping below the threshold, shown at checkout. The bag total is before shipping.</p></div>
+              <div><h4 className="display text-2xl mb-2">Free over $89 on 2+ items</h4><p className="text-sm" style={{ color: "var(--stone)" }}>Tees and sponges only ship for $5.99; other orders below the threshold ship for $9.99. Shown in the bag and at checkout.</p></div>
               <div><h4 className="display text-2xl mb-2">30-day returns</h4><p className="text-sm" style={{ color: "var(--stone)" }}>See our returns policy for cross-border details.</p></div>
             </div>
           </section></Reveal>

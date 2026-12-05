@@ -1,7 +1,11 @@
+import { FREE_SHIPPING_THRESHOLD } from "./shipping";
+
 /**
  * Christmas Week 2026 gift-with-purchase — display copy only.
- * Live 12/5–12/11. This offer changes no prices: thresholds are whole dollars
- * because every price ends in .98/.99, and a .99 line would block a natural basket.
+ * Live 12/5–12/11, banner taken down 12/12. This offer changes no prices:
+ * thresholds are whole dollars because every price ends in .98/.99, and a .99
+ * line would block a natural basket. The $89 free-shipping line and the $89
+ * sponge line are the same line.
  */
 export type GiftTier = {
   threshold: number;
@@ -12,33 +16,34 @@ export type GiftTier = {
 };
 
 export const HOLIDAY = {
-  kicker: "Christmas Week",
-  dates: "December 5–11",
-  orderBy: "December 11",
+  kicker: "Christmas Gifts",
+  dates: "Dec 5–11",
+  banner:
+    "Christmas Gifts — Free sponge over $89 · Free replacement set over $139 · Free crystal collar over $189 · Dec 5–11",
   tiers: [
     {
-      threshold: 89,
-      gift: "RowRowland sponge",
+      threshold: FREE_SHIPPING_THRESHOLD,
+      gift: "sponge",
       value: "$14.99",
-      detail: "One wool-felt sponge — the same one we sell on its own.",
+      detail: "One RowRowland wool-felt sponge — the same one we sell on its own.",
     },
     {
       threshold: 139,
-      gift: "A replacement bowl",
+      gift: "replacement set",
       detail: "Choose PP, silicone or stainless steel to match the bowl in your order.",
     },
     {
       threshold: 189,
-      gift: "European Crystal Collar",
+      gift: "crystal collar",
       value: "$79.99",
-      detail: "Hand-set European crystal, from the MMCHOKK line.",
+      detail: "The European Crystal Collar from the MMCHOKK line.",
     },
   ] satisfies GiftTier[],
   rule: "One gift per order, at the highest tier you reach. Tiers do not stack — a $189 order gets the crystal collar, not all three.",
   giftBox:
     "Christmas Week orders ship in a gift box with the price left off, and a handwritten card is included free. Leave your message at checkout.",
   delivery:
-    "Delivery usually takes 2–4 weeks. Order by December 11 for the best chance of arrival before Christmas — we can't guarantee Christmas delivery.",
+    "Delivery usually takes 2–4 weeks. We can't guarantee Christmas delivery.",
 } as const;
 
 /** The single gift an order earns at this subtotal, or null below the first tier. */

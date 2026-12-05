@@ -31,7 +31,7 @@ export const USE_STEPS: {
   {
     n: 5,
     title: "Swap the module",
-    body: "Trade the water bowl for a slow feeder — Giant Rock to Wind Erosion in one move. One base, four landscapes, any order you like.",
+    body: "Trade the water bowl for a slow feeder — Boulder to Wind Erosion in one move. One base, four landscapes, any order you like.",
     icon: "05",
   },
   {

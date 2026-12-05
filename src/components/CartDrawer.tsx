@@ -2,12 +2,17 @@
 
 import Link from "next/link";
 import { useCart, resolveLine, lineKey } from "./CartProvider";
-import { SITE } from "@/lib/site";
+import { shippingFor, FREE_SHIPPING_THRESHOLD } from "@/lib/shipping";
+import { HOLIDAY, giftTierFor } from "@/lib/holiday";
 
 export default function CartDrawer() {
   const { lines, subtotal, setQty, remove, open, setOpen } = useCart();
   if (!open) return null;
-  const remaining = Math.max(0, SITE.freeShippingThreshold - subtotal);
+  const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+  const shipping = shippingFor(lines);
+  const total = subtotal + shipping.amount;
+  const gift = giftTierFor(subtotal);
+  const toFreeSponge = Math.max(0, HOLIDAY.tiers[0].threshold - subtotal);
 
   return (
     <div className="fixed inset-0 z-[60] flex justify-end" role="dialog" aria-label="Shopping bag">
@@ -17,8 +22,13 @@ export default function CartDrawer() {
           <span className="display text-2xl">Your Bag</span>
           <button onClick={() => setOpen(false)} className="text-xs tracking-widest">CLOSE</button>
         </div>
-        <div className="px-6 py-4 text-sm" style={{ color: "var(--stone)" }}>
+        <div className="px-6 py-3 text-sm" style={{ color: "var(--stone)" }}>
           {remaining > 0 ? `You're $${remaining.toFixed(2)} away from free shipping.` : "You've unlocked free shipping."}
+          <span className="block mt-1" style={{ color: gift ? "var(--ink)" : "var(--brass)" }}>
+            {gift
+              ? `Your order includes a free ${gift.gift}.`
+              : `You're $${toFreeSponge.toFixed(2)} away from a free sponge.`}
+          </span>
         </div>
         <div className="flex-1 overflow-auto px-6">
           {lines.length === 0 && (
@@ -38,6 +48,9 @@ export default function CartDrawer() {
                   {line.size && (
                     <div className="text-sm mt-1">Size {line.size}</div>
                   )}
+                  {line.color && (
+                    <div className="text-sm mt-1">Colour {line.color}</div>
+                  )}
                   {line.variant && (
                     <div className="text-sm mt-1">Landform {line.variant}</div>
                   )}
@@ -54,15 +67,23 @@ export default function CartDrawer() {
           })}
         </div>
         <div className="p-6 border-t hairline">
+          <div className="flex justify-between mb-2">
+            <span>Subtotal</span><span className="display text-lg">${subtotal.toFixed(2)}</span>
+          </div>
+          <div className="flex justify-between mb-2 text-sm" style={{ color: "var(--stone)" }}>
+            <span>Shipping</span><span>{shipping.label}</span>
+          </div>
           <div className="flex justify-between mb-5">
-            <span>Subtotal</span><span className="display text-xl">${subtotal.toFixed(2)}</span>
+            <span>Total</span><span className="display text-xl">${total.toFixed(2)}</span>
           </div>
           <Link href="/checkout" onClick={() => setOpen(false)}
             className="btn-ink w-full">Checkout</Link>
           <p className="text-xs mt-3 text-center" style={{ color: "var(--stone)" }}>
             Gift box + handwritten card included. Christmas gifts at $89 / $139 / $189, Dec 5–11.
           </p>
-          <p className="text-xs mt-1.5 text-center" style={{ color: "var(--stone)" }}>Shipping and taxes calculated at checkout.</p>
+          <p className="text-xs mt-3 text-center" style={{ color: "var(--stone)" }}>
+            Free shipping on 2+ items over $89. Tees and sponges only: $5.99; other orders: $9.99.
+          </p>
         </div>
       </aside>
     </div>

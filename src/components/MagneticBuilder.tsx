@@ -5,7 +5,7 @@ import type { Product } from "@/lib/products";
 
 const LANDFORMS = [
   { name: "Wind Erosion", color: "#E4C93C" },
-  { name: "Giant Rock", color: "#8FA3B8" },
+  { name: "Boulder", color: "#8FA3B8" },
   { name: "Volcano", color: "#7C9A3F" },
   { name: "Lake", color: "#9B8EC4" },
 ];

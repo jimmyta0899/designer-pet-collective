@@ -3,6 +3,8 @@ import { JOURNAL_POST } from "./brand-content";
 export type Post = {
   slug: string;
   title: string;
+  /** SEO title when the H1 is longer than 60 characters. */
+  metaTitle?: string;
   category: string;
   keyword: string;
   date: string;
@@ -32,6 +34,7 @@ export const POSTS: Post[] = [
   {
     slug: "slow-feeder-bowl-for-fast-eating-dogs",
     title: "Slow Feeder Bowl for Fast Eating Dogs: Does It Actually Work?",
+    metaTitle: "Slow Feeder Bowl for Fast Eaters — Does It Work?",
     category: "FEEDING",
     keyword: "slow feeder bowl for fast eating dogs",
     date: "2026-11-18",
@@ -89,13 +92,14 @@ export const POSTS: Post[] = [
     sections: [
       { h: "What whisker fatigue is", p: "A cat's whiskers are sensitive. When a deep bowl presses them against the sides, some cats become stressed at mealtime — a phenomenon commonly called whisker fatigue." },
       { h: "Signs to watch", p: "Pawing food out onto the floor, hesitating at the bowl, eating only from the edges or pulling back after a bite can all point to discomfort with the bowl." },
-      { h: "The right shape", p: "Wide and shallow is the answer. Our Giant Rock bowl is low-profile so whiskers never touch the sides, while the Lake plate adds gentle ripples for cats that also eat too fast." },
+      { h: "The right shape", p: "Wide and shallow is the answer. Our Boulder bowl is low-profile so whiskers never touch the sides, while the Lake plate adds gentle ripples for cats that also eat too fast." },
       { h: "Try it gradually", p: "Offer the new shallow bowl alongside the old one. Most cats take to it quickly once the pressure on their whiskers is gone." },
     ],
   },
   {
     slug: "matching-dog-and-owner-outfits",
     title: "Matching Dog and Owner Outfits: How to Do It Without Looking Silly",
+    metaTitle: "Matching Dog and Owner Outfits, Done Right",
     category: "STYLE",
     keyword: "matching dog and owner outfits",
     date: "2026-11-19",
@@ -128,6 +132,7 @@ export const POSTS: Post[] = [
   {
     slug: "how-to-measure-your-dog-for-clothes",
     title: "How to Measure Your Dog for Clothes (Chest, Neck, Back Length)",
+    metaTitle: "How to Measure Your Dog for Clothes",
     category: "FIT",
     keyword: "how to measure your dog for clothes",
     date: "2026-11-15",
@@ -191,6 +196,7 @@ export const POSTS: Post[] = [
   {
     slug: "matching-harness-and-leash-set",
     title: "Matching Harness and Leash Set for Dogs: Why Sets Beat Singles",
+    metaTitle: "Matching Harness and Leash Sets for Dogs",
     category: "STYLE",
     keyword: "matching harness and leash set",
     date: "2026-11-09",
@@ -271,6 +277,7 @@ export const POSTS: Post[] = [
   {
     slug: "aesthetic-pet-products-2026-gift-guide",
     title: "Aesthetic Pet Products: The 2026 Gift Guide for Design-Loving Pet Parents",
+    metaTitle: "Aesthetic Pet Products — 2026 Gift Guide",
     category: "LIFESTYLE",
     keyword: "aesthetic pet products",
     date: "2026-11-04",
@@ -323,10 +330,10 @@ export const POSTS: Post[] = [
     keyword: "gifts for cat owners",
     date: "2026-11-01",
     readMin: 5,
-    intro: "Cats with discerning owners deserve a bowl that doesn't look like it came from a supermarket. Giant Rock is wide, low and quietly sculptural.",
+    intro: "Cats with discerning owners deserve a bowl that doesn't look like it came from a supermarket. The Magnetic Boulder Bowl is wide, low and quietly sculptural.",
     products: ["giant-rock-cat-bowl", "lake-slow-feeder-cat-bowl"],
     sections: [
-      { h: "A bowl that belongs", p: "Cats with discerning owners deserve a bowl that doesn't look like it came from a supermarket. Giant Rock is wide, low and quietly sculptural." },
+      { h: "A bowl that belongs", p: "Cats with discerning owners deserve a bowl that doesn't look like it came from a supermarket. The Magnetic Boulder Bowl is wide, low and quietly sculptural." },
       { h: "For the fast eater", p: "The Lake plate adds gentle ripples that pace a cat's eating — useful and beautiful at once." },
       { h: "Whisker-friendly by design", p: "Shallow, wide profiles prevent whisker fatigue. That's a real welfare improvement disguised as good taste." },
       { h: "Why it's a good gift", p: "It solves a problem and improves a room. The rare gift that's both thoughtful and useful." },
@@ -351,6 +358,7 @@ export const POSTS: Post[] = [
   {
     slug: "holiday-gift-guide-matching-outfits",
     title: "Holiday Gift Guide: Matching Outfits for Dogs and Their Humans",
+    metaTitle: "Holiday Gift Guide — Matching Dog and Owner",
     category: "GIFTS",
     keyword: "matching outfits dogs and owners",
     date: "2026-10-28",

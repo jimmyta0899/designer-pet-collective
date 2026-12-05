@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { useCart, resolveLine, lineKey } from "@/components/CartProvider";
 import HolidayGifts from "@/components/HolidayGifts";
+import { shippingFor, FREE_SHIPPING_THRESHOLD } from "@/lib/shipping";
 import { SITE } from "@/lib/site";
 
 export default function CartPage() {
-  const { lines, subtotal, setQty, remove } = useCart();
-  const remaining = Math.max(0, SITE.freeShippingThreshold - subtotal);
-  const freeShipping = subtotal >= SITE.freeShippingThreshold;
+  const { lines, subtotal, count, setQty, remove } = useCart();
+  const shipping = shippingFor(lines);
+  const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+  const total = subtotal + shipping.amount;
 
   return (
     <div className="content-wrap py-16 min-h-[70vh]">
@@ -17,6 +19,7 @@ export default function CartPage() {
         <div className="text-center py-20">
           <p className="display text-2xl mb-6">Your bag is empty.</p>
           <Link href="/collections/designer-dog-bowls" className="btn-ink">Shop the Collection</Link>
+          <div className="max-w-xl mx-auto mt-12 text-left"><HolidayGifts compact subtotal={0} /></div>
         </div>
       ) : (
         <>
@@ -36,6 +39,7 @@ export default function CartPage() {
                     <div className="micro-label mb-1">{p.brand}</div>
                     <Link href={href} className="display text-2xl">{p.name}</Link>
                     {line.size && <p className="text-sm mt-1">Size {line.size}</p>}
+                    {line.color && <p className="text-sm mt-1">Colour {line.color}</p>}
                     {line.variant && <p className="text-sm mt-1">Landform {line.variant}</p>}
                     <p className="text-sm mt-1" style={{ color: "var(--stone)" }}>${p.price.toFixed(2)}</p>
                     <div className="flex items-center gap-4 mt-4">
@@ -55,11 +59,21 @@ export default function CartPage() {
           <aside className="p-7 self-start" style={{ background: "var(--paper)" }}>
             <h2 className="display text-3xl mb-5">Summary</h2>
             <div className="flex justify-between mb-3"><span>Subtotal</span><span>${subtotal.toFixed(2)}</span></div>
-            <div className="flex justify-between mb-3" style={{ color: "var(--stone)" }}><span>Shipping</span><span>{freeShipping ? "Free" : "Calculated at checkout"}</span></div>
-            {remaining > 0 && <p className="text-xs mb-4" style={{ color: "var(--brass)" }}>Add ${remaining.toFixed(2)} for free shipping.</p>}
-            <div className="flex justify-between pt-4 border-t hairline mb-2"><span className="display text-xl">Total before shipping</span><span className="display text-xl">${subtotal.toFixed(2)}</span></div>
-            {!freeShipping && (
-              <p className="text-xs mb-4" style={{ color: "var(--stone)" }}>Shipping is calculated at checkout and is not included in this total.</p>
+            <div className="flex justify-between mb-3" style={{ color: "var(--stone)" }}><span>Shipping</span><span>{shipping.label}</span></div>
+            {remaining > 0 && (
+              <p className="text-xs mb-4" style={{ color: "var(--brass)" }}>
+                {count < 2
+                  ? count === 1
+                    ? `Add one more item${remaining > 0 ? ` and $${remaining.toFixed(2)}` : ""} for free shipping.`
+                    : "Add 2+ items and reach $89 for free shipping."
+                  : `Add $${remaining.toFixed(2)} for free shipping.`}
+              </p>
+            )}
+            <div className="flex justify-between pt-4 border-t hairline mb-2"><span className="display text-xl">Total</span><span className="display text-xl">${total.toFixed(2)}</span></div>
+            {!shipping.free && (
+              <p className="text-xs mb-4" style={{ color: "var(--stone)" }}>
+                Free shipping on 2+ items over $89. Orders of tees and sponges only ship for $5.99; all other orders below the threshold ship for $9.99.
+              </p>
             )}
             <Link href="/checkout" className="btn-ink w-full">Checkout</Link>
             <p className="text-xs mt-4 text-center" style={{ color: "var(--stone)" }}>{SITE.shipsFrom}</p>

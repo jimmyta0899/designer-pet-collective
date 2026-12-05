@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Christmas Gift Guide",
   description:
     "Five kinds of pet, five places to start. A short Christmas gift guide to RowRowland bowls and MMCHOKK pet fashion.",
+  alternates: { canonical: "/pages/gift-guide/" },
 };
 
 const PEOPLE: {
@@ -35,9 +36,10 @@ const PEOPLE: {
     who: "The foodie",
     line: "Lives for the sound of the bowl. Dinner is the best part of the day.",
     picks: [
-      { name: "Wind Erosion Bowl", price: "$44.99", slug: "wind-erosion-slow-feeder-dog-bowl" },
-      { name: "Volcano Bowl", price: "$44.99", slug: "volcano-dog-bowl" },
-      { name: "Lake Slow-Feeder Plate", price: "$49.99", slug: "lake-slow-feeder-cat-bowl" },
+      { name: "Magnetic Wind Erosion Bowl", price: "$79.99", slug: "wind-erosion-slow-feeder-dog-bowl" },
+      { name: "Magnetic Boulder Bowl", price: "$81.99", slug: "giant-rock-cat-bowl" },
+      { name: "Magnetic Volcano Bowl", price: "$83.99", slug: "volcano-dog-bowl" },
+      { name: "Magnetic Lake Bowl", price: "$85.99", slug: "lake-slow-feeder-cat-bowl" },
       { name: "Magnetic Combo Set", price: "$44.99", slug: "landform-magnetic-bowl-set" },
     ],
   },
@@ -78,11 +80,11 @@ export default function GiftGuidePage() {
           </section>
         ))}
 
-        <section className="mb-12" style={{ background: "var(--paper)", padding: "28px" }}>
+        <section id="christmas-gifts" className="mb-12 scroll-mt-28" style={{ background: "var(--paper)", padding: "28px" }}>
           <h2 className="display text-3xl mb-4">Gifts with your order</h2>
           <p className="text-sm mb-3" style={{ color: "var(--stone)" }}>
-            Spend $89, $139 or $189 during {HOLIDAY.dates} and we add a free gift: a RowRowland sponge (value $14.99),
-            a replacement bowl, or the European Crystal Collar (value $79.99).
+            Spend $89, $139 or $189 during {HOLIDAY.dates} and we add a free gift: a free sponge over $89,
+            a free replacement set over $139, or a free crystal collar over $189.
           </p>
           <p className="text-sm mb-3" style={{ color: "var(--stone)" }}>{HOLIDAY.rule}</p>
           <p className="text-sm mb-3" style={{ color: "var(--stone)" }}>{HOLIDAY.giftBox}</p>

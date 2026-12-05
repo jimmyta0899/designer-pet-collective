@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
 import Analytics from "@/components/Analytics";
+import HolidayBanner from "@/components/HolidayBanner";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -19,6 +20,9 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", images: [`${SITE.url}/og-image.png`] },
   icons: { icon: `${SITE.url}/favicon.ico` },
+  // Search Console: set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION at build time.
+  // No token, no tag — nothing is invented.
+  verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -50,6 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <CartProvider>
           <Analytics />
+          <HolidayBanner />
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />

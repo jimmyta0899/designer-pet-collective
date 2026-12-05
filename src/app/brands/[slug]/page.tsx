@@ -6,6 +6,8 @@ import BrandFilm from "@/components/BrandFilm";
 import Reveal from "@/components/Reveal";
 import ManifestoCarousel from "@/components/ManifestoCarousel";
 import UseSteps from "@/components/UseSteps";
+import UsageFilm from "@/components/UsageFilm";
+import MagneticSquares from "@/components/MagneticSquares";
 import EventRail from "@/components/EventRail";
 import { asset } from "@/lib/assets";
 import { GALLERY } from "@/lib/gallery";
@@ -22,7 +24,7 @@ const BRANDS = {
     ],
     series: "Landform Series",
     metaTitle: "RowRowland — Magnetic Landform Pet Bowls | THE COMPLEXION",
-    metaDescription: "RowRowland designs magnetic landform pet bowls — Lake, Volcano, Giant Rock, Wind Erosion — by Wang Yuan. One base, swap the bowl.",
+    metaDescription: "RowRowland designs magnetic landform pet bowls — Lake, Volcano, Boulder, Wind Erosion — by Wang Yuan. One base, swap the bowl.",
   },
   mmchokk: {
     name: "MMCHOKK",
@@ -51,6 +53,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: { absolute: meta.metaTitle ?? `${b.name} | THE COMPLEXION` },
     description: meta.metaDescription ?? b.line,
+    alternates: { canonical: `/brands/${slug}/` },
   };
 }
 
@@ -75,6 +78,7 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
   return (
     <>
       {slug === "rowrowland" ? (
+        <>
         <section className="on-dark relative overflow-hidden" style={{ background: "var(--espresso)" }}>
           <div className="content-wrap grid lg:grid-cols-[1fr_0.84fr] items-center gap-10 lg:gap-14 py-10 lg:py-20">
             <div>
@@ -107,6 +111,8 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
             </div>
           </div>
         </section>
+        <MagneticSquares />
+        </>
       ) : (
       <section className="relative overflow-hidden" style={{ background: "var(--sand)" }}>
         <div className="content-wrap grid md:grid-cols-2 items-center gap-12 py-20">
@@ -146,6 +152,14 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
               <UseSteps />
             </section>
           </Reveal>
+
+          {slug === "rowrowland" && (
+            <Reveal>
+              <section className="content-wrap section-sm border-t hairline" id="usage-film">
+                <UsageFilm label="How to use · 91 sec" />
+              </section>
+            </Reveal>
+          )}
 
           <Reveal>
             <section className="content-wrap section-sm">

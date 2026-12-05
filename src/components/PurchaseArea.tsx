@@ -1,14 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/components/CartProvider";
 import { SizeGuideButton } from "@/components/SizeGuide";
 import MagneticBuilder from "@/components/MagneticBuilder";
 import { getCartProduct, type Product } from "@/lib/products";
-import { HOLIDAY } from "@/lib/holiday";
+import { HOLIDAY, giftTierFor } from "@/lib/holiday";
 
 export default function PurchaseArea({ product }: { product: Product }) {
-  const { add } = useCart();
+  const { add, subtotal } = useCart();
   const [qty, setQty] = useState(1);
   const [size, setSize] = useState("");
   // "standard" = the bowl with its base; a refill slug = the replacement SKU.
@@ -19,6 +20,10 @@ export default function PurchaseArea({ product }: { product: Product }) {
   // The set's landform is chosen in the builder below; the main buy button uses
   // the same value so both add paths put the same thing in the bag.
   const [landform, setLandform] = useState("Wind Erosion");
+  // Each colourway is its own SKU; the chosen one rides on the cart line.
+  const [color, setColor] = useState(product.colorOptions?.[0]?.name ?? "");
+  const gift = giftTierFor(subtotal);
+  const toFreeSponge = Math.max(0, HOLIDAY.tiers[0].threshold - subtotal);
 
   const needSize = product.sizeGuide && (product.sizes?.length ?? 0) > 0;
   const canAdd = !needSize || size !== "";
@@ -41,7 +46,7 @@ export default function PurchaseArea({ product }: { product: Product }) {
       add(chosen.slug, qty);
       return;
     }
-    add(product.slug, qty, size || undefined);
+    add(product.slug, qty, size || undefined, undefined, color || undefined);
   };
 
   return (
@@ -60,9 +65,32 @@ export default function PurchaseArea({ product }: { product: Product }) {
           ))}
         </ul>
 
-        {/* Colour — the brand's actual colourway. No invented Bone/Ink swatches:
-            these products ship in the one colour named below, not a choosable set. */}
-        {product.colorName && (
+        {/* Colour — each colourway is a separate SKU, chosen here and carried
+            on the cart line. No invented swatches: only the brand's real two. */}
+        {product.colorOptions && product.colorOptions.length > 0 ? (
+          <div className="mb-6">
+            <div className="micro-label mb-3">Colour · {color}</div>
+            <div className="flex flex-wrap gap-2">
+              {product.colorOptions.map((c) => {
+                const selected = color === c.name;
+                return (
+                  <button key={c.name} type="button" onClick={() => setColor(c.name)} aria-pressed={selected}
+                    className="flex items-center gap-2 px-3 py-2 border text-sm"
+                    style={{
+                      borderColor: selected ? "var(--ink)" : "var(--line)",
+                      background: selected ? "var(--ink)" : "transparent",
+                      color: selected ? "var(--bone)" : "var(--ink)",
+                    }}>
+                    <span className="w-4 h-4 rounded-full border" aria-hidden="true"
+                      style={{ background: c.hex, borderColor: "var(--line)" }} />
+                    {c.name}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-[12px] mt-2" style={{ color: "var(--stone)" }}>Each colourway is a separate piece.</p>
+          </div>
+        ) : product.colorName ? (
           <div className="mb-6">
             <div className="micro-label mb-3">Colour · {product.colorName}</div>
             <div className="flex items-center gap-2">
@@ -70,7 +98,7 @@ export default function PurchaseArea({ product }: { product: Product }) {
                 style={{ background: product.colorHex, borderColor: "var(--line)" }} />
             </div>
           </div>
-        )}
+        ) : null}
 
         {/* Size selector + Measure Guide BEFORE the add button (UI guide §9) */}
         {needSize && (
@@ -102,7 +130,7 @@ export default function PurchaseArea({ product }: { product: Product }) {
                 onClick={() => setFormat("standard")}
                 className="px-4 py-2.5 border text-sm text-left"
                 style={{ borderColor: format === "standard" ? "var(--ink)" : "var(--line)", background: format === "standard" ? "var(--ink)" : "transparent", color: format === "standard" ? "var(--bone)" : "var(--ink)" }}>
-                Standard · with magnetic base — ${product.price.toFixed(2)}
+                Standard · with Magnet Square base — ${product.price.toFixed(2)}
               </button>
               {refills.map((r) => {
                 const available = r.price !== null && r.slug;
@@ -138,13 +166,19 @@ export default function PurchaseArea({ product }: { product: Product }) {
         </div>
         {!canAdd && <p className="text-[12px] mb-4" style={{ color: "var(--stone)" }}>Please select a size first.</p>}
 
-        <p className="micro-label">Free shipping over $89</p>
+        <p className="micro-label">Free shipping on 2+ items over $89</p>
 
         <div id="christmas-gift-note" className="mt-4 space-y-2 text-[12px] leading-relaxed" style={{ color: "var(--stone)" }}>
-          <p>{HOLIDAY.giftBox}</p>
-          <p>
-            {HOLIDAY.kicker} · {HOLIDAY.dates}: a free gift at $89, $139 and $189, one per order. {HOLIDAY.delivery}
+          <p style={{ color: gift ? "var(--ink)" : "var(--brass)" }}>
+            {gift
+              ? `Your order includes a free ${gift.gift}.`
+              : `You're $${toFreeSponge.toFixed(2)} away from a free sponge.`}
           </p>
+          <p>
+            {HOLIDAY.kicker} · {HOLIDAY.dates} · <Link href="/pages/gift-guide/#christmas-gifts" className="underline underline-offset-4">gift details</Link>
+          </p>
+          <p>{HOLIDAY.giftBox}</p>
+          <p>{HOLIDAY.delivery}</p>
         </div>
 
         {/* Magnetic builder — only RowRowland bowls */}

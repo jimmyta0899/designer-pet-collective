@@ -5,6 +5,7 @@ import { POSTS } from "@/lib/blog";
 export const metadata: Metadata = {
   title: "Journal",
   description: "Design notes, care guides and honest answers about designer pet goods — from RowRowland and MMCHOKK.",
+  alternates: { canonical: "/blogs/guides/" },
 };
 
 export default function JournalPage() {
