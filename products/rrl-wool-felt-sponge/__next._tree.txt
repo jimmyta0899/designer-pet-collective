@@ -1,7 +1,9 @@
-:HL["/_next/static/chunks/34vn54kdj57w-.css","style"]
+:HL["/_next/static/chunks/1uz0v2cy252pg.css","style"]
 :HL["https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300&display=swap","style"]
 :HL["/products/felt-sponge-4.webp","image",{"fetchPriority":"high"}]
+:HL["/reviews/R10.png","image"]
+:HL["/reviews/R11.png","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"rrl-wool-felt-sponge","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"products","h":64,"c":"$Q2"}]]
-0:{"b":"WwXDw8SHO-9E1ZuCj9qqD","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"PqsxWiRvkm8aBMqMX-sVF","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
