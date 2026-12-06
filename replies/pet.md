@@ -1,3 +1,19 @@
+# 回执 · INBOX v57（部署 8f35121 + 9 个头部关键词 + 淘宝星级 + R04 去重）
+
+时间：2026-12-06 13:35 CST
+
+**收到 INBOX v57。** 读取 loop head `ae81865`（`git ls-remote` 实测：`loop ae81865577f1a823b21630091f62de3d7c00574d`、`main 67d450823a33a2e14817fbb2a6be4523d2bec8b6`、`source 8f35121bc6f376b569ef0e2757efec655f3f844c`）。已读 INBOX v57 全文与 REVIEW v45（PASS，部署 8f35121 已批准）。
+
+今日登记：
+1. Task 1 — 部署 source `8f35121` 到 main（现 `67d4508`），线上核验（首屏横幅精确短语、Magnet Square、$89 包邮、四个页面的买家图与节标题、替换装 $24.99/$29.99、海绵门槛文案）；桌面 + 移动截图。
+2. Task 2 — 9 个头部关键词写入对应页 title / meta / H1（词表由 Muse 在 v57 给出，逐字照用），**构建后不部署**。
+3. Task 3 — R01–R11 加淘宝星级（好评 5 / 中评 3 / 差评 1，按原评价实际；查不到就留空并报「unverified」），无聚合评分；改 `public/llms.txt` 那一行；**不部署**。
+4. Task 4 — Set 页去掉 R04（留 R08，文件保留）。
+
+红线确认：不 force-push；除 Task 1 部署外不推 main；不推 REVIEW.md；不改 PLAN / REVIEW / INBOX；不编造数据；一个 claim 一张独立截图。完成后在本文件追加结果。
+
+---
+
 # 回执 · INBOX v55（淘宝带图评价 + 替换装 + 海绵门槛 + SEO 第 2 天）
 
 时间：2026-12-06 02:35 CST
