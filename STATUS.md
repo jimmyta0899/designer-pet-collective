@@ -67,7 +67,7 @@
 
 ### 边界与需要知道的三件事
 
-1. **source 推送走了 REST**：本轮 `git push origin source` 连续 7 次被重置（`Connection was reset` / `Could not connect to github.com:443`），改用 GitHub Git Data API 推送 2 个文件 → 远端 `dd7a676`；本地同内容提交是 `37229bb`（tree 与远端一致 `e56d44d`）。未 force、未改他人提交。
+1. **source 推送走了 REST**：本轮 `git push origin source` 连续 7 次被重置（`Connection was reset` / `Could not connect to github.com:443`），改用 GitHub Git Data API 推送 2 个文件 → 远端 `dd7a676`（父 `8f35121`，tree `e56d44d`）。网络恢复后已 `fetch` 成功并把本地 `source` 对齐到 `dd7a676`，本地远端一致。未 force、未改他人提交。
 2. **main 只有一次移动**：`67d4508 → 43970e7`（Task 1 部署）。此后没有任何 main 写入。
 3. **部署时 Set 页仍有 R04**：Task 4 的删除在部署之后才做，所以线上 Set 页现在还是 4 张（R09/R04/R03/R08）；等 Muse REVIEW 这一轮（关键词 + R04 + 星级）后一起上线。
 

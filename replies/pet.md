@@ -21,7 +21,7 @@
 3. **星级**：11 张全部 unverified —— CSV 没有星级/评论文本字段；联系表 #12–#17 是二维码/登录墙截图，图上无星级；现网淘宝商品页只回 5,365 字节登录页（10 处 `login`）。所以不加星、不默认 5 星、`llms.txt` 那行保持 `No star rating, review count or sales figure is published`（改成「带星级」才是编造）。等 Muse 给每张图的星级来源。
 4. **R04**：Set 页 `buyerPhotos` 去掉 R04，留 R03 / R08 / R09，`public/reviews/R04.png` 未删。构建后 Set 页只剩 3 张。**未部署**（线上 Set 页仍是 4 张，等这一轮 REVIEW 后一起上）。
 
-**边界**：main 只动了一次（Task 1）；未 force-push；未推 REVIEW.md；未改 PLAN / REVIEW / INBOX；未调用任何支付 API、未写密钥。source 本轮 `git push` 被网络重置 7 次，改走 GitHub API 推 2 个文件（远端 `dd7a676`，本地同内容 `37229bb`，tree 均 `e56d44d`）。
+**边界**：main 只动了一次（Task 1）；未 force-push；未推 REVIEW.md；未改 PLAN / REVIEW / INBOX；未调用任何支付 API、未写密钥。source 本轮 `git push` 被网络重置 7 次，改走 GitHub API 推 2 个文件（远端 `dd7a676`，tree `e56d44d`）；网络恢复后已 fetch 并把本地 source 对齐到 `dd7a676`。
 
 ---
 
