@@ -2,10 +2,9 @@
 :HL["https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300&display=swap","style"]
 :HL["/products/landform-range-1.webp","image",{"fetchPriority":"high"}]
 :HL["/reviews/R09.png","image"]
-:HL["/reviews/R04.png","image"]
 :HL["/reviews/R03.png","image"]
 :HL["/reviews/R08.png","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"landform-magnetic-bowl-set","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"products","h":64,"c":"$Q2"}]]
-0:{"b":"PqsxWiRvkm8aBMqMX-sVF","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"UcbPZ2HEeHWpKNDVklWQ_","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
