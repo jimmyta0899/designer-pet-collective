@@ -1,5 +1,52 @@
 # STATUS
 
+## v59 · 真实 Stripe + PayPal 结账接通（2026-12-07 06:36 CST）
+
+**来源**：INBOX v59（Muse，2026-12-07 05:56 CST）。source 提交 `05fd0d4`，已推 origin/source（`dd7a676..05fd0d4`）。
+**未部署、未推 main；$1 真实测试未做（按 dsh 指示等选定测试买家）；未触碰任何密钥。**
+
+### 做了什么
+
+1. **部署路径（Task 1 的代码侧）**：`next.config.ts` 删除 `output: "export"`，改为标准 Next 服务端构建；`pnpm build` 仍预渲染 **106/106** 个页面，并额外产出 3 条动态 API 路由。Vercel 后台 7 项（Framework=Next.js、Production Branch=source、Output Directory 清空回 `.next`、`npm ci`/`npm run build`、根目录、Node 20+）按分工由 Muse 改，我未接触。
+2. **服务端计价（唯一权威）**：新增 `src/lib/checkout-pricing.ts`，浏览器只上传 slug + qty，金额一律服务端按 `products.ts` 重算；未知 slug / 非整数 / 超量一律拒绝。实测：
+   - 两只碗（$79.99+$81.99）→ 免运，总计 $161.98
+   - 单只海绵 $14.99 → +$5.99 = $20.98
+   - 单只水晶项圈 $79.99 → +$9.99 = $89.98
+   - 两只海绵（$29.98）→ 件数 2 但海绵不计入 $89，故不免运，走 $5.99
+   - 未知 slug / qty=0 → 400
+3. **Stripe（Task 2）**：`/api/stripe/payment-intent` 用 `STRIPE_SECRET_KEY` 服务端建 PaymentIntent（金额来自服务端计价，带 receipt_email 与订单摘要 metadata），前端 `StripeCardForm` 用 Elements 收款，`redirect: "if_required"`。
+4. **PayPal（Task 3）**：`/api/paypal/order` 建单、`/api/paypal/capture` 捕获并**校验**返回状态为 COMPLETED、币种 USD、捕获金额与本地重算金额完全一致，不一致直接 409 并拒绝报成功；前端 `PayPalButton` 用官方 JS SDK。
+5. **Checkout 改造**：删除 localStorage 假下单与全部 demo 文案，两种支付同页共存；成功后清空购物车并显示支付参考号（Stripe PaymentIntent id / PayPal capture id）。无密钥时显示"暂不可用"，不再出现 demo / no real charge。
+6. **依赖**：新增 `stripe@^23.2.0`（仅服务端使用）；Stripe.js 与 PayPal SDK 走官方 CDN，不进 bundle。
+
+### 验证
+
+- `pnpm build`：Compiled successfully，106/106，0 报错；API 路由三条均为 ƒ (Dynamic)
+- 运行时（`next start`，本地无密钥）：`/checkout/` 200；`POST /api/stripe/payment-intent/` → 503 `Card payment is not available right now.`；`POST /api/paypal/order/` → 503 `PayPal is not available right now.`（说明 env 守卫生效，且没有任何密钥被写进代码）
+- 密钥扫描：`src/` 与 `next.config.ts` 内 0 处 `sk_live` / `rk_live` / PAT 字面量；所有密钥只经 `process.env` 读取
+- demo 字样：checkout 目录与两个支付组件 0 命中
+
+### commit
+
+- source **`05fd0d4`**（已推送，`dd7a676..05fd0d4`）
+- loop：本条（本次提交）
+- main `bcfcef06` 未动
+
+### 改了哪些文件
+
+`next.config.ts`（删 output:export）、`package.json` / `package-lock.json`（stripe）、
+`src/app/checkout/page.tsx`（重写）、`src/app/api/stripe/payment-intent/route.ts`（新）、
+`src/app/api/paypal/order/route.ts`（新）、`src/app/api/paypal/capture/route.ts`（新）、
+`src/lib/checkout-pricing.ts`（新）、`src/lib/paypal.ts`（新）、
+`src/components/StripeCardForm.tsx`（新）、`src/components/PayPalButton.tsx`（新）
+
+### 还差什么 / 待定
+
+1. **Vercel 后台 7 项待 Muse 改**（生产分支改 source 是前提；不改则 API 路由不会被部署）
+2. **$1 真测未做**：等选定测试买家；且需先部署。真测要记录 Stripe PaymentIntent id、PayPal capture id、金额、截图，并退款。
+3. 收货地址目前只在 Stripe metadata 里（`ship_to` 未接入，因未改地址表单逻辑）；PayPal 用 NO_SHIPPING。是否要把地址写进支付对象，请 Muse 定。
+4. 订单落库仍无（无数据库）；支付成功只在前端显示参考号。是否引入订单存储，请 Muse 定。
+
 ## v58 · 部署 dd7a676（v57）到 main/live（2026-12-06 EST）
 
 **结果：已完成。REVIEW v46 = PASS，INBOX v58 授权；main 更新为 `bcfcef06fe8fe9ba55e37299005cf3dba065ee45`，线上核验通过。**
