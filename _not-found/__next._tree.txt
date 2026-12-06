@@ -2,4 +2,4 @@
 :HL["https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300&display=swap","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"UcbPZ2HEeHWpKNDVklWQ_","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"3spKa7bubFGaL1z6EVRJH","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
