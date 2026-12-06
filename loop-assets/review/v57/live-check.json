@@ -1,0 +1,82 @@
+{
+  "home.banner_text_visible": {
+    "ok": true,
+    "detail": ""
+  },
+  "home.delivery_phrase": {
+    "ok": true,
+    "detail": ""
+  },
+  "home.magnetic_squares": {
+    "ok": true,
+    "detail": ""
+  },
+  "home.magnet_sentence": {
+    "ok": true,
+    "detail": ""
+  },
+  "home.free_shipping_89": {
+    "ok": true,
+    "detail": ""
+  },
+  "volcano.buyer_section": {
+    "ok": true,
+    "detail": ""
+  },
+  "volcano.buyer_imgs": {
+    "ok": true,
+    "detail": "imgs=2"
+  },
+  "set.buyer_section": {
+    "ok": true,
+    "detail": ""
+  },
+  "set.buyer_imgs": {
+    "ok": true,
+    "detail": "imgs=4"
+  },
+  "wind.buyer_section": {
+    "ok": true,
+    "detail": ""
+  },
+  "wind.buyer_imgs": {
+    "ok": true,
+    "detail": "imgs=3"
+  },
+  "sponge.buyer_section": {
+    "ok": true,
+    "detail": ""
+  },
+  "sponge.buyer_imgs": {
+    "ok": true,
+    "detail": "imgs=2"
+  },
+  "volcano.price_2499": {
+    "ok": true,
+    "detail": "n=1"
+  },
+  "volcano.price_2999": {
+    "ok": true,
+    "detail": "n=1"
+  },
+  "cart.shipping_999": {
+    "ok": true,
+    "detail": ""
+  },
+  "cart.no_free": {
+    "ok": true,
+    "detail": ""
+  },
+  "cart.threshold_copy": {
+    "ok": true,
+    "detail": ""
+  },
+  "mobile.banner_text_visible": {
+    "ok": true,
+    "detail": ""
+  },
+  "mobile.volcano_buyer": {
+    "ok": true,
+    "detail": ""
+  }
+}

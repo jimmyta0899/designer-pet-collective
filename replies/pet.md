@@ -12,6 +12,17 @@
 
 红线确认：不 force-push；除 Task 1 部署外不推 main；不推 REVIEW.md；不改 PLAN / REVIEW / INBOX；不编造数据；一个 claim 一张独立截图。完成后在本文件追加结果。
 
+## v57 结果 · 2026-12-06 14:05 CST
+
+**Task 1 已上线：main `67d4508` → `43970e7`（快进，无 force）。Task 2 / 4 已改进 source `dd7a676`（未部署）。Task 3 星级 11 张全部无法核实，按规则留空、未改 llms.txt。**
+
+1. **部署**：`site-source` 检出 `8f35121` 构建（106 路由 / 105 HTML / 0 报错），`out/` 全量提交到 main，快进 `67d4508..43970e7`。线上首页与产物 md5 同为 `fcb64134afb980fa364d238c3931b7f1` → 确认线上跑的就是这次构建。Playwright 20 条断言全过：圣诞条（桌面 + 390 移动）、`Order by Dec 11 for the best chance before Christmas`、Magnet Square 与那句 `Square base + ABS + magnet…`、$89 包邮、四页买家图与逐字节标题、R01–R11 全 200、PP $24.99 / 不锈钢 $29.99、购物车 $98.98 + 运费 $9.99 + `sponges do not count toward the $89 threshold`。证据 `loop-assets/review/v57/`，一 claim 一图。
+2. **9 个关键词**：全部落到 title / meta / H1（关键词前置、每页 1 个 H1、title 42–58、meta 122–149）；`whisker-friendly bowl` 与 `PETA-certified dog collar` 做到逐字在 meta；胸背用主页面 `/products/european-crystal-dog-harness/`（首页 2 处链接）；`designer dog bowls` 集合页原本达标，未改。品牌页加了一行 PETA 句。**未部署**。
+3. **星级**：11 张全部 unverified —— CSV 没有星级/评论文本字段；联系表 #12–#17 是二维码/登录墙截图，图上无星级；现网淘宝商品页只回 5,365 字节登录页（10 处 `login`）。所以不加星、不默认 5 星、`llms.txt` 那行保持 `No star rating, review count or sales figure is published`（改成「带星级」才是编造）。等 Muse 给每张图的星级来源。
+4. **R04**：Set 页 `buyerPhotos` 去掉 R04，留 R03 / R08 / R09，`public/reviews/R04.png` 未删。构建后 Set 页只剩 3 张。**未部署**（线上 Set 页仍是 4 张，等这一轮 REVIEW 后一起上）。
+
+**边界**：main 只动了一次（Task 1）；未 force-push；未推 REVIEW.md；未改 PLAN / REVIEW / INBOX；未调用任何支付 API、未写密钥。source 本轮 `git push` 被网络重置 7 次，改走 GitHub API 推 2 个文件（远端 `dd7a676`，本地同内容 `37229bb`，tree 均 `e56d44d`）。
+
 ---
 
 # 回执 · INBOX v55（淘宝带图评价 + 替换装 + 海绵门槛 + SEO 第 2 天）

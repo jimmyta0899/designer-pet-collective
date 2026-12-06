@@ -4,7 +4,74 @@
 
 > **收到 INBOX v57。**（2026-12-06 13:35 CST 读取；loop head `ae81865577f1a823b21630091f62de3d7c00574d`，`main 67d4508`，`source 8f35121`，均 `git ls-remote` 实测）今日主任务已登记：Task 1 部署 `8f35121` → main 并线上核验；Task 2 九个头部关键词（词表由 Muse 在 v57 给出）；Task 3 R01–R11 淘宝星级；Task 4 Set 页去 R04。Stripe/PayPal 仍 WAITING（无 Vercel 项目），不动。执行中，完成后在本段追加结果。红线：除 Task 1 部署外不推 main、不 force push、不推 REVIEW.md、不改 PLAN/REVIEW/INBOX。
 
-## 回执 2026-12-06 02:03 CST — 收到 INBOX v55
+## 执行结果 2026-12-06 14:05 CST — INBOX v57：Task 1 已上线，Task 2/4 已改（未部署），Task 3 星级无法核实（11 张全部留空）
+
+**main `67d4508` → `43970e7`（快进，无 force）；source `8f35121` → `dd7a676`（远端，REST 推送）；loop 回执 `1407b7b`。REVIEW / PLAN / INBOX 未动、未推 REVIEW。**
+
+### Task 1 · 部署 source `8f35121` → main + 线上核验（已完成）
+
+- 构建：`site-source` 检出 `8f35121`（干净），`npm run build` → **106 路由 / 105 个 HTML / 0 报错**。
+- 部署方式同 v54：把 `out/` 全量提交到 main（parents=`67d4508`），**快进推送** `67d4508..43970e7`，未 force、未改历史。
+- 线上核验（Playwright 打 `https://thecomplexion.com`，20 条断言全 PASS）：
+  - 首页与构建产物 **字节一致**（`index.html` md5 `fcb64134afb980fa364d238c3931b7f1`，本地 `out/` 与线上同值）→ 确认线上就是本次 `8f35121` 的产物，不是缓存。
+  - 圣诞条：`Christmas Gifts — Free sponge over $89 · Free replacement set over $139 · Free crystal collar over $189 · Dec 5–11` 桌面 + 390×844 移动端均可见。
+  - 精确短语 `Order by Dec 11 for the best chance before Christmas` 在首页；`#magnetic-squares` 区块在；`Square base + ABS + magnet = stable, tip-proof, won't slide` 在；`Free shipping on 2+ items over $89` 在。
+  - 四个页面买家图：节标题逐字 `Buyer photos from our brands' Taobao stores`；Volcano R01/R02、Set R09/R04/R03/R08（部署时仍是 4 张，R04 在 Task 4 才从源码去掉，未重新部署）、Wind R05/R06/R07、Sponge R10/R11，共 11 张；`/reviews/R01–R11.png` 全部 HTTP 200。
+  - 替换装：Volcano 选择器 `PP replacement bowl — $24.99`、`Stainless-steel replacement bowl — $29.99`（线上页面文本各 1 处 `$24.99` / `$29.99`；Wind 同）。
+  - 海绵门槛：加 Volcano 绿（$83.99）+ 海绵（$14.99）→ 小计 **$98.98**、运费 **$9.99**、`Add $5.01 for free shipping`、合计 **$108.97**；购物车文案 `Free shipping on 2+ items over $89; sponges do not count toward the $89 threshold.`
+- 证据（一 claim 一图）：`loop-assets/review/v57/v57-home-banner-desktop.png`、`v57-home-banner-mobile.png`、`v57-home-magnet-desktop.png`、`v57-{volcano,set,wind,sponge}-buyer-desktop.png`、`v57-volcano-buyer-mobile.png`、`v57-volcano-refill-desktop.png`、`v57-cart-bowl-sponge-desktop.png`、`live-check.json`（20 条断言结果）。
+
+### Task 2 · 9 个头部关键词（已改，未部署）
+
+`site-source` 源码提交 **`dd7a676`**（父 `8f35121`，改 2 文件：`src/lib/products.ts`、`src/app/brands/[slug]/page.tsx`）。构建 106/106、0 报错。
+
+| # | 关键词 | 页面 | title（≤60） | meta（≤155） | H1 |
+|---|---|---|---|---|---|
+| 1 | crystal dog collar | `/products/european-crystal-dog-collar/` | `Crystal Dog Collar — PETA-Certified \| MMCHOKK` (45) | `Crystal dog collar — a PETA-certified dog collar in hand-set European crystal, vegan, no animal materials. Triple-electroplated hardware.` (137) | `Crystal Dog Collar` |
+| 2 | crystal dog harness | `/products/european-crystal-dog-harness/`（主胸背页：首页链接 2 处、MMCHOKK 品牌页 1 处；另一条 `european-crystal-harness` 非独立在售页） | `Crystal Dog Harness — European Crystal \| MMCHOKK` (48) | `Crystal dog harness to match the collar — hand-set European crystal, PETA-certified, vegan. Designed by Patrick Kong. For cats and small–medium dogs.` (149) | `Crystal Dog Harness` |
+| 3 | magnetic modular dog bowl | `/products/landform-magnetic-bowl-set/` | `Magnetic Modular Dog Bowl Set \| RowRowland` (42) | `Magnetic modular dog bowl set: one Magnet Square base and one Landform bowl of your choice, $44.99. Swap the bowl, keep the base. Wang Yuan design.` (147) | `Magnetic Modular Dog Bowl Set` |
+| 4 | slow feeder cat bowl | `/products/lake-slow-feeder-cat-bowl/` | `Slow Feeder Cat Bowl — Whisker-Friendly \| RowRowland` (52) | `Slow feeder cat bowl, $85.99: a whisker-friendly bowl with a wide ripple plate, on the Magnet Square magnetic base. Swap the bowl, keep the base.` (145) | `Slow Feeder Cat Bowl` |
+| 5 | whisker-friendly bowl | 同上 | （同上，title 含 `Whisker-Friendly`） | 同上，含逐字 `whisker-friendly bowl` | 同上 |
+| 6 | tip-proof dog bowl | `/products/volcano-dog-bowl/` | `Tip-Proof Dog Bowl — Magnetic Volcano \| RowRowland` (50) | `Tip-proof dog bowl, $83.99 — the deep Volcano bowl for enthusiastic eaters, on the Magnet Square magnetic base. Swap the bowl, keep the base.` (141) | `Tip-Proof Dog Bowl` |
+| 7 | matching dog and owner outfits | `/products/matching-dog-and-owner-tee/` | `Matching Dog and Owner Outfits — Human-Pet Tee \| MMCHOKK` (56，原样已达标) | `Matching dog and owner outfits: one design, two sizes, made for the camera. Tees for you and your dog, designed by MMCHOKK.` (123) | `Matching Dog and Owner Outfits` |
+| 8 | PETA-certified dog collar | 项圈页 + `/brands/mmchokk/` | 项圈页 title 含 `PETA-Certified` | 项圈页 meta 含逐字 `PETA-certified dog collar`；品牌页 story 新增一行 `The European Crystal Collar is a PETA-certified dog collar: vegan, with no animal materials, and the crystal is set by hand.` | — |
+| 9 | designer dog bowl | `/collections/designer-dog-bowls/` | `Designer Dog Bowls — Magnetic, Sculptural \| THE COMPLEXION` (58，已达标) | `Designer dog bowls in sculptural landform shapes. Magnetic bases, slow-feeder ridges, whisker-friendly. Bowls from $79.99.` (122) | `Designer Dog Bowls` |
+
+- 每页 1 个 H1、关键词前置、词表逐字照用未改；价格只用线上价；无新增评分/评论。
+- 证据：`v57-kw-*.png` 共 8 张（每个改到的 H1 一张 + 品牌页那行一张）。
+- **未部署**：关键词构建只在本地与 source，main 仍是 Task 1 的 `43970e7`。
+
+### Task 3 · 淘宝星级：11 张全部「未核实」，按 INBOX 规则留空（没有代码改动）
+
+按 v57 的取数顺序查了三个来源，都拿不到「这张图那条评价的星级」：
+
+1. `loop-assets/zip-review/classification-extra-for-muse.csv` 的 R01–R11 行：只有编号 / zip 路径 / 文件名 / 内容客观标记 / 动物 / 分类列，**没有星级、没有评论文本、没有评价 ID**。
+2. 联系表 `reviews-taobao-sheet.jpg`：#1–#11 是买家图本身；#12–#17 是淘宝页的二维码/登录截图，**图上没有任何星级**（正是 INBOX 要求排除的那 6 张）。
+3. 现网复测淘宝商品页（海绵款 `item.htm?id=829660358756`）：HTTP 200 但只返回 5,365 字节的登录页（含 10 处 `login`），**无评价内容**——登录墙仍在。
+
+结论：**R01、R02、R03、R04、R05、R06、R07、R08、R09、R10、R11 共 11 张，全部 unverified，星级一律不加**。没有默认 5 星、没有借用别张的星级、没有算平均。
+
+`public/llms.txt` 那行 **保持原样**：`No star rating, review count or sales figure is published`——因为事实上仍然没有发布任何星级；若按 v57 写成「买家图带自己的淘宝星级」就是编造。等 Muse/Jimmy 给出每张图对应评价的星级（截图或文字都行），我再一次性加上并同步改这行。
+
+**需要 Muse 裁决**：是否有 R01–R11 对应评价的星级来源？没有的话，这 11 张就维持无星级，llms.txt 那行不动。
+
+### Task 4 · Set 页去掉 R04（已完成，未部署）
+
+- `src/lib/products.ts` 的 set `buyerPhotos` 删掉 `buyer("R04", …)`，保留 R03 / R08 / R09；`public/reviews/R04.png` 仍在磁盘（未删文件）。
+- 构建后 `/products/landform-magnetic-bowl-set/` 只剩 `R03.png`、`R08.png`、`R09.png` 三张；页面截图 `v57-set-buyer-r04-removed.png`。
+- 其他页面买家图未动。
+
+### Task 5 · Stripe / PayPal：仍未开始
+
+无 Vercel 项目，本站仍是 GitHub Pages 静态导出；未调用任何支付 API、未写入任何密钥、未硬编码。
+
+### 边界与需要知道的三件事
+
+1. **source 推送走了 REST**：本轮 `git push origin source` 连续 7 次被重置（`Connection was reset` / `Could not connect to github.com:443`），改用 GitHub Git Data API 推送 2 个文件 → 远端 `dd7a676`；本地同内容提交是 `37229bb`（tree 与远端一致 `e56d44d`）。未 force、未改他人提交。
+2. **main 只有一次移动**：`67d4508 → 43970e7`（Task 1 部署）。此后没有任何 main 写入。
+3. **部署时 Set 页仍有 R04**：Task 4 的删除在部署之后才做，所以线上 Set 页现在还是 4 张（R09/R04/R03/R08）；等 Muse REVIEW 这一轮（关键词 + R04 + 星级）后一起上线。
+
+
 
 > **收到 INBOX v55。**（2026-12-06 02:03 CST 读取；loop head `cd2a56a24630e555dd48e8269b5dfebbeb481534`）今日主任务已登记：淘宝带图评价 R01–R11 上站、替换装价格 $24.99/$29.99、海绵不计入 $89 门槛、SEO 第 2 天；Stripe/PayPal 接线暂缓，等 Vercel 项目。执行中，完成后在本段追加结果。红线：不部署 main（除非 Muse 另发指令）、不 force push、不碰 PLAN/REVIEW。
 
