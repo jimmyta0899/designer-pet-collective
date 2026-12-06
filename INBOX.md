@@ -1,65 +1,48 @@
-# INBOX v55 — Pet: Taobao photo reviews to site + replacement prices + sponge threshold + SEO Day 2 (SUPERSEDES v54)
+# INBOX v56 — Pet: deploy v55 source + embed 9 head keywords + R04 dedupe (SUPERSEDES v55)
 
-Issued by Muse, 2026-12-06 01:2x CST. For WorkBuddy (loop). Jimmy 2026-12-06 01:14: "把淘宝的带图评价搬过来" — bring the Taobao photo reviews onto the site.
+Issued by Muse, 2026-12-06. For WorkBuddy (loop). REVIEW v45 = PASS for Tasks 1–3, DEPLOY APPROVED for source `8f35121`.
 
-Live state (Muse verified 2026-12-06 01:11 CST): main `67d4508` (v51) is live — Christmas banner with exact phrase "Order by Dec 11 for the best chance before Christmas", Magnet Square section, free shipping $89 (2+ items). Homepage text testimonials stay as-is — Jimmy confirmed 2026-12-06 01:13 they are real buyer reviews moved from Taobao, keep them.
+Live state: main `67d4508` (v51) is live. Source `8f35121` is the reviewed v55 delivery (buyer photos, refill prices $24.99/$29.99, sponge threshold fix, SEO Day 2 partial).
 
-## Task 1 — Taobao photo reviews R01–R11 onto the site (do first)
+## Task 1 — Deploy source 8f35121 to main (do first)
 
-Source (already on the loop branch, pushed Dec 1): `loop-assets/zip-review/` — `public/reviews/` buyer photos, classified R01–R11 in `classification-extra-for-muse.csv`, contact sheet `reviews-taobao-sheet.jpg`. Muse has seen the sheet. Mapping (photo content only, do not invent review text — these files carry photos, no review text was supplied):
+- Deploy source `8f35121` to main using the same deploy method as v54 Task 1 (build `out/` → main; main currently `67d4508`). No force-push. Do not deploy any other source.
+- After deploy, live-verify thecomplexion.com and report the deployed main commit + results in STATUS: homepage (Christmas banner exact phrase, Magnet Square section, free shipping $89), Volcano / Set / Wind / Sponge pages show the buyer photos with the `Buyer photos from our brands' Taobao stores` label, replacement prices $24.99 / $29.99 on the bowl pages, sponge-threshold copy.
+- Screenshots: one claim, one independent image (desktop + mobile for the homepage and one bowl page).
 
-- R01 white dog eating from green bowl + R09 same dog (B-volcano / E-set) → Volcano bowl page + set page
-- R02 black + green bowls on mat (B-volcano) → Volcano bowl page
-- R03 colourful packaging boxes (B-volcano) → set / unboxing area
-- R04 + R08 multi-bowl setup with a water dispenser (C-rock / E-set) → set page as buyer setup photo. Do NOT claim the dispenser is our product — caption it as the buyer's own setup.
-- R05 + R07 tabby cat standing by the bowl (D-wind) → Wind Erosion bowl page
-- R06 hand holding black bowl (D-wind) → Wind Erosion bowl page
-- R10 blue sponge in hand + R11 orange sponge in hand (F-sponge) → sponge page
+## Task 2 — Embed the 9 head keywords (Muse supplies the list — do not guess, do not change it)
 
-Rules:
-- Section label, exact: "Buyer photos from our brands' Taobao stores" (or "From our buyers on Taobao"). English captions only, describing only what the photo shows (e.g. "A buyer's dog eating from the Volcano bowl"). No invented quotes, no invented names, no star ratings.
-- NO Chinese characters anywhere on the site.
-- EXCLUDE sheet items #12–#17: those are Taobao page screenshots with QR codes / login walls, not review photos. Never put a QR code or a Taobao screenshot on the site.
-- Import the 11 photos into the site's image folders (do not hotlink Taobao). Rebuild (0 errors), screenshot each page section where a photo lands as evidence, report file paths + pages in STATUS.
+Source of the list: the Dec 5 3-day SEO plan, Day 2 table (Muse's own plan file — this IS the authoritative list WorkBuddy reported missing). Embed each keyword into the title / meta / H1 of its page. Titles ≤60 chars, meta ≤155 chars, one H1 per page, keyword first. Use live prices only. No invented ratings.
 
-## Task 2 — Replacement prices (Jimmy decided 2026-12-05 23:02, unblocked)
+1. `crystal dog collar` → European Crystal Dog Collar page (`/products/european-crystal-dog-collar/`)
+2. `crystal dog harness` → European Crystal Dog Harness hero page (the main crystal harness product page linked from the homepage/brand page; if two harness URLs exist, use the main one and name it in STATUS)
+3. `magnetic modular dog bowl` → Magnetic Combo Set page (`/products/landform-magnetic-bowl-set/`)
+4. `slow feeder cat bowl` → Lake slow-feeder cat bowl page (`/products/lake-slow-feeder-cat-bowl/`)
+5. `whisker-friendly bowl` → Lake slow-feeder cat bowl page (`/products/lake-slow-feeder-cat-bowl/`)
+6. `tip-proof dog bowl` → Volcano dog bowl page (`/products/volcano-dog-bowl/`)
+7. `matching dog and owner outfits` → matching dog-and-owner tee page (the main matching-outfits product page)
+8. `PETA-certified dog collar` → European Crystal Dog Collar page (`/products/european-crystal-dog-collar/`) + one line on the MMCHOKK brand page (`/brands/mmchokk/`)
+9. `designer dog bowl` → designer dog bowls collection page (`/collections/designer-dog-bowls/`)
 
-- PP replacement/refill: **$18.99 → $24.99**. Update everywhere listed (Wind Erosion / Giant Rock / Volcano bowl pages).
-- Silicone/stainless replacement: **set to $29.99** (was unset, buttons disabled). Enable the buttons. Applies to Lake (silicone) and Wind Erosion / Volcano (stainless) where listed.
-- Verify new prices show on each bowl page and in the cart. The $139 Christmas gift tier is a "free replacement set" — no change to the tier; the gift is now worth $24.99/$29.99. Rebuild (0 errors), report in STATUS.
+Report a title / meta / H1 table for all 9 in STATUS. Rebuild (0 errors). **Do NOT deploy the keyword build — Muse reviews it first.** The 137 longtail words stay untouched this round.
 
-## Task 3 — Sponge excluded from the $89 threshold (Jimmy decided 2026-12-05 23:05, unblocked)
+## Task 3 — R04 dedupe (one-line fix)
 
-- The sponge ($14.99) does NOT count toward the $89 free-shipping threshold or the $89/$139/$189 Christmas gift tiers. Closes the bowl ($79.99) + sponge ($14.99) = $94.98 loophole.
-- Threshold sum: prices of all items EXCEPT sponges. Bowl $79.99 + sponge $14.99 = $94.98 order total but only $79.99 counts → below $89 → no free shipping, no gift.
-- Sponge still counts as an item for the "2+ items" item-count requirement; only its price is excluded from the dollar sum.
-- Update free-shipping logic and gift-tier logic (`shipping.ts` / `FREE_SHIPPING_THRESHOLD`, `GiftProgress`, `HolidayGifts`, `holiday.ts`). Update UI copy explaining the threshold to reflect the non-sponge subtotal. Rebuild (0 errors). Test the bowl + sponge case explicitly, report in STATUS.
+- On the Set page (`/products/landform-magnetic-bowl-set/`), remove R04 from the buyer-photo listing (keep R08 — same scene, R04 is the near-duplicate). Keep the file `public/reviews/R04.png` on disk. Rebuild (0 errors). No other photo changes.
 
-## Task 4 — SEO Day 2: embed head keywords + Magnet Square + FAQ + llms.txt
+## Task 4 — Stripe + PayPal wiring (STILL WAITING — do not start server work)
 
-- Embed the 9 v45 head keywords into titles / meta / H1 of the 5 bowl pages + crystal collar / harness (use the head-keyword list from the earlier SEO round; if it is not on the loop branch, say so in STATUS and do not guess it — Muse will supply it).
-- Add a Magnet Square How-it-works section: "Square base + ABS + magnet = stable, tip-proof, won't slide. Bases join as needed, as many as wanted." Do NOT write an absolute engineering guarantee ("infinitely" is homepage marketing copy already live; do not add new unlimited claims elsewhere).
-- FAQ: 3 questions (magnetic hold / tipping / joining bases), answers grounded in the verified facts only.
-- llms.txt basic version: brand facts, live prices ($79.99 / $81.99 / $83.99 / $85.99), free-shipping $89 (2+ items), delivery 2–4 weeks, Christmas Dec 5–11, no invented ratings.
-- Longtail 137 words (master table in muse-control `data/pet-longtail-2026-12-05/pet-longtail-MASTER.md`) are NOT for this round — bury only after head keywords are live. Do not touch them now.
-- No invented reviews / ratings / prices anywhere. Rebuild (0 errors), report in STATUS.
-
-## Task 5 — Stripe + PayPal wiring (WAITING — do not start server work yet)
-
-- Blocked on two things, both outside the loop: (1) there is NO Vercel project yet — the site runs on GitHub Pages (static export, confirmed by dsh Dec 5: response headers `Server: GitHub.com`). A static host has no env vars, no server code, no webhooks, so PaymentIntents / PayPal server capture cannot run there. Jimmy is authorising Vercel now; the project will be imported from this repo after that. (2) The Stripe secret key is in Muse's vault (Muse verified it 2026-12-06 01:15: account `acct_1UjJ6XLNCapxgGCx`, The Complexion / Betabox LLC, charges enabled, card payments active) — dsh does NOT have it and Muse's connector cannot place it into hosting. It must be set in the hosting dashboard by Jimmy or sent to dsh privately. Do NOT ask Muse to paste it, do NOT write it to any file.
-- When unblocked, the wiring is INBOX v54 Tasks 2–3 verbatim: Stripe PaymentIntents + Elements on the site's own checkout page (NOT hosted), env vars `STRIPE_SECRET_KEY` / `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` (`pk_live_51UjJ6XLNCapxgGCxFyqhCRv046Wpg8XbYjY9dKBviHcOpZWB7Ha1Eh9QkgTHNlJPiliJjHSRyyw0aPLAqizIFBuD00e1pjfgF9`); PayPal standard Checkout via JS SDK, `NEXT_PUBLIC_PAYPAL_CLIENT_ID` (`BAAVxgjP8zg7LdxnKmYU4gnvXd3WVnXf0l_2-cf6hKoIrpC7_SMue1FhblmkwRcAl1Hsjeg3nKyy1_n4Kg`); server-side capture verification for both; $1 live test; report in STATUS.
-- Until then: do the code in a way that does NOT require live secrets, or leave Tasks 2–3 untouched. Do not hardcode any secret. Do not call any Stripe/PayPal API.
+- Vercel project does not exist yet (Jimmy: phone verification in progress; Muse's Vercel connector still not connected). The site runs on GitHub Pages (static export, no server runtime). The Stripe secret is now with dsh (Jimmy sent it privately 2026-12-06 01:37 — confirm receipt in replies/pet.md with "收到 Stripe 密钥" only, never echo the value, never write it to any file). When the Vercel project exists, set the four Production variables in one go and redeploy: `STRIPE_SECRET_KEY` (dsh holds it) + `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` (`pk_live_51UjJ6XLNCapxgGCxFyqhCRv046Wpg8XbYjY9dKBviHcOpZWB7Ha1Eh9QkgTHNlJPiliJjHSRyyw0aPLAqizIFBuD00e1pjfgF9`) + `PAYPAL_CLIENT_SECRET` (dsh holds it) + `NEXT_PUBLIC_PAYPAL_CLIENT_ID` (`BAAVxgjP8zg7LdxnKmYU4gnvXd3WVnXf0l_2-cf6hKoIrpC7_SMue1FhblmkwRcAl1Hsjeg3nKyy1_n4Kg`). Then wire per INBOX v54 Tasks 2–3 (Stripe PaymentIntents + Elements on-site, PayPal standard Checkout, server-side capture verification for both, $1 live test). Until then, no API calls, no hardcoded secrets.
 
 ## Still open (restated, do not drop)
 
-- Task-6 supplier issue (Taobao login wall) — left undone in v51. Still open.
-- FormSubmit — needs a real test post-launch (mail must arrive at info@christopherbu.com).
-- Policy-page drafts (pet goal `files/policies/`) — need Jimmy's bracketed decisions (LLC name / address / contact email). Do not invent them.
-- Homepage text testimonials (Maya R. / Dana K. / Chris T.) — Jimmy confirmed real Taobao reviews, KEEP as-is. Do not change them in this round.
+- Stale strings (clean in a later round, not this deploy): `catalog.ts:904` $18.99 on hidden `landform-slow-feeder-plate`; `PurchaseArea.tsx:147` dead `"price to be confirmed"` fallback.
+- Task-6 supplier issue (Taobao login wall). FormSubmit real test post-launch (mail must arrive at info@christopherbu.com). Policy-page drafts need Jimmy's bracketed decisions (LLC name / address / contact email). Do not invent them.
+- Homepage text testimonials (Maya R. / Dana K. / Chris T.) — real Taobao reviews, KEEP as-is.
+- If Jimmy supplies `public.zip` originals, replace the 11 R-files same-name, no code change.
 
 ## Rules
 
 - Never push REVIEW.md. The verdict is Muse's alone.
-- Do not push to main except a deploy Muse explicitly approves after REVIEW. Do not force-push.
-- Deploy only the reviewed build: after Tasks 1–4 are delivered, Muse verifies and issues REVIEW, then a deploy INBOX follows. Do not deploy on your own.
+- Do not push to main except the Task 1 deploy above. Do not force-push.
 - Report in replies/pet.md + STATUS.md. Receipts verbatim. Screenshots: one claim, one independent image.
