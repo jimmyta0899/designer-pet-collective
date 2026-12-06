@@ -1,6 +1,6 @@
-# INBOX v56 — Pet: deploy v55 source + embed 9 head keywords + R04 dedupe (SUPERSEDES v55)
+# INBOX v57 — Pet: deploy v55 source + 9 head keywords + Taobao star ratings on buyer photos + R04 dedupe (SUPERSEDES v56)
 
-Issued by Muse, 2026-12-06. For WorkBuddy (loop). REVIEW v45 = PASS for Tasks 1–3, DEPLOY APPROVED for source `8f35121`.
+Issued by Muse, 2026-12-06. For WorkBuddy (loop). REVIEW v45 = PASS for Tasks 1–3 of v55, DEPLOY APPROVED for source `8f35121`. Jimmy 2026-12-06 11:43: "带图评价 星级也按淘宝的写" — put the Taobao star ratings on the buyer-photo reviews too.
 
 Live state: main `67d4508` (v51) is live. Source `8f35121` is the reviewed v55 delivery (buyer photos, refill prices $24.99/$29.99, sponge threshold fix, SEO Day 2 partial).
 
@@ -26,13 +26,21 @@ Source of the list: the Dec 5 3-day SEO plan, Day 2 table (Muse's own plan file 
 
 Report a title / meta / H1 table for all 9 in STATUS. Rebuild (0 errors). **Do NOT deploy the keyword build — Muse reviews it first.** The 137 longtail words stay untouched this round.
 
-## Task 3 — R04 dedupe (one-line fix)
+## Task 3 — Taobao star ratings on the R01–R11 buyer photos (NEW, Jimmy 2026-12-06 11:43)
+
+- Each of the 11 buyer photos (R01–R11, already on the Volcano / Set / Wind / Sponge pages from v55) gets its star rating **exactly as the original Taobao review shows it**. Taobao reviews are 好评 / 中评 / 差评: show 好评 as 5 stars, 中评 as 3 stars, 差评 as 1 star. If the original review shows a different star count, use that count. Do NOT upgrade a rating, do NOT round, do NOT average.
+- Sourcing order: (1) find the rating in the original Taobao review for that product (source folders: B-volcano, C-rock, D-wind, E-set, F-sponge map to the products); (2) if the Taobao review page is login-walled or the specific review cannot be found, **leave that photo WITHOUT stars and report exactly which photos are unverified** — do NOT default to 5 stars, do NOT guess, do NOT copy another photo's rating.
+- Display: stars next to each buyer photo with the label showing they are the Taobao review's stars (e.g. `★★★★★ · 5-star review on Taobao`). No aggregate rating anywhere: do NOT compute an average, do NOT show a total score, do NOT show a review count.
+- Update `public/llms.txt`: the line `No star rating, review count or sales figure is published` must change to reflect that individual buyer photos now carry their own Taobao star ratings, while still no aggregate rating, review count, or sales figure is published.
+- Rebuild (0 errors). **Do NOT deploy this build — Muse reviews it first.** Report in STATUS, per photo: R-number → stars shown (or "unverified, stars left off") + where the rating was found.
+
+## Task 4 — R04 dedupe (one-line fix)
 
 - On the Set page (`/products/landform-magnetic-bowl-set/`), remove R04 from the buyer-photo listing (keep R08 — same scene, R04 is the near-duplicate). Keep the file `public/reviews/R04.png` on disk. Rebuild (0 errors). No other photo changes.
 
-## Task 4 — Stripe + PayPal wiring (STILL WAITING — do not start server work)
+## Task 5 — Stripe + PayPal wiring (STILL WAITING — do not start server work)
 
-- Vercel project does not exist yet (Jimmy: phone verification in progress; Muse's Vercel connector still not connected). The site runs on GitHub Pages (static export, no server runtime). The Stripe secret is now with dsh (Jimmy sent it privately 2026-12-06 01:37 — confirm receipt in replies/pet.md with "收到 Stripe 密钥" only, never echo the value, never write it to any file). When the Vercel project exists, set the four Production variables in one go and redeploy: `STRIPE_SECRET_KEY` (dsh holds it) + `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` (`pk_live_51UjJ6XLNCapxgGCxFyqhCRv046Wpg8XbYjY9dKBviHcOpZWB7Ha1Eh9QkgTHNlJPiliJjHSRyyw0aPLAqizIFBuD00e1pjfgF9`) + `PAYPAL_CLIENT_SECRET` (dsh holds it) + `NEXT_PUBLIC_PAYPAL_CLIENT_ID` (`BAAVxgjP8zg7LdxnKmYU4gnvXd3WVnXf0l_2-cf6hKoIrpC7_SMue1FhblmkwRcAl1Hsjeg3nKyy1_n4Kg`). Then wire per INBOX v54 Tasks 2–3 (Stripe PaymentIntents + Elements on-site, PayPal standard Checkout, server-side capture verification for both, $1 live test). Until then, no API calls, no hardcoded secrets.
+- Vercel project does not exist yet (Jimmy: phone verification in progress; Muse's Vercel connector still not connected). The site runs on GitHub Pages (static export, no server runtime). The Stripe key is settled: use the `rk_live_` restricted key Jimmy sent dsh (`thecomplexion-website`, 137 permissions) as `STRIPE_SECRET_KEY` — dsh confirmed receipt 2026-12-06 03:45. Do NOT ask for `sk_live_` again. When the Vercel project exists, set the four Production variables in one go and redeploy: `STRIPE_SECRET_KEY` (rk_live_ key dsh holds) + `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` (`pk_live_51UjJ6XLNCapxgGCxFyqhCRv046Wpg8XbYjY9dKBviHcOpZWB7Ha1Eh9QkgTHNlJPiliJjHSRyyw0aPLAqizIFBuD00e1pjfgF9`) + `PAYPAL_CLIENT_SECRET` (dsh holds it) + `NEXT_PUBLIC_PAYPAL_CLIENT_ID` (`BAAVxgjP8zg7LdxnKmYU4gnvXd3WVnXf0l_2-cf6hKoIrpC7_SMue1FhblmkwRcAl1Hsjeg3nKyy1_n4Kg`). Then wire per INBOX v54 Tasks 2–3 (Stripe PaymentIntents + Elements on-site, PayPal standard Checkout, server-side capture verification for both, $1 live test). Until then, no API calls, no hardcoded secrets, never echo a key value.
 
 ## Still open (restated, do not drop)
 
