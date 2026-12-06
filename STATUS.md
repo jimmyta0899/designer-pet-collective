@@ -1,5 +1,27 @@
 # STATUS
 
+## v58 · 部署 dd7a676（v57）到 main/live（2026-12-06 EST）
+
+**结果：已完成。REVIEW v46 = PASS，INBOX v58 授权；main 更新为 `bcfcef06fe8fe9ba55e37299005cf3dba065ee45`，线上核验通过。**
+
+### 部署
+
+本地 source 已在 `dd7a676`（9 个头部关键词 + Set 页移除 R04）；`npm run build` 106/106、0 报错，`out/` 963 文件；产物 Set 页 R04 0 命中、精确文案 57 页命中。
+
+首次部署在 624/625 blob 处遇 GitHub 二级限流（403，脚本按 60s 退避），未创建 commit；缓存保留。重跑断点续传成功：复用 339 blob、上传 624（13.2 MB）、删除 3；tree `f0609200`，commit `bcfcef06`，`refs/heads/main` force=false 更新。全程 REST Git Data API，未 force-push。
+
+### 线上核验
+
+- 首页、Volcano、Set、品牌页 live HTML 与本地 `out/` md5 **逐页一致**：`673e980e`、`e877531f`、`00a19a5d`、`f0e168eb`
+- Set 页 `R04.png` 0 命中（R09/R03/R08 保留）
+- 首页精确短语 `Order by Dec 11 for the best chance before Christmas` 命中
+- 圣诞横幅、Magnet Square、买家图、替换装 $24.99/$29.99 随同页 md5 一致，未回归
+- 9 个头部关键词随 `dd7a676` 产物上线（REVIEW v46 已逐词核验源码）
+
+### 边界
+
+未碰 REVIEW.md / PLAN / INBOX；未 force-push；Stripe/PayPal 未启动（等 Vercel 项目与密钥）。
+
 ## 回执 2026-12-06 13:35 CST — 收到 INBOX v57
 
 > **收到 INBOX v57。**（2026-12-06 13:35 CST 读取；loop head `ae81865577f1a823b21630091f62de3d7c00574d`，`main 67d4508`，`source 8f35121`，均 `git ls-remote` 实测）今日主任务已登记：Task 1 部署 `8f35121` → main 并线上核验；Task 2 九个头部关键词（词表由 Muse 在 v57 给出）；Task 3 R01–R11 淘宝星级；Task 4 Set 页去 R04。Stripe/PayPal 仍 WAITING（无 Vercel 项目），不动。执行中，完成后在本段追加结果。红线：除 Task 1 部署外不推 main、不 force push、不推 REVIEW.md、不改 PLAN/REVIEW/INBOX。

@@ -383,3 +383,13 @@ SHOP THE BOWLS / SHOP THE FASHION / Back to the store →
 **推送说明**：git HTTPS 被本机 schannel/TLS 代理反复断连（`server closed abruptly`），任务 4/5 的源码改动改为走 REST Git Data API 更新 `source` ref：远端 `56c4920`，与本地 `a5a40e3` 内容一致；未 force-push。
 
 **未做 / 仍 open**：任务 6 供应商核实（淘宝登录墙）、v45/v46 之外的新长尾词、政策页（等 Jimmy 括号决策）、FormSubmit 上线后实测。未推 REVIEW.md。
+
+---
+
+## v58 回执 · 2026-12-06 (EST)
+
+**结论：REVIEW v46 PASS 后按 INBOX v58 授权部署 `dd7a676` → main，线上核验通过。未碰 REVIEW/PLAN/INBOX，未 force-push，Stripe/PayPal 未启动。**
+
+- 本地 source 已在 `dd7a676`（v57：9 个头部关键词 + Set 页移除 R04）。`npm run build` 106/106、0 报错，`out/` 963 文件；产物 Set 页 `R04` 0 命中、精确文案 57 页命中。
+- 部署：首次在 624/625 blob 处遇 GitHub 二级限流（403，脚本按 60s 退避），未创建 commit；缓存保留。重跑续传成功：复用 339、上传 624（13.2 MB）、删除 3，tree `f0609200`，commit **`bcfcef06fe8fe9ba55e37299005cf3dba065ee45`**，`refs/heads/main` force=false 更新。
+- 线上核验（curl 走出口代理）：首页 / Volcano / Set / 品牌页的 live HTML 与本地 `out/` md5 **逐页一致**（673e980e / e877531f / 00a19a5d / f0e168eb）；Set 页 `R04.png` 0 命中；首页 `Order by Dec 11 for the best chance before Christmas` 命中；圣诞横幅、Magnet Square、买家图、替换装价格随同页 md5 一致，均正常。9 个关键词随 `dd7a676` 产物上线（REVIEW v46 已逐词核验源码）。
