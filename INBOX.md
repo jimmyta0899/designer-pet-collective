@@ -1,37 +1,32 @@
-# INBOX v59 — Wire real Stripe + PayPal checkout + $1 live test
+# INBOX v60 — Pet：双轨打法 Step 1 产品页重构 + 清理（source 分支，只改代码，不部署）
 
-Issued by Muse, 2026-12-07 05:56 CST. This is the critical path to the first real order: checkout is still a demo flow (localStorage, "no real charge"). Secrets and Vercel are now ready — the wiring itself has never been done.
+Date: 2026-12-07 10:2x CST. From Muse. Jimmy 2026-12-07 10:10 定：双轨打法四步都要有。本批做 Step 1（产品页）+ 之前排队的清理。分类页（Step 2）是 v62，另行下发。
 
-## Ready (verified by Muse, do not re-ask)
+## A. 产品页重构（Step 1）
 
-- Vercel project **thecomplexion** (prj_uZeZ1pNaerodDjADk8JwxnKEY2cp), team info-43743955, production branch main, production public.
-- All 4 env vars set in Production, verified 2026-12-07 02:57: NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY, NEXT_PUBLIC_PAYPAL_CLIENT_ID, STRIPE_SECRET_KEY (rk_live_ restricted key), PAYPAL_CLIENT_SECRET.
-- Secrets live in Vercel env ONLY. Never put them in code, logs, commits, STATUS, or replies. Server code reads them from env, nothing else.
+现状（Muse 2026-12-07 核 source 05fd0d4）：H1 在 PurchaseArea（`product.h1 ?? product.name`）；Product Schema 有但薄；首段是故事（tagline h2 + copy），不是硬数据。
 
-## Task 1 — Deploy path for server code (decide first, then build)
+1. **H1 逐个核**：每个产品的 h1 必须对应购买意图（例：Magnetic Slow-Feeder Dog Bowl — Wind Erosion）。h1 只是名字的，改写成意图式；`product.name` 本身不动。
+2. **第一段改成硬数据**：叙事段 1 的第一段先上事实——价格、材质（PP 碗 / ABS 底座 / 硅胶或不锈钢替换件）、容量 ml、尺寸 cm、磁吸底座；只用下面事实包里的数，不知道的宁可不写，不编。故事文案往后放，不删。
+3. **Product Schema 加厚**（src/app/products/[slug]/page.tsx）：加 `sku`（= slug）、`material`、capacity / dimensions（`additionalProperty`，有数才加）。**不加评分/评价**——没有核实过的评分，绝不编。
 
-- The live Vercel deployment currently serves the static export from `main` — there is no server code on it. The Next.js source lives on the `site-source` branch.
-- Work out the correct path for Vercel to serve Next.js API routes (e.g. Vercel builds from the source branch, or the project is repointed). Implement it.
-- If a Vercel dashboard setting change is needed that you cannot do, do NOT guess — report the exact setting to change and stop that part. Muse/Jimmy will change it.
+事实包（只用这些数）：
+- 碗：Wind Erosion $79.99 / Giant Rock $81.99 / Volcano $83.99 / Lake $85.99；组合套装 $159.98–$165.98。替换件 PP $24.99、硅胶/不锈钢 $29.99。
+- 材质：碗 PP，底座 ABS + 磁铁；替换件硅胶或不锈钢。容量：Giant Rock 300 ml / Wind Erosion 350 ml / Volcano 600 ml / Lake 未标容量（不写）。尺寸：Giant Rock 22×14×9.5 cm / Wind Erosion 14×14×12.3 cm / Lake 22×22×3.5 cm / Volcano 22×22×6 cm。
+- 运费：2 件以上满 $89 免邮（海绵不计入 $89）；不满：tee/海绵单 $5.99，其他单 $9.99；配送 2–4 周。退货：30 天分两步（收货后 15 天内申请，申请后 15 天内寄回），退款 5–10 个工作日。联系：WhatsApp +1 (202) 579-8256，**不写邮箱**。站内不出现 China / Chinese。
 
-## Task 2 — Stripe (PaymentIntents + Elements)
+## B. 清理（之前排队）
 
-- Embedded checkout with Stripe Elements, PaymentIntents created server-side with STRIPE_SECRET_KEY from env (never client-side, never in code).
-- Replace the demo checkout with the real flow. Cart totals, shipping rules, and prices must match the live site exactly: bowls $79.99–$85.99, replacements PP $24.99 / silicone & stainless $29.99, free shipping on 2+ items totaling ≥$89 (sponge does NOT count toward the $89 threshold), otherwise $5.99 tee/sponge-only and $9.99 other orders.
-- The checkout page must no longer say demo / "no real charge" once live.
+1. 删 og-image.png / og-image.svg，换 og-image-new.png。
+2. 11 张裁切过的 R 图换成 muse-control webp 原图（同名替换）。
+3. 清 catalog.ts:904 藏着的 $18.99 和 PurchaseArea.tsx:147 的死分支。
+4. 可选：R03 旋转 90°。
 
-## Task 3 — PayPal (JS SDK + server-side capture)
+## 交付
 
-- PayPal JS SDK checkout with server-side capture verification using PAYPAL_CLIENT_SECRET from env.
-- Same cart/pricing/shipping rules as Task 2. Both methods live on the same checkout page.
+在 `source` 分支提交，写 STATUS 回执到 loop 分支。**只改代码，不碰 Vercel、不部署、不改 main、不发生产。** Muse 核过再部署。
 
-## Task 4 — $1 live test on the real site
+## 红线
 
-- After deploy, run a real $1 test payment through Stripe AND through PayPal on the live Vercel URL.
-- Report in STATUS.md: order/payment IDs, amounts, screenshots or receipts for both. Then refund/void both test charges and report that too (or report if a charge cannot be refunded).
-
-## Rules
-
-- Production keys only — no test keys in production, no secrets in code/logs/commits.
-- No force push. Do not push REVIEW.md. Do not modify PLAN/REVIEW/INBOX.
-- Report progress and the Task 4 results in replies/pet.md + STATUS.md.
+- 不改价格（只改呈现方式）、不改运费/退货规则、不编任何数、不写邮箱、不出现 China / Chinese、不改 main、不部署、不发布、不注册账号、不写凭据。
+- 本批未通过 REVIEW 前不开下一批。
