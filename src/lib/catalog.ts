@@ -268,7 +268,9 @@ export const CATALOG: NewProduct[] = [
     tagline: "Striped, to match the harness.",
     bullets: [
       "Striped leash in the Cinque Terre colourway",
-      "Clasp type and length — to be confirmed",
+      "Padded handle",
+      "2.0 cm wide × 120 cm long",
+      "Clasp type — to be confirmed",
       "Matching harness available",
     ],
     collections: ["designer-dog-leashes"],
