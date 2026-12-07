@@ -393,3 +393,14 @@ SHOP THE BOWLS / SHOP THE FASHION / Back to the store →
 - 本地 source 已在 `dd7a676`（v57：9 个头部关键词 + Set 页移除 R04）。`npm run build` 106/106、0 报错，`out/` 963 文件；产物 Set 页 `R04` 0 命中、精确文案 57 页命中。
 - 部署：首次在 624/625 blob 处遇 GitHub 二级限流（403，脚本按 60s 退避），未创建 commit；缓存保留。重跑续传成功：复用 339、上传 624（13.2 MB）、删除 3，tree `f0609200`，commit **`bcfcef06fe8fe9ba55e37299005cf3dba065ee45`**，`refs/heads/main` force=false 更新。
 - 线上核验（curl 走出口代理）：首页 / Volcano / Set / 品牌页的 live HTML 与本地 `out/` md5 **逐页一致**（673e980e / e877531f / 00a19a5d / f0e168eb）；Set 页 `R04.png` 0 命中；首页 `Order by Dec 11 for the best chance before Christmas` 命中；圣诞横幅、Magnet Square、买家图、替换装价格随同页 md5 一致，均正常。9 个关键词随 `dd7a676` 产物上线（REVIEW v46 已逐词核验源码）。
+
+---
+
+## v63 回执 · 2026-12-08 (CST)
+
+**结论：任务 2、3 完成；任务 1 按指令未动（等 Muse 点头）。未部署、未改 main、未碰 REVIEW/PLAN/INBOX。**
+
+- 任务 1（换 3 张去中文图）：**未执行**。INBOX v63 明确「等 Muse 点头再换，在那之前不要换、不要删引用」。v62 的删除引用任务作废，未删 `products.ts:868-869` / `catalog.ts:279`。
+- 任务 2（功能性中文翻英）：Cinque Terre 胸背的 4 项（Metal D-ring / High-density neoprene neck guard / Crystal charm / Sea blue / Mint / Lemon）核对已在 specs 中，逐项打勾、未改。牵引绳 `cinque-terre-leash` bullets 新增 `Padded handle`、`2.0 cm wide × 120 cm long`，并把 `Clasp type and length — to be confirmed` 改为 `Clasp type — to be confirmed`（长度已确认，clasp 待确认）。source `6dccfaf` 已推；`npm run build` exit 0、0 报错。注意 source 当前为服务端构建（`next.config.ts` 已无 `output: "export"`），无 `out/` 产物。
+- 任务 3（FAB v61 草稿）：18 个产品页全部写完，文件 `archive/pet-fab-copy-2026-12-08.md`（18 节，钩子 + 3–5 条 FAB + 参数表沿用注明）。只用事实包与站内已核实事实；草稿内无 China/Chinese、无邮箱、无星级、无销量、无美制单位、无绝对防翻/吸力/健康断言。缺数留空项写在文件末尾：hoodie 面料成分、cat vest / dog tee 尺码、Lake 容量、海绵尺寸（原值为美制单位，本批不写）。
+- 构建：source `6dccfaf` 上 `npm run build` exit 0，Next 16.4.6，0 报错。

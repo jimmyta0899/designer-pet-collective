@@ -1,5 +1,29 @@
 # STATUS
 
+## v63 · Cinque Terre 功能性翻译 + FAB 草稿（2026-12-08 CST）
+
+**结果：任务 2、3 完成；任务 1 按指令未动。未部署、未改 main。**
+
+### 任务 1 — 3 张去中文图替换（未执行）
+
+INBOX v63 明确要求等 Muse 点头后再换，并作废 v62 的「删除引用」任务。未换图、未删 `products.ts:868-869` / `catalog.ts:279` 引用。Muse 放行后按同名同路径覆盖即可。
+
+### 任务 2 — 功能性中文翻英（完成）
+
+- Cinque Terre 胸背：Metal D-ring / High-density neoprene neck guard / Crystal charm / Sea blue / Mint / Lemon 四项均已在 specs，逐项打勾，未改。
+- Cinque Terre 牵引绳：bullets 新增 `Padded handle`、`2.0 cm wide × 120 cm long`；`Clasp type and length — to be confirmed` → `Clasp type — to be confirmed`（长度已确认 120 cm，clasp 类型仍待确认）。
+- source `6dccfaf` 已推，`npm run build` exit 0、0 报错。注：source 现为服务端构建（`next.config.ts` 无 `output: "export"`），无 `out/` 产物。
+
+### 任务 3 — FAB 草稿（完成）
+
+18 个产品页全部写入 `archive/pet-fab-copy-2026-12-08.md`：每节钩子 1 句 + 3–5 条 FAB（Because / so / which means）+ 参数表沿用注明。只用 INBOX v63 事实包与站内已核实事实；无 China/Chinese、无邮箱、无星级、无销量、无美制单位、无绝对防翻或吸力断言。
+
+缺数留空：hoodie 面料成分、cat vest / dog tee 尺码、Lake 容量、海绵尺寸（原值为美制单位）。仅交草稿，未改站代码、未部署、未发布。
+
+### 边界
+
+未碰 REVIEW/PLAN/INBOX；未部署；Stripe/PayPal 不在本轮。
+
 ## v60 · 产品页双轨 Step 1 + 排队清理（2026-12-07 10:38 CST）
 
 **收到 v60**：2026-12-07 10:24 CST。source 提交 `6339be3`，已推 origin/source（`05fd0d4..6339be3`）。未部署、未碰 main/Vercel。
