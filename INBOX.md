@@ -1,19 +1,16 @@
-# INBOX v62 — Pet：五渔村 3 张营销图撤下 + 功能性中文翻成英文写进产品介绍（+ FAB v61 继续）
+# INBOX v63 — Pet：五渔村 3 张营销图换成去中文后的图 + 功能性中文翻英文（+ FAB v61 继续）
 
-日期：2026-12-08 04:47 CST。来源：Jimmy：三张全去，牵引绳那张也去；有功能性的中文翻译出来写到产品介绍里面。
+日期：2026-12-08 04:53 CST。来源：Jimmy：撤下要换成去掉中文后的图。v62 的"取消引用"任务作废，不要执行。
 
-## 任务 1 — 撤下 3 张带中文的营销图（只取消引用，不删文件）
+## 任务 1 — 3 张图换成去中文后的版本（等 Muse 点头再换）
 
-背景：Muse 全站中文检查（站文字 0 中文；282 张图 OCR + 逐张目视核验）确认这 3 张是淘宝营销图，大字中文标题，不是产品印刷。Jimmy 决定三张全撤；其他图（包装图、活动图、动图零食袋）不动。
+背景：Muse 已把 3 张图里的中文去掉（目视 + OCR 核过，无中文；尺寸仍是 1600×1600），放在 loop 分支 `loop-assets/images/` 下。Jimmy 正在看图，Muse 确认他点头后会另发指令让换；**在那之前不要换、不要删引用**。
 
-- `src/lib/products.ts`，cinque-terre-dog-harness（胸背页）images 数组：删除下面两行
-  - `photo("1055016425740_3", "Cinque Terre harness by MMCHOKK — view 3")`，图里中文：五渔村 超强保护人字胸背 / 金属D环 / 高密潜水棉护颈 / 水晶吊饰 / 海蓝 / 薄荷绿 / 柠檬黄
-  - `photo("1055016425740_4", "Cinque Terre harness by MMCHOKK — view 4")`，图里中文：五渔村人字胸背·三色可选
-  删后该页还剩 5 张图（cinque-terre-harness-3/4/5 三张生活照 + 1055016425740_5/6，Muse 已目视确认干净）。
-- `src/lib/catalog.ts`，cinque-terre-leash（牵引绳）images 数组：删除下面一行
-  - `"/products/1055931384020_3.webp"`，图里中文：五渔村牵引绳 / 软垫手柄 / 2.0cm × 120cm
-  删后该页还剩 _4、_5 两张（Muse 已目视确认干净：都是柴犬生活照）。
-- 只取消引用，不删除 `public/products/` 里的文件。改完 build 通过，两页重新核一遍：确认 3 张图不再出现在页面上，其他图正常。
+- `loop-assets/images/cleaned-1055016425740_3.webp` → 换 `public/products/1055016425740_3.webp`（胸背 view 3；中文标题、标注框、底部颜色字已去掉，只留 Cinque Terre Harness 英文标题和三条胸背）
+- `loop-assets/images/cleaned-1055016425740_4.webp` → 换 `public/products/1055016425740_4.webp`（胸背 view 4；"五渔村人字胸背·三色可选"那行已去掉，天空/海面已补全）
+- `loop-assets/images/cleaned-1055931384020_3.webp` → 换 `public/products/1055931384020_3.webp`（牵引绳 view 3；"五渔村牵引绳"和"软垫手柄"徽章已去掉，空徽章也已去掉，只留 2.0cm × 120cm）
+- 换法：同名同路径覆盖，不改 `products.ts` / `catalog.ts` 里的引用。换完 build 通过，两页重新核一遍：确认 3 张图已是干净版、无中文，其他图正常。
+- v62 任务 1 的"删除引用行"作废：不要删 `products.ts:868-869` 和 `catalog.ts:279` 的引用。
 
 ## 任务 2 — 功能性中文翻成英文，写进产品介绍（只翻功能，不翻口号）
 
