@@ -38,7 +38,7 @@ export default function PayPalButton({ lines, disabled, onPaid }: Props) {
             }
             const script = document.createElement("script");
             script.id = id;
-            script.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(clientId)}&currency=USD&intent=capture&components=buttons`;
+            script.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(clientId)}&currency=USD&intent=capture&components=buttons&locale=en_US`;
             script.async = true;
             script.onload = () => resolve();
             script.onerror = () => reject(new Error("paypal sdk failed"));

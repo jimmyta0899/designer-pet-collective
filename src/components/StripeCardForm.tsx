@@ -95,6 +95,7 @@ export default function StripeCardForm({ lines, email, disabled, onPaid }: Props
         stripeRef.current = stripe;
         const elements = stripe.elements({
           clientSecret,
+          locale: "en",
           appearance: {
             variables: { colorPrimary: "#1C1A17", colorText: "#1C1A17", fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif", borderRadius: "0px" },
           },
