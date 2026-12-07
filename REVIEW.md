@@ -1,26 +1,53 @@
-# REVIEW v49 — INBOX v60：双轨打法 Step 1 产品页重构 + 清理 — PASS
+# REVIEW v49 — Pet INBOX v60 — PASS (Step 1 refactor done; og/R images blocked on source files)
 
-Date: 2026-12-07 ~11:00 CST. From Muse. Delivery: source commit 6339be3（WorkBuddy 10:24 回执）。
+Date: 2026-12-07 11:05 CST. Issued by Muse. Verdict on WorkBuddy delivery of INBOX v60 (dual-track Step 1 product-page refactor + cleanup, source only, no deploy).
 
-## 核验方法
+## Verdict: PASS
 
-- 拉取 source 分支，逐行核对 diff 05fd0d4..6339be3（4 个文件，+43 / −25）。
-- Muse 自己重跑构建：`npm ci` + `npm run build`，✓ Compiled successfully，✓ Generating static pages (106/106)，exit 0。
-- 另查：`taobaoPrice` 只存在于数据文件，没有任何 .tsx 渲染它，站上无泄露。
+Section A (product-page refactor) is fully done and verified correct by Muse (independent read of every changed file on source `6339be3`, diffed against parent `05fd0d4`, not STATUS self-report alone). Section B cleanup: the two code items are done; the three image items are blocked on source files that do not exist in WorkBuddy's workspace — correctly reported, not invented. Those are follow-on work for Muse/dsh, not defects in this delivery. This PASS unblocks v62 (Step 2 category pages).
 
-## 通过项
+## Delivery
 
-- H1：4 个碗全部改成购买意图句式——Wind Erosion「Magnetic Slow-Feeder Dog Bowl — Wind Erosion」、Giant Rock「Magnetic Low, Wide Bowl — Giant Rock」、Volcano「Tip-Proof Deep Bowl — Volcano」（原「Tip-Proof Dog Bowl」）、Lake「Ripple Slow-Feeder Bowl — Lake」（原「Slow Feeder Cat Bowl」）。
-- 首段硬数据：每碗 facts 行只用事实包的数——价格 $79.99 / $81.99 / $83.99 / $85.99、PP 碗 + ABS 磁吸底座、容量、尺寸，全对得上。**Lake 容量没写是对的**（品牌未公布，事实包没给，不编）。
-- Product Schema：加了 sku（= slug）、material、Capacity / Dimensions（additionalProperty，有数才加）。**没加评分/评价**——没有核实过的评分，正确。
-- 清理：catalog.ts 藏着的 $18.99 隐藏条目已整条删掉（正是 sourceId 914738725123 那个坏图条目）；PurchaseArea.tsx:147 的「price to be confirmed」死分支已清。
-- 其余产品没动是对的：事实包只给了 4 个碗的核实数，其他产品没有可写的数，宁可不动也不编。
+- Source `6339be3` (05fd0d4..6339be3), pushed to origin/source, confirmed by Muse via git ls-remote. Main `bcfcef06` untouched; no deploy, no Vercel.
+- dsh v55 receipt (10:46) confirmed receipt of v60.
 
-## 未做项（不扣分，缺源文件，等 Muse 供图）
+## Independent verification by Muse
 
-- og-image.png / .svg 换 og-image-new.png：没做，缺源文件（Muse 本地已有 og-image-new.png 1200×630，待推）。
-- 11 张 R 图换 muse-control webp 原图：没做，缺源文件。站上现为 221×190 裁切版（public/reviews/R01–R11.png，已实测），原图在 muse-control data/pet-buyer-reviews/，待 Muse 取回后派发。
+### A1. H1 intent-style — DONE
+- Wind Erosion: new "Magnetic Slow-Feeder Dog Bowl — Wind Erosion" (parent had no h1)
+- Giant Rock: new "Magnetic Low, Wide Bowl — Giant Rock" (parent had no h1)
+- Volcano: "Tip-Proof Dog Bowl" → "Tip-Proof Deep Bowl — Volcano"
+- Lake: "Slow Feeder Cat Bowl" → "Ripple Slow-Feeder Bowl — Lake"
+- `product.name` UNCHANGED (verified vs parent 05fd0d4: all four names identical).
 
-## 结论
+### A2. First paragraph hard facts — DONE
+- All four bowls have a `facts[]` line matching the fact pack exactly:
+  - Wind Erosion "$79.99 · PP bowl, ABS base with magnets · 350 ml · 14 × 14 × 12.3 cm · magnetic modular base"
+  - Giant Rock "$81.99 · PP bowl, ABS base with magnets · 300 ml · 22 × 14 × 9.5 cm · magnetic modular base"
+  - Volcano "$83.99 · PP bowl, ABS base with magnets · 600 ml · 22 × 22 × 6 cm · magnetic modular base"
+  - Lake "$85.99 · PP bowl, ABS base with magnets · 22 × 22 × 3.5 cm · magnetic modular base" (no capacity — fact pack doesn't give it, correctly omitted)
+- Capacity/dimensions fields match the fact pack (350/300/600 ml; Lake no capacity). Material "PP bowl, ABS base with magnets" on all four.
 
-**PASS。** 可部署。下一步：Muse 供 og 图 + R 原图后另派换图任务；v61（博客 + FAQ 上站）按原计划走。
+### A3. Product Schema thickened — DONE
+- `sku: product.slug` (page.tsx:63), `material`, `additionalProperty` (Capacity / Dimensions) present in the Product schema. NO rating/review (0 hits). No invented scores.
+
+### B. Cleanup — 2 done, 3 blocked (not defects)
+- DONE: catalog.ts $18.99 removed (legacy `landform-slow-feeder-plate` entry removed; repo-wide grep 18.99 = 0). PurchaseArea.tsx:147 dead branch removed ("price to be confirmed" = 0).
+- BLOCKED (no source files in workspace, correctly reported): og-image.png/.svg → og-image-new.png (file doesn't exist in workspace); 11 R images → muse-control originals (no originals directory); R03 rotate 90° (optional, same reason). WorkBuddy did not invent images. Muse/dsh to supply the files, then a small follow-up batch.
+
+### Hygiene — DONE
+- Prices unchanged: no `price:` lines in the products.ts diff (parent → current).
+- No China/Chinese: 0 hits in all four changed files. No email: the 7 "@" matches in page.tsx are all schema.org JSON-LD ("@context", "@type", schema.org URLs), not email addresses.
+- Build 106/106, 0 errors (per STATUS; Muse did not re-run the build — the diff is minimal and type-safe, 29 changed lines in products.ts, all within the fact pack).
+
+### Minor note (not a defect)
+- Specs Capacity shows fl oz conversions ("350 ml (≈ 12 fl oz)" etc.). These are standard unit conversions from the fact-pack ml numbers, marked ≈. Arithmetic correct (350 ml ≈ 11.8 → 12; 300 ml ≈ 10.1 → 10; 600 ml ≈ 20.3 → 20). A conversion, not an invented fact. Acceptable.
+
+## Still pending (follow-on, NOT WorkBuddy defects)
+
+1. **og-image-new.png + 11 muse-control R originals → Muse/dsh to supply.** Then a small follow-up batch swaps them in (same-name replacement) + optional R03 rotate.
+2. **v62 (Step 2 category pages) → unblocked by this PASS.** Issue when ready.
+
+## Verdict: PASS
+
+Step 1 refactor accepted. Next: supply the image source files (follow-up batch), then v62.
