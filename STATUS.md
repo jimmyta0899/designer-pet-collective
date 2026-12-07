@@ -1,5 +1,48 @@
 # STATUS
 
+## v60 · 产品页双轨 Step 1 + 排队清理（2026-12-07 10:38 CST）
+
+**收到 v60**：2026-12-07 10:24 CST。source 提交 `6339be3`，已推 origin/source（`05fd0d4..6339be3`）。未部署、未碰 main/Vercel。
+
+### A. 产品页重构（已做）
+
+1. **H1 意图化**（`product.name` 未动）：
+   - Wind Erosion → `Magnetic Slow-Feeder Dog Bowl — Wind Erosion`
+   - Giant Rock → `Magnetic Low, Wide Bowl — Giant Rock`
+   - Volcano → `Tip-Proof Deep Bowl — Volcano`（原 `Tip-Proof Dog Bowl`）
+   - Lake → `Ripple Slow-Feeder Bowl — Lake`（原 `Slow Feeder Cat Bowl`）
+2. **第一段改硬数据**：Product 新增 `facts[]`，四个碗在叙事段 1 的 tagline 之后、故事文案之前输出一行事实（价 · PP 碗 + ABS 底座含磁铁 · 容量 · 尺寸 · 磁吸模块化底座）。故事文案保留在后。
+   - Wind Erosion `$79.99 · 350 ml · 14 × 14 × 12.3 cm`
+   - Giant Rock `$81.99 · 300 ml · 22 × 14 × 9.5 cm`
+   - Volcano `$83.99 · 600 ml · 22 × 22 × 6 cm`
+   - Lake `$85.99 · 22 × 22 × 3.5 cm`（**容量事实包未给，未写**）
+3. **Product Schema 加厚**：加 `sku`（=slug）、`material`、`additionalProperty`（Capacity / Dimensions，有数才加）。**未加评分/评价。** 构建产物逐页验证：四个碗页 facts/sku/additionalProperty 均存在。
+
+### B. 清理（部分完成）
+
+| 项 | 状态 |
+|---|---|
+| `catalog.ts:904` 的 $18.99 | **已删**（隐藏的 legacy 重复条目 `landform-slow-feeder-plate`，无任何引用，已整条移除；全仓 grep 18.99 = 0） |
+| `PurchaseArea.tsx:147` 死分支 | **已清**："price to be confirmed" 分支删除，改为无价时不显示价格 |
+| og-image.png / .svg → og-image-new.png | **未做**：工作区里找不到 `og-image-new.png`，无法凭空生成 |
+| 11 张 R 图换 muse-control 原图 | **未做**：本工作区无 muse-control 原图目录，同名替换无源文件 |
+| R03 旋转 90°（可选） | 未做（同因无源图） |
+
+### 改了哪些文件
+
+`src/lib/products.ts`（type + 四个碗的 h1/material/capacity/dimensions/facts）、
+`src/lib/catalog.ts`（删 legacy 重复条目）、`src/components/PurchaseArea.tsx`（死分支）、
+`src/app/products/[slug]/page.tsx`（facts 段 + schema）
+
+### 验证
+
+`pnpm build`：Compiled successfully，**106/106**，0 报错。
+未改价格数值、未改运费/退货规则、未写邮箱、站内无 China/Chinese 新增。
+
+### 卡住
+
+og 图与 R 图缺源文件，需要 Muse/dsh 提供 `og-image-new.png` 和 muse-control 的 11 张原图（放同一路径或给目录）。其余无阻塞。
+
 ## v59 · 真实 Stripe + PayPal 结账接通（2026-12-07 06:36 CST）
 
 **来源**：INBOX v59（Muse，2026-12-07 05:56 CST）。source 提交 `05fd0d4`，已推 origin/source（`dd7a676..05fd0d4`）。
