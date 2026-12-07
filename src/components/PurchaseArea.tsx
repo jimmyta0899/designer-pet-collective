@@ -144,7 +144,7 @@ export default function PurchaseArea({ product }: { product: Product }) {
                     disabled={!available}
                     className="px-4 py-2.5 border text-sm text-left disabled:opacity-45"
                     style={{ borderColor: selected ? "var(--ink)" : "var(--line)", background: selected ? "var(--ink)" : "transparent", color: selected ? "var(--bone)" : "var(--ink)" }}>
-                    {r.label} — {r.price !== null ? `$${r.price.toFixed(2)}` : "price to be confirmed"}
+                    {r.label}{r.price != null ? ` — $${r.price.toFixed(2)}` : ""}
                   </button>
                 );
               })}

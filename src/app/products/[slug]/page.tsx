@@ -60,6 +60,16 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     image: product.images[0].src,
     brand: { "@type": "Brand", name: product.brand },
     offers: { "@type": "Offer", price: product.price, priceCurrency: "USD", availability: "https://schema.org/InStock" },
+    sku: product.slug,
+    ...(product.material ? { material: product.material } : {}),
+    ...(product.capacity || product.dimensions
+      ? {
+          additionalProperty: [
+            ...(product.capacity ? [{ "@type": "PropertyValue", name: "Capacity", value: product.capacity }] : []),
+            ...(product.dimensions ? [{ "@type": "PropertyValue", name: "Dimensions", value: product.dimensions }] : []),
+          ],
+        }
+      : {}),
   };
 
   const breadcrumbSchema = {
@@ -134,6 +144,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <Reveal><section className="section-sm text-center">
             <div className="micro-label mb-4">The idea</div>
             <h2 className="display text-5xl max-w-3xl mx-auto">{product.tagline}</h2>
+            {product.facts && product.facts.length > 0 && (
+              <p className="max-w-2xl mx-auto mt-6 text-sm" style={{ color: "var(--stone)" }}>
+                {product.facts.join(" · ")}
+              </p>
+            )}
             {product.copy && (
               <p className="max-w-2xl mx-auto mt-8" style={{ color: "var(--stone)" }}>{product.copy}</p>
             )}

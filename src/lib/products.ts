@@ -34,6 +34,14 @@ export type Product = {
   h1?: string;
   /** Full product copy — a short paragraph, shown under the one-line hook. */
   copy?: string;
+  /** Hard facts shown as the first paragraph on the page (price, material, capacity, size). */
+  facts?: string[];
+  /** Verified material line for Product schema. */
+  material?: string;
+  /** Verified capacity, e.g. "350 ml". Omit when the brand does not publish it. */
+  capacity?: string;
+  /** Verified dimensions, e.g. "14 × 14 × 12.3 cm". */
+  dimensions?: string;
   /** Per-product size rows. Only where the brand publishes them — otherwise omit. */
   sizes?: { size: string; chest: string; neck: string; back: string }[];
   /** A set: adding it puts one of each listed product in the bag, at their own
@@ -73,6 +81,11 @@ export const PRODUCTS: Product[] = [
     brand: "RowRowland",
     series: "Landform Series",
     price: 79.99,
+    h1: "Magnetic Slow-Feeder Dog Bowl — Wind Erosion",
+    material: "PP bowl, ABS base with magnets",
+    capacity: "350 ml",
+    dimensions: "14 × 14 × 12.3 cm",
+    facts: ["$79.99 · PP bowl, ABS base with magnets · 350 ml · 14 × 14 × 12.3 cm · magnetic modular base"],
     taobaoPrice: "¥48",
     role: "Hero · magnetic modular cat bowl",
     tagline: "A wide, shallow magnetic bowl that keeps whiskers clear.",
@@ -144,6 +157,11 @@ export const PRODUCTS: Product[] = [
     brand: "RowRowland",
     series: "Landform Series",
     price: 81.99,
+    h1: "Magnetic Low, Wide Bowl — Giant Rock",
+    material: "PP bowl, ABS base with magnets",
+    capacity: "300 ml",
+    dimensions: "22 × 14 × 9.5 cm",
+    facts: ["$81.99 · PP bowl, ABS base with magnets · 300 ml · 22 × 14 × 9.5 cm · magnetic modular base"],
     taobaoPrice: "¥48",
     role: "Landform Series · magnetic modular feeding piece",
     tagline: "A low, wide magnetic bowl shaped like weathered stone.",
@@ -206,10 +224,14 @@ export const PRODUCTS: Product[] = [
     name: "Magnetic Volcano Bowl",
     metaTitle: "Tip-Proof Dog Bowl — Magnetic Volcano | RowRowland",
     metaDescription: "Tip-proof dog bowl, $83.99 — the deep Volcano bowl for enthusiastic eaters, on the Magnet Square magnetic base. Swap the bowl, keep the base.",
-    h1: "Tip-Proof Dog Bowl",
     brand: "RowRowland",
     series: "Landform Series",
     price: 83.99,
+    h1: "Tip-Proof Deep Bowl — Volcano",
+    material: "PP bowl, ABS base with magnets",
+    capacity: "600 ml",
+    dimensions: "22 × 22 × 6 cm",
+    facts: ["$83.99 · PP bowl, ABS base with magnets · 600 ml · 22 × 22 × 6 cm · magnetic modular base"],
     taobaoPrice: "¥48",
     role: "Landform Series · magnetic modular feeding piece",
     tagline: "A deep, tip-proof magnetic bowl for enthusiastic eaters.",
@@ -277,10 +299,13 @@ export const PRODUCTS: Product[] = [
     name: "Magnetic Lake Bowl",
     metaTitle: "Slow Feeder Cat Bowl — Whisker-Friendly | RowRowland",
     metaDescription: "Slow feeder cat bowl, $85.99: a whisker-friendly bowl with a wide ripple plate, on the Magnet Square magnetic base. Swap the bowl, keep the base.",
-    h1: "Slow Feeder Cat Bowl",
     brand: "RowRowland",
     series: "Landform Series",
     price: 85.99,
+    h1: "Ripple Slow-Feeder Bowl — Lake",
+    material: "PP bowl, ABS base with magnets",
+    dimensions: "22 × 22 × 3.5 cm",
+    facts: ["$85.99 · PP bowl, ABS base with magnets · 22 × 22 × 3.5 cm · magnetic modular base"],
     taobaoPrice: "¥68",
     role: "Premium",
     tagline: "A magnetic slow-feeder plate for cats and dogs.",
