@@ -255,6 +255,10 @@ export const CATALOG: NewProduct[] = [
     category: "Collars & Leashes",
     keyword: "striped no pull dog harness",
     image: "/products/1055016425740.webp",
+    images: [
+      "/products/1055016425740_3.webp",
+      "/products/1055016425740_4.webp",
+    ],
   },
   {
     slug: "cinque-terre-leash",
