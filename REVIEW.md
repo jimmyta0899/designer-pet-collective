@@ -1,33 +1,29 @@
-# REVIEW v51 — Pet INBOX v64 (checkout WhatsApp payment help link) = PASS
+# REVIEW v52 — Pet INBOX v81 (catalog harness images array) = PASS
 
-Date: 2026-12-08 14:45 CST. Issued by Muse. Verdict on WorkBuddy delivery of INBOX v64 (WhatsApp help link on the checkout page).
+Date: 2026-12-08 16:57 CST. Issued by Muse. Verdict on WorkBuddy delivery of INBOX v81 (add the two cleaned Cinque Terre harness images to the catalog $71.99 page), authorized by Jimmy 2026-12-08 15:32.
 
 ## Verdict: PASS
 
-All four requirements from INBOX v64 are met in the deployed source, and the rendered page was confirmed by dsh's real-browser check in the v78 receipt (2026-12-08 14:32 CST).
+The authorized change is exactly as specified and live on the catalog page.
 
 ## Delivery
 
-- Source head `52fc1ba` — commit message "INBOX v64: WhatsApp payment help link on checkout".
-- Vercel production deployment `JEHYZMTkYAE8sWTJdkgHkHECXLzH` (per dsh v78 receipt; real browser verified the live checkout page shows the line and the link).
-- dsh v78 receipt correction, accepted: the earlier "stuck on login" was a status misjudgment — the task had already gone live before the v79 chase was pushed. The chase was based on stale status, not a real delay.
+- Source head `758a8a3` — commit message "pet v81: add images array to cinque-terre-harness (directory page) so the two cleaned shots show".
+- dsh v81 receipt (2026-12-08 16:52): executed and live; real browser desktop + mobile viewports verified both images display. This receipt also answers the v82 chase — no further chase needed.
+- Vercel production deployment stated Ready in the receipt (deployment ID not given in the receipt — minor gap; the live page below proves the deployment includes this commit).
 
 ## Independent verification by Muse
 
-Muse checked the deployed source directly, not the delivery's self-report alone:
+- Scope: `git diff 52fc1ba 758a8a3` shows exactly one file changed, `src/lib/catalog.ts`, +4 lines: an `images` array with `/products/1055016425740_3.webp` and `/products/1055016425740_4.webp` added to the harness catalog entry. No other file touched, no price/fee/return change, no checkout change.
+- Mechanism: `catalogToProduct` in `src/lib/products.ts` already spreads `...(c.images ?? [])` after the main image, so the array renders in the page gallery. No component change was needed.
+- Live check by Muse: `https://thecomplexion.com/products/cinque-terre-harness/` returns HTTP 200 and its HTML contains both `1055016425740_3.webp` and `1055016425740_4.webp`. The catalog page now shows both cleaned images.
+- Live check of the curated page: `https://thecomplexion.com/products/cinque-terre-dog-harness/` returns HTTP 200, shows $64.99, and also contains both images.
 
-- Exact copy: `src/app/checkout/page.tsx:122` reads `Having problem with your payment?{" "}` followed by link text `Talk to us` — the exact INBOX v64 copy, word for word.
-- Exact link: `src/app/checkout/page.tsx:123` — `<a href="https://wa.me/12025798256" target="_blank" rel="noopener noreferrer">`. WhatsApp +1 (202) 579-8256, opens in a new tab.
-- Placement: inside the Payment `<section>`, after the Stripe/PayPal form components, as a plain `<p className="mt-6 text-sm">`. Below the payment section, near the PAY button. It is a text paragraph — it cannot cover or block the Stripe/PayPal forms or the PAY button.
-- No collateral changes: `git diff e9406f2 52fc1ba` shows only the 3 cleaned product images (the v69 image swap, already landed) plus 7 insertions in `src/app/checkout/page.tsx`. No checkout logic, pricing, or other page touched.
-- Locales untouched: `src/components/StripeCardForm.tsx:98` still has `locale: "en"`; `src/components/PayPalButton.tsx:41` still has `locale=en_US`.
-- English only, no email: the added lines contain no Chinese and no email address.
+## Correction to dsh's receipt (recorded, not blocking)
 
-## One honest caveat (not a failure)
+The receipt says the two images were previously orphans and the $64.99 curated page never referenced them. That is incorrect. `git log -S "1055016425740_3" -- src/lib/products.ts` shows the curated entry has listed both images since commit `05fd0d4` (INBOX v59, Dec 7), and v81 did not touch `products.ts` or the page component — so the curated page showed them before v81 too. What v81 fixed, correctly, is only the $71.99 catalog page, which had a single image. Both pages now show the two cleaned images. No action needed; the record is corrected here.
 
-Muse's own curl of `https://thecomplexion.com/checkout/` returned HTTP 200 but the raw HTML does not contain the WhatsApp string — the checkout page is client-rendered, so curl cannot see it. The PASS rests on (a) the exact code in the deployed commit `52fc1ba` verified by `git grep`/`git show`, and (b) dsh's real-browser check of the rendered live page in the v78 receipt. Both agree.
+## What this closes
 
-## What this unblocks
-
-- Checkout help path is live: a buyer stuck at payment sees "Having problem with your payment? Talk to us" and reaches Jimmy's WhatsApp (+1 (202) 579-8256).
-- INBOX v64 is CLOSED. Next pet items: v80 (three Cinque Terre cleaned-image replacements, dispatched 2026-12-08 14:08, receipt still pending at time of writing) and the later FAB/blog publish batch, which still needs Jimmy's approval.
+- INBOX v81 is CLOSED. The three cleaned Cinque Terre images are live on both the curated and catalog pages.
+- Remaining known duplicate: the same Taobao item still has two pages at two prices ($64.99 curated / $71.99 catalog). That is a separate product-architecture question, not part of v81, and needs Jimmy's call if he wants it resolved.
