@@ -117,6 +117,13 @@ export default function CheckoutPage() {
             ) : (
               <PayPalButton lines={payLines} disabled={!emailOk} onPaid={onPaid("paypal")} />
             )}
+
+            <p className="mt-6 text-sm" style={{ color: "var(--stone)" }}>
+              Having problem with your payment?{" "}
+              <a href="https://wa.me/12025798256" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: "var(--ink)" }}>
+                Talk to us
+              </a>
+            </p>
           </section>
         </div>
 
