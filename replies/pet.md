@@ -404,3 +404,15 @@ SHOP THE BOWLS / SHOP THE FASHION / Back to the store →
 - 任务 2（功能性中文翻英）：Cinque Terre 胸背的 4 项（Metal D-ring / High-density neoprene neck guard / Crystal charm / Sea blue / Mint / Lemon）核对已在 specs 中，逐项打勾、未改。牵引绳 `cinque-terre-leash` bullets 新增 `Padded handle`、`2.0 cm wide × 120 cm long`，并把 `Clasp type and length — to be confirmed` 改为 `Clasp type — to be confirmed`（长度已确认，clasp 待确认）。source `6dccfaf` 已推；`npm run build` exit 0、0 报错。注意 source 当前为服务端构建（`next.config.ts` 已无 `output: "export"`），无 `out/` 产物。
 - 任务 3（FAB v61 草稿）：18 个产品页全部写完，文件 `archive/pet-fab-copy-2026-12-08.md`（18 节，钩子 + 3–5 条 FAB + 参数表沿用注明）。只用事实包与站内已核实事实；草稿内无 China/Chinese、无邮箱、无星级、无销量、无美制单位、无绝对防翻/吸力/健康断言。缺数留空项写在文件末尾：hoodie 面料成分、cat vest / dog tee 尺码、Lake 容量、海绵尺寸（原值为美制单位，本批不写）。
 - 构建：source `6dccfaf` 上 `npm run build` exit 0，Next 16.4.6，0 报错。
+
+---
+
+## v64 回执 · 2026-12-08 (CST)
+
+**结论：结账页 WhatsApp 求助行已上线，真浏览器核验通过。**
+
+- 改动：`src/app/checkout/page.tsx` 支付区下方、Stripe/PayPal 表单之后新增一行，文案逐字 `Having problem with your payment? Talk to us`，链接 `https://wa.me/12025798256`，`target="_blank"`、`rel="noopener noreferrer"`。仅此 1 个文件、+7 行，未动其他页面或结账逻辑。
+- 结账英文修复保持原样：`StripeCardForm` `locale: "en"`、`PayPalButton` `locale=en_US` 均未改（提交 e9406f25 的内容原样保留）。
+- `npm ci` + `npm run build`：exit 0、0 报错。
+- source 提交 **`52fc1ba`**（父 `3d4bb91`），已推 `source`；Vercel Git 部署成功：commit status `Vercel` = success，部署 **`JEHYZMTkYAE8sWTJdkgHkHECXLzH`**（2026-12-08T04:34:47Z，target `vercel.com/info-43743955/thecomplexion/…`）。
+- 线上核验（真浏览器，注入 1 件购物袋）：移动 390×844 与桌面 1440×900 均出现该行；读取到 `href=https://wa.me/12025798256`、`target=_blank`、`rel=noopener noreferrer`；位置在支付表单下方、不遮挡 PAY 按钮。截图 `loop-assets/review/v64/live-checkout-mobile.png`、`live-checkout-desktop-link.png`。

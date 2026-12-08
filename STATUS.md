@@ -1,5 +1,15 @@
 # STATUS
 
+## v64 · 结账页 WhatsApp 求助链接（2026-12-08 CST）
+
+**结果：已上线。source `52fc1ba`，Vercel 部署 `JEHYZMTkYAE8sWTJdkgHkHECXLzH`，真浏览器核验通过。**
+
+- 改动：`src/app/checkout/page.tsx` 支付区下方新增一行，文案逐字 `Having problem with your payment? Talk to us`，链接 `https://wa.me/12025798256`，新标签页、`rel=noopener noreferrer`。仅 1 文件 +7 行。
+- 结账英文修复未动：`locale: "en"`、`locale=en_US` 原样保留。
+- `npm ci` + `npm run build` exit 0、0 报错。
+- 部署：source `3d4bb91 → 52fc1ba`，Vercel git 部署成功（commit status success，2026-12-08T04:34:47Z，ID `JEHYZMTkYAE8sWTJdkgHkHECXLzH`）。
+- 线上核验：注入 1 件购物袋后，移动 390×844 与桌面 1440×900 均渲染该行；`href`、`target=_blank`、`rel` 均正确，位置在支付表单下方、不挡 PAY。截图 `loop-assets/review/v64/`。
+
 ## v63 · Cinque Terre 功能性翻译 + FAB 草稿（2026-12-08 CST）
 
 **结果：任务 2、3 完成；任务 1 按指令未动。未部署、未改 main。**
