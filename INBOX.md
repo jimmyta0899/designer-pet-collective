@@ -1,26 +1,37 @@
-# INBOX v64 — Pet：结账页加 WhatsApp 求助链接
+# INBOX v65 — Pet：做 Reel v4（绿开场 + 绿结尾收尾，无中文）
 
 ## 任务（1 件，做完即交）
 
-在结账页 `/checkout/` 加一行 WhatsApp 求助链接。
+把品牌原片做成 Reel v4，今晚 21:00 前交货，等 Jimmy 批了 21:00–23:00 发主页。
 
-- 文案（Jimmy 原话，照写）：**Having problem with your payment? Talk to us**
-- 链接：`https://wa.me/12025798256`（WhatsApp +1 (202) 579-8256，站上唯一联系方式），新标签页打开。
-- 位置：结账页支付区域下方、PAY 按钮附近，一眼能看到；不得遮挡 Stripe / PayPal 表单和 PAY 按钮；手机和桌面都要正常。
-- 只加这一行，不动其他任何东西。
+## 素材（都在 loop 分支 loop-assets/ 里）
+
+- 底片：`loop-assets/videos/rowrowland-live-portrait-84s.mp4`（84.5 秒，960×1280，已去中文版，原片 91.3 秒剪掉结尾演职表卡后的版本，直接用，不要再剪任何内容）
+- 标题帧：`loop-assets/reel/canva-reel-frame-960x1280.png`（960×1280，Canva 设计的黑底白字：上半 slogan，下半 MAGNETIC SQUARES）
+- 绿卡：`loop-assets/reel/green-opening-960x1280.png`（960×1280，全幅绿色像素狗开场卡，无中文）
+
+## 做法（ffmpeg，一步都不要省）
+
+1. 底片中间视频区两侧灰条涂黑：x 0–45 和 x 914–960，y 425–916。
+2. 标题帧上半（y 0–425）叠到 (0,0)，下半（y 916–1280）叠到 (0,916)，全片都叠。
+3. 开头 0–1.967 秒用绿卡全幅覆盖（不要黑边不要标题帧，纯绿开场）。
+4. 音频最后 2 秒淡出（afade t=out st=82.5 d=2），不要硬切。
+5. 片尾再接 2 秒绿卡（全幅，无声），收尾。
+6. 输出：960×1280，86.5 秒，H.264 + AAC，faststart。
 
 ## 铁律
 
-- 英文 only，不加任何中文；不加邮箱；不改价格、运费、退换政策。
-- **绝不动结账英文修复**：Stripe Elements `locale: "en"`、PayPal SDK `locale=en_US`（提交 e9406f25）原样保留。
-- 不动其他页面；不改任何现有结账逻辑。
+- 全片零中文：底片、标题帧、绿卡三样里本来就没有中文，不要加任何中文，也不要把 91.3 秒原片里的中文演职表卡加回来。
+- 不要剪掉正片任何内容，不要重新剪辑、不要蒙太奇，只做上面 6 步。
+- 绿卡开头结尾各 2 秒左右，开头 1.967 秒是原片绿卡的实际时长。
 
-## 执行
+## 交货
 
-- 在 `source` 分支改代码，本地 `npm ci` + `npm run build` 必须通过，部署到生产。
-- 交货：source 提交号 + 生产部署 ID + STATUS 回执；并说明在真浏览器里核过结账页能看到这行、链接能点开 WhatsApp。
+- 成品上传到 `loop-assets/reel/rowrowland-reel-canva-v4.mp4`（loop 分支）。
+- 回执写清楚：提交号、时长（应为 86.5 秒）、逐帧核过哪几个时间点（t=0 绿开场、t=2.5 黑边正片、t=84 猫结尾卡、t=85.5 绿收尾、t=86.4 最后一帧绿）、音频淡出已核、零中文已核。
 
 ## 现状锚点
 
-- 生产在 `source` 3d4bb915，Vercel 已 READY；主域名 thecomplexion.com 已切到 Vercel，HTTPS 正常（2026-12-08 12:21 核过）。
-- 结账英文已于 2026-12-08 12:22 在中文浏览器里实测全英文通过。
+- v1（84.5 秒黑边版）和 v2/v3（91.3 秒完整版）都已做过，v3 结尾带了中文演职表卡，Jimmy 明确不要中文，v4 改回 84.5 秒底片 + 绿卡收尾。
+- 配文已定：Most bowls travel. Ours snaps. Our unique Magnetic Squares — one click, no spilt, no tilt.
+- 今晚 21:00–23:00 发 The Complexion 主页（Page ID 522871587573674），另有一条小组故事帖同窗口发。
