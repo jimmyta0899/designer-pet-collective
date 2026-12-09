@@ -1,5 +1,9 @@
 # STATUS
 
+## v69 · GSC + Bing 接入 — 等登录（2026-12-09 EST）
+
+按 INBOX v69 巡检浏览器登录态：仅 `WorkBuddy Browser` 可用，无 Chrome 扩展连接，看不到 Chrome 中已登录标签。GSC 跳转到 `signin/rejected`，Bing 停在 `/about`，均非登录态。未创建属性、未下载验证文件、未部署、未提交 sitemap；未触碰账号与密码。记为**等登录**，不算失败。触发后继续步骤 2–6。
+
 ## v64 · 结账页 WhatsApp 求助链接（2026-12-08 CST）
 
 **结果：已上线。source `52fc1ba`，Vercel 部署 `JEHYZMTkYAE8sWTJdkgHkHECXLzH`，真浏览器核验通过。**

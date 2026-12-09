@@ -416,3 +416,15 @@ SHOP THE BOWLS / SHOP THE FASHION / Back to the store →
 - `npm ci` + `npm run build`：exit 0、0 报错。
 - source 提交 **`52fc1ba`**（父 `3d4bb91`），已推 `source`；Vercel Git 部署成功：commit status `Vercel` = success，部署 **`JEHYZMTkYAE8sWTJdkgHkHECXLzH`**（2026-12-08T04:34:47Z，target `vercel.com/info-43743955/thecomplexion/…`）。
 - 线上核验（真浏览器，注入 1 件购物袋）：移动 390×844 与桌面 1440×900 均出现该行；读取到 `href=https://wa.me/12025798256`、`target=_blank`、`rel=noopener noreferrer`；位置在支付表单下方、不遮挡 PAY 按钮。截图 `loop-assets/review/v64/live-checkout-mobile.png`、`live-checkout-desktop-link.png`。
+
+---
+
+## v69 回执 · 2026-12-09 (EST) — 等登录
+
+**结论：GSC / Bing 尚未验证，sitemap 未提交。按 INBOX v69「如果还没登录，不自己登录、不报错走人」，记为等登录，不算失败。**
+
+- 浏览器环境实测：可用实例只有 `WorkBuddy Browser`（IAB），没有 Chrome 扩展连接，因此看不到 Jimmy 在 Chrome 里已登录的标签页。
+- GSC：打开 `https://search.google.com/search-console` 被带到 `/about`，DOM 只有指向 `accounts.google.com/ServiceLogin` 的「立即使用」链接；随后落到 `signin/rejected`（`idnf=info@christopherbu.com`）。确认 IAB 内 **GSC 未登录**。
+- Bing：可见标签页停在 `https://www.bing.com/webmasters/about`，非登录态控制台；导航到控制台超时。确认 IAB 内 **Bing 未登录**。
+- 未做（严格遵守红线）：未输入任何账号密码、未请求验证码、未创建 GSC/Bing 属性、未下载或写入验证文件、未部署、未提交 sitemap、未改 INBOX/REVIEW/PLAN。
+- 下一步触发：Jimmy 在 WorkBuddy Browser 中登录 GSC 与 Bing，或连接 Chrome 扩展让我接管已登录标签页；随后按 INBOX v69 步骤 2–6 继续执行。
