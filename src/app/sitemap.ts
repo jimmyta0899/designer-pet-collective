@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/", 1.0),
     // Transactional pages (/cart/, /checkout/, /account/) are noindex and stay out.
     entry("/blogs/guides/", 0.6),
+    entry("/faq/", 0.5),
     ...LISTED_PRODUCTS.map((p) => entry(`/products/${p.slug}/`, 0.8)),
     ...COLLECTIONS.map((c) => entry(`/collections/${c.slug}/`, 0.7)),
     ...BRAND_SLUGS.map((b) => entry(`/brands/${b}/`, 0.7)),

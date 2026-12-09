@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { POSTS } from "@/lib/blog";
 import { JOURNAL_POST } from "@/lib/brand-content";
@@ -29,6 +30,27 @@ function textOf(item: unknown): string {
     for (const v of [o.p, o.text, o.body]) if (typeof v === "string") return v;
   }
   return "";
+}
+
+/** Render the small markdown subset used in polished posts: **bold** and [label](/internal-path). */
+function renderInline(text: string): ReactNode[] {
+  const out: ReactNode[] = [];
+  const re = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g;
+  let last = 0, k = 0, m: RegExpExecArray | null;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    const tok = m[0];
+    if (tok.startsWith("**")) {
+      out.push(<strong key={k++}>{tok.slice(2, -2)}</strong>);
+    } else {
+      const mm = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(tok);
+      if (mm) out.push(<Link key={k++} href={mm[2]} className="underline underline-offset-4 hover:opacity-70">{mm[1]}</Link>);
+      else out.push(tok);
+    }
+    last = m.index + tok.length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
 }
 
 export function generateStaticParams() {
@@ -177,8 +199,8 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           <div className="space-y-10">
             {post.sections.map((s, i) => (
               <section key={i}>
-                <h2 className="display text-3xl mb-4">{s.h}</h2>
-                <p className="leading-[1.8]" style={{ color: "var(--stone)" }}>{s.p}</p>
+                {s.h && <h2 className="display text-3xl mb-4">{s.h}</h2>}
+                <p className="leading-[1.8]" style={{ color: "var(--stone)" }}>{renderInline(s.p)}</p>
               </section>
             ))}
           </div>
@@ -189,6 +211,17 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
               <div className="grid grid-cols-2 gap-5">
                 {related.map((p, i) => <ProductCard key={p.slug} product={p} index={i} />)}
               </div>
+            </section>
+          )}
+
+          {post.readNext && post.readNext.length > 0 && (
+            <section className="mt-14 pt-10 border-t hairline">
+              <div className="micro-label mb-6">Read next</div>
+              <ul className="space-y-3">
+                {post.readNext.map((r, i) => (
+                  <li key={i}><Link href={r.href} className="display text-xl hover:underline">{r.label}</Link></li>
+                ))}
+              </ul>
             </section>
           )}
         </div>

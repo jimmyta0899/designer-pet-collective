@@ -12,9 +12,195 @@ export type Post = {
   intro: string;
   sections: { h: string; p: string }[];
   products: string[]; // related product slugs
+  readNext?: { label: string; href: string }[];
 };
 
 export const POSTS: Post[] = [
+  {
+    slug: "bowl-that-stays-put",
+    title: "The Bowl That Stays Put: Why Square Magnetic Bases End Mealtime Sliding",
+    category: "FEEDING",
+    keyword: "bowl that stays put",
+    date: "2026-12-09", readMin: 6,
+    intro: "You know the sound: a bowl skidding across the floor, then kibble under the cabinet. You kneel to pick it up, and tomorrow it happens again. A bowl that slides is not a small annoyance. It is a meal you clean up after instead of enjoying.",
+    products: ["wind-erosion-slow-feeder-dog-bowl", "landform-magnetic-bowl-set"],
+    sections: [
+      { h: "", p: "Most non-slip bowls answer this with a rubber ring. Rubber grips smooth tile and gives up everywhere else: grout lines, a rug, a dusty floor, the lip where two boards meet. The ring wears, hardens, and slides more than it grips. The [Landform bowls](/brands/rowrowland) take a different route: each one seats on a square magnetic base, so the push goes into a weighted assembly rather than a loose dish. The bowl lifts straight off for washing. The magnet holds it in place during a normal meal. It is not a lock, and a determined pet can still lift the bowl off." },
+      { h: "", p: "The square shape does more work than people expect. Two round bases can only touch at one point, so round bowls stay separate objects. Square edges sit flush, which means two bases can be pushed into one surface. A food bowl and a water bowl can share a block with no gap for a paw to hook into." },
+      { h: "", p: "Pick the shape for the eater, not the other way round. Wind Erosion is the slow feeder for a dog that gulps. Volcano is the deep bowl for a dog that leans on the rim. Giant Rock is the low, wide mouth for an animal that eats close to the floor. Lake is the ripple plate that slows a fast eater and keeps a cat's whiskers clear of the side. All four seat on the same [base](/products/landform-magnetic-bowl-set)." },
+      { h: "", p: "One base and one bowl is a complete setup. The bowls are sold individually, so a second shape costs only the bowl, and a worn bowl is replaced without replacing the base: $24.99 in PP, $29.99 in silicone or stainless. A single bowl runs $79.99 for Wind Erosion, $81.99 for Giant Rock, $83.99 for Volcano and $85.99 for Lake. If you want the feeding and dressing sorted together, the bowl-and-collar sets sit between $159.98 and $165.98." },
+      { h: "", p: "One honest limit: a magnetic base grips best on a hard, flat floor. On a thick rug the block stays together but the rug itself can slide. That is a different problem with a different fix." },
+      { h: "", p: "Delivery is 2-4 weeks. Two or more items totalling $89 or more ship free, with the felt sponge excluded from that $89. Below that, orders of tees and sponges only ship for $5.99 and other orders for $9.99." }
+    ],
+    readNext: [
+      { label: "Wind Erosion slow feeder", href: "/products/wind-erosion-slow-feeder-dog-bowl" },
+      { label: "The Landform magnetic bowl set", href: "/products/landform-magnetic-bowl-set" },
+      { label: "RowRowland brand page", href: "/brands/rowrowland" }
+    ],
+  },
+  {
+    slug: "lake-vs-wind-erosion-slow-feeder",
+    title: "Lake Ripple vs Wind Erosion: Which Slow-Feeder Bowl Fits Which Eater",
+    category: "FEEDING",
+    keyword: "lake vs wind erosion slow feeder",
+    date: "2026-12-09", readMin: 6,
+    intro: "A dog that finishes its dinner before you sit down, then brings it back up, does not need a different food. It needs a different bowl. The two slow feeders in the Landform range solve that problem in different ways, and choosing between them comes down to what kind of eater you have.",
+    products: ["lake-slow-feeder-cat-bowl", "wind-erosion-slow-feeder-dog-bowl", "volcano-dog-bowl"],
+    sections: [
+      { h: "", p: "[Wind Erosion](/products/wind-erosion-slow-feeder-dog-bowl) is the one for speed. Its surface is modelled on wind-worn ground, with ridges and hollows that break a mouthful into smaller passes. The nose has to travel and the tongue has to work around an edge, so a gulp becomes a sequence of bites and the meal takes longer. That extra time is the whole point for a dog that eats too fast." },
+      { h: "", p: "[Lake](/products/lake-slow-feeder-cat-bowl) is the one for sensitivity. Its surface is concentric waves rather than ridges, and the plate is shallower. Food spreads across a wider area, so a cat or small dog works around the plate instead of standing in one spot. The low profile keeps the sides away from the face. A deep, narrow bowl presses whiskers against the rim with every bite, and plenty of cats answer that by eating from the centre only or dragging food onto the floor. If that is your mealtimes, the shape of the bowl is the variable." },
+      { h: "", p: "The split is fairly clean. Speed and gulping point to Wind Erosion. Tentative eating, left food, or pawing at the bowl point to Lake. A household with a fast dog and a sensitive cat does not have to choose: both fit the same square magnetic base and can sit side by side as one block. It is not a lock, and a determined pet can still lift the bowl off." },
+      { h: "", p: "Two other shapes complete the range. [Volcano](/products/volcano-dog-bowl) is the deep bowl for a dog that leans on the rim. [Giant Rock](/products/giant-rock-cat-bowl) is the low, wide plate for an animal that prefers to eat near the floor or has a shorter muzzle." },
+      { h: "", p: "You do not need the whole range to start. One bowl on one base works, and because every Landform bowl fits the same base, the next shape is only a bowl. Replacements are $24.99 in PP and $29.99 in silicone or stainless. The four bowls are $79.99 for Wind Erosion, $81.99 for Giant Rock, $83.99 for Volcano and $85.99 for Lake. The bowl-and-collar sets run from $159.98 to $165.98 if you want the feeding piece and a collar in one order." },
+      { h: "", p: "A slow feeder changes how an animal eats, and some resist it for the first few meals. Offer the new bowl at a normal mealtime with the usual food. If a cat refuses outright, Lake's ripple surface is the gentler of the two shapes." },
+      { h: "", p: "Delivery is 2-4 weeks. Two or more items totalling $89 or more ship free, with the felt sponge excluded from that threshold. Below that, orders of tees and sponges only ship for $5.99 and other orders for $9.99." }
+    ],
+    readNext: [
+      { label: "Lake ripple slow feeder", href: "/products/lake-slow-feeder-cat-bowl" },
+      { label: "Wind Erosion slow feeder", href: "/products/wind-erosion-slow-feeder-dog-bowl" },
+      { label: "Volcano deep bowl", href: "/products/volcano-dog-bowl" }
+    ],
+  },
+  {
+    slug: "whisker-fatigue-wide-low-bowls",
+    title: "Whisker Fatigue Is Real: Wide, Low Bowls for Cats",
+    category: "FEEDING",
+    keyword: "whisker fatigue wide low bowls",
+    date: "2026-12-09", readMin: 6,
+    intro: "If your cat eats from the middle of the bowl, flicks kibble onto the floor, or walks away with food still in the dish, look at the bowl before you blame the cat. A deep, narrow dish presses the whiskers against the rim on every bite. Over a meal, twice a day, that is a lot of contact a cat did not ask for.",
+    products: ["lake-slow-feeder-cat-bowl", "giant-rock-cat-bowl"],
+    sections: [
+      { h: "", p: "Each whisker sits in a follicle packed with nerve endings. It is how a cat reads width and clearance, which is why they can judge a gap you would swear is too narrow. A bowl that bends those whiskers inward is asking them to report \"too tight\" for the whole meal. Some cats tolerate it. Others eat less, scoop with a paw, or take their food elsewhere. Owners read that as fussiness. Often it is geometry." },
+      { h: "", p: "The fix is wide and low, together. A wide bowl gives the whiskers clearance at the sides. A shallow one lets the cat reach the food without pushing its muzzle deep enough for the rim to touch. That is what \"whisker-friendly\" means in practice, and it is a shape, not a claim on a label. Plenty of bowls marketed as \"less mess\" are tall, which is exactly the wrong direction for whiskers." },
+      { h: "", p: "Two shapes in the [designer dog bowls](/collections/designer-dog-bowls/) range fit the geometry. [Lake](/products/lake-slow-feeder-cat-bowl) is the ripple slow feeder: low profile, wide surface, and a gentle wave that spreads food out so the cat works across the bowl rather than driving its face into a corner. [Giant Rock](/products/giant-rock-cat-bowl) is the low, wide plate, the closest thing in the range to a plate, for a cat that prefers to eat with its head near the floor." },
+      { h: "", p: "Water deserves the same attention. A cat that avoids a narrow food bowl often avoids a narrow water bowl for the same reason. A wide water bowl, changed daily, is a cheap habit that gets skipped because the food bowl gets all the attention. If you are replacing one, replace both. Because the Landform bowls share the square magnetic base, a food bowl and a water bowl can sit as one stable block. A cat that hooks a paw over a light dish moves it, and a moved dish is a skipped meal. The magnet holds the bowl where you put it during normal use, and the bowl still lifts out for washing. It is not a lock, and a determined pet can still lift the bowl off." },
+      { h: "", p: "Prices are $85.99 for Lake and $81.99 for Giant Rock, with Wind Erosion at $79.99 and Volcano at $83.99 if the household also has a fast-eating dog. Replacement bowls are $24.99 in PP and $29.99 in silicone or stainless, so the base does not need replacing when a bowl wears out. If you are unsure which shape your cat will accept, start with the lower one. Height is the variable most cats react to first, and the easiest to change." },
+      { h: "", p: "Delivery is 2-4 weeks. Two or more items totalling $89 or more ship free, with the felt sponge excluded from that $89. Below that, orders of tees and sponges only ship for $5.99 and other orders for $9.99." }
+    ],
+    readNext: [
+      { label: "Lake ripple slow feeder", href: "/products/lake-slow-feeder-cat-bowl" },
+      { label: "Giant Rock low, wide bowl", href: "/products/giant-rock-cat-bowl" },
+      { label: "Shop all designer dog bowls", href: "/collections/designer-dog-bowls" }
+    ],
+  },
+  {
+    slug: "how-to-clean-magnetic-pet-bowl",
+    title: "How to Clean a Magnetic Pet Bowl",
+    category: "CARE",
+    keyword: "how to clean magnetic pet bowl",
+    date: "2026-12-09", readMin: 6,
+    intro: "The part everyone forgets when cleaning a magnetic bowl is the part that holds the magnets. Get the bowl clean and leave the base wet, and you have done the half that matters less. The routine is short once you know which half gets washed and which half gets wiped.",
+    products: ["landform-magnetic-bowl-set", "rrl-wool-felt-sponge"],
+    sections: [
+      { h: "", p: "**Separate first.** Lift the bowl off the base. The magnet holds the bowl in place during normal use but is not a lock, so a straight pull releases it. Do this over the counter rather than the floor: a bowl that has just held food is slippery." },
+      { h: "", p: "**Wash the bowl on its own.** Warm water, a little washing-up liquid, a soft sponge. Work on the inner surface, the rim, and the outside where a tongue reaches, then rinse until the water runs clear. A slow-feeder surface, Wind Erosion or Lake, traps food in its ridges and ripples. A flat sponge skims over those channels. Use a brush there." },
+      { h: "", p: "**Wipe the base; do not wash it.** The magnets sit inside an ABS shell. A damp cloth with a drop of washing-up liquid is enough for the top face where the bowl seats, the edges, and the underside. Dry it with a cloth and leave it a few minutes in the air before the bowl goes back on. Water trapped between the bowl and the base is the one thing worth avoiding. No soaking, no sink, no hot cycle, nothing heavy stacked on it." },
+      { h: "", p: "**Reassemble dry.** Bowl back on, press down, check it sits flat. If it rocks, something is caught between the two surfaces, usually a grain of kibble." },
+      { h: "", p: "How often matters more than technique. A food bowl wants washing after every meal, or at least daily. A water bowl wants fresh water daily and a wash every day or two, since a film builds up on the inside that a daily rinse keeps in check. The base needs a wipe when it looks dirty and a proper wipe-down weekly." },
+      { h: "", p: "Two shortcuts are worth having. Keep a second bowl so one can dry while the other is in use; replacements are $24.99 in PP and $29.99 in silicone or stainless, and the [base](/products/landform-magnetic-bowl-set) does not need replacing. Dry the bowl upside down on a rack, because water pools in a slow-feeder surface and takes much longer to leave that way." },
+      { h: "", p: "If a bowl keeps a smell after washing, or a surface goes rough where it used to be smooth, replace the bowl, not the base. That is the point of a modular system: the part that wears out is the part you can swap. The [felt sponge](/products/rrl-wool-felt-sponge) is the small add-on that keeps a bowl dry between meals." },
+      { h: "", p: "Delivery is 2-4 weeks. Two or more items totalling $89 or more ship free, with the felt sponge excluded from that $89. Below that, orders of tees and sponges only ship for $5.99 and other orders for $9.99." }
+    ],
+    readNext: [
+      { label: "Replacement bowl and base range", href: "/products/landform-magnetic-bowl-set" },
+      { label: "RRL felt sponge", href: "/products/rrl-wool-felt-sponge" },
+      { label: "RowRowland brand page", href: "/brands/rowrowland" }
+    ],
+  },
+  {
+    slug: "mmchokk-pet-fashion-house",
+    title: "MMCHOKK: The Hong Kong Pet Fashion House",
+    category: "BRAND",
+    keyword: "mmchokk pet fashion house",
+    date: "2026-12-09", readMin: 6,
+    intro: "Most pet clothes are a human pattern scaled down with a logo added. If you have ever bought one, you know how it goes: the shape does not hold, the hardware gives up, and the finish looks like an afterthought up close. [MMCHOKK](/brands/mmchokk) treats a collar, a harness or a knit as a designed object with the same expectations you would apply to a bag.",
+    products: ["european-crystal-dog-collar", "matching-dog-and-owner-tee"],
+    sections: [
+      { h: "", p: "The founder, Patrick Kong, trained in shoe and bag design at POLIMODA in Florence, then fashion styling at Central Saint Martins in London. Sixteen years in design and product development followed, including work with NINE WEST, MARIA LUISA, SHARON WAUCHON and CERRUTI 1881, and design leadership at JOY & PEACE and DISSONA. That background explains why the pieces are built the way they are: hardware chosen for the load it carries, straps finished on both faces, the inside of a collar treated as a surface that touches skin rather than the hidden side. None of that shows in a product shot. It shows after a month of daily use." },
+      { h: "", p: "As a PETA-certified pet brand, MMCHOKK makes a claim specific enough to check: no animal testing, plant-based materials, and no leather, fur or silk. The materials are biodegradable PU and recycled pineapple fibre, made to EU environmental standards. The crystal work draws on a 300-year Czech tradition, with triple-plated hardware to resist corrosion. A [crystal collar](/products/european-crystal-dog-collar) reads as jewellery at close range and still works as walking kit." },
+      { h: "", p: "The brand was founded in 2022 and keeps a deliberately narrow range: the collar, the harness, the [matching tee](/products/matching-dog-and-owner-tee), and knitwear. Matching human-and-pet dressing is the idea behind it. The pieces are designed so the human half and the dog half belong to the same visual language, which is why the store carries both halves rather than a hundred variations of one." },
+      { h: "", p: "There is a real record behind the label. Grazia China and ELLE China have covered the brand; it has been invited to show at the MIPEL fashion weeks in Hong Kong, Shanghai and Milan, and opened the third Shanghai Pet Fashion Week in October 2024. It sells online in the UK, through ZOZO in Japan, and in stores including Seibu Shibuya in Tokyo, Eslite in Taipei and bowwow in Taichung. Its domestic market carries 23 stores and it has three physical stores in Japan. The collaborations with PEIEN on human chokers and hair ties with matching pet collars, and with CILINPARK on the LOVE & PEACE series, belong to the brand's story rather than to this store's shelves." },
+      { h: "", p: "Delivery is 2-4 weeks. Two or more items totalling $89 or more ship free, with the felt sponge excluded from that $89. Below that, orders of tees and sponges only ship for $5.99 and other orders for $9.99." }
+    ],
+    readNext: [
+      { label: "MMCHOKK brand page", href: "/brands/mmchokk" },
+      { label: "European crystal collar", href: "/products/european-crystal-dog-collar" },
+      { label: "Matching dog and owner tee", href: "/products/matching-dog-and-owner-tee" },
+      { label: "Journal", href: "/blogs/guides/" }
+    ],
+  },
+  {
+    slug: "czech-crystal-dog-collar",
+    title: "Czech Crystal on a Dog Collar: What It Is and How to Care for It",
+    category: "STYLE",
+    keyword: "czech crystal dog collar",
+    date: "2026-12-09", readMin: 5,
+    intro: "A crystal collar is jewellery that has to survive a walk. Something that catches light also gets pulled through a hedge, rained on, and handled every day. The difference between a well-made piece and a decorated strap is usually in the two things a product shot never shows: the hardware and the setting.",
+    products: ["european-crystal-dog-collar", "european-crystal-dog-harness", "cinque-terre-dog-harness"],
+    sections: [
+      { h: "", p: "The crystal in MMCHOKK's pieces draws on a 300-year Czech tradition, and the hardware is triple-plated to resist corrosion. That matters more on a dog than on a necklace. A collar sits against skin, picks up rain, mud and road salt, and gets handled daily. Plating is the first thing to fail on cheap hardware, and it fails quietly: the surface looks fine until the base metal shows at the edges." },
+      { h: "", p: "Then there is the setting. A stone glued on will come off. A stone set into a structure has something holding it. Look at the back of the work as well as the front. The underside tells you how the stones are held and how the strap is finished." },
+      { h: "", p: "Here is the honest limit, stated up front: a crystal collar is for walking, photographs and the ordinary business of being seen. It is not a training collar and not a tie-out. If your dog pulls hard, use a [crystal harness](/products/european-crystal-dog-harness) at $119.99 for the load and let the collar be the finishing piece. That is what the matching harness is for." },
+      { h: "", p: "For care, keep the routine simple. Wipe the strap with a soft dry cloth after a walk, and if it has been in rain, let it dry flat away from direct heat rather than leaving it damp in a bag. Run a thumb along the stones from time to time; any stone that moves is one to watch, and a piece with a loose stone should come off rather than be discovered in the street. Take the collar off overnight and whenever the dog is alone and unattended. Store it flat or hanging, not crushed at the bottom of a bag with keys. The brand's specific cleaning instructions for the crystal and the plating are still pending confirmation, so treat the finish with care until they are published." },
+      { h: "", p: "Two collars last longer than one. A collar worn every day takes constant abrasion at the same points; alternating gives the plating and the strap a rest. If the crystal piece is for occasions, keep a plain collar for the muddy walk and change at the door." },
+      { h: "", p: "The [crystal dog collar](/collections/crystal-dog-collars/) range is built to be worn as a set: collar and [harness](/products/european-crystal-dog-harness) use the same crystal work, so the collar is the visible piece and the harness takes the strain. If you want the finish without the crystal, the [Cinque Terre harness](/products/cinque-terre-dog-harness) is the other option. What a crystal collar is not: a claim about gem grading, or something indestructible. It is a designed object with a finish worth protecting." },
+      { h: "", p: "Delivery is 2-4 weeks. Two or more items totalling $89 or more ship free, with the felt sponge excluded from that $89. Below that, orders of tees and sponges only ship for $5.99 and other orders for $9.99." }
+    ],
+    readNext: [
+      { label: "European crystal collar", href: "/products/european-crystal-dog-collar" },
+      { label: "European crystal harness", href: "/products/european-crystal-dog-harness" },
+      { label: "Cinque Terre harness", href: "/products/cinque-terre-dog-harness" }
+    ],
+  },
+  {
+    slug: "matching-outfits-with-your-dog",
+    title: "Matching Outfits with Your Dog: How to Style Human-Pet Looks",
+    category: "STYLE",
+    keyword: "matching outfits with your dog",
+    date: "2026-12-09", readMin: 6,
+    intro: "Matching outfits go wrong in one predictable way: identical print, identical proportion, two creatures dressed as a photocopy. The fix is not to match less. It is to share one element and let everything else stay quiet, so the photograph reads as a family rather than a costume.",
+    products: ["matching-dog-and-owner-tee", "perfectly-paired-set"],
+    sections: [
+      { h: "", p: "Start with one shared thing. A print, a colour, or a piece of hardware: pick one. If the dog's tee carries the print, plain trousers and a plain lead do the rest. The eye needs one thing to recognise across the two of you. This is what MMCHOKK built the [matching sets](/collections/matching-sets/) around: the human half and the dog half belong to the same visual language, not two unrelated shirts." },
+      { h: "", p: "Let proportion do the work. A dog tee and a human tee in the same print will never hang the same way, and they should not try. What makes the pairing read is that the print sits at the same visual weight on both: a chest print on the human, a back panel on the dog. Same idea, different scale." },
+      { h: "", p: "Match the occasion. The [matching tee](/products/matching-dog-and-owner-tee) is for a walk, a café, a photograph at home. It is not for a muddy trail. Start with the dog piece, live with it for a week, then decide whether you want the human half. When you are ready, the [perfectly paired set](/products/perfectly-paired-set) puts both tees in one order at $99.98, which is $49.99 for each tee added together. No bundle discount is hidden in that number." },
+      { h: "", p: "Keep the palette to two colours and one accent. If the dog's tee is the statement, the human's job is to frame it. Decide who leads: usually the dog, with the print on the dog and a solid on the human picking up one of its colours. When the human leads, the dog's piece should be the quieter one. Matching does not mean equal." },
+      { h: "", p: "A [crystal collar](/products/european-crystal-dog-collar) on the dog and a plain outfit on the human is the same idea without the matching tee. One piece carries the look and the human becomes the frame, which is how jewellery styling works. Then photograph it properly. Get low: a shot from standing height makes a small dog look like an accessory. Kneel or put the phone at the dog's eye level, and the print reads across both subjects." },
+      { h: "", p: "One lead, one collar, one harness. If the dog is wearing the crystal collar, skip the patterned harness. If the harness is the piece, keep the collar plain or leave it off. Matching outfits are a photograph, not a personality. The point is the fifteen minutes when the two of you look like you belong together. After that, the dog goes back to being a dog and the tee goes in the wash." },
+      { h: "", p: "Delivery is 2-4 weeks. Two or more items totalling $89 or more ship free, with the felt sponge excluded from that $89. Below that, orders of tees and sponges only ship for $5.99 and other orders for $9.99." }
+    ],
+    readNext: [
+      { label: "Matching dog and owner tee", href: "/products/matching-dog-and-owner-tee" },
+      { label: "Perfectly paired set", href: "/products/perfectly-paired-set" },
+      { label: "MMCHOKK brand page", href: "/brands/mmchokk" }
+    ],
+  },
+  {
+    slug: "how-to-measure-dog-harness-collar",
+    title: "How to Measure Your Dog for a Harness or Collar",
+    category: "FIT",
+    keyword: "how to measure dog harness collar",
+    date: "2026-12-09", readMin: 6,
+    intro: "Most harness returns are measuring mistakes, not sizing mistakes. A tape held loosely, a dog that tucks its chin, a number taken from the wrong part of the body: any one of those turns a correct size into a piece that gets sent back. Two measurements, taken the right way, avoid most of it.",
+    products: ["european-crystal-dog-collar", "european-crystal-dog-harness"],
+    sections: [
+      { h: "", p: "You need a soft tailor's tape, or a piece of string and a ruler. A second pair of hands helps. Treats are essential." },
+      { h: "", p: "**Collar: the neck where the collar actually sits.** Not the top of the neck and not the base of the skull. Slip the tape around where the collar will rest, snug but not tight, and note the number. Then check the room: you should be able to slide two fingers under the tape. If you cannot, it is too tight; if a whole hand fits, it is too loose. The [collar](/collections/designer-dog-collars/) is sized by the neck measurement, not by the length of the strap." },
+      { h: "", p: "**Harness: two numbers, not one.** A harness sized on the neck alone will not sit right. Take the neck as above, then the chest girth: the widest part of the ribcage, just behind the front legs. Run the tape all the way around, under the belly and up the other side, keeping it level. That chest number decides the fit, and it is the one most people get wrong by measuring too far forward. The [crystal harness](/products/european-crystal-dog-harness) and the plain styles use the same method." },
+      { h: "", p: "**Measure standing, not sitting.** A sitting dog compresses the chest and shortens the back. A standing dog gives you the number the harness will actually meet. Take each number twice and use the larger one if they differ by more than a little. A slightly roomy harness can be adjusted; a tight one cannot." },
+      { h: "", p: "**Measure the dog you have.** A winter coat adds bulk under a harness and a summer clip removes it. If the harness will be worn over clothing, measure with the clothing on." },
+      { h: "", p: "**Between sizes, go up.** A collar one notch loose still holds; one notch tight rubs. A harness slightly large can be tightened at the straps; one that is small will chafe at the shoulder. A collar carries identification and looks, a harness carries load, so size each on its own terms. The [crystal collar](/products/european-crystal-dog-collar) is the finishing piece in the range." },
+      { h: "", p: "**Check the product page before you order.** The sizes we stock and the measurements the brand publishes are listed there. Where no size chart is published, we do not invent one. If a size is not listed, ask before ordering." },
+      { h: "", p: "**Fit check on arrival.** Collar: two fingers under the strap, and it should not slide over the head when the dog shakes. Harness: straps flat, chest panel untwisted, no rubbing at the armpit after a short walk. Walk the dog indoors first, then check for red marks." },
+      { h: "", p: "Puppies and young dogs change shape quickly. A harness that fits at four months may not fit at six, so measure again before a second purchase rather than assuming the first size still applies." },
+      { h: "", p: "Delivery is 2-4 weeks. Two or more items totalling $89 or more ship free, with the felt sponge excluded from that $89. Below that, orders of tees and sponges only ship for $5.99 and other orders for $9.99. Returns run for 30 days: request within 15 days of delivery, send back within 15 days of the request, with refunds in 5-10 business days." }
+    ],
+    readNext: [
+      { label: "European crystal collar", href: "/products/european-crystal-dog-collar" },
+      { label: "European crystal harness", href: "/products/european-crystal-dog-harness" },
+      { label: "Journal", href: "/blogs/guides/" }
+    ],
+  },
   {
     slug: "how-to-slow-down-a-dog-that-eats-too-fast",
     title: "How to Slow Down a Dog That Eats Too Fast",
