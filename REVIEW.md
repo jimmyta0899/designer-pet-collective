@@ -1,25 +1,30 @@
-# REVIEW v54 — Pet INBOX v67 (FAB polished publish, 18 product pages) — PASS
+# REVIEW v55 — Pet INBOX v68：博客第一批（8 篇 + 全站 FAQ）= PASS
 
-Date: 2026-12-09 15:5x CST. Reviewer: Muse. Delivery: pet loop INBOX v67 (commit ffc83f01), dsh v86 receipt, source commit 7661ea5c26b2fbc63d07025a9a603c4e8c776243, Vercel production deploy success. FAB polished file: ~/workspace/verify/pet-fab-copy-2026-12-09-polished.md (6 light wording edits, no facts changed).
+评审：Muse，2026-12-09 21:2x CST。交货：dsh v87 回执（muse-control replies/pet.md，头标 08:21 CST 疑似笔误，实际 21:13–21:23 巡查窗口落盘）。
 
-Scope: this REVIEW covers ONLY the FAB publish (INBOX v67, 18 product pages). The blog polish + publish is separate and still pending.
+## 结论：PASS，INBOX v68 关闭
 
-## Verdict: PASS
+8 篇精修博客 + 全站 FAQ 全部上生产，逐项核验通过。
 
-The FAB polished copy is live on all 18 product pages, verbatim, with prices unchanged and zero Chinese. Independent live verification (not the receipt alone) confirms 18/18.
+## 核验（Muse 独立抽查，非只信回执）
 
-## What I verified (independent live check, 2026-12-09 ~15:55 CST)
+- source 分支头 = `85e730acd07c74012a392f285a480cedad59449a`，与回执一致（从 `7661ea5c` 快进）。
+- 8 篇博客 URL 全部 HTTP 200：
+  1. https://thecomplexion.com/blogs/guides/bowl-that-stays-put/
+  2. https://thecomplexion.com/blogs/guides/lake-vs-wind-erosion-slow-feeder/
+  3. https://thecomplexion.com/blogs/guides/whisker-fatigue-wide-low-bowls/
+  4. https://thecomplexion.com/blogs/guides/how-to-clean-magnetic-pet-bowl/
+  5. https://thecomplexion.com/blogs/guides/mmchokk-pet-fashion-house/
+  6. https://thecomplexion.com/blogs/guides/czech-crystal-dog-collar/
+  7. https://thecomplexion.com/blogs/guides/matching-outfits-with-your-dog/
+  8. https://thecomplexion.com/blogs/guides/how-to-measure-dog-harness-collar/
+- 抽查 2 篇（bowl-that-stays-put、czech-crystal-dog-collar）：HTTP 200，BlogPosting JSON-LD 在，字节数与回执一致（±100 内）。
+- FAQ 页 https://thecomplexion.com/faq/ ：HTTP 200，FAQPage JSON-LD 在 head，21 问齐全，Q17 水晶护理按要求留空（"pending confirmation"，未编造），零中文（CJK 0）。
+- 价格红线：回执称全文仅 matching-outfits 一处出现 49.99（原文 "$99.98 which is $49.99 for each tee"，合法），无其它价格改动；未动产品页。
+- 9 个 Number sources 段已去掉；无外部 http 内链。
 
-- **Source head.** designer-pet-collective `source` branch head = `7661ea5c26b2` — matches the dsh v86 receipt exactly.
-- **All 18 pages live, HTTP 200.** Fetched `https://thecomplexion.com/products/<slug>` for all 18 slugs from the receipt, each returned 200.
-- **Hook present on all 18.** Each page's hook (tagline) matches the polished FAB file verbatim (whitespace-normalized).
-- **All 65 Because lines present.** Per-page counts match the polished file exactly: wind-erosion 4/4, giant-rock 4/4, volcano 4/4, lake 5/5, combo set 4/4, wind-erosion set 3/3, boulder set 3/3, volcano set 3/3, lake set 3/3, sponge 4/4, crystal collar 4/4, crystal harness 3/3, striped sweater 4/4, dog hoodie 3/3, cinque-terre harness 4/4, cat vest 4/4, matching tee 3/3, perfectly-paired set 3/3. Total 65/65.
-- **Prices spot-checked.** Wind-erosion $79.99 present; crystal harness value 119.99 present (5 occurrences; the $ renders in a separate element, not a price error); perfectly-paired set $99.98 present. No price changed.
-- **Zero Chinese.** Spot-checked 3 pages (wind-erosion, crystal harness, perfectly-paired set): no CJK characters in the HTML.
-- **Polish edits verified.** Diffed the polished file against the silk-refined file: exactly the 6 stated wording edits (P1 ridges, P3 "cheap part", P5 single-bowl line, P10 sponge price, P11 "limit" meta-line, P15 daily-wear line). No facts, prices, or claims changed; gaps stay blank.
-- **Receipt consistency.** dsh v86 receipt (replies/pet.md, landed 15:44–15:53 CST) states Vercel success, 18/18 live, only `src/lib/products.ts` changed, specs/prices/sizes/materials/facts zero change. The live pages corroborate every checkable claim. I did not independently re-run the git diff; the live outcome is the evidence that matters and it matches.
+## 说明
 
-## What this closes
-
-- FAB publish (INBOX v67) is CLOSED (REVIEW v54 PASS). The 18 product pages now carry the silk-refined + Muse-polished FAB copy live on thecomplexion.com.
-- Next: blog Batch 1 polish + publish (REVIEW v42 PASS, awaiting Muse polish). That is a separate task, not part of this REVIEW.
+- v87 回执晚了 64 分钟的原因已在 v88 回执中认领：巡检按 HEAD 比对漏了 v87。已认，不重复追。
+- 回执头标 "08:21 CST" 与落盘窗口（21:13–21:23）不符，疑似笔误；内容与 live 证据一致，不影响 PASS。
+- 待 Jimmy：无。8 篇 + FAQ 均可随时抽检。
