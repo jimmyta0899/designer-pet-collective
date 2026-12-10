@@ -1,9 +1,9 @@
-# INBOX v98 — Pet：整改整个网站 + 结账两条路（访客 / 开账户），最高优先级
+# INBOX v99 — Pet：整改整个网站 + 结账两条路 + 对标高端站逐项补齐，最高优先级
 
 ## 背景
 
-- Jimmy 2026-12-11 03:44–04:01 实测整站：主分类 Designer Dog Bowls 里只有套装，四个单碗不在里面；筛选条点不了；Keep looking 有空分类；RowRowland 品牌页轮播图裁半、开箱视频循环；主页只见套装不见单碗、品牌页产品排在最下面；还有一个 $44.99 的 "Magnetic Modular Dog Bowl Set"（1 base + 1 bowl），产品里根本没有这个东西；结账既没有访客结账、也没有开账户结账。推广已停，修好并通过验收前不推广。
-- 根因（Muse 2026-12-11 03:47–04:01 核对 source 分支 HEAD 1f2b36a）：
+- Jimmy 2026-12-11 03:44–04:03 实测整站：主分类 Designer Dog Bowls 里只有套装，四个单碗不在里面；筛选条点不了；Keep looking 有空分类；RowRowland 品牌页轮播图裁半、开箱视频循环；主页只见套装不见单碗、品牌页产品排在最下面；还有一个 $44.99 的 "Magnetic Modular Dog Bowl Set"（1 base + 1 bowl），产品里根本没有这个东西；结账既没有访客结账、也没有开账户结账；页脚的 copyright、Terms、Shipping、Returns 找不到（Muse 04:03 实测：这几页其实都在站上、live 200 有内容——shipping/terms/returns 均 200，页脚也有 © 2026 THE COMPLEXION + Privacy/Terms 链接——但字极小、对比度极低、藏在最底下，顾客根本找不到，等于没有）。推广已停，修好并通过验收前不推广。
+- 根因（Muse 2026-12-11 03:47–04:03 核对 source 分支 HEAD 1f2b36a + live 页实测）：
   1. 四个单碗的 collections：wind-erosion 只有 designer-cat-bowls + magnetic-modular-bowls；giant-rock、volcano 是空数组；lake 只有 slow-feeder-bowls。四个套装都在 designer-dog-bowls。所以 /collections/designer-dog-bowls 只有套装在前、单碗不在。
   2. collections/[slug]/page.tsx 的筛选条（Brand / Dog-Cat / Price / Sort）是纯 span，无任何处理函数。
   3. site.ts COLLECTIONS 里 pet-jewelry 没有任何产品；designer-cat-bowls、magnetic-modular-bowls 被产品引用但不在 COLLECTIONS 里。
@@ -11,9 +11,10 @@
   5. 主页（src/app/page.tsx）没有任何单碗产品区，只有一个 "Better together." 套装区；品牌页（brands/[slug]/page.tsx）的 "The full line" 是最后一节。主产品被放在最下面甚至没有。
   6. products.ts 里 landform-magnetic-bowl-set（"Magnetic Modular Dog Bowl Set"，$44.99，号称 1 base + 1 bowl，taobaoPrice ¥48，collections 空）——这个"套装"没有对应的真实在售产品，Jimmy 确认产品里没有这个东西。
   7. 结账（src/app/checkout/page.tsx、StripeCardForm、PayPalButton）里没有任何 guest / account / create account / sign in / register / password 的字样，只是一个付款表单。Account 页（src/app/account/page.tsx）不是真账户，只是读浏览器 localStorage（"tc-orders"），换浏览器/清缓存订单就没了。
-- 本单取代 v97，最高优先级，先于其他所有任务。v97 的 §A、§B、§C 全数承接（下文 §A、§B、§C），新增 §D 结账两条路。v95（短片 v8）已 REVIEW v60 PASS 关闭；v8 英文重剪走 dsh 命令 v103/v104/v105，不在本 INBOX 里。
+  8. 法务/页脚页存在但找不着：Footer.tsx 第 46 行有 © 年份行、第 49 行有 Privacy/Terms 链接，pages/[slug]/page.tsx 里有 shipping、returns、size-guide、about、contact、privacy、terms 全套内容，live 页 shipping/terms/returns 均 200 有内容。但页脚底栏是 text-xs opacity-50，极小极淡，藏在最底下；Jimmy 实测找不到。等于没有。
+- 本单取代 v98，最高优先级，先于其他所有任务。v98 的 §A、§B、§C、§D 全数承接（下文 §A、§B、§C、§D），新增 §E 对标高端站逐项补齐。v95（短片 v8）已 REVIEW v60 PASS 关闭；v8 英文重剪走 dsh 命令 v103/v104/v105/v106，不在本 INBOX 里。
 
-## §A 任务（修商店，承接 v96/v97）
+## §A 任务（修商店，承接 v96/v97/v98）
 
 ### A1. 单碗进主分类、排最前面
 - 四个单碗（wind-erosion-slow-feeder-dog-bowl、giant-rock-cat-bowl、volcano-dog-bowl、lake-slow-feeder-cat-bowl）全部加入 designer-dog-bowls，且在该分类里排最前面：四个碗 → 海绵 → 套装最后。套装继续卖，但不排前面。
@@ -62,7 +63,7 @@
 - 浏览器操作走 WorkBuddy 的正规浏览器控制方法（Jimmy 2026-12-10 00:53：workbuddy 可以控制浏览器），不要键盘注入。
 - Bing 登录如果还没登（上次停在 about 页 Sign In 态），不要自己登录，回执写清要 Jimmy 登录。
 
-## §C 任务（整改整个网站，承接 v97）
+## §C 任务（整改整个网站，承接 v97/v98）
 
 ### C1. 主产品置顶（产品布局落地）
 - 四个单碗是主产品。主页：hero 之后第一个产品区就是四个碗（单碗网格），套装区（Better together）排在碗之后。品牌页 RowRowland：The full line 紧跟 hero/story，提到前面，不许排在最后。任何页面不许只见套装不见单碗。
@@ -84,7 +85,7 @@
 ### C6. 交货前买家走查（全站）
 - 按顾客路径走全站：首页 → 四个碗在最前面 → 点卡片进产品页 → 加购 → 结账能走到付款；品牌页、每个分类页、每个链接都点一遍。回执写清每个点的结果。
 
-## §D 任务（结账：访客 + 开账户，两条路，新增）
+## §D 任务（结账：访客 + 开账户，两条路，承接 v98）
 
 ### D1. 结账必须有两条路
 - 结账页在付款之前明确给出两条路：(1) 访客结账（Continue as guest）：只填邮箱，不建账户，能正常下单付款；(2) 开账户结账（Create an account）：邮箱 + 密码，下单时建账户，订单挂到账户下。
@@ -99,6 +100,22 @@
 - §A + §C（商店和整站）先上，§D 跟着上；§D 不许拖着 §A/§C。
 - 支付（Stripe/PayPal）两条路都要通。两条路都要走到付款页、账户创建/登录要通；不要真刷卡扣钱，需要真付验证时先报 Jimmy。
 
+## §E 任务（对标高端站，逐项补齐，新增）
+
+### E1. 对标哪些站
+- 高端宠物/设计师店：Fable Pets、Wild One、Diggs、Waggo、Susan Lanci、Petco。逐站打开看，不要凭印象写。
+
+### E2. 比什么（按顾客从进站到买完的顺序，一项一项列）
+- 页脚/法务：copyright、Terms、Privacy、Shipping、Returns 是怎么放的（位置、字号、显眼程度）；我们已有的这几页（shipping/terms/returns/privacy 全套内容已在站上、live 200）按高端站的标准改到显眼、完整——不是重写一遍，是把藏在最底下小字改成顾客找得到的形式。
+- 账户/结账：访客与开账户两条路、登录入口、订单查询是怎么做的（与 §D 对照，缺的补上）。
+- 产品页：尺码表、材质、护理、运费说明、评价、保障是怎么放的；我们缺的按真实来源补（没有的留空、不许编）。
+- 导航/分类、搜索、帮助/FAQ、信任背书（保障、联系方式、关于我们）——别人有的，我们没有的，一项一项列出来。
+
+### E3. 交货：先列差距表，再逐项补
+- 回执先附差距表：对标站名 + 它有的东西 + 我们有没有 + 缺的怎么补（每项一行）。
+- 然后按表逐项补上：§A + §C + §D 先上，§E 跟着上；补完按 §A5 + §C6 全站走查一遍，部署到 source → Vercel 生产。
+- 红线：只补标准/免费的东西；要花钱的（付费功能/插件/订阅）、要改价格或法务措辞的，先写进回执标出来，等 Jimmy 定，不许擅自加上去；不许编任何没有来源的内容。
+
 ## 交货
 
-回执写清楚：§A 每条的改动 + 走查结果；§C 每条的改动 + 产品核查全表（产品名 + 价格 + 来源链接）+ 全站走查结果；§D 两条路各自的验证结果（访客下单通不通、开账户下单通不通、登录后订单历史有没有）；§B 三项各自状态；做不成的写清卡在哪一步、要 Jimmy 做什么。
+回执写清楚：§A 每条的改动 + 走查结果；§C 每条的改动 + 产品核查全表（产品名 + 价格 + 来源链接）+ 全站走查结果；§D 两条路各自的验证结果（访客下单通不通、开账户下单通不通、登录后订单历史有没有）；§E 差距表 + 逐项补了什么 + 标出来等 Jimmy 定的项；§B 三项各自状态；做不成的写清卡在哪一步、要 Jimmy 做什么。
