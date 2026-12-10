@@ -2,10 +2,10 @@
 
 import { useEffect } from "react";
 
-/** GA4 + Meta Pixel. IDs injected via NEXT_PUBLIC_* env. No-op until configured. */
+/** GA4 (public Measurement ID) + optional Meta Pixel via NEXT_PUBLIC_* env. */
 export default function Analytics() {
   useEffect(() => {
-    const ga = process.env.NEXT_PUBLIC_GA_ID;
+    const ga = process.env.NEXT_PUBLIC_GA_ID ?? "G-Y0HC8PK7GX";
     const fb = process.env.NEXT_PUBLIC_FB_PIXEL_ID;
     if (ga && !(window as any).__gaLoaded) {
       (window as any).__gaLoaded = true;
@@ -13,9 +13,12 @@ export default function Analytics() {
       s.async = true;
       s.src = `https://www.googletagmanager.com/gtag/js?id=${ga}`;
       document.head.appendChild(s);
-      (window as any).dataLayer = (window as any).dataLayer || [];
-      (function (...a: any[]) { (window as any).dataLayer.push(a); })("js", new Date());
-      (window as any).dataLayer.push({ config: ga });
+      const w = window as any;
+      w.dataLayer = w.dataLayer || [];
+      const gtag = (...args: any[]) => w.dataLayer.push(args);
+      w.gtag = gtag;
+      gtag("js", new Date());
+      gtag("config", ga);
     }
     if (fb && !(window as any).__fbLoaded) {
       (window as any).__fbLoaded = true;
