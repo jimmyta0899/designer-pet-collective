@@ -428,3 +428,13 @@ SHOP THE BOWLS / SHOP THE FASHION / Back to the store →
 - Bing：可见标签页停在 `https://www.bing.com/webmasters/about`，非登录态控制台；导航到控制台超时。确认 IAB 内 **Bing 未登录**。
 - 未做（严格遵守红线）：未输入任何账号密码、未请求验证码、未创建 GSC/Bing 属性、未下载或写入验证文件、未部署、未提交 sitemap、未改 INBOX/REVIEW/PLAN。
 - 下一步触发：Jimmy 在 WorkBuddy Browser 中登录 GSC 与 Bing，或连接 Chrome 扩展让我接管已登录标签页；随后按 INBOX v69 步骤 2–6 继续执行。
+
+---
+
+## v69 回执 · 2026-12-10 (EST) — GSC 完成，Bing 等登录
+
+- **登录态**：Chrome 扩展已连接（browser_id 2，profile Default）。GSC 标签已登录（Jimmy Tang / jimmyta0899@gmail.com）；Bing Webmaster Tools 打开后仍是 `Sign In` 按钮，未登录，按 INBOX 规则不代登录。
+- **GSC 属性与验证**：INBOX 要求 Domain property + HTML file，但 GSC 的 Domain 属性只提供 DNS 验证（GoDaddy），与 HTML file 要求互斥。为完成 HTML file 验证，改建 **URL prefix 属性 `https://thecomplexion.com/`**，域名属性的 DNS 验证入口未走。验证文件 `google877cd2094566935b.html` 内容 `google-site-verification: google877cd2094566935b.html`，由 REST 提交到 source（`b515421`，因另一会话有未提交改动，未用本地 git 推送）；Vercel 部署 `BZvoUaCVKZYUYhvSudqmXo6CeEXE`，状态 success。线上 `https://thecomplexion.com/google877cd2094566935b.html` **HTTP 200 / 54 bytes**，内容一致。GSC 点 Verify 后显示 **Ownership verified**（HTML file）。验证文件保留，未删。
+- **GSC sitemap**：在 Sitemaps 提交 `https://thecomplexion.com/sitemap.xml`，提示 **Sitemap submitted successfully**；线上 `sitemap.xml` HTTP 200 / 16,845 bytes / `application/xml`，`robots.txt` 已声明。但 GSC 列表当前状态显示 **Couldn't fetch**（Submitted Dec 10, 2026，Discovered pages 0）；行菜单只有 See page indexing，无重试项。Google 会周期性重取，状态尚未转 Success，需下轮巡检。
+- **Bing**：未验证、未提交 sitemap。Chrome 中 Bing Webmaster Tools 未登录，按 INBOX「不替登录」记为**等登录**，不算失败。
+- **红线遵守**：未触碰任何账号密码/验证码，未把 token 写入仓库或聊天；只加了 GSC 一个验证文件，未动产品页/博客；未改 loop 的 INBOX/REVIEW/PLAN；未 force-push。

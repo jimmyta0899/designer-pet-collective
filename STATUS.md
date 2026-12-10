@@ -1,5 +1,13 @@
 # STATUS
 
+## v69 · GSC 验证通过 + sitemap 已提交；Bing 等登录（2026-12-10 EST）
+
+Chrome 扩展已连接。GSC 已登录（Jimmy Tang / jimmyta0899@gmail.com）：Url-prefix 属性 `https://thecomplexion.com/`（Domain 属性只支持 DNS，与 INBOX 的 HTML file 要求互斥，故改 URL prefix）已用 `google877cd2094566935b.html` 验证，GSC 显示 **Ownership verified**。验证文件经 REST 提交 source `b515421`，Vercel `BZvoUaCVKZYUYhvSudqmXo6CeEXE` success，线上 HTTP 200 / 54 bytes，文件保留。
+
+Sitemap `https://thecomplexion.com/sitemap.xml` 已提交（GSC 提示 Sitemap submitted successfully）；线上 HTTP 200 / 16,845 bytes / application/xml。GSC 列表状态当前为 **Couldn't fetch**，尚未转 Success，待下轮巡检（Google 周期重取）。
+
+Bing Webmaster Tools 打开后仍是 Sign In，未登录；按 INBOX 记为**等登录**，未验证、未提交 sitemap。未触碰账号密码/验证码，未改其他页面。
+
 ## v69 · GSC + Bing 接入 — 等登录（2026-12-09 EST）
 
 按 INBOX v69 巡检浏览器登录态：仅 `WorkBuddy Browser` 可用，无 Chrome 扩展连接，看不到 Chrome 中已登录标签。GSC 跳转到 `signin/rejected`，Bing 停在 `/about`，均非登录态。未创建属性、未下载验证文件、未部署、未提交 sitemap；未触碰账号与密码。记为**等登录**，不算失败。触发后继续步骤 2–6。
