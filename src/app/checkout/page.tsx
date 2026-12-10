@@ -66,6 +66,10 @@ export default function CheckoutPage() {
             <label className="block text-sm mb-2">Your email</label>
             <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
               className="w-full border hairline bg-transparent px-4 py-3 text-sm outline-none focus:border-ink" placeholder="you@example.com" />
+            <p className="text-xs mt-2" style={{ color: "var(--stone)" }}>
+              Guest checkout — no account is created and no password is asked for. We use this
+              email only for your receipt and tracking.
+            </p>
             {!emailOk && (
               <p className="text-xs mt-2" style={{ color: "var(--stone)" }}>
                 We need an email to send the order confirmation and tracking.
