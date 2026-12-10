@@ -63,7 +63,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return { title: JOURNAL_POST.title, description: JOURNAL_POST.excerpt, alternates: { canonical: `/blogs/guides/${FIELD_NOTE_SLUG}/` } };
   }
   const p = POSTS.find((x) => x.slug === slug);
-  return p ? { title: p.metaTitle ?? p.title, description: p.intro, alternates: { canonical: `/blogs/guides/${p.slug}/` } } : {};
+  return p ? { title: p.metaTitle ?? p.title, description: p.metaDescription ?? p.intro, alternates: { canonical: `/blogs/guides/${p.slug}/` } } : {};
 }
 
 function FieldNote() {
@@ -195,6 +195,12 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           </div>
           <h1 className="display text-6xl leading-tight mb-7">{post.title}</h1>
           <p className="text-xl leading-relaxed mb-12" style={{ color: "var(--stone)" }}>{post.intro}</p>
+
+          {post.hero && (
+            <figure className="mb-12">
+              <img src={asset(post.hero.src)} alt={post.hero.alt} className="w-full h-auto" loading="eager" />
+            </figure>
+          )}
 
           <div className="space-y-10">
             {post.sections.map((s, i) => (
