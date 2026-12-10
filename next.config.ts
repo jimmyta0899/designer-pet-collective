@@ -23,6 +23,18 @@ const nextConfig: NextConfig = {
         destination: "/collections/designer-dog-bowls",
         permanent: true,
       },
+      // v100: the $7.99 Landform Cleaning Sponge is retired; the felt sponge is
+      // the only sponge in the line. Old links land on it permanently.
+      {
+        source: "/products/landform-cleaning-sponge",
+        destination: "/products/rrl-wool-felt-sponge",
+        permanent: true,
+      },
+      {
+        source: "/products/landform-cleaning-sponge/",
+        destination: "/products/rrl-wool-felt-sponge",
+        permanent: true,
+      },
     ];
   },
 };

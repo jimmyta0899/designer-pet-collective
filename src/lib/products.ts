@@ -1050,7 +1050,6 @@ export const anyByCollection = (slug: string) => {
     "volcano-dog-bowl",
     "lake-slow-feeder-cat-bowl",
     "rrl-wool-felt-sponge",
-    "landform-cleaning-sponge",
   ];
   const rank = (p: Product) => {
     const i = lead.indexOf(p.slug);

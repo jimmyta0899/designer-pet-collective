@@ -1,8 +1,7 @@
-import { asset } from "@/lib/assets";
-
 /**
  * Magnetic Squares — RowRowland's original design philosophy, not a feature.
  * Full concept block for the homepage and brand page; compact form for product pages.
+ * The short unboxing clip was removed (INBOX v100 task 1); this block is text-only now.
  */
 export default function MagneticSquares({ compact = false }: { compact?: boolean }) {
   if (compact) {
@@ -20,12 +19,6 @@ export default function MagneticSquares({ compact = false }: { compact?: boolean
               as many as wanted. An original design philosophy running through the whole line, not a
               feature added on.
             </p>
-            <div className="mt-5 aspect-[16/7] max-h-40 overflow-hidden" style={{ background: "var(--sand)" }}>
-              <video muted controls playsInline preload="metadata" className="w-full h-full object-cover">
-                <source src={asset("/motion/brand-cubes.webm")} type="video/webm" />
-                <source src={asset("/motion/brand-cubes.mp4")} type="video/mp4" />
-              </video>
-            </div>
           </div>
         </div>
       </section>
@@ -34,24 +27,16 @@ export default function MagneticSquares({ compact = false }: { compact?: boolean
 
   return (
     <section className="content-wrap section-sm border-t hairline" id="magnetic-squares">
-      <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
-        <div>
-          <div className="micro-label mb-5">An original design philosophy</div>
-          <h2 className="display text-5xl md:text-6xl mb-6">Magnetic Squares</h2>
-          <p className="display text-xl md:text-2xl leading-snug max-w-lg mb-5">
-            Square magnetic bases connect infinitely. Build any configuration you want.
-          </p>
-          <p className="text-sm leading-relaxed max-w-md" style={{ color: "var(--stone)" }}>
-            Square base + ABS + magnet = stable, tip-proof, won&apos;t slide. The design language behind
-            every RowRowland piece — from the bowls to the bases to the sets. Not a feature we added later.
-          </p>
-        </div>
-        <div className="aspect-video overflow-hidden" style={{ background: "var(--sand)" }}>
-          <video muted controls playsInline preload="metadata" className="w-full h-full object-cover">
-            <source src={asset("/motion/brand-cubes.webm")} type="video/webm" />
-            <source src={asset("/motion/brand-cubes.mp4")} type="video/mp4" />
-          </video>
-        </div>
+      <div className="max-w-2xl">
+        <div className="micro-label mb-5">An original design philosophy</div>
+        <h2 className="display text-5xl md:text-6xl mb-6">Magnetic Squares</h2>
+        <p className="display text-xl md:text-2xl leading-snug mb-5">
+          Square magnetic bases connect infinitely. Build any configuration you want.
+        </p>
+        <p className="text-sm leading-relaxed" style={{ color: "var(--stone)" }}>
+          Square base + ABS + magnet = stable, tip-proof, won&apos;t slide. The design language behind
+          every RowRowland piece — from the bowls to the bases to the sets. Not a feature we added later.
+        </p>
       </div>
     </section>
   );

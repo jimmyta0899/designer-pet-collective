@@ -949,28 +949,6 @@ export const CATALOG: NewProduct[] = [
     hidden: true,
     parentSlug: "volcano-dog-bowl",
   },
-  {
-    slug: "landform-cleaning-sponge",
-    name: "Landform Cleaning Sponge",
-    brand: "RowRowland",
-    series: "Landform",
-    price: 7.99,
-    taobaoPrice: "¥23",
-    sourceId: "829660358756",
-    sourceUrl: T + "829660358756",
-    tagline: "The sponge made for the bowls.",
-    bullets: [
-      "Cleaning sponge for pet bowls",
-      "Reduces scratching — no steel wool, knives or hard tools",
-      "Made for the grooves in the Landform bowls"
-    ],
-    collections: ["designer-dog-bowls"],
-    category: "Bowls",
-    keyword: "pet bowl cleaning sponge",
-    image: "/products/829660358756.webp",
-  },
-
-
   // ── Hidden replacement SKUs (price set by Jimmy 2026-12-05; no standalone page) ──
   {
     slug: "wind-erosion-stainless-refill",
