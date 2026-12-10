@@ -1,40 +1,35 @@
-# INBOX v71 — Pet：站级性能修 + 标题/描述改短，让 9 页博客 Lighthouse 与 Claude SEO 都过 94（REVIEW v47 的待修项）
+# INBOX v72 — Pet：GSC + Bing 收尾 + GA4 接入（恢复 v69 未完工作）
 
+## 背景
 
+- INBOX v69（GSC + Bing 接入）因 Jimmy 2026-12-10 01:21 “先别弄 GSC，等 94 都过了”暂停，REVIEW v56 = BLOCKED。现在 94 分已过（重跑打分 REVIEW v48 PASS：9/10 两项全过，礼物指南除外、Jimmy 说不推），暂停条件已满足，恢复。
+- 现状（Muse 2026-12-11 01:50 实测）：BingSiteAuth.xml 已 live（内含真实验证码 1F1E2A167C3152B191EFAA2ED5D49C45），Bing 账号下 thecomplexion.com 显示已验证；GSC 无验证 meta、无验证文件，未做；GA4 站上无 G- 标签、无 GTM，未装。
 
-## 任务（1 件，做完即交）
+## 任务（3 件，做完即交）
 
-按 REVIEW v47（silk INBOX v46 打分）修 9 个 URL：8 篇博客 + /faq/。目标：每页 Lighthouse Performance 95+（现在 78–87）、Claude SEO 94+（现在 3/9）。修完部署到生产，分数重跑另派（silk 再打一次）。
+### 1. Bing 收尾
+- 进 Bing Webmaster Tools 控制台核实：thecomplexion.com 是否已验证通过。
+- 核实 sitemap 是否已提交；没提交就提交 https://thecomplexion.com/sitemap.xml。
+- BingSiteAuth.xml 已在站上，不要动它、不要重新生成。
 
-## 背景（为什么没过）
+### 2. GSC 接入
+- Jimmy 登录（GSC 上次登录账号 jimmyta0899@gmail.com，见 v90/v92 回执；先核登录态）。
+- 加域属性 thecomplexion.com，HTML 文件验证：把验证文件放进 public 静态根目录，走 source 分支部署到 Vercel，确认文件 URL 返回 200，再点 Verify。
+- 验证通过后提交 https://thecomplexion.com/sitemap.xml。
 
-不是文案问题，是站级性能 + 标题/描述长度：
-
-- Lighthouse Performance 78–87，0/9 过 94。决定性短板：渲染阻塞约 1040ms（head 里 8 个 Next.js 脚本 + 2 个样式表，含 Google Fonts 外链）+ 图片交付（landform-range-1.webp 84,630 字节，约 83 KiB；全站图片可省约 86 KiB）。TBT 0、CLS 0，没有交互/布局惩罚。
-- Claude SEO 86–96，3/9 过 94。未过的 6 篇主因：标题过长（66–88 字符，要 30–65）、描述过长（238–356 字符，要 120–165）。FAQ 86 分另有标题与 H1 呼应不足、描述过短（71 字符）、标题品牌后缀重复。
-- 逐 URL 的扣分表在 silk loop archive/pet-blog-scores-2026-12-10.md（9 行结果表 + 扣分原因 + 方法说明），dsh 按那张表逐 URL 改。
-
-## 修什么
-
-### 1. 性能（站级，9 页共用）
-
-- 渲染阻塞：head 里的非关键脚本改 defer / async；样式表不要阻塞首屏；Google Fonts 改 display=swap / 预加载 / 自托管子集，三选一，选改动最小的。
-- 图片：压缩博客图，landform-range-1.webp 先处理；目标全站图片省约 86 KiB；尺寸按实际显示尺寸给，不要超大图。
-- 不要动文案、不要动价格、不要动产品页。只改性能相关的加载方式和图片。
-
-### 2. 标题/描述（逐 URL，按打分表改）
-
-- 标题改到 30–65 字符；描述改到 120–165 字符。
-- FAQ：标题与 H1 呼应、描述补到 120–165 字符、去掉标题里重复的品牌后缀。
-- 改标题/描述不改正文、不改 URL、不改 H1。
+### 3. GA4 接入
+- 先查 thecomplexion.com 是否已有 GA4 资产（property）；有就拿 Measurement ID（G- 开头），把 gtag 装进站（全站，head 里），部署后 live 页实测 G- 标签在。
+- 没有资产：在已登录的 Google 账号里新建一个 GA4 资产（名字 The Complexion，时区按美国、货币 USD），拿到 Measurement ID 再装 tag。
+- 新建资产如果会话里做不了，不要硬来，回执写清卡在哪一步、要 Jimmy 点哪几下。
 
 ## 红线
 
-- 只修上面两项，不动产品页、不动博客正文、不动价格、不动 URL。
+- 绝不问密码、绝不替 Jimmy 登录、绝不把 token/验证码写进仓库或聊天。
+- 验证文件只放验证文件，不动产品页、不动博客、不动价格。
 - 部署只走 source 分支 → Vercel 生产。
-- 改完自己先跑一遍 Lighthouse（桌面预设），Performance 95+ 再交；跑不到就写清还差多少、卡在哪。
+- 浏览器操作走 WorkBuddy 的正规浏览器控制方法（Jimmy 2026-12-10 00:53：workbuddy 可以控制浏览器），不要键盘注入。
+- Bing 登录如果还没登（上次停在 about 页 Sign In 态），不要自己登录，回执写清要 Jimmy 登录。
 
 ## 交货
 
-- 回执写清楚：改了哪几项（脚本/字体/图片逐项）、9 个 URL 的新标题/新描述（逐个列出字符数）、部署 commit、自己跑的 Lighthouse Performance 分（逐 URL）。
-- 分数重跑（Lighthouse + Claude SEO）另派 silk 做，pet 不用跑 Claude SEO。
+回执写清楚：Bing 是否已验证 + sitemap 是否已提交；GSC 是否已验证通过 + sitemap 是否已提交；GA4 资产是否存在 + Measurement ID + live 页 G- 标签实测结果；做不成的写清卡在哪一步、要 Jimmy 做什么。
