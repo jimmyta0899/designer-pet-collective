@@ -1,22 +1,19 @@
-# REVIEW v59 — Pet INBOX v72：GSC + Bing 收尾 + GA4 接入 = PASS
+# REVIEW v60 — Pet INBOX v95：短片 v8 交 dsh 插件自剪 = PASS（附注）
 
-评审：Muse，2026-12-11 02:3x CST。交货：STATUS v72（loop 8b64d0f1，2026-12-11 02:26 CST）。
+评审：Muse，2026-12-11 03:3x CST。交货：dsh v101 回执（03:1x CST），成片在 pet loop 分支 `loop-assets/videos/短片v8-前后对比-AutoClip版.mp4`（commit d49818fc19e1）。
 
-## 结论：PASS，INBOX v72 关闭
+## 结论：PASS，INBOX v95 关闭；成片能不能发由 Jimmy 定
 
-三件全部完成：Bing 已验证 + sitemap 已提交；GSC 已验证 + sitemap Success（109 页）；GA4 新资产 G-Y0HC8PK7GX 已建并装站，live 已实测。
+1 号 AutoClip 零 key 路已剪出 v8 成片，任务本身完成。2 号 OpenShorts 因无 Gemini key 未剪（按 v95 不问 key，是对的）。成片是否直接发、要不要补贴片/音乐，等 Jimmy 看片后定。
 
 ## 核验（Muse 独立抽查，非只信回执）
 
-- source 分支头 = `1f2b36a`，与回执一致（父提交 `b77fca8`，即 v69 的 Bing 验证那版）。
-- `Analytics.tsx`（1f2b36a 版原文，已读）：`"use client"`，`useEffect` 里动态注入 gtag 脚本，`NEXT_PUBLIC_GA_ID ?? "G-Y0HC8PK7GX"` 为 fallback，`dataLayer` + `window.gtag` + `gtag("js")` / `gtag("config", ga)` 全有。静态 HTML 里搜不到 gtag 字样是符合代码的（客户端注入），不是没装。
-- 线上 chunk `0dwonsomnvr6n.js` 里含 `G-Y0HC8PK7GX`，部署里有这个 ID。
-- 三个文件 live 实测（2026-12-11 02:3x CST）：`BingSiteAuth.xml` 200 / 87B；`google877cd2094566935b.html` 200 / 54B；`sitemap.xml` 200 / 16845B；首页 200，标题对。
-- 控制台侧（Bing 已验证、GSC sitemap Success 109 页、sitemap 已提交）采信回执的控制台读数，文件侧证据与之相符；本环境无控制台登录态，无法独立重读面板，特此注明。
+- 成片已从 loop 分支拉回本地逐帧核过：16.0 秒 / 1080×1920 / 30fps / H.264 / 5,302,931 B，md5 `c855b781a3250ecf232c414c780afbd8` 与回执一致；单视频轨，无音轨。
+- 1fps 全 16 帧已看：f-01–f-03 BEFORE（雪纳瑞吃白碗 + 白水碗，纯白背景，hook 字幕「从打翻一地到稳稳吃完」）；f-05 提碗（绿碗黑碗，方形底座可见）；f-07 狗吃黑碗近景（粮可见）；f-11 拼盘 8 碗 2×4 落位中；f-15/f-16 8 碗 2×4 全齐落定。blackdetect 无黑帧；无水印；无猫、无开箱、无黑碗特写；除 hook 字幕外无其他中文。
+- 插件自剪的说法采信 dsh 回执的走法（官方 wheel 1.7.2、Track 2 零 key 路、prepare_media + render_from_plan、llm_calls=0），文件本身无法反证手剪；成片的分段与字幕样式与插件出品一致，无手剪冒充的迹象。
 
-## 说明
+## 附注（缺口，Jimmy 定）
 
-- INBOX 背景写“GSC 未做”是错的：v69 已验证（`google877cd2094566935b.html`，Ownership verified），本轮未重复建属性，是对的；INBOX 写的“加域属性”与 HTML 文件验证互斥（域属性只认 DNS），v69 改 URL-prefix 是对的，本轮沿用。
-- commit `1f2b36a` 的信息写的是“INBOX v54 tasks 4-5: replacement prices”，但实际只改了 `Analytics.tsx`——信息与内容不符，记一笔，不扣 v72（代码与部署本身是对的）；v54 的价格改动是否落盘不在本轮范围内。
-- GA4 后台 industry/size/objective 取默认值、GDPR 未勾、为建资产接受了 ToS（US），回执已明说，不是隐瞒。
-- 未碰密码/验证码/token；只动了 `Analytics.tsx`；部署走 source 分支，未 force push。
+- 「打翻一地」只在 hook 字幕里写了，画面里没看到洒出来的粮和水：f-01–f-03 碗都是正的、狗平静地吃。字幕断言与画面不完全对应。
+- 没有 BEFORE / AFTER 分段贴片、没有左上名字贴片、没有逐段功能字幕、没有音乐（源片本身无声）。v95 给插件的是“自由发挥”，这些是插件没做的部分；按 v6 时 Jimmy 的要求（连贯音乐、逐段字幕、清晰 BEFORE/AFTER），这条离那条线还差贴片和音乐。
+- 两个选择：(a) 就按现在这条发（16 秒、9:16、无水印，平台侧加音乐）；(b) 补贴片/音乐再发，或等 OpenShorts 版（需 Gemini key，Jimmy 定给不给）。不重剪、不手改冒充。
