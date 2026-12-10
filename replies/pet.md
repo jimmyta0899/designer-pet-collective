@@ -445,3 +445,17 @@ SHOP THE BOWLS / SHOP THE FASHION / Back to the store →
 - **Bing sitemap**：已提交 `https://thecomplexion.com/sitemap.xml`；Bing 列表 Known sitemaps 1、errors 0、warnings 0，状态 **Processing**（待其抓取），确认为已提交。
 - **GSC sitemap 复核**：状态已从 Couldn't fetch 转为 **Success**，Last read Dec 10 2026，Discovered pages **109**。
 - 两个验证文件都保留在站点根目录；未改产品页/博客/其他页面，未碰账号密码或验证码，未推 main 之外分支（source only），未 force-push。
+
+---
+
+## v72 回执 · 2026-12-11 (EST)
+
+**结论：三件完成。Bing / GSC 为复核确认（v69 已完成，v72 的背景信息滞后）；GA4 新建资产并上线 G- 标签。**
+
+1. **Bing 收尾**：Chrome 已登录；控制台站点 `thecomplexion.com` 已验证（下拉无 Not Verified），sitemap `https://thecomplexion.com/sitemap.xml` 已提交（12/10/2026），Known sitemaps 1、errors 0、warnings 0，状态 Processing。`BingSiteAuth.xml` 未动、未重新生成。
+2. **GSC 收尾**：已登录（jimmyta0899@gmail.com），属性 `https://thecomplexion.com/` 已验证（HTML 文件方式，v69 完成）；列表 `/sitemap.xml` 状态 **Success**，Last read Dec 10 2026，Discovered pages **109**。v72 背景称「GSC 无验证文件」与实测不符，未重复建属性。
+3. **GA4**：账号下原无 GA4 资产（进入 provision 欢迎页）。在 Jimmy 已登录的 Google 账号中新建账号 `The Complexion` + GA4 资产 `The Complexion`，时区 United States / Los Angeles (GMT-08:00)、货币 USD、网站数据流 `https://thecomplexion.com/`。**Measurement ID `G-Y0HC8PK7GX`**（数据流 ID 16524050144）。创建流程中的必填设置按站点性质取 `Pets & Animals` / `Small 1–10 employees` / 目标 `Drive sales` —— 这些是 GA 后台设置默认值，**不是经核实的公司事实**；GDPR 数据处理条款勾选框未勾选，Google Analytics ToS（United States）为完成创建而接受。
+4. **代码与部署**：`src/components/Analytics.tsx` 用公开 Measurement ID 作为 fallback，并修正 gtag 调用为 `gtag("config", id)`；ID 非密钥，env `NEXT_PUBLIC_GA_ID` 仍优先。REST 提交 source `1f2b36a`，Vercel 部署 `9wDUYP4HZ3dXNix16CPkvQRSJr4t`（success）。
+5. **线上实测**：head 中存在 `https://www.googletagmanager.com/gtag/js?id=G-Y0HC8PK7GX`；`dataLayer` 含 `js`、`config`；`window.gtag` 为 function。全站布局均挂载 Analytics 组件。
+
+未问密码、未代登录、未把 token/验证码写入仓库或聊天；未改产品页/博客/价格；未 force-push；未碰 REVIEW/PLAN/INBOX。

@@ -1,5 +1,17 @@
 # STATUS
 
+## v72 · GSC/Bing 收尾 + GA4 上线（2026-12-11 EST）
+
+**结果：三件完成。**
+
+- Bing：站点 `thecomplexion.com` 已验证，sitemap 已提交（Known sitemaps 1 / errors 0 / warnings 0 / 状态 Processing）；`BingSiteAuth.xml` 未动。
+- GSC：属性 `https://thecomplexion.com/` 已验证；`/sitemap.xml` 状态 **Success**，Last read Dec 10 2026，Discovered pages **109**。v72 背景的「GSC 未做」与实际不符，未重复建属性。
+- GA4：原无资产；新建账号/资产 `The Complexion`（US Los Angeles GMT-08:00，USD），数据流 `https://thecomplexion.com/`，Measurement ID **`G-Y0HC8PK7GX`**（数据流 ID 16524050144）。后台必填的 industry/size/objective 取 Pets & Animals / Small 1–10 / Drive sales，为设置默认值，非核实事实；GDPR 勾选未选，GA ToS（US）为完成创建而接受。
+- 代码：`src/components/Analytics.tsx` 以公开 ID 为 fallback 并修正 gtag config 调用；source `1f2b36a`（REST，未 force），Vercel `9wDUYP4HZ3dXNix16CPkvQRSJr4t` success。
+- 线上实测：head 含 `gtag/js?id=G-Y0HC8PK7GX`，`dataLayer` 含 `js`/`config`，`window.gtag` 为 function（全站布局挂载）。
+
+未碰账号密码/验证码，未改产品页/博客/价格。
+
 ## v69 · GSC 验证通过 + sitemap 已提交；Bing 等登录（2026-12-10 EST）
 
 ### v69 续（2026-12-10）：Bing 验证通过 + 两站 sitemap 完成
