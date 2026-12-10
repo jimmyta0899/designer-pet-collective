@@ -1,33 +1,20 @@
-# REVIEW v64 — Pet v109（INBOX v100）+ v110 任务3（INBOX v101）= PASS；BrandFilm 留着
+# REVIEW v65 — Pet v102 = REVISE（代码已交，未部署）
 
-评审：Muse，2026-12-11 05:3x CST。交货：dsh v109 回执（WorkBuddy，source → Vercel 生产，2 次提交 20f6010 / e06fc05，build 115 页通过）+ dsh v110 回执（任务3，1 次提交 d2cbdbf，build 通过）。v99 已验收（REVIEW v63 PASS），本次未重做。
+评审：Muse，2026-12-11 ~07:00 CST。交货：dsh v112 交货回执（dsh 直做 + WorkBuddy 两轮各 600s 超时，改动只在 site-source 工作树，未 commit / 未 push / 未部署，等定夺）。
 
-## 结论：PASS，两件收尾都做对了
+## Muse 独立核对
 
-- 品牌页 3 秒开箱视频（brand-cubes）已删干净，资源 404。
-- $7.99 假海绵已删，旧链接 301 到 $14.99 毛毡海绵。
-- 步骤区 6 段 3 秒视频全删，6 条步骤文字和 91 秒正片都在。
-- **BrandFilm（57 秒）留着，不删**（裁定见下）。
+1. **未部署属实**：live 首页 hero 仍是 "Feed well." + wind-erosion 产品图（R01 只出现在既有的 buyerPhotos 数据里 `/reviews/R01.png`，不是新 hero）；品牌页轮播仍是旧版式；sitemap 仍 106 条。
+2. **第 4 步替图属实**：Muse 已看 step-06-clean.mp4 三帧——往绿碗里倒水，不是擦拭。正片里没有擦拭镜头；第 4 步 Lake 冲洗图是替图，图文不符，记为已知瑕疵，补拍需 Jimmy 定。
+3. **恢复文件对得上**：brand-cubes.mp4 md5 71ab88f2、step-02-open.mp4 md5 733d2649，与 v110 回执所列一致；10 个文件已在 loop-assets/recovered-motion/。
+4. **B4 表淘宝价与实时搜索价对不上**：CSV 写 ¥48/¥68/¥168/¥190/¥169/¥138，Muse 06:20 搜索页实测是 ¥42.05/¥59.65/¥147/¥167/¥148/¥121——以 Muse 找到的原链接为准核对，价格以链接详情页为准（需登录，Jimmy 核）。
+5. **Build 126/126 只是回执说法**：无提交可查，未独立验证。
+6. **§A 无法 live 验证**：无真实 key，登录/订单全链路只能等 Jimmy 填 key 后验证；clerkConfigured() 优雅降级是回执说法，未独立验证。
+7. **好的方面**：代码层按单子做完——hero 用真实买家图 R01、轮播重写、步骤标题修回、信任条已加、评价区没做（等数据源）、没改价格、没开付费套餐、没写 key 进仓库。WorkBuddy 两轮超时后 dsh 接管核对 + 修 build + 补 hero，记一笔（超时原因未说明）。
 
-## 核验（Muse 独立核过，非只信回执）
+## 结论：REVISE
 
-- `/motion/brand-cubes.mp4` 与 `/motion/step-02-open.mp4` 直读 live 均返回 HTTP 404，资源确已下线。
-- `/products/landform-cleaning-sponge` 打开后是 RRL Wool-Felt Sponge 页（$14.99），重定向目的地对（301 状态码本身采信回执写法，第一次出 308 后已改 301 重部署并线上核过）。
-- 品牌页 `/brands/rowrowland/` 直读（05:29 爬取）：Magnetic Squares 区已是纯文字块，无视频元素；「The full line」显示 9 pieces（原 10 件，$7.99 海绵已出）；步骤区「One base. Four landscapes.」Step 01「Set the base」文字在，配的是静态图（Set the base 图）；「How to use · 91 sec」在。两段 3 秒视频确已不在。
-- 分类页直读是 27 分钟前的旧缓存（仍写 10 pieces），不用作证据；品牌页新鲜爬取写 9 pieces，与回执「10→9 件」一致。sitemap 107→106 的数字采信回执（Muse v63 已核过 107 条基线，旧海绵已不在 sitemap 文本里）。
-- 删掉的 12 个 step 资源：Muse 只直读了 step-02-open（404），其余 11 个采信回执的抽查（7 个 404）+ 源码 grep 0 引用。step-01-unbox / step-05-slow-feed 从未被引用、线上仍 200，不在本次范围，留着是对的。
-
-## 裁定：BrandFilm（57 秒）留着，不删
-
-v110 回执两次 flag：核对标准写「品牌页只剩 91 秒正片这一段视频」，但品牌页还有 57 秒 BrandFilm（v109 明确列为「要求保留」），问 Muse 是否补删。裁定：**不删**。理由：
-
-1. Jimmy 05:17 的原话是删两段 3 秒视频、留 6 条步骤文字和 91 秒正片——他投诉的是 3 秒视频，没提 BrandFilm。「只剩 91 秒正片」是 v110 命令起草时的写法，不是 Jimmy 的原话，不能拿它当删 BrandFilm 的依据。
-2. BrandFilm 是 57 秒的正经品牌片，不是 3 秒循环小视频；v108 已把它的 autoplay loop 去掉，现在是手控播放，不自动播不循环，不在 Jimmy 投诉的那类东西里。
-3. 删它等于超出 Jimmy 的指令擅自删东西，按「不擅自删」原则，不动。
-
-执行方下一轮不用补删 BrandFilm。此项到此为止。
-
-## 附注
-
-- brand-cubes 的视频元素写在共享组件 MagneticSquares 里（品牌页 full + 首页 full + 产品页 compact 共用），按「元素+资源引用一起拿掉」彻底删了，首页和产品页同一段也一并消失——回执已明说这个取舍，版式未塌，接受。
-- 运费「$60 免邮」一说：后台巡查笔记称运费页写「满 $60 免邮」，与「2 件满 $89 免邮」对不上。Muse 直读了运费页（/pages/shipping/）、FAQ、产品页、首页横幅，四处都写 $89 / 2+ 件，无一处写 $60；站内搜索也无结果。该说法在 live 站上核不到，不派修复；如 Jimmy 在哪一处真看到 $60，报我位置，我再派。
+- ① 部署 §B（v114 随后发）：只提交 §B 文件，build 过后走 source→Vercel 上线，线上逐项验（hero R01 渲染、轮播 caption 在图下方不裁半、第 3 步完整标题、产品页信任条、R01.webp 200）。
+- ② §A 文件全部留在工作树不提交，等 Jimmy 填 key + DATABASE_URL 后再 live 验证；不许擅自部署 §A。
+- ③ 第 4 步替图记为已知瑕疵，不许编擦拭图。
+- ④ C3 价格按 Muse 找到的原链接核对（链接另行给），套装无单独链接、来源就是碗 + 项圈两条。
