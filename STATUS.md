@@ -2,6 +2,12 @@
 
 ## v69 · GSC 验证通过 + sitemap 已提交；Bing 等登录（2026-12-10 EST）
 
+### v69 续（2026-12-10）：Bing 验证通过 + 两站 sitemap 完成
+
+- Bing WMT：站点已添加并验证（下拉不再标记 Not Verified）。`BingSiteAuth.xml` 的 token 从 Bing UI meta-tag 面板读取，按标准 XML 格式写入站点根目录；source `b77fca8`，Vercel `2V8qyRDkJuea5yNCBRsBtTZxhEFd` success；线上 HTTP 200 / 87 bytes，文件保留。
+- Bing sitemap：`https://thecomplexion.com/sitemap.xml` 已提交；Known sitemaps 1，errors 0，warnings 0，状态 Processing（已提交，待抓取）。
+- GSC sitemap：状态 **Success**，Last read Dec 10 2026，Discovered pages **109**（此前 Couldn't fetch 已恢复）。
+
 Chrome 扩展已连接。GSC 已登录（Jimmy Tang / jimmyta0899@gmail.com）：Url-prefix 属性 `https://thecomplexion.com/`（Domain 属性只支持 DNS，与 INBOX 的 HTML file 要求互斥，故改 URL prefix）已用 `google877cd2094566935b.html` 验证，GSC 显示 **Ownership verified**。验证文件经 REST 提交 source `b515421`，Vercel `BZvoUaCVKZYUYhvSudqmXo6CeEXE` success，线上 HTTP 200 / 54 bytes，文件保留。
 
 Sitemap `https://thecomplexion.com/sitemap.xml` 已提交（GSC 提示 Sitemap submitted successfully）；线上 HTTP 200 / 16,845 bytes / application/xml。GSC 列表状态当前为 **Couldn't fetch**，尚未转 Success，待下轮巡检（Google 周期重取）。

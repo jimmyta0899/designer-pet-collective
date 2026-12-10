@@ -438,3 +438,10 @@ SHOP THE BOWLS / SHOP THE FASHION / Back to the store →
 - **GSC sitemap**：在 Sitemaps 提交 `https://thecomplexion.com/sitemap.xml`，提示 **Sitemap submitted successfully**；线上 `sitemap.xml` HTTP 200 / 16,845 bytes / `application/xml`，`robots.txt` 已声明。但 GSC 列表当前状态显示 **Couldn't fetch**（Submitted Dec 10, 2026，Discovered pages 0）；行菜单只有 See page indexing，无重试项。Google 会周期性重取，状态尚未转 Success，需下轮巡检。
 - **Bing**：未验证、未提交 sitemap。Chrome 中 Bing Webmaster Tools 未登录，按 INBOX「不替登录」记为**等登录**，不算失败。
 - **红线遵守**：未触碰任何账号密码/验证码，未把 token 写入仓库或聊天；只加了 GSC 一个验证文件，未动产品页/博客；未改 loop 的 INBOX/REVIEW/PLAN；未 force-push。
+
+### v69 续 · 2026-12-10 Bing 完成 + GSC sitemap 转 Success
+
+- **Bing 验证**：站点 `https://thecomplexion.com/` 已在 Bing WMT 添加并通过验证（站点下拉不再显示 Not Verified）。XML 验证文件的唯一 token 取自 Bing UI 的 HTML Meta Tag 面板（`msvalidate.01` content），按 BingSiteAuth.xml 标准格式写入 `public/BingSiteAuth.xml`（未写 meta tag 到页面）。REST 提交 source `b77fca8`，Vercel 部署 `2V8qyRDkJuea5yNCBRsBtTZxhEFd`（success）。线上 `https://thecomplexion.com/BingSiteAuth.xml` **HTTP 200 / 87 bytes**，内容与 token 一致，文件保留。
+- **Bing sitemap**：已提交 `https://thecomplexion.com/sitemap.xml`；Bing 列表 Known sitemaps 1、errors 0、warnings 0，状态 **Processing**（待其抓取），确认为已提交。
+- **GSC sitemap 复核**：状态已从 Couldn't fetch 转为 **Success**，Last read Dec 10 2026，Discovered pages **109**。
+- 两个验证文件都保留在站点根目录；未改产品页/博客/其他页面，未碰账号密码或验证码，未推 main 之外分支（source only），未 force-push。
