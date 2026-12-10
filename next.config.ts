@@ -28,12 +28,12 @@ const nextConfig: NextConfig = {
       {
         source: "/products/landform-cleaning-sponge",
         destination: "/products/rrl-wool-felt-sponge",
-        permanent: true,
+        statusCode: 301,
       },
       {
         source: "/products/landform-cleaning-sponge/",
         destination: "/products/rrl-wool-felt-sponge",
-        permanent: true,
+        statusCode: 301,
       },
     ];
   },
