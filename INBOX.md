@@ -1,16 +1,18 @@
-# INBOX v96 — Pet：修商店（单碗上架 + 筛选可用 + 空分类下掉 + 品牌页轮播/视频），最高优先级
+# INBOX v97 — Pet：整改整个网站（单碗上架 + 主产品置顶 + 删 $44.99 假套装 + 全站核查），最高优先级
 
 ## 背景
 
-- Jimmy 2026-12-11 03:44–03:50 实测：主分类 Designer Dog Bowls 里只有套装，四个单碗不在里面；筛选条点不了；Keep looking 有空分类；RowRowland 品牌页轮播图裁半、开箱视频循环。推广已停，修好并通过验收前不推广。
-- 根因（Muse 2026-12-11 03:47–03:50 核对 source 分支 HEAD 1f2b36a）：
-  1. 四个单碗的 collections：wind-erosion 只有 designer-cat-bowls + magnetic-modular-bowls；giant-rock、volcano 是空数组；lake 只有 slow-feeder-bowls。四个套装都在 designer-dog-bowls。所以 /collections/designer-dog-bowls 的商品是套装在前、单碗不在。
+- Jimmy 2026-12-11 03:44–03:55 实测整站：主分类 Designer Dog Bowls 里只有套装，四个单碗不在里面；筛选条点不了；Keep looking 有空分类；RowRowland 品牌页轮播图裁半、开箱视频循环；主页只见套装不见单碗、品牌页产品排在最下面；还有一个 $44.99 的 "Magnetic Modular Dog Bowl Set"（1 base + 1 bowl），产品里根本没有这个东西。推广已停，修好并通过验收前不推广。
+- 根因（Muse 2026-12-11 03:47–03:55 核对 source 分支 HEAD 1f2b36a）：
+  1. 四个单碗的 collections：wind-erosion 只有 designer-cat-bowls + magnetic-modular-bowls；giant-rock、volcano 是空数组；lake 只有 slow-feeder-bowls。四个套装都在 designer-dog-bowls。所以 /collections/designer-dog-bowls 只有套装在前、单碗不在。
   2. collections/[slug]/page.tsx 的筛选条（Brand / Dog-Cat / Price / Sort）是纯 span，无任何处理函数。
   3. site.ts COLLECTIONS 里 pet-jewelry 没有任何产品；designer-cat-bowls、magnetic-modular-bowls 被产品引用但不在 COLLECTIONS 里。
   4. 品牌页 ManifestoCarousel（GALLERY.manifesto）裁图切字；UsageFilm（How to use · 91 sec）是开箱内容且循环播。
-- 本单最高优先级，先于其他所有任务。v72 的 GSC/Bing/GA4 任务（下文 §B）继续做，不丢。v95（短片 v8）已 REVIEW v60 PASS 关闭；v8 英文重剪走 dsh 命令 v102/v103，不在本 INBOX 里。
+  5. 主页（src/app/page.tsx）没有任何单碗产品区，只有一个 "Better together." 套装区；品牌页（brands/[slug]/page.tsx）的 "The full line" 是最后一节。主产品被放在最下面甚至没有。
+  6. products.ts 里 landform-magnetic-bowl-set（"Magnetic Modular Dog Bowl Set"，$44.99，号称 1 base + 1 bowl，taobaoPrice ¥48，collections 空）——这个"套装"没有对应的真实在售产品，Jimmy 确认产品里没有这个东西。
+- 本单取代 v96，最高优先级，先于其他所有任务。v96 的 §A、§B 全数承接（下文 §A、§B）。v95（短片 v8）已 REVIEW v60 PASS 关闭；v8 英文重剪走 dsh 命令 v103/v104，不在本 INBOX 里。
 
-## §A 任务（修商店，做完即交）
+## §A 任务（修商店，承接 v96）
 
 ### A1. 单碗进主分类、排最前面
 - 四个单碗（wind-erosion-slow-feeder-dog-bowl、giant-rock-cat-bowl、volcano-dog-bowl、lake-slow-feeder-cat-bowl）全部加入 designer-dog-bowls，且在该分类里排最前面：四个碗 → 海绵 → 套装最后。套装继续卖，但不排前面。
@@ -59,6 +61,28 @@
 - 浏览器操作走 WorkBuddy 的正规浏览器控制方法（Jimmy 2026-12-10 00:53：workbuddy 可以控制浏览器），不要键盘注入。
 - Bing 登录如果还没登（上次停在 about 页 Sign In 态），不要自己登录，回执写清要 Jimmy 登录。
 
+## §C 任务（整改整个网站，新增）
+
+### C1. 主产品置顶（产品布局落地）
+- 四个单碗是主产品。主页：hero 之后第一个产品区就是四个碗（单碗网格），套装区（Better together）排在碗之后。品牌页 RowRowland：The full line 紧跟 hero/story，提到前面，不许排在最后。任何页面不许只见套装不见单碗。
+- 顺序：单碗 → 海绵 → 套装。套装是配角，不许抢主产品的位置。
+
+### C2. 删 $44.99 假套装
+- 删掉 landform-magnetic-bowl-set（"Magnetic Modular Dog Bowl Set"，$44.99）：产品页、sitemap、所有引用链接、购物车解析全部清掉。Jimmy 确认产品里没有这个东西。
+- 如果自认有真实 ¥48 对应物，回执里贴出淘宝原链接 + 截图证明，列表本身先下掉，等 Jimmy 定——不许留着 $44.99 的"1 base + 1 bowl"继续卖。
+
+### C3. 全站产品核查
+- 每个在售产品必须对应一个真实在售品（淘宝原链接 / 品牌来源），回执附全表：产品名 + 价格 + 来源链接。没有真实来源的产品全部下掉。价格、规格只写来源有的，没有的留空、不许编。
+
+### C4. 全站按钮/链接核查
+- 首页、品牌页、分类页、产品页、购物车、结账、页脚、顶栏：每个按钮、每个筛选、每个链接都点一遍，必须到达有内容的真页面或真的起作用；点不了的、去空页的，修好或删掉。不许留任何摆设。
+
+### C5. 全站图/版式核查
+- 没有裁半的图、没有切掉的文字、没有纯色空块、没有循环播的无用视频。品牌页轮播修不好就拿掉；开箱视频已拿掉（§A4），不许再出现。
+
+### C6. 交货前买家走查（全站）
+- 按顾客路径走全站：首页 → 四个碗在最前面 → 点卡片进产品页 → 加购 → 结账能走到付款；品牌页、每个分类页、每个链接都点一遍。回执写清每个点的结果。
+
 ## 交货
 
-回执写清楚：§A 每条的改动 + 走查结果（每个链接、每个筛选、四个碗加购）；§B 三项（Bing 是否已验证 + sitemap 是否已提交；GSC 是否已验证通过 + sitemap 是否已提交；GA4 资产是否存在 + Measurement ID + live 页 G- 标签实测结果）；做不成的写清卡在哪一步、要 Jimmy 做什么。
+回执写清楚：§A 每条的改动 + 走查结果；§C 每条的改动 + 产品核查全表（产品名 + 价格 + 来源链接）+ 全站走查结果；§B 三项各自状态；做不成的写清卡在哪一步、要 Jimmy 做什么。
