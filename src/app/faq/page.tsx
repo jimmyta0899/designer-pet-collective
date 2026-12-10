@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "FAQ — THE COMPLEXION",
-  description: "Shipping, payment, returns, product care and brand questions, answered.",
+  title: "Frequently Asked Questions: Shipping & Returns",
+  description: "Answers on shipping, payment, returns, product care and the brands we carry. Find delivery times, the free-shipping threshold, and how to care for your order.",
   alternates: { canonical: "/faq/" },
 };
 

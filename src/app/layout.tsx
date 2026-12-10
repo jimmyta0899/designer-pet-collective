@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Cormorant_Garamond, Jost } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/components/CartProvider";
 import Header from "@/components/Header";
@@ -7,6 +8,20 @@ import CartDrawer from "@/components/CartDrawer";
 import Analytics from "@/components/Analytics";
 import HolidayBanner from "@/components/HolidayBanner";
 import { SITE } from "@/lib/site";
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-cormorant",
+});
+
+const jost = Jost({
+  subsets: ["latin"],
+  weight: ["300"],
+  display: "swap",
+  variable: "--font-jost",
+});
 
 export const metadata: Metadata = {
   title: { default: "THE COMPLEXION — Designer Pet Goods", template: "%s | THE COMPLEXION" },
@@ -45,12 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     },
   };
   return (
-    <html lang="en" className="h-full">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300&display=swap" rel="stylesheet" />
-      </head>
+    <html lang="en" className={`h-full ${cormorant.variable} ${jost.variable}`}>
       <body className="min-h-full flex flex-col">
         <CartProvider>
           <Analytics />

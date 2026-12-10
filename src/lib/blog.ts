@@ -23,6 +23,8 @@ export const POSTS: Post[] = [
   {
     slug: "bowl-that-stays-put",
     title: "The Bowl That Stays Put: Why Square Magnetic Bases End Mealtime Sliding",
+    metaTitle: "Bowl That Stays Put: Square Magnetic Base",
+    metaDescription: "Square magnetic bases grip a hard floor, lift off for washing, and sit flush so two bowls share one block. No more skidding or kibble under the cabinet.",
     category: "FEEDING",
     keyword: "bowl that stays put",
     date: "2026-12-09", readMin: 6,
@@ -45,6 +47,8 @@ export const POSTS: Post[] = [
   {
     slug: "lake-vs-wind-erosion-slow-feeder",
     title: "Lake Ripple vs Wind Erosion: Which Slow-Feeder Bowl Fits Which Eater",
+    metaTitle: "Lake vs Wind Erosion Slow Feeder",
+    metaDescription: "Two slow feeders, two kinds of eater. Lake's ripple plate suits cats and careful dogs; Wind Erosion's deep channels slow a dog that gulps. Match the bowl.",
     category: "FEEDING",
     keyword: "lake vs wind erosion slow feeder",
     date: "2026-12-09", readMin: 6,
@@ -68,6 +72,8 @@ export const POSTS: Post[] = [
   {
     slug: "whisker-fatigue-wide-low-bowls",
     title: "Whisker Fatigue Is Real: Wide, Low Bowls for Cats",
+    metaTitle: "Wide Low Bowls for Cat Whisker Fatigue",
+    metaDescription: "If your cat eats from the middle of the bowl or drops kibble on the floor, look at the dish. A deep narrow bowl presses the whiskers against the rim on every bite.",
     category: "FEEDING",
     keyword: "whisker fatigue wide low bowls",
     date: "2026-12-09", readMin: 6,
@@ -90,6 +96,7 @@ export const POSTS: Post[] = [
   {
     slug: "how-to-clean-magnetic-pet-bowl",
     title: "How to Clean a Magnetic Pet Bowl",
+    metaDescription: "The part everyone forgets when cleaning a magnetic bowl is the base that holds the magnets. Wash the bowl, wipe the base, let it dry. The routine is short.",
     category: "CARE",
     keyword: "how to clean magnetic pet bowl",
     date: "2026-12-09", readMin: 6,
@@ -114,6 +121,8 @@ export const POSTS: Post[] = [
   {
     slug: "mmchokk-pet-fashion-house",
     title: "MMCHOKK: The Hong Kong Pet Fashion House",
+    metaTitle: "MMCHOKK: Hong Kong Pet Fashion House",
+    metaDescription: "MMCHOKK treats a collar, harness or knit as a designed object, not a scaled-down pattern with a logo. See how a Hong Kong pet house builds shape and finish.",
     category: "BRAND",
     keyword: "mmchokk pet fashion house",
     date: "2026-12-09", readMin: 6,
@@ -136,6 +145,8 @@ export const POSTS: Post[] = [
   {
     slug: "czech-crystal-dog-collar",
     title: "Czech Crystal on a Dog Collar: What It Is and How to Care for It",
+    metaTitle: "Czech Crystal Dog Collar: Care & Style",
+    metaDescription: "A crystal collar is jewellery built for a walk. The hardware and setting separate a well-made piece from a strap. Learn what Czech crystal is and how to care for it.",
     category: "STYLE",
     keyword: "czech crystal dog collar",
     date: "2026-12-09", readMin: 5,
@@ -159,6 +170,8 @@ export const POSTS: Post[] = [
   {
     slug: "matching-outfits-with-your-dog",
     title: "Matching Outfits with Your Dog: How to Style Human-Pet Looks",
+    metaTitle: "Matching Outfits With Your Dog",
+    metaDescription: "Matching outfits go wrong one way: identical print, identical proportion, two creatures dressed as a photocopy. Share one element and let everything else stay quiet.",
     category: "STYLE",
     keyword: "matching outfits with your dog",
     date: "2026-12-09", readMin: 6,
@@ -182,6 +195,8 @@ export const POSTS: Post[] = [
   {
     slug: "how-to-measure-dog-harness-collar",
     title: "How to Measure Your Dog for a Harness or Collar",
+    metaTitle: "How to Measure a Dog Harness or Collar",
+    metaDescription: "Most harness returns are measuring mistakes, not sizing mistakes. A loose tape, a tucked chin, or a number from the wrong spot turns a correct size into a return.",
     category: "FIT",
     keyword: "how to measure dog harness collar",
     date: "2026-12-09", readMin: 6,
