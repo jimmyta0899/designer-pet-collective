@@ -5,15 +5,6 @@ import { asset } from "@/lib/assets";
 import { GALLERY } from "@/lib/gallery";
 import { USE_INTRO, USE_STEPS } from "@/lib/brand-content";
 
-const MOTION_BY_STEP = [
-  "step-02-open",
-  "step-03-snap-bowl",
-  "step-04-add-water",
-  "step-06-clean",
-  "step-07-swap",
-  "step-08-set",
-];
-
 function ModuleDiagram({ className = "" }: { className?: string }) {
   return (
     <svg
@@ -41,7 +32,6 @@ export default function UseSteps() {
   if (total === 0) return null;
 
   const step = USE_STEPS[active];
-  const motion = MOTION_BY_STEP[active];
   const images = GALLERY.packaging;
   const still = images.length ? images[active % images.length] : "";
   const count = (n: number) => String(n).padStart(2, "0");
@@ -105,15 +95,7 @@ export default function UseSteps() {
           className="steps-panel"
         >
           <div className="steps-visual">
-            {motion ? (
-              <>
-                <video className="steps-video" muted controls playsInline preload="metadata" aria-label={`${step.title} demonstration`}>
-                  <source src={asset(`/motion/${motion}.webm`)} type="video/webm" />
-                  <source src={asset(`/motion/${motion}.mp4`)} type="video/mp4" />
-                </video>
-                <span className="steps-media-tag">Motion study</span>
-              </>
-            ) : still ? (
+            {still ? (
               <img src={asset(still)} alt={step.title} className="steps-image" loading="lazy" />
             ) : (
               <ModuleDiagram className="steps-fallback" />
