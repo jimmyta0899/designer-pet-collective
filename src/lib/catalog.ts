@@ -195,6 +195,9 @@ export const CATALOG: NewProduct[] = [
     category: "Collars & Leashes",
     keyword: "jacquard dog leash",
     image: "/products/1008854351651.webp",
+    // No photo of the leash on its own exists yet. Hidden until one arrives,
+    // so the grid never shows an empty tile. Source and price stay on record.
+    hidden: true,
   },
   {
     slug: "boboli-garden-collar",
