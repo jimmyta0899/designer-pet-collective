@@ -78,8 +78,7 @@ export default function UsageFilm({ label = "How to use · 91 sec" }: { label?: 
           ref={ref}
           poster={asset("/videos/rowrowland-live-91s-poster.jpg")}
           muted
-          autoPlay
-          loop
+          controls
           playsInline
           preload="metadata"
           className="w-full h-full object-contain"

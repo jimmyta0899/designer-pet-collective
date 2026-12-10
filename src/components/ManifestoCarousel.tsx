@@ -20,7 +20,7 @@ const DEFAULT_CAPTIONS = [
   "One base, endless forms.",
 ];
 
-const DEFAULT_MOTION = ["pixel-dog-lime", "brand-cubes"];
+const DEFAULT_MOTION: string[] = [];
 const MOTION_CAPTIONS = ["Play with your food.", "R, out in the open."];
 
 function buildSlides(images: string[], captions: string[], motion: string[]): Slide[] {

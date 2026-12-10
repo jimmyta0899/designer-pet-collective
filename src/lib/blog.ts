@@ -29,18 +29,18 @@ export const POSTS: Post[] = [
     keyword: "bowl that stays put",
     date: "2026-12-09", readMin: 6,
     intro: "You know the sound: a bowl skidding across the floor, then kibble under the cabinet. You kneel to pick it up, and tomorrow it happens again. A bowl that slides is not a small annoyance. It is a meal you clean up after instead of enjoying.",
-    products: ["wind-erosion-slow-feeder-dog-bowl", "landform-magnetic-bowl-set"],
+    products: ["wind-erosion-slow-feeder-dog-bowl", "lake-slow-feeder-cat-bowl"],
     sections: [
       { h: "", p: "Most non-slip bowls answer this with a rubber ring. Rubber grips smooth tile and gives up everywhere else: grout lines, a rug, a dusty floor, the lip where two boards meet. The ring wears, hardens, and slides more than it grips. The [Landform bowls](/brands/rowrowland) take a different route: each one seats on a square magnetic base, so the push goes into a weighted assembly rather than a loose dish. The bowl lifts straight off for washing. The magnet holds it in place during a normal meal. It is not a lock, and a determined pet can still lift the bowl off." },
       { h: "", p: "The square shape does more work than people expect. Two round bases can only touch at one point, so round bowls stay separate objects. Square edges sit flush, which means two bases can be pushed into one surface. A food bowl and a water bowl can share a block with no gap for a paw to hook into." },
-      { h: "", p: "Pick the shape for the eater, not the other way round. Wind Erosion is the slow feeder for a dog that gulps. Volcano is the deep bowl for a dog that leans on the rim. Giant Rock is the low, wide mouth for an animal that eats close to the floor. Lake is the ripple plate that slows a fast eater and keeps a cat's whiskers clear of the side. All four seat on the same [base](/products/landform-magnetic-bowl-set)." },
+      { h: "", p: "Pick the shape for the eater, not the other way round. Wind Erosion is the slow feeder for a dog that gulps. Volcano is the deep bowl for a dog that leans on the rim. Giant Rock is the low, wide mouth for an animal that eats close to the floor. Lake is the ripple plate that slows a fast eater and keeps a cat's whiskers clear of the side. All four seat on the same [magnetic base](/collections/designer-dog-bowls)." },
       { h: "", p: "One base and one bowl is a complete setup. The bowls are sold individually, so a second shape costs only the bowl, and a worn bowl is replaced without replacing the base: $24.99 in PP, $29.99 in silicone or stainless. A single bowl runs $79.99 for Wind Erosion, $81.99 for Giant Rock, $83.99 for Volcano and $85.99 for Lake. If you want the feeding and dressing sorted together, the bowl-and-collar sets sit between $159.98 and $165.98." },
       { h: "", p: "One honest limit: a magnetic base grips best on a hard, flat floor. On a thick rug the block stays together but the rug itself can slide. That is a different problem with a different fix." },
       { h: "", p: "Delivery is 2-4 weeks. Two or more items totalling $89 or more ship free, with the felt sponge excluded from that $89. Below that, orders of tees and sponges only ship for $5.99 and other orders for $9.99." }
     ],
     readNext: [
       { label: "Wind Erosion slow feeder", href: "/products/wind-erosion-slow-feeder-dog-bowl" },
-      { label: "The Landform magnetic bowl set", href: "/products/landform-magnetic-bowl-set" },
+      { label: "All four Landform bowls", href: "/collections/designer-dog-bowls" },
       { label: "RowRowland brand page", href: "/brands/rowrowland" }
     ],
   },
@@ -101,19 +101,19 @@ export const POSTS: Post[] = [
     keyword: "how to clean magnetic pet bowl",
     date: "2026-12-09", readMin: 6,
     intro: "The part everyone forgets when cleaning a magnetic bowl is the part that holds the magnets. Get the bowl clean and leave the base wet, and you have done the half that matters less. The routine is short once you know which half gets washed and which half gets wiped.",
-    products: ["landform-magnetic-bowl-set", "rrl-wool-felt-sponge"],
+    products: ["rrl-wool-felt-sponge", "landform-cleaning-sponge"],
     sections: [
       { h: "", p: "**Separate first.** Lift the bowl off the base. The magnet holds the bowl in place during normal use but is not a lock, so a straight pull releases it. Do this over the counter rather than the floor: a bowl that has just held food is slippery." },
       { h: "", p: "**Wash the bowl on its own.** Warm water, a little washing-up liquid, a soft sponge. Work on the inner surface, the rim, and the outside where a tongue reaches, then rinse until the water runs clear. A slow-feeder surface, Wind Erosion or Lake, traps food in its ridges and ripples. A flat sponge skims over those channels. Use a brush there." },
       { h: "", p: "**Wipe the base; do not wash it.** The magnets sit inside an ABS shell. A damp cloth with a drop of washing-up liquid is enough for the top face where the bowl seats, the edges, and the underside. Dry it with a cloth and leave it a few minutes in the air before the bowl goes back on. Water trapped between the bowl and the base is the one thing worth avoiding. No soaking, no sink, no hot cycle, nothing heavy stacked on it." },
       { h: "", p: "**Reassemble dry.** Bowl back on, press down, check it sits flat. If it rocks, something is caught between the two surfaces, usually a grain of kibble." },
       { h: "", p: "How often matters more than technique. A food bowl wants washing after every meal, or at least daily. A water bowl wants fresh water daily and a wash every day or two, since a film builds up on the inside that a daily rinse keeps in check. The base needs a wipe when it looks dirty and a proper wipe-down weekly." },
-      { h: "", p: "Two shortcuts are worth having. Keep a second bowl so one can dry while the other is in use; replacements are $24.99 in PP and $29.99 in silicone or stainless, and the [base](/products/landform-magnetic-bowl-set) does not need replacing. Dry the bowl upside down on a rack, because water pools in a slow-feeder surface and takes much longer to leave that way." },
+      { h: "", p: "Two shortcuts are worth having. Keep a second bowl so one can dry while the other is in use; replacements are $24.99 in PP and $29.99 in silicone or stainless, and the [magnetic base](/collections/designer-dog-bowls) does not need replacing. Dry the bowl upside down on a rack, because water pools in a slow-feeder surface and takes much longer to leave that way." },
       { h: "", p: "If a bowl keeps a smell after washing, or a surface goes rough where it used to be smooth, replace the bowl, not the base. That is the point of a modular system: the part that wears out is the part you can swap. The [felt sponge](/products/rrl-wool-felt-sponge) is the small add-on that keeps a bowl dry between meals." },
       { h: "", p: "Delivery is 2-4 weeks. Two or more items totalling $89 or more ship free, with the felt sponge excluded from that $89. Below that, orders of tees and sponges only ship for $5.99 and other orders for $9.99." }
     ],
     readNext: [
-      { label: "Replacement bowl and base range", href: "/products/landform-magnetic-bowl-set" },
+      { label: "The Landform bowl range", href: "/collections/designer-dog-bowls" },
       { label: "RRL felt sponge", href: "/products/rrl-wool-felt-sponge" },
       { label: "RowRowland brand page", href: "/brands/rowrowland" }
     ],
@@ -277,7 +277,7 @@ export const POSTS: Post[] = [
     date: "2026-11-14",
     readMin: 5,
     intro: "Some dogs treat mealtime as a contact sport. Here's how to pick a bowl that stays put — and why a magnetic base helps.",
-    products: ["volcano-dog-bowl", "landform-magnetic-bowl-set"],
+    products: ["volcano-dog-bowl", "giant-rock-cat-bowl"],
     sections: [
       { h: "Weight and depth", p: "A heavy, deep bowl is harder to push than a light plastic one. Our Volcano bowl uses a substantial ceramic form and a deep profile designed for dogs who root around their food." },
       { h: "The magnetic advantage", p: "A magnetic base snaps the bowl to a shared Landform base, keeping it planted while still letting you swap bowls. You get stability without glue or a fixed feeding station." },
@@ -455,7 +455,7 @@ export const POSTS: Post[] = [
     date: "2026-11-06",
     readMin: 5,
     intro: "Things your dog uses daily — a bowl, a collar, a leash — are worth investing in. Better design and materials show up every single day.",
-    products: ["crystal-collar", "landform-magnetic-bowl-set"],
+    products: ["european-crystal-dog-collar", "wind-erosion-slow-feeder-dog-bowl"],
     sections: [
       { h: "Worth it: the everyday objects", p: "Things your dog uses daily — a bowl, a collar, a leash — are worth investing in. Better design and materials show up every single day." },
       { h: "Worth it: the modular system", p: "A magnetic bowl set that grows with your pets keeps paying off. One base, multiple bowls, no repurchase of the whole set." },
@@ -520,7 +520,7 @@ export const POSTS: Post[] = [
     date: "2026-11-02",
     readMin: 5,
     intro: "A beautiful bowl is a gift they'll use at every meal. Our Wind Erosion slow feeder is both sculptural and genuinely useful.",
-    products: ["wind-erosion-slow-feeder-dog-bowl", "landform-magnetic-bowl-set"],
+    products: ["wind-erosion-slow-feeder-dog-bowl", "giant-rock-cat-bowl"],
     sections: [
       { h: "Start with the everyday", p: "A beautiful bowl is a gift they'll use at every meal. Our Wind Erosion slow feeder is both sculptural and genuinely useful." },
       { h: "Give room to grow", p: "A modular magnetic set lets a new owner add bowls as their dog's needs change — one purchase, long life." },
@@ -586,7 +586,7 @@ export const POSTS: Post[] = [
     readMin: 5,
     intro: JOURNAL_POST.excerpt,
     sections: [],
-    products: ["landform-magnetic-bowl-set"],
+    products: ["wind-erosion-slow-feeder-dog-bowl", "lake-slow-feeder-cat-bowl"],
   },
   {
     slug: "christmas-gifts-dogs-cats-2026",
@@ -598,7 +598,7 @@ export const POSTS: Post[] = [
     date: "2026-12-10", readMin: 6,
     hero: { src: "/products/1084794173424.webp", alt: "Grey-and-white dog in an off-white tee with blue trim and a blue Ciao Ciao Ciao print, white background" },
     intro: "A pet gift fails in a specific way. The paper comes off, the dog gives it one honest sniff, and by the end of the week it is an object you move from room to room. The gifts that stay in use are the ones that fix something the animal already does: the bowl that travels across the kitchen, the collar that looks like every other collar, the coat bought without a measurement.",
-    products: ["wind-erosion-slow-feeder-dog-bowl", "lake-slow-feeder-cat-bowl", "landform-magnetic-bowl-set", "european-crystal-dog-collar", "perfectly-paired-set"],
+    products: ["wind-erosion-slow-feeder-dog-bowl", "lake-slow-feeder-cat-bowl", "european-crystal-dog-collar", "perfectly-paired-set"],
     sections: [
       { h: "", p: "**The short answer.** Choose the object that solves a mealtime or walking problem, keep the budget between $14.99 and $165.98, and order by 11 December for the best chance of a Christmas arrival. Check the size before you pay; everything below is chosen to be used after the tree comes down." },
       { h: "The bowl that walks across the kitchen", p: "If you have heard a bowl cross a tiled floor at speed, you know the sound before you see it: plastic on tile, then kibble under the cabinet. A rubber ring is the usual answer, and it works until the floor stops being smooth. Grout lines, a rug, a little dust, the lip where two boards meet — the ring gives up at exactly the places a determined eater pushes hardest." },
@@ -607,7 +607,7 @@ export const POSTS: Post[] = [
       { h: "The cat who eats around the bowl", p: "A cat that scoops kibble onto the floor, eats from the middle of the dish, or walks away with food left is often reacting to the bowl's geometry. A deep, narrow dish presses the whiskers against the rim with every bite; a wide, low one lets the cat reach the food without driving its face into a corner. Owners read the result as fussiness. Often it is the shape." },
       { h: "The cat who eats around the bowl", p: "[Lake](/products/lake-slow-feeder-cat-bowl) at $85.99 is the low, rippled plate in the range: wide enough for clearance at the sides, shallow enough that the muzzle does not have to go deep. The ripple spreads food across the surface, so a fast eater works around the plate instead of standing in one spot. It shares the same square base as the dog bowls, which means a cat and a dog in one house can eat from one stable block. The magnet holds through a normal meal. A determined pet can still lift the bowl off." },
       { h: "A real gift under $50", p: "Small budgets produce the worst pet gifts: a squeaky thing that dies in a day, or a novelty bowl that is all face and no function. The useful version costs less than you expect." },
-      { h: "A real gift under $50", p: "The [Landform set](/products/landform-magnetic-bowl-set) at $44.99 is one base and one bowl, chosen from the range. It is a complete setup rather than a token: the base is the part that carries the push, and the bowl is the part that gets washed. If the recipient already has a base, the same money is better spent on a second bowl shape, because one base is enough and it does not need replacing." },
+      { h: "A real gift under $50", p: "The [Landform cleaning sponge](/products/landform-cleaning-sponge) at $7.99 and the [felt sponge](/products/rrl-wool-felt-sponge) at $14.99 are the two useful pieces under $50: both get used after every meal, and neither asks for a size or a colour decision. If the recipient already has a base, the money is better spent on a second bowl shape, because one base is enough and it does not need replacing." },
       { h: "The stocking gift that gets used", p: "Stocking fillers are usually the first thing in the bin. A [felt sponge](/products/rrl-wool-felt-sponge) at $14.99 is the exception: it sits by the sink, dries a washed bowl between meals, and asks nothing of the giver. No size to guess, no colour to match, no instruction manual. It also travels well as the add-on that pushes an order over a threshold — it counts as an item for free shipping, though it does not count toward the $89 total." },
       { h: "The collar that looks like every other collar", p: "Most dog collars are a strap with a buckle, and on a dark dog in winter they disappear. If the gift is meant to be noticed, the collar is the piece that does it." },
       { h: "The collar that looks like every other collar", p: "The [European crystal collar](/products/european-crystal-dog-collar) at $79.99 is jewellery that happens to be walking kit. It reads at close range in a way a nylon strap never will, and it works with a plain lead and a plain coat rather than demanding a whole outfit. The honest limit: a collar is not a load-bearing piece for a dog that pulls. If the dog lunges, put the money into a harness and let the collar be the finish." },

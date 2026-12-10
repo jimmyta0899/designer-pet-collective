@@ -21,7 +21,7 @@ export default function MagneticSquares({ compact = false }: { compact?: boolean
               feature added on.
             </p>
             <div className="mt-5 aspect-[16/7] max-h-40 overflow-hidden" style={{ background: "var(--sand)" }}>
-              <video autoPlay muted loop playsInline preload="metadata" className="w-full h-full object-cover">
+              <video muted controls playsInline preload="metadata" className="w-full h-full object-cover">
                 <source src={asset("/motion/brand-cubes.webm")} type="video/webm" />
                 <source src={asset("/motion/brand-cubes.mp4")} type="video/mp4" />
               </video>
@@ -47,7 +47,7 @@ export default function MagneticSquares({ compact = false }: { compact?: boolean
           </p>
         </div>
         <div className="aspect-video overflow-hidden" style={{ background: "var(--sand)" }}>
-          <video autoPlay muted loop playsInline preload="metadata" className="w-full h-full object-cover">
+          <video muted controls playsInline preload="metadata" className="w-full h-full object-cover">
             <source src={asset("/motion/brand-cubes.webm")} type="video/webm" />
             <source src={asset("/motion/brand-cubes.mp4")} type="video/mp4" />
           </video>

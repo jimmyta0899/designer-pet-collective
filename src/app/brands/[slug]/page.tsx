@@ -140,6 +140,16 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
         </Reveal>
       </section>
 
+      <section id="products" className="content-wrap pb-8">
+        <div className="flex items-end justify-between mb-8">
+          <h2 className="display text-4xl">The full line</h2>
+          <span className="micro-label">{products.length} pieces</span>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-x-5 gap-y-10">
+          {products.map((p, i) => <ProductCard key={p.slug} product={p} index={i} />)}
+        </div>
+      </section>
+
       {slug === "rowrowland" && (
         <>
           <Reveal>

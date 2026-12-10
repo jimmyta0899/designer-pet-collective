@@ -101,7 +101,7 @@ export const PRODUCTS: Product[] = [
       { name: "Black", hex: "#262626" },
       { name: "Yellow", hex: "#E4C93C" },
     ],
-    collections: ["designer-cat-bowls", "magnetic-modular-bowls"],
+    collections: ["designer-dog-bowls", "designer-cat-bowls", "magnetic-modular-bowls", "slow-feeder-bowls"],
     keyword: "magnetic dog bowl",
     question: "cat whisker fatigue",
     specs: [
@@ -178,7 +178,7 @@ export const PRODUCTS: Product[] = [
       { name: "Grey", hex: "#6E6E6E" },
       { name: "Black", hex: "#262626" },
     ],
-    collections: [],
+    collections: ["designer-dog-bowls", "designer-cat-bowls"],
     keyword: "designer dog bowl",
     question: "designer pet bowl",
     specs: [
@@ -249,7 +249,7 @@ export const PRODUCTS: Product[] = [
       { name: "Green", hex: "#7C9A3F" },
       { name: "Black", hex: "#262626" },
     ],
-    collections: [],
+    collections: ["designer-dog-bowls", "magnetic-modular-bowls"],
     keyword: "magnetic dog bowl",
     question: "designer pet bowl",
     specs: [
@@ -325,7 +325,7 @@ export const PRODUCTS: Product[] = [
       { name: "Purple", hex: "#9B8EC4" },
       { name: "Black", hex: "#262626" },
     ],
-    collections: ["slow-feeder-bowls"],
+    collections: ["designer-dog-bowls", "slow-feeder-bowls"],
     keyword: "whisker friendly cat bowl",
     question: "cat eats too fast",
     specs: [
@@ -368,65 +368,6 @@ export const PRODUCTS: Product[] = [
       art("N054-package.png", "Lake module box, packaging detail"),
     ],
   },
-  {
-    slug: "landform-magnetic-bowl-set",
-    name: "Magnetic Combo Set",
-    metaTitle: "Magnetic Modular Dog Bowl Set | RowRowland",
-    metaDescription: "Magnetic modular dog bowl set: one Magnet Square base and one Landform bowl of your choice, $44.99. Swap the bowl, keep the base. Wang Yuan design.",
-    h1: "Magnetic Modular Dog Bowl Set",
-    brand: "RowRowland",
-    series: "Landform Series",
-    price: 44.99,
-    taobaoPrice: "¥48",
-    role: "Set",
-    tagline: "Find out which bowl your pet actually accepts before committing to the whole system.",
-    bullets: [
-      "Because the box is one square base and one Landform bowl, everything for the first meal is in it, which means there is no second purchase needed to start.",
-      "Because the bowl is chosen from Wind Erosion, Boulder, Volcano or Lake, the shape matches how your pet eats, which means you are not guessing at a full set before knowing the answer.",
-      "Because every Landform bowl fits the same base, a different shape can be added later, which means the first purchase is a starting point, not a one-off.",
-      "Because the box holds exactly one bowl, what arrives is one base and one bowl, which means the $44.99 covers the starter kit as listed.",
-    ],
-    colorName: "Natural",
-    colorHex: "#B0AAA0",
-    collections: [],
-    builder: true,
-    keyword: "magnetic dog bowl set",
-    question: "magnetic modular feeding set",
-    specs: [
-      { label: "Set includes", value: "1 × Magnet Square magnetic base, 1 × Landform bowl" },
-      { label: "Landform", value: "Choose one: Wind Erosion, Boulder, Volcano or Lake" },
-      { label: "Base", value: "Magnet Square — every Landform bowl shares the same fit" },
-    ],
-
-    copy: "This magnetic dog bowl set pairs a Magnet Square base with the Landform bowl you choose — Wind Erosion, Boulder, Volcano or Lake. The other three landforms are sold as their own bowls; they are not extra pieces in this box. Swap the bowl later and keep the same base.",
-    faq: [
-      { q: "What exactly is in the box?", a: "One Magnet Square magnetic base and one Landform bowl, in the landform you choose. It is not a four-bowl set — the other three landforms are sold separately." },
-      { q: "Can I change the landform?", a: "Yes — pick the landform on this page before adding the set to your bag. Every Landform bowl shares the same base, so a replacement bowl can be swapped in later." },
-      { q: "How does the magnetic base work?", a: "Every Landform bowl snaps onto one Magnet Square base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
-      { q: "Will the bowl tip or slide while my pet eats?", a: "The magnet holds the bowl on the square ABS base, which keeps it steady during normal eating. It is not a lock — a determined pet can still lift the bowl off." },
-      { q: "Can I join more than one base?", a: "Yes. The square bases are designed to sit next to each other and join as needed, so you can extend the feeding area." },
-      { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." }
-    ],
-    buyerPhotos: [
-      buyer("R09", "A buyer's white dog eating from a green bowl", "A buyer's dog eating from a green Landform bowl."),
-      buyer("R03", "A buyer's unboxing photo of the RowRowland packaging", "A buyer's unboxing photo of the RowRowland packaging."),
-      buyer("R08", "A buyer's own feeding corner, with bowls and a water dispenser", "A buyer's own feeding corner, with bowls and a water dispenser."),
-    ],
-    // No verified set photo exists in this batch — gift-box stacks only. Placeholder stays.
-    images: [
-      photo("landform-range-1", "The RowRowland Landform range — Magnetic Wind Erosion, Boulder, Volcano and Lake bowls on their Magnet Square bases"),
-      photo("wind-erosion-1", "Magnetic Wind Erosion Bowl on its Magnet Square base"),
-      photo("lake-1", "Magnetic Lake Bowl on its Magnet Square base"),
-      photo("volcano-1", "Magnetic Volcano Bowl on its Magnet Square base"),
-      photo("giant-rock-1", "Magnetic Boulder Bowl on its Magnet Square base"),
-      art("N024-combo-set.png", "Landform refill matrix — each landform with its PP, silicone or stainless-steel refill"),
-      art("N059-combo-set.png", "The four Landform bowls with their refills, shown as a matrix"),
-      art("N013-info.png", "Row Row Land care and precautions card, covering base, PP, silicone and stainless steel"),
-      art("N105-package.png", "The Landform module boxes stacked, packaging detail"),
-      art("N002-life.png", "Row Row Land Season 01 poster — a cat beside the Landform Dining Series wordmark"),
-    ],
-  },
-
   // ── Bowl + collar sets · the two pieces at their own prices ──────────────
   {
     slug: "magnetic-wind-erosion-bowl-collar-set",
@@ -1096,7 +1037,34 @@ export const getAnyProduct = (slug: string) => LISTED_PRODUCTS.find((p) => p.slu
 /** Bag lookup — hidden refills still resolve here. */
 export const getCartProduct = (slug: string) => ALL_PRODUCTS.find((p) => p.slug === slug);
 
-export const anyByCollection = (slug: string) =>
-  LISTED_PRODUCTS.filter((p) => p.collections.includes(slug));
+export const anyByCollection = (slug: string) => {
+  const listed = LISTED_PRODUCTS.filter((p) => p.collections.includes(slug));
+  if (slug !== "designer-dog-bowls") return listed;
+
+  // The shelf order on the bowls collection is deliberate: the four single
+  // bowls first, then the sponges, then the bowl+collar sets last. Anything
+  // else keeps its data order after those.
+  const lead = [
+    "wind-erosion-slow-feeder-dog-bowl",
+    "giant-rock-cat-bowl",
+    "volcano-dog-bowl",
+    "lake-slow-feeder-cat-bowl",
+    "rrl-wool-felt-sponge",
+    "landform-cleaning-sponge",
+  ];
+  const rank = (p: Product) => {
+    const i = lead.indexOf(p.slug);
+    if (i !== -1) return i;
+    return lead.length + (p.role?.startsWith("Set") ? 10 : 0);
+  };
+  return listed
+    .map((p, i) => ({ p, i, r: rank(p) }))
+    .sort((a, b) => a.r - b.r || a.i - b.i)
+    .map((x) => x.p);
+};
+
+/** Collections that actually have at least one listed product.
+ *  Empty collections are never linked from navigation, footers or "Keep looking". */
+export const collectionHasProducts = (slug: string) => anyByCollection(slug).length > 0;
 
 export const anyByBrand = (brand: string) => LISTED_PRODUCTS.filter((p) => p.brand === brand);

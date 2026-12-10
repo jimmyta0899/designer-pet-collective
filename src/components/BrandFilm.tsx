@@ -141,7 +141,6 @@ export default function BrandFilm({ poster, src, srcSmall, className = "", label
               ref={videoRef}
               poster={asset(poster)}
               muted={muted}
-              loop
               playsInline
               preload="metadata"
               onTimeUpdate={onTime}

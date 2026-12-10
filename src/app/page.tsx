@@ -53,7 +53,26 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2 · Magnetic Squares — the design philosophy behind the whole line */}
+      {/* 2 · THE FOUR LANDFORMS — first product shelf on the page, in order */}
+      <section className="content-wrap section-sm">
+        <div className="flex items-end justify-between mb-8">
+          <div>
+            <div className="micro-label mb-2">RowRowland · Landform Series</div>
+            <h2 className="display text-4xl">Four bowls. One base.</h2>
+          </div>
+          <Link href="/collections/designer-dog-bowls" className="text-sm underline underline-offset-4">Shop all bowls</Link>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+          {["wind-erosion-slow-feeder-dog-bowl", "giant-rock-cat-bowl", "volcano-dog-bowl", "lake-slow-feeder-cat-bowl"].map(
+            (s, i) => {
+              const p = ALL_PRODUCTS.find((x) => x.slug === s);
+              return p ? <ProductCard key={s} product={p} index={i} /> : null;
+            },
+          )}
+        </div>
+      </section>
+
+      {/* 3 · Magnetic Squares — the design philosophy behind the whole line */}
       <MagneticSquares />
 
       {/* 3 · Bento brand entries + bestseller */}
@@ -217,7 +236,7 @@ export default function Home() {
           <p className="mb-9 max-w-lg" style={{ color: "var(--stone)" }}>The sets we actually recommend — built to lift the card, not pad it.</p>
           <div className="grid md:grid-cols-3 gap-5">
             {[
-              { brand: "RowRowland", title: "The Landform Set", text: "One magnetic base, four landforms. Swap as you like.", src: asset("/products/landform-range-1.webp"), slug: "landform-magnetic-bowl-set" },
+              { brand: "RowRowland", title: "Wind Erosion", text: "The slow feeder that looks like land.", src: asset("/products/wind-erosion-1.webp"), slug: "wind-erosion-slow-feeder-dog-bowl" },
               { brand: "MMCHOKK", title: "Crystal, Matched", text: "Collar and harness, one crystal language.", src: asset("/products/crystal-harness-blue.webp"), slug: "european-crystal-dog-harness" },
               { brand: "MMCHOKK", title: "You Two", text: "Matching tees for you and your best friend.", src: asset("/products/matching-tee-family.webp"), slug: "matching-dog-and-owner-tee" },
             ].map((x) => (

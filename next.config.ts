@@ -9,6 +9,22 @@ const nextConfig: NextConfig = {
   basePath,
   trailingSlash: true,
   images: { unoptimized: true },
+  async redirects() {
+    // The $44.99 "Magnetic Combo Set" was never a real SKU at that price.
+    // Retire the URL and send any old link to the bowls collection.
+    return [
+      {
+        source: "/products/landform-magnetic-bowl-set",
+        destination: "/collections/designer-dog-bowls",
+        permanent: true,
+      },
+      {
+        source: "/products/landform-magnetic-bowl-set/",
+        destination: "/collections/designer-dog-bowls",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

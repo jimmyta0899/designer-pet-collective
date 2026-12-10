@@ -71,7 +71,7 @@ function FieldNote() {
   const paragraphs = (JOURNAL_POST.paragraphs as unknown[]).map(textOf).filter(Boolean);
   const quote = textOf(JOURNAL_POST.pullQuote);
   const more = POSTS.filter((p) => p.slug !== FIELD_NOTE_SLUG).slice(0, 3);
-  const featured = ALL_PRODUCTS.find((p) => p.slug === "landform-magnetic-bowl-set");
+  const featured = ALL_PRODUCTS.find((p) => p.slug === "wind-erosion-slow-feeder-dog-bowl");
 
   const articleSchema = {
     "@context": "https://schema.org",

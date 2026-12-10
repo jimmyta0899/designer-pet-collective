@@ -107,7 +107,7 @@ export default function UseSteps() {
           <div className="steps-visual">
             {motion ? (
               <>
-                <video className="steps-video" autoPlay loop muted playsInline preload="metadata" aria-label={`${step.title} demonstration`}>
+                <video className="steps-video" muted controls playsInline preload="metadata" aria-label={`${step.title} demonstration`}>
                   <source src={asset(`/motion/${motion}.webm`)} type="video/webm" />
                   <source src={asset(`/motion/${motion}.mp4`)} type="video/mp4" />
                 </video>

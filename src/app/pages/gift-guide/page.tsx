@@ -40,7 +40,7 @@ const PEOPLE: {
       { name: "Magnetic Boulder Bowl", price: "$81.99", slug: "giant-rock-cat-bowl" },
       { name: "Magnetic Volcano Bowl", price: "$83.99", slug: "volcano-dog-bowl" },
       { name: "Magnetic Lake Bowl", price: "$85.99", slug: "lake-slow-feeder-cat-bowl" },
-      { name: "Magnetic Combo Set", price: "$44.99", slug: "landform-magnetic-bowl-set" },
+      { name: "Magnetic Wind Erosion Bowl", price: "$79.99", slug: "wind-erosion-slow-feeder-dog-bowl" },
     ],
   },
   {

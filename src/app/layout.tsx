@@ -23,6 +23,9 @@ const jost = Jost({
   variable: "--font-jost",
 });
 
+/** GA4 Measurement ID. Public by design; override with NEXT_PUBLIC_GA_ID if it ever changes. */
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-Y0HC8PK7GX";
+
 export const metadata: Metadata = {
   title: { default: "THE COMPLEXION — Designer Pet Goods", template: "%s | THE COMPLEXION" },
   description: SITE.description,
@@ -61,6 +64,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   };
   return (
     <html lang="en" className={`h-full ${cormorant.variable} ${jost.variable}`}>
+      <head>
+        {/* GA4 — server-rendered so the tag is present in the HTML, not only after JS. */}
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];window.__gaLoaded=true;function gtag(){window.dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`,
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col">
         <CartProvider>
           <Analytics />

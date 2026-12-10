@@ -132,7 +132,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         {product.brand === "RowRowland" && (
           <div className="content-wrap">
             <MagneticSquares compact />
-            {["wind-erosion-slow-feeder-dog-bowl", "giant-rock-cat-bowl", "volcano-dog-bowl", "lake-slow-feeder-cat-bowl", "landform-magnetic-bowl-set"].includes(product.slug) && (
+            {["wind-erosion-slow-feeder-dog-bowl", "giant-rock-cat-bowl", "volcano-dog-bowl", "lake-slow-feeder-cat-bowl"].includes(product.slug) && (
               <UsageFilm />
             )}
           </div>
