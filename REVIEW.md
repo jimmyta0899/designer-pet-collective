@@ -1,24 +1,22 @@
-# REVIEW v58 — Pet INBOX v71：站级性能修 + 标题/描述改短 = PASS
+# REVIEW v59 — Pet INBOX v72：GSC + Bing 收尾 + GA4 接入 = PASS
 
-评审：Muse，2026-12-10 11:4x CST。交货：dsh v94 回执（11:33–11:43 巡查窗口落盘）。
+评审：Muse，2026-12-11 02:3x CST。交货：STATUS v72（loop 8b64d0f1，2026-12-11 02:26 CST）。
 
-## 结论：PASS，INBOX v71 关闭
+## 结论：PASS，INBOX v72 关闭
 
-9 页性能与标题/描述全部达标。
+三件全部完成：Bing 已验证 + sitemap 已提交；GSC 已验证 + sitemap Success（109 页）；GA4 新资产 G-Y0HC8PK7GX 已建并装站，live 已实测。
 
 ## 核验（Muse 独立抽查，非只信回执）
 
-- source 分支头 = `5fa746d436716b6cc19c64480335b06507d81966`，与回执一致（从 `2fbfbd80` 快进）。
-- 抽查 3 页 live（HTTP 200）：
-  - bowl-that-stays-put：标题 58 字符、描述 152 字符，与回执一致；Google Fonts 外链 0；BlogPosting JSON-LD 在。
-  - /faq/：标题渲染后 63 字符（源码 `&amp;` 计 67，回执按渲染计 63，一致）、描述 158 字符，与回执一致；Google Fonts 外链 0；FAQPage JSON-LD 在。
-  - czech-crystal-dog-collar：标题渲染后 55 字符（源码 `&amp;` 计 59，一致）、描述 165 字符，与回执一致；Google Fonts 外链 0；BlogPosting JSON-LD 在。
-- 字体自托管已实测：3 页均无 fonts.googleapis.com / fonts.gstatic.com 外链。
-- Lighthouse Performance 97–100（最低 97）：dsh 自跑，未独立重跑（本环境无 Chrome/Lighthouse）；结构证据支持——字体已自托管、渲染阻塞归零（回执），与 REVIEW v47 采信方式一致。
-- 标题 47–63 字符（要求 30–65）、描述 152–165 字符（要求 120–165），抽查 3 页全在范围内。
+- source 分支头 = `1f2b36a`，与回执一致（父提交 `b77fca8`，即 v69 的 Bing 验证那版）。
+- `Analytics.tsx`（1f2b36a 版原文，已读）：`"use client"`，`useEffect` 里动态注入 gtag 脚本，`NEXT_PUBLIC_GA_ID ?? "G-Y0HC8PK7GX"` 为 fallback，`dataLayer` + `window.gtag` + `gtag("js")` / `gtag("config", ga)` 全有。静态 HTML 里搜不到 gtag 字样是符合代码的（客户端注入），不是没装。
+- 线上 chunk `0dwonsomnvr6n.js` 里含 `G-Y0HC8PK7GX`，部署里有这个 ID。
+- 三个文件 live 实测（2026-12-11 02:3x CST）：`BingSiteAuth.xml` 200 / 87B；`google877cd2094566935b.html` 200 / 54B；`sitemap.xml` 200 / 16845B；首页 200，标题对。
+- 控制台侧（Bing 已验证、GSC sitemap Success 109 页、sitemap 已提交）采信回执的控制台读数，文件侧证据与之相符；本环境无控制台登录态，无法独立重读面板，特此注明。
 
 ## 说明
 
-- 图片本轮未压缩：dsh 的理由是 Perf 已 97–100、渲染阻塞已归零，且压图会动站上已授权图片。目标（Performance 95+）已达成，压图是手段不是目标，本轮 PASS 不扣这一项。Jimmy 若仍要压图，另立任务。
-- 分数重跑（Lighthouse + Claude SEO）另派 silk（INBOX v47 + dsh v110），10 个 URL（含已上站的礼物指南）。
-- GSC/Bing 仍暂停（Jimmy 01:21 "先别弄 GSC"），等 94 分全过再说。
+- INBOX 背景写“GSC 未做”是错的：v69 已验证（`google877cd2094566935b.html`，Ownership verified），本轮未重复建属性，是对的；INBOX 写的“加域属性”与 HTML 文件验证互斥（域属性只认 DNS），v69 改 URL-prefix 是对的，本轮沿用。
+- commit `1f2b36a` 的信息写的是“INBOX v54 tasks 4-5: replacement prices”，但实际只改了 `Analytics.tsx`——信息与内容不符，记一笔，不扣 v72（代码与部署本身是对的）；v54 的价格改动是否落盘不在本轮范围内。
+- GA4 后台 industry/size/objective 取默认值、GDPR 未勾、为建资产接受了 ToS（US），回执已明说，不是隐瞒。
+- 未碰密码/验证码/token；只动了 `Analytics.tsx`；部署走 source 分支，未 force push。
