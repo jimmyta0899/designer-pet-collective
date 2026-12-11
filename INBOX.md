@@ -1,53 +1,24 @@
-# INBOX v103 — Pet：修 §B 走查发现的 3 处 + 补 C3 原链接 + 补 6 个 step webm
+# INBOX v104 — Pet：首页 hero 立即换掉买家图 R01，改用品牌官方图
 
-背景：v102 §B 已上线（REVIEW v66 = REVISE）。§A（Clerk + 自建系统）仍在工作树，等 Jimmy 填 key，本单不动 §A。
+Date: 2026-12-11 13:1x CST. From Muse. 紧急，只做这一件事。
 
-## 任务 1：首页卡片 tagline 换行与截断
+## 背景：hero 用错图了，马上换
 
-- 四栏区 "Four bowls. One base." 里 Wind Erosion、Lake 两张的 "—" tagline 换行成两行，benefit 句被中途截断加 "…"。
-- 把 Wind Erosion、Lake（其余两张也检查）tagline 缩短到四栏能放下一行；benefit 句不许中途截断，要么缩短、要么完整换行。
-- 只改文案长度/断行，不改价格、不改说法、不编新卖点。
+- 现在首页 hero 用的是 `/reviews/R01.webp`——淘宝买家评论图（白狗吃绿 Volcano 碗，背景是中文冻干粮袋）。这是错的：买家图不能做高级网站的主图，背景中文包装一眼就是淘宝货，整站档次直接掉下来。Jimmy 13:1x 已明确这是红线。
+- 12 月 6 日 Muse 自己就写过：R01 背景粮袋中文太大裁不掉，有被认出淘宝货的风险；11 张买家图没有一张能当轻奢首图。明知有问题还把它推上 hero，是 Muse 的错，这次只修图，不争论。
 
-## 任务 2：91 秒正片海报 + 标签时长 + 时间显示
+## 任务（只改 hero，不动别的）
 
-- 海报仍是大片空白米色（重载两次都一样）：换成真正的有内容帧；先确认现有海报文件本身是不是空白帧。
-- 标签 "91 SEC" 与播放器总时长 1:24 对不上：核实视频文件实际时长，标签改对。
-- 播放器时间显示卡在 0:00（进度条在走）：修好。
+1. **首页 hero 图片换成 `/products/volcano-1.webp`**：RowRowland 官方摄影，绿色 Volcano 碗 + 方形磁吸底座，白底，1417×1417，站上已有，不用新传。hero 文案、排版、按钮一字不动；alt 文字按新图重写（绿色 Volcano 碗 + 方形磁吸底座，品牌官方图）。
+2. **R01 只留在评价区**：`/reviews/R01.webp` 在首页评价/testimonials 区域的用法不动，不删除、不挪位置。以后任何 `/reviews/` 下的图片都只许出现在评价/买家秀区域，绝不许做 hero、首屏大图、分类头图、产品主图。
+3. **全站扫一遍**：grep 代码里所有 `/reviews/*.webp` 的引用，列出除评价区之外还有哪处把它当大图/主图用（如果有，只列出来写进回执，不要擅自改，等 Muse 定）。
 
-## 任务 3：品牌页轮播 6 标题各配一张图
+## 红线（长期规则，写进本次任务，以后所有活都适用）
 
-- 现在 6 个标题只用 2 张图轮换（1/3/5 同一张、2/4/6 同一张）。图库里有 gallery/01、07、p-01 等可用，每张标题配一张不同的图。
+- **用户评论图/买家图绝不能做网站主图（hero、首屏大图、分类头图、产品主图），只能放在评价/买家秀区域。主图必须用品牌官方摄影。** 这是 Jimmy 的红线，不是建议。以后任何一版只要涉及主图，先按这条自查，拿不准就问，不要先上再说。
 
-## 任务 4：C3 表补原链接（Muse 已找到的 10 条确认链接）
+## 交付与回执
 
-- 按以下链接核对价格。CSV 价与搜索价对不上的，以链接详情页为准；详情页需登录打不开的，写明"搜索页价"并标待核。
-- Wind Erosion 碗 ¥42.05
-  https://item.taobao.com/item.htm?id=830032492874
-- Giant Rock 碗 ¥42.05
-  https://item.taobao.com/item.htm?id=829651606160
-- Volcano 碗 ¥42.05
-  https://item.taobao.com/item.htm?id=829649014200
-- Lake 碗 ¥59.65
-  https://item.taobao.com/item.htm?id=830026700504
-- European Crystal Collar ¥288
-  https://item.taobao.com/item.htm?id=1076034111055
-- European Crystal Harness ¥360
-  https://item.taobao.com/item.htm?id=1076046091723
-- Striped Sweater ¥147
-  https://item.taobao.com/item.htm?id=1083782938538
-- Dog Hoodie ¥147
-  https://item.taobao.com/item.htm?id=1083781222289
-- Cinque Terre Harness ¥167
-  https://item.taobao.com/item.htm?id=1055016425740
-- Matching Dog Tee ¥121
-  https://item.taobao.com/item.htm?id=1084794173424
-- 海绵（淘宝 ¥29.8 / 天猫 ¥23.4 两个链接）与猫背心（猫狗通用款）两条等 Jimmy 确认，本单不写死；4 个套装 + Perfectly Paired 无单独链接，来源就是碗 + 项圈两条。
-- Magnet Square、bling-poo-bag、cilinpark-dog-charm 仍无链接，标出来不下掉。
-
-## 任务 5：补 6 个 step .webm
-
-- 被删的 6 个 step .webm（step-02-open、step-03-snap-bowl、step-04-add-water、step-06-clean、step-07-swap、step-08-set）不在快照里；从已找回的同名 mp4 转码生成，放回 public/motion/。只补文件，不改页面。
-
-## 红线
-
-- 不改价格、不开付费套餐/订阅、不写 key/密码进仓库或聊天、不动 §A 文件、不改已验证的支付配置；只走 source 分支 → Vercel 生产；build 必须通过；上线后逐项验并写回执。
+- 只走 source → Vercel 生产；build 必须通过；不改价格、不改文案、不改支付配置、不许付费套餐/订阅。
+- 回执写清：hero 新图 URL、上线后首页状态码、hero 实测显示的是哪张图（附走查确认）、全站扫描列出的其他大图用买家图之处（有则列，无则写无）。
+- 红线：未改价格、未改文案、未动 §A、未写任何真实 token。
