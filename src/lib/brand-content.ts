@@ -58,6 +58,23 @@ export const USE_STEP_IMAGES: string[] = [
   "/gallery/17.webp",
 ];
 
+/**
+ * Purpose-tested step clips (INBOX v107). Each answers a buyer question the
+ * 91s film does not: index 1 = how the magnet snaps on (snap-bowl), index 3 =
+ * how to clean it (clean), index 4 = can bowls be swapped (swap). The other
+ * steps keep their still — unbox / add-water / slow-feed / set only repeat what
+ * the film already shows. Empty string = no clip restored for that step.
+ * step-01-unbox is intentionally absent everywhere (boring 3s box opening).
+ */
+export const USE_STEP_VIDEOS: string[] = [
+  "",
+  "step-03-snap-bowl",
+  "",
+  "step-06-clean",
+  "step-07-swap",
+  "",
+];
+
 export const USE_INTRO: {  eyebrow: string;
   title: string;
   body: string;

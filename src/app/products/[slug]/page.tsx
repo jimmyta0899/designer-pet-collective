@@ -7,6 +7,7 @@ import ProductCard from "@/components/ProductCard";
 import Reveal from "@/components/Reveal";
 import BrandStrip from "@/components/BrandStrip";
 import UsageFilm from "@/components/UsageFilm";
+import UsageClips from "@/components/UsageClips";
 import MagneticSquares from "@/components/MagneticSquares";
 import BuyerPhotos from "@/components/BuyerPhotos";
 import { SizeGuideButton } from "@/components/SizeGuide";
@@ -146,7 +147,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <div className="content-wrap">
             <MagneticSquares compact />
             {["wind-erosion-slow-feeder-dog-bowl", "giant-rock-cat-bowl", "volcano-dog-bowl", "lake-slow-feeder-cat-bowl"].includes(product.slug) && (
-              <UsageFilm />
+              <>
+                <UsageFilm />
+                <UsageClips />
+              </>
             )}
           </div>
         )}

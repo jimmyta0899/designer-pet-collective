@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { asset } from "@/lib/assets";
-import { USE_INTRO, USE_STEPS, USE_STEP_IMAGES } from "@/lib/brand-content";
+import { USE_INTRO, USE_STEPS, USE_STEP_IMAGES, USE_STEP_VIDEOS } from "@/lib/brand-content";
 
 function ModuleDiagram({ className = "" }: { className?: string }) {
   return (
@@ -32,6 +32,7 @@ export default function UseSteps() {
 
   const step = USE_STEPS[active];
   const still = USE_STEP_IMAGES[active] ?? "";
+  const clip = USE_STEP_VIDEOS[active] ?? "";
   const count = (n: number) => String(n).padStart(2, "0");
 
   return (
@@ -93,7 +94,22 @@ export default function UseSteps() {
           className="steps-panel"
         >
           <div className="steps-visual">
-            {still ? (
+            {clip ? (
+              <video
+                key={clip}
+                className="steps-video"
+                poster={still ? asset(still) : undefined}
+                muted
+                autoPlay
+                loop
+                playsInline
+                preload="metadata"
+                aria-label={step.title}
+              >
+                <source src={asset(`/motion/${clip}.webm`)} type="video/webm" />
+                <source src={asset(`/motion/${clip}.mp4`)} type="video/mp4" />
+              </video>
+            ) : still ? (
               <img src={asset(still)} alt={step.title} className="steps-image" loading="lazy" />
             ) : (
               <ModuleDiagram className="steps-fallback" />
