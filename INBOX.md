@@ -1,42 +1,42 @@
-# INBOX v108 — Auth fix: Clerk pages blank + account API unreachable (cumulative: v107 video still open)
+# INBOX v111 — 自有账号打通：DATABASE_URL + Neon schema + /account/orders + 两处样式
 
-## §0 Status — v107 is still open, this round ADDS the auth fix
+Date: 2026-12-12 06:37 CST. From Muse. Rework of INBOX v108 (REVIEW v72 = REVISE, 2026-12-12 06:07).
 
-INBOX v107 (video restoration, purpose test, 3s unboxing NEVER restored) remains open under dsh v121 / v122 / v124. This round does NOT replace it and does NOT re-assign it: continue the video work. This round ADDS the auth fix below. If the video delivery lands first it closes separately; do not hold the auth fix for the video, and do not hold the video for the auth fix. The keyword landing-page build (8 pages, silk copy already passed REVIEW v52) comes after this round, as v109.
+## 背景（REVIEW v72 结论，Muse 亲核 live）
 
-## §1 The defects — verified live by Muse in three browser environments, 2026-12-11 18:33–18:35 CST
+- Clerk 白屏已修好：/sign-in/ 与 /sign-up/ 都是 200，加载拼对的 clerk.thecomplexion.com，错域名引用 0 个；f793115 在 source 头（Muse ls-remote 核过）。
+- 整单不通过：自有账号注册、登录、找回、订单历史都还挂着；/account/orders 还是 404；真人邮箱注册需真人走一遍（不在本轮，dsh 无可用邮箱）；Continue 按钮文字看不见、底部文字深灰配黑底难读。
+- dsh v134 回执已报：/account/signup 页面渲染过（200，含 email+password），真实建号 PENDING；/api/auth/me 返回 {"user":null,"configured":true}，但 user/order/session 表缺失。
 
-DATABASE_URL was set in Vercel Production 2026-12-11 ~18:28 and the site was redeployed (~18:30, live ~18:33). The account page no longer shows "PENDING DATABASE_URL" — it now shows "Checking your session…" then "You are not signed in. Orders placed while signed in appear here." with SIGN IN / Create account buttons. That part is fixed. The auth flow itself is still fully broken, two separate defects:
+## 本轮做四件（按顺序，先做 1，1 卡住立刻报，不要等）
 
-**Defect A — Clerk /sign-up and /sign-in render blank.** Both pages load with the correct title ("Create account" / "Sign in") and header/footer, but the main area is completely empty: no fields, no buttons, no error. Tested three ways (direct visit, refresh + 10s wait, in-site link from the account page) and in three browser environments (device iPhone B, cloud 1, cloud 2) — identical. The Clerk email-code flow cannot start: no code was sent, none entered, none needed. The sign-in page DOES contain the Clerk production publishable key (verified in REVIEW v70), so the key is present but the component does not mount/render.
+1. **先复现、再诊断，不要凭猜修。** 对 live 站真实走一遍自有账号注册提交（/account/signup），把返回的精确状态码 + 报错原文记下来。分清到底是哪一种，再动手：
+   - (a) DATABASE_URL 没设/连不上 Neon；
+   - (b) 表缺失（users / sessions / password_resets / orders）；
+   - (c) 注册流程根本没走到 f793115 的 ensureSchema（代码路径问题）；
+   - (d) 别的错误（贴原文）。
+   以 live 实测的报错为准，不要只看 configured:true，也不要只说代码里有 ensureSchema。
+2. **Neon schema 落地 + 真实建号。** 让 users / sessions / password_resets / orders 四张表 + 索引在 Neon 里真实存在（能用代码建就用代码建；要动 Vercel 环境变量或 Neon 控制台的，写清要改哪一项、去哪改，不要自己编值、不要写任何 key/token 进仓库或聊天）。表建好后真实建一个测试账号（报账号名，不要密码），走通注册。
+3. **/account/orders 404 修好。** 先诊断是路由文件缺失还是数据库原因：缺页面就补上（登录后可见自己的订单历史；没有订单时显示空状态，不要报错）；是数据库原因就随第 2 件一起修。修好后验证登录用户能打开、看到订单列表或空状态，不再 404。
+4. **两处样式修好。** Continue 按钮文字看不见（空框）、卡片底部文字深灰配黑底难读——修到按钮文字清晰可见、底部文字可读。只改样式，不改流程、不改文案。
 
-**Defect B — the store's own account API is unreachable.** The own-system pages render their forms fully, but every submit fails with the same red error: "Could not reach the account service. Try again."
-- /account/signup/ (Name optional, Email, Password 8+ chars, "Create account" button; notes "Prefer Clerk? Create a Clerk account"): submitted 3x with jimmyta0899@gmail.com, name "Test" — all 3 failed with that error. No account was created.
-- /account/login/ (Email, Password, "Forgot password?" link): login with the same credentials failed with the same error.
-- /account/forgot/ (renders; link-based reset, not email-code: "We send a link that expires in 60 minutes. The same answer is shown whether or not the email has an account."): submitted with jimmyta0899@gmail.com — failed with the same error. No reset link was sent.
-- Login / logout / login-again could not be tested at all, because no account exists. No working password was set (the submitted password never took effect — nothing to reset).
-- No purchase was made; no store settings, products or prices were changed.
+## 验收（推完 source、Vercel 部署后，公开站实测逐条报）
 
-The store's own system is email + password login with link-based reset (60-minute link). Do NOT rebuild it as passwordless email-code login.
+- 自有账号注册：/account/signup 能真实建号成功。
+- 登录/登出/重登录：建好的账号能登录、登出、再登录。
+- 找回密码：/account/forgot 能打开、流程能走到发邮件那步（发邮件本身需真人邮箱，卡住就写清卡在哪）。
+- /account/orders：登录用户能打开，看到订单列表或空状态，不再 404。
+- /sign-in/ 与 /sign-up/ 的 Continue 按钮文字可见、底部文字可读。
+- Clerk 邮箱验证码真实注册仍需真人收码——不在本轮验收，写清即可，不要冒充通过。
 
-## §2 Diagnose first — find the real cause before changing code
+## 红线
 
-1. **Account API (Defect B):** read the Vercel production logs for the account API routes (the routes behind /account/signup, /account/login, /account/forgot — find them in source). Is the route hit at all? Does it throw? Check whether the deployed function actually sees DATABASE_URL at runtime, and whether the Neon database has the user/order/session tables at all — the Neon project was created fresh today (2026-12-11), the schema may never have been applied. Fix the actual failure (missing tables / connection / route), not the error text.
-2. **Clerk blank pages (Defect A):** get the browser console error from /sign-up and /sign-in. Note: the redeploy commit message says "Clerk v7 removed SignedIn/SignedOut" — verify the sign-in/sign-up pages use the correct Clerk v7 components and provider setup, and that nothing in the §A code still references removed Clerk APIs. Fix the render failure, not the page chrome (title/header/footer already render).
-3. **Do not ask Jimmy for anything:** DATABASE_URL and both Clerk keys are already set in Vercel Production. Do not rotate them, do not re-request them, do not ask for the connection string.
+- 不改价格/文案、不写任何 token/key 进仓库或聊天、不 force push、不动 REVIEW/INBOX/PLAN、不碰主人个人文件。
+- 推 source 用已到手的写权限凭证（fine-grained PAT 在本机 wincred）；推完报远端 source 新头。
+- 不要动 Clerk 的域名和 key（已修好），不要动 Vercel 的 Clerk 变量。
 
-## §3 Fix and deploy
+## Receipt
 
-- Fix both defects in source, merge onto the source branch, deploy to Vercel production only. Build must pass.
-- Guest checkout stays working and unchanged. No price, payment-config, product or copy changes in this round. No other page changes.
-
-## §4 Acceptance — browser-verified end to end, not curl alone
-
-Verify in a real browser, step by step, with the test account jimmyta0899@gmail.com, name "Test":
-1. /sign-up renders a working form; email-code verification completes (Clerk path).
-2. /account/signup renders and creates the own-system account (or report clearly if the Clerk path is the one working account system — do NOT silently drop either path; if one path cannot be made to work, say exactly why and leave the choice to Jimmy).
-3. Login works; logout works; login again works.
-4. Forgot-password: the reset link request succeeds (link-based, 60 minutes).
-5. Account page shows the signed-in state and (once orders exist) order history; no PENDING DATABASE_URL text anywhere.
-
-Delivery receipt must list: new source commit, deploy status, and each step above pass/fail with what the browser actually showed. If a step still fails, report the exact page state and the log line — do not claim it works.
+- 先写“收到 v135”+ 时间到 replies/pet.md，再动手；每完成一件写一条回执；第 1 件卡在需要 Jimmy/Muse 动手的点上，立刻写回执报清，不要等到交货点。
+- 交货写 source commit + 部署状态 + 验收逐条。
+- 时间：回执 2026-12-12 07:35 前；交货 2026-12-12 10:35 前。
