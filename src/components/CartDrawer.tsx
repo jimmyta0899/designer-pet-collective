@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useCart, resolveLine, lineKey } from "./CartProvider";
 import { shippingFor, thresholdSubtotalFor, FREE_SHIPPING_THRESHOLD } from "@/lib/shipping";
-import { HOLIDAY, giftTierFor } from "@/lib/holiday";
 
 export default function CartDrawer() {
   const { lines, subtotal, setQty, remove, open, setOpen } = useCart();
@@ -12,8 +11,6 @@ export default function CartDrawer() {
   const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - thresholdSubtotal);
   const shipping = shippingFor(lines);
   const total = subtotal + shipping.amount;
-  const gift = giftTierFor(thresholdSubtotal);
-  const toFreeSponge = Math.max(0, HOLIDAY.tiers[0].threshold - thresholdSubtotal);
 
   return (
     <div className="fixed inset-0 z-[60] flex justify-end" role="dialog" aria-label="Shopping bag">
@@ -25,11 +22,6 @@ export default function CartDrawer() {
         </div>
         <div className="px-6 py-3 text-sm" style={{ color: "var(--stone)" }}>
           {remaining > 0 ? `You're $${remaining.toFixed(2)} away from free shipping.` : "You've unlocked free shipping."}
-          <span className="block mt-1" style={{ color: gift ? "var(--ink)" : "var(--brass)" }}>
-            {gift
-              ? `Your order includes a free ${gift.gift}.`
-              : `You're $${toFreeSponge.toFixed(2)} away from a free sponge.`}
-          </span>
         </div>
         <div className="flex-1 overflow-auto px-6">
           {lines.length === 0 && (
@@ -79,9 +71,6 @@ export default function CartDrawer() {
           </div>
           <Link href="/checkout" onClick={() => setOpen(false)}
             className="btn-ink w-full">Checkout</Link>
-          <p className="text-xs mt-3 text-center" style={{ color: "var(--stone)" }}>
-            Gift box + handwritten card included. Christmas gifts at $89 / $139 / $189, Dec 5–11.
-          </p>
           <p className="text-xs mt-3 text-center" style={{ color: "var(--stone)" }}>
             Free shipping on 2+ items over $89. Tees and sponges only: $5.99; other orders: $9.99.
           </p>

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useCart, resolveLine, lineKey } from "@/components/CartProvider";
-import HolidayGifts from "@/components/HolidayGifts";
 import { shippingFor, thresholdSubtotalFor, FREE_SHIPPING_THRESHOLD } from "@/lib/shipping";
 import { SITE } from "@/lib/site";
 
@@ -20,11 +19,9 @@ export default function CartPage() {
         <div className="text-center py-20">
           <p className="display text-2xl mb-6">Your bag is empty.</p>
           <Link href="/collections/designer-dog-bowls" className="btn-ink">Shop the Collection</Link>
-          <div className="max-w-xl mx-auto mt-12 text-left"><HolidayGifts compact subtotal={0} /></div>
         </div>
       ) : (
         <>
-        <HolidayGifts compact subtotal={thresholdSubtotal} />
         <div className="grid md:grid-cols-[1fr_380px] gap-12">
           <div>
             {lines.map((line) => {

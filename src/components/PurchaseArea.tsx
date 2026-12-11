@@ -1,17 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/components/CartProvider";
 import { SizeGuideButton } from "@/components/SizeGuide";
 import MagneticBuilder from "@/components/MagneticBuilder";
 import { getCartProduct, type Product } from "@/lib/products";
-import { HOLIDAY, giftTierFor } from "@/lib/holiday";
-import { thresholdSubtotalFor } from "@/lib/shipping";
 
 export default function PurchaseArea({ product }: { product: Product }) {
-  const { add, lines } = useCart();
-  const thresholdSubtotal = thresholdSubtotalFor(lines);
+  const { add } = useCart();
   const [qty, setQty] = useState(1);
   const [size, setSize] = useState("");
   // "standard" = the bowl with its base; a refill slug = the replacement SKU.
@@ -24,8 +20,6 @@ export default function PurchaseArea({ product }: { product: Product }) {
   const [landform, setLandform] = useState("Wind Erosion");
   // Each colourway is its own SKU; the chosen one rides on the cart line.
   const [color, setColor] = useState(product.colorOptions?.[0]?.name ?? "");
-  const gift = giftTierFor(thresholdSubtotal);
-  const toFreeSponge = Math.max(0, HOLIDAY.tiers[0].threshold - thresholdSubtotal);
 
   const needSize = product.sizeGuide && (product.sizes?.length ?? 0) > 0;
   const canAdd = !needSize || size !== "";
@@ -182,19 +176,6 @@ export default function PurchaseArea({ product }: { product: Product }) {
           </button>
         </div>
         {!canAdd && <p className="text-[12px] mb-4" style={{ color: "var(--stone)" }}>Please select a size first.</p>}
-
-        <div id="christmas-gift-note" className="mt-4 space-y-2 text-[12px] leading-relaxed" style={{ color: "var(--stone)" }}>
-          <p style={{ color: gift ? "var(--ink)" : "var(--brass)" }}>
-            {gift
-              ? `Your order includes a free ${gift.gift}.`
-              : `You're $${toFreeSponge.toFixed(2)} away from a free sponge.`}
-          </p>
-          <p>
-            {HOLIDAY.kicker} · {HOLIDAY.dates} · <Link href="/pages/gift-guide/#christmas-gifts" className="underline underline-offset-4">gift details</Link>
-          </p>
-          <p>{HOLIDAY.giftBox}</p>
-          <p>{HOLIDAY.delivery}</p>
-        </div>
 
         {/* Magnetic builder — only RowRowland bowls */}
         {product.builder && <MagneticBuilder product={product} landform={landform} onLandform={setLandform} />}

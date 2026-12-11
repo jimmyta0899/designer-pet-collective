@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import ProductCard from "@/components/ProductCard";
-import HolidayGifts from "@/components/HolidayGifts";
 import MagneticSquares from "@/components/MagneticSquares";
 import { ALL_PRODUCTS } from "@/lib/products";
 import { asset } from "@/lib/assets";
@@ -150,9 +149,6 @@ export default function Home() {
           </div>
         </section>
       </Reveal>
-
-      {/* 3b · CHRISTMAS WEEK GIFTS — three tiers, one gift per order */}
-      <HolidayGifts />
 
       {/* 4 · Brand story band — the store's reason for being */}
       <section className="content-wrap section" style={{ background: "var(--paper)", maxWidth: "none", paddingInline: "max(24px, calc((100vw - 1280px)/2))" }}>

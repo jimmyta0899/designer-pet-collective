@@ -6,7 +6,6 @@ import { useCart, resolveLine, lineKey } from "@/components/CartProvider";
 import StripeCardForm from "@/components/StripeCardForm";
 import PayPalButton from "@/components/PayPalButton";
 import { SITE } from "@/lib/site";
-import { HOLIDAY } from "@/lib/holiday";
 import { shippingFor } from "@/lib/shipping";
 
 type Paid = { reference: string; amount: number; method: "card" | "paypal" };
@@ -76,14 +75,11 @@ export default function CheckoutPage() {
               </p>
             )}
 
-            <div id="christmas-card-message">
+            <div id="card-message">
             <label className="block text-sm mt-6 mb-2">Handwritten card message (free)</label>
             <textarea value={giftNote} onChange={(e) => setGiftNote(e.target.value)} rows={3}
               className="w-full border hairline bg-transparent px-4 py-3 text-sm outline-none focus:border-ink"
               placeholder="What should we write on the card?" />
-            <p className="text-xs mt-2" style={{ color: "var(--stone)" }}>
-              Christmas Week orders are gift-boxed with the price left off. Leave this blank if you&apos;d rather write the card yourself.
-            </p>
             </div>
           </section>
 
@@ -157,7 +153,6 @@ export default function CheckoutPage() {
               ? `${SITE.shipsFrom} · Duties may apply`
               : `Free shipping on 2+ items over $89. ${shipping.smallOnly ? "Tees and sponges only: $5.99." : "Flat $9.99."} Duties may apply.`}
           </p>
-          <p className="text-xs mb-6" style={{ color: "var(--stone)" }}>{HOLIDAY.delivery}</p>
           <p className="text-[11px] text-center" style={{ color: "var(--stone)" }}>
             Pay by card or PayPal. The charge appears as THE COMPLEXION on your statement.
           </p>

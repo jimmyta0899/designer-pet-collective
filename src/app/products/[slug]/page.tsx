@@ -8,7 +8,6 @@ import Reveal from "@/components/Reveal";
 import BrandStrip from "@/components/BrandStrip";
 import UsageFilm from "@/components/UsageFilm";
 import MagneticSquares from "@/components/MagneticSquares";
-import GiftProgress from "@/components/GiftProgress";
 import BuyerPhotos from "@/components/BuyerPhotos";
 import { SizeGuideButton } from "@/components/SizeGuide";
 
@@ -126,7 +125,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       {/* Lower half — seven narrative sections */}
       <div className="mt-24">
-        <div className="content-wrap"><GiftProgress /></div>
         {/* Dark feature for crystal line only — second of only two dark blocks site-wide */}
         {product.crystal && (
           <section className="on-dark py-20" style={{ background: "var(--espresso)", color: "var(--cream)" }}>
