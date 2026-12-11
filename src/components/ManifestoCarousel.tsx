@@ -18,6 +18,9 @@ const DEFAULT_CAPTIONS = [
   "Made to be seen.",
   "Land, reimagined.",
   "One base, endless forms.",
+  "Eat well. Dress well.",
+  "Two brands, one home.",
+  "Design first, always.",
 ];
 
 const DEFAULT_MOTION: string[] = [];

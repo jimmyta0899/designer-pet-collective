@@ -31,6 +31,7 @@ export default function BrandFilm({ poster, src, srcSmall, className = "", label
   const [muted, setMuted] = useState(true);
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [cur, setCur] = useState(0);
   const [ready, setReady] = useState(false);
   const [started, setStarted] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -99,8 +100,14 @@ export default function BrandFilm({ poster, src, srcSmall, className = "", label
 
   const onTime = useCallback(() => {
     const v = videoRef.current;
-    if (!v || !v.duration) return;
-    setProgress(v.currentTime / v.duration);
+    if (!v) return;
+    setCur(v.currentTime || 0);
+    // Duration can arrive after the first frames; without this the clock read
+    // 0:00 while the rail moved.
+    if (v.duration && isFinite(v.duration)) {
+      setProgress(v.currentTime / v.duration);
+      setDuration((d) => (d ? d : v.duration));
+    }
   }, []);
 
   const toggle = useCallback(() => {
@@ -156,8 +163,10 @@ export default function BrandFilm({ poster, src, srcSmall, className = "", label
               onPlaying={() => setStarted(true)}
               onLoadedMetadata={(e) => {
                 setDuration(e.currentTarget.duration || 0);
+                setCur(e.currentTarget.currentTime || 0);
                 setReady(true);
               }}
+              onDurationChange={(e) => setDuration(e.currentTarget.duration || 0)}
               onClick={toggle}
               className={`relative h-full w-full cursor-pointer object-cover will-change-transform transition-opacity duration-300 ${started ? "opacity-100" : "opacity-0"}`}
             />
@@ -192,7 +201,7 @@ export default function BrandFilm({ poster, src, srcSmall, className = "", label
                 {muted ? "Sound off" : "Sound on"}
               </button>
               <span className="text-[10px] tracking-[0.22em] tabular-nums" style={{ color: "rgba(247,243,236,0.72)" }}>
-                {fmt(progress * duration)} / {fmt(duration)}
+                {fmt(cur)} / {fmt(duration)}
               </span>
             </div>
             <div ref={railRef} onClick={seek} className="film-rail" role="progressbar"

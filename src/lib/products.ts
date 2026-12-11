@@ -5,12 +5,17 @@ export type Product = {
   series: string;
   price: number;
   taobaoPrice: string;
+  /** Verified Taobao listing for this SKU (record-keeping; never shown as a price claim). */
+  sourceUrl?: string;
   role: string;
   /** One memorable line — first line under the H1, never rewritten or diluted (UI guide §12 Allbirds) */
   tagline: string;
   /** One short feature line for product cards — condensed from this product's
    *  own first "Because" bullet, never a new claim. */
   cardNote?: string;
+  /** Short shelf tagline for the four-up grid; the long tagline stays the
+   *  product-page hook. Never a new claim — only a cut-down of the same one. */
+  cardTagline?: string;
   /** 3 selling bullets, each with a long-tail keyword naturally placed */
   bullets: string[];
   colorName: string;
@@ -89,10 +94,12 @@ export const PRODUCTS: Product[] = [
     capacity: "350 ml",
     dimensions: "14 × 14 × 12.3 cm",
     facts: ["$79.99 · PP bowl, ABS base with magnets · 350 ml · 14 × 14 × 12.3 cm · magnetic modular base"],
-    taobaoPrice: "¥48",
+    taobaoPrice: "¥42.05",
+    sourceUrl: "https://item.taobao.com/item.htm?id=830032492874",
     role: "Hero · magnetic modular cat bowl",
     tagline: "Dinner stops sliding across the floor, and a gulping dog has to take one bite at a time.",
-    cardNote: "Wind-cut ridges make a fast eater work for every mouthful.",
+    cardTagline: "Stops sliding, and slows a gulping dog.",
+    cardNote: "Wind-cut ridges slow a fast eater.",
     bullets: [
       "Because the wind-cut ridges make a fast eater work through each mouthful, a meal that used to vanish in seconds takes minutes, which means the dog settles instead of finishing before you sit down.",
       "Because the bowl sits on a square magnetic base, it holds position through a normal meal, which means you are not scooping spilled kibble off the floor afterwards; it is not a lock, and a determined pet can still lift the bowl off.",
@@ -167,10 +174,12 @@ export const PRODUCTS: Product[] = [
     capacity: "300 ml",
     dimensions: "22 × 14 × 9.5 cm",
     facts: ["$81.99 · PP bowl, ABS base with magnets · 300 ml · 22 × 14 × 9.5 cm · magnetic modular base"],
-    taobaoPrice: "¥48",
+    taobaoPrice: "¥42.05",
+    sourceUrl: "https://item.taobao.com/item.htm?id=829651606160",
     role: "Landform Series · magnetic modular feeding piece",
     tagline: "The whiskers stop hitting the rim, and a cat that picked at its food starts finishing the bowl.",
-    cardNote: "Low and wide, so a cat's whiskers clear the rim.",
+    cardTagline: "Whiskers stay clear, so cats finish.",
+    cardNote: "Low and wide, whiskers clear the rim.",
     bullets: [
       "Because the bowl is 22 × 14 × 9.5 cm and sits low and wide, a cat's whiskers clear the sides, which means a whisker-sensitive cat can eat without pressing its face into the rim.",
       "Because it seats on a square magnetic base, the bowl stays where you set it through a normal meal, which means you are not nudging it back into place mid-feeding; it is not a lock.",
@@ -239,10 +248,12 @@ export const PRODUCTS: Product[] = [
     capacity: "600 ml",
     dimensions: "22 × 22 × 6 cm",
     facts: ["$83.99 · PP bowl, ABS base with magnets · 600 ml · 22 × 22 × 6 cm · magnetic modular base"],
-    taobaoPrice: "¥48",
+    taobaoPrice: "¥42.05",
+    sourceUrl: "https://item.taobao.com/item.htm?id=829649014200",
     role: "Landform Series · magnetic modular feeding piece",
     tagline: "A full meal in one pour for a dog that empties a bowl in three gulps, and the bowl stays put while it happens.",
-    cardNote: "600 ml in one pour — fewer refills for a hearty eater.",
+    cardTagline: "600 ml in one pour, and it stays put.",
+    cardNote: "One pour per meal, fewer refills.",
     bullets: [
       "Because the bowl holds 600 ml at 22 × 22 × 6 cm, a hearty meal fits in one serve, which means fewer mid-meal refills.",
       "Because it sits on a square magnetic base, it holds its ground while a vigorous eater works, which means the bowl does not skate across the floor; it is not a lock, and a determined pet can still lift it off.",
@@ -315,10 +326,12 @@ export const PRODUCTS: Product[] = [
     material: "PP bowl, ABS base with magnets",
     dimensions: "22 × 22 × 3.5 cm",
     facts: ["$85.99 · PP bowl, ABS base with magnets · 22 × 22 × 3.5 cm · magnetic modular base"],
-    taobaoPrice: "¥68",
+    taobaoPrice: "¥59.65",
+    sourceUrl: "https://item.taobao.com/item.htm?id=830026700504",
     role: "Premium",
     tagline: "One shallow ripple plate slows a fast eater and clears a cat's whiskers at the same time, so one bowl can serve both.",
-    cardNote: "Ripple surface spreads food into shallow pools to slow a fast eater.",
+    cardTagline: "Slows a fast eater, clears the whiskers.",
+    cardNote: "Ripple plate spreads food into shallow pools.",
     bullets: [
       "Because the ripple surface spreads food into shallow pools, a fast eater has to work around the ridges, which means the meal stretches out instead of being swallowed whole.",
       "Because the plate is 22 × 22 × 3.5 cm and the flattest in the range, whiskers stay clear of the rim, which means the same bowl suits a cat and a dog.",
@@ -596,6 +609,7 @@ export const PRODUCTS: Product[] = [
     series: "Crystal Collection",
     price: 79.99,
     taobaoPrice: "¥288",
+    sourceUrl: "https://item.taobao.com/item.htm?id=1076034111055",
     role: "Profit · collar #1",
     tagline: "The stones stay set through daily walks, hand-set European crystal on a sturdy buckle, not glue that gives way in week two.",
     bullets: [
@@ -643,6 +657,7 @@ export const PRODUCTS: Product[] = [
     series: "Crystal Collection",
     price: 119.99,
     taobaoPrice: "¥360",
+    sourceUrl: "https://item.taobao.com/item.htm?id=1076046091723",
     role: "Profit",
     tagline: "The collar is only half the look, this harness carries the same crystal, so the two read as a set rather than two separate purchases.",
     bullets: [
@@ -689,7 +704,8 @@ export const PRODUCTS: Product[] = [
     brand: "MMCHOKK",
     series: "Knitwear",
     price: 59.99,
-    taobaoPrice: "¥168",
+    taobaoPrice: "¥147",
+    sourceUrl: "https://item.taobao.com/item.htm?id=1083782938538",
     role: "Hero",
     tagline: "A knit the dog keeps on, soft and warm without bulk, cut so it goes over the head without a fight.",
     bullets: [
@@ -745,7 +761,8 @@ export const PRODUCTS: Product[] = [
     brand: "MMCHOKK",
     series: "Knitwear",
     price: 59.99,
-    taobaoPrice: "¥168",
+    taobaoPrice: "¥147",
+    sourceUrl: "https://item.taobao.com/item.htm?id=1083781222289",
     role: "Hero",
     tagline: "A hoodie that reads as a designed piece, butter-yellow body, teal ribbed trim, printed back, and still goes on easily.",
     bullets: [
@@ -788,7 +805,8 @@ export const PRODUCTS: Product[] = [
     brand: "MMCHOKK",
     series: "Cinque Terre",
     price: 64.99,
-    taobaoPrice: "¥190",
+    taobaoPrice: "¥167",
+    sourceUrl: "https://item.taobao.com/item.htm?id=1055016425740",
     role: "Hero · contrast set",
     tagline: "The neck guard is where the strap rubs, and the lead clips to a metal D-ring you can actually see.",
     bullets: [
@@ -886,7 +904,8 @@ export const PRODUCTS: Product[] = [
     brand: "MMCHOKK",
     series: "Matching Set",
     price: 49.99,
-    taobaoPrice: "¥138",
+    taobaoPrice: "¥121",
+    sourceUrl: "https://item.taobao.com/item.htm?id=1084794173424",
     role: "Social · matching set",
     tagline: "The dog half of a match that reads as deliberate, the same Ciao Ciao Ciao print as your tee, in off-white with blue trim.",
     bullets: [

@@ -167,7 +167,7 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
           {slug === "rowrowland" && (
             <Reveal>
               <section className="content-wrap section-sm border-t hairline" id="usage-film">
-                <UsageFilm label="How to use · 91 sec" />
+                <UsageFilm label="How to use · 1:24" />
               </section>
             </Reveal>
           )}
