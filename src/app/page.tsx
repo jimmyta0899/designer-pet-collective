@@ -47,7 +47,7 @@ export default function Home() {
             <p className="micro-label mt-6">Free shipping on 2+ items over $89</p>
           </div>
           <div className="relative aspect-[4/5] max-h-[620px]">
-            <img src={asset("/reviews/R01.webp")} alt="A white dog with the green Volcano slow-feeder bowl — real customer photo"
+            <img src={asset("/products/volcano-1.webp")} alt="RowRowland official product photo — green Volcano slow-feeder bowl on its square magnetic base, white background"
               loading="eager" fetchPriority="high" className="w-full h-full object-cover" style={{ background: "var(--paper)" }} />
           </div>
         </div>
