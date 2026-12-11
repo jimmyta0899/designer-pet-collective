@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { NAV } from "@/lib/site";
 import { useCart } from "./CartProvider";
+import ClerkHeader from "./ClerkHeader";
 
-export default function Header() {
+export default function Header({ clerkEnabled = false }: { clerkEnabled?: boolean }) {
   const pathname = usePathname();
   const { count } = useCart();
   const [scrolled, setScrolled] = useState(false);
@@ -44,6 +45,7 @@ export default function Header() {
 
           <div className="flex items-center gap-5">
             <Link href="/search" className="hidden sm:block text-[13px] hover:opacity-60">Search</Link>
+            {clerkEnabled && <ClerkHeader />}
             <Link href="/account" className="hidden sm:block text-[13px] hover:opacity-60">Account</Link>
             <Link href="/cart" className="text-[13px] flex items-center gap-1.5" aria-label={`Bag, ${count} items`}>
               Bag <span className="inline-flex min-w-5 h-5 items-center justify-center rounded-full bg-ink text-bone text-[11px] px-1">{count}</span>

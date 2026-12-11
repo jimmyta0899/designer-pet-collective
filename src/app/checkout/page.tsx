@@ -69,6 +69,11 @@ export default function CheckoutPage() {
               Guest checkout — no account is created and no password is asked for. We use this
               email only for your receipt and tracking.
             </p>
+            <p className="text-xs mt-2" style={{ color: "var(--stone)" }}>
+              Want the order saved to an account?{" "}
+              <Link href="/account/signup?next=/checkout" className="underline underline-offset-4">Create an account</Link>
+              {" "}— guest checkout stays available either way. Your bag is kept.
+            </p>
             {!emailOk && (
               <p className="text-xs mt-2" style={{ color: "var(--stone)" }}>
                 We need an email to send the order confirmation and tracking.
