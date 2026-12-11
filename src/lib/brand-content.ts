@@ -42,8 +42,23 @@ export const USE_STEPS: {
   },
 ];
 
-export const USE_INTRO: {
-  eyebrow: string;
+/**
+ * One still per step. Steps 1, 2, 3 and 5 are frames from the 91-second live
+ * film (public/videos/rowrowland-live-landscape-91s.mp4, at 54s, 19s, 24s and
+ * 21s). Step 4 uses the existing Lake rinse photo — the film has no
+ * sponge-wiping shot. Step 6 uses the existing full-line flat lay — the film
+ * has no storage shot. No image is invented.
+ */
+export const USE_STEP_IMAGES: string[] = [
+  "/videos/steps/step-1.jpg",
+  "/videos/steps/step-2.jpg",
+  "/videos/steps/step-3.jpg",
+  "/products/N005-lake.png",
+  "/videos/steps/step-5.jpg",
+  "/gallery/17.webp",
+];
+
+export const USE_INTRO: {  eyebrow: string;
   title: string;
   body: string;
 } = {

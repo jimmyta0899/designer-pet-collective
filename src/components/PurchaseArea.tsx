@@ -57,7 +57,22 @@ export default function PurchaseArea({ product }: { product: Product }) {
         <div className="micro-label mb-3">{product.brand} · {product.series}</div>
         <h1 className="display text-5xl mb-3 leading-tight">{product.h1 ?? product.name}</h1>
         <p className="display text-xl mb-4" style={{ color: "var(--stone)" }}>{product.tagline}</p>
-        <p className="text-2xl mb-7">${chosenPrice.toFixed(2)}</p>
+        <p className="text-2xl mb-4">${chosenPrice.toFixed(2)}</p>
+
+        {/* Trust bar — the three promises already stated on the site, directly
+            under the price. Numbers are copied, not re-priced. */}
+        <ul className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] tracking-[0.02em] mb-7 pb-4 border-b hairline"
+          style={{ color: "var(--stone)" }}>
+          <li>Free shipping on 2+ items over $89</li>
+          <li aria-hidden="true" style={{ color: "var(--line)" }}>·</li>
+          <li>30-day returns</li>
+          <li aria-hidden="true" style={{ color: "var(--line)" }}>·</li>
+          <li>
+            <a className="underline underline-offset-4" href="https://wa.me/12025798256" target="_blank" rel="noopener noreferrer">
+              WhatsApp +1 (202) 579-8256
+            </a>
+          </li>
+        </ul>
 
         <ul className="space-y-3 mb-8">
           {bullets.map((b, i) => (
@@ -167,8 +182,6 @@ export default function PurchaseArea({ product }: { product: Product }) {
           </button>
         </div>
         {!canAdd && <p className="text-[12px] mb-4" style={{ color: "var(--stone)" }}>Please select a size first.</p>}
-
-        <p className="micro-label">Free shipping on 2+ items over $89</p>
 
         <div id="christmas-gift-note" className="mt-4 space-y-2 text-[12px] leading-relaxed" style={{ color: "var(--stone)" }}>
           <p style={{ color: gift ? "var(--ink)" : "var(--brass)" }}>

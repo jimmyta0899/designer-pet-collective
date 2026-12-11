@@ -8,6 +8,9 @@ export type Product = {
   role: string;
   /** One memorable line — first line under the H1, never rewritten or diluted (UI guide §12 Allbirds) */
   tagline: string;
+  /** One short feature line for product cards — condensed from this product's
+   *  own first "Because" bullet, never a new claim. */
+  cardNote?: string;
   /** 3 selling bullets, each with a long-tail keyword naturally placed */
   bullets: string[];
   colorName: string;
@@ -89,6 +92,7 @@ export const PRODUCTS: Product[] = [
     taobaoPrice: "¥48",
     role: "Hero · magnetic modular cat bowl",
     tagline: "Dinner stops sliding across the floor, and a gulping dog has to take one bite at a time.",
+    cardNote: "Wind-cut ridges make a fast eater work for every mouthful.",
     bullets: [
       "Because the wind-cut ridges make a fast eater work through each mouthful, a meal that used to vanish in seconds takes minutes, which means the dog settles instead of finishing before you sit down.",
       "Because the bowl sits on a square magnetic base, it holds position through a normal meal, which means you are not scooping spilled kibble off the floor afterwards; it is not a lock, and a determined pet can still lift the bowl off.",
@@ -166,6 +170,7 @@ export const PRODUCTS: Product[] = [
     taobaoPrice: "¥48",
     role: "Landform Series · magnetic modular feeding piece",
     tagline: "The whiskers stop hitting the rim, and a cat that picked at its food starts finishing the bowl.",
+    cardNote: "Low and wide, so a cat's whiskers clear the rim.",
     bullets: [
       "Because the bowl is 22 × 14 × 9.5 cm and sits low and wide, a cat's whiskers clear the sides, which means a whisker-sensitive cat can eat without pressing its face into the rim.",
       "Because it seats on a square magnetic base, the bowl stays where you set it through a normal meal, which means you are not nudging it back into place mid-feeding; it is not a lock.",
@@ -237,6 +242,7 @@ export const PRODUCTS: Product[] = [
     taobaoPrice: "¥48",
     role: "Landform Series · magnetic modular feeding piece",
     tagline: "A full meal in one pour for a dog that empties a bowl in three gulps, and the bowl stays put while it happens.",
+    cardNote: "600 ml in one pour — fewer refills for a hearty eater.",
     bullets: [
       "Because the bowl holds 600 ml at 22 × 22 × 6 cm, a hearty meal fits in one serve, which means fewer mid-meal refills.",
       "Because it sits on a square magnetic base, it holds its ground while a vigorous eater works, which means the bowl does not skate across the floor; it is not a lock, and a determined pet can still lift it off.",
@@ -312,6 +318,7 @@ export const PRODUCTS: Product[] = [
     taobaoPrice: "¥68",
     role: "Premium",
     tagline: "One shallow ripple plate slows a fast eater and clears a cat's whiskers at the same time, so one bowl can serve both.",
+    cardNote: "Ripple surface spreads food into shallow pools to slow a fast eater.",
     bullets: [
       "Because the ripple surface spreads food into shallow pools, a fast eater has to work around the ridges, which means the meal stretches out instead of being swallowed whole.",
       "Because the plate is 22 × 22 × 3.5 cm and the flattest in the range, whiskers stay clear of the rim, which means the same bowl suits a cat and a dog.",

@@ -32,6 +32,7 @@ export default function BrandFilm({ poster, src, srcSmall, className = "", label
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const [ready, setReady] = useState(false);
+  const [started, setStarted] = useState(false);
   const [reduced, setReduced] = useState(false);
 
   // pick the lighter encode on small screens
@@ -137,6 +138,14 @@ export default function BrandFilm({ poster, src, srcSmall, className = "", label
         <span className="film-outline" aria-hidden />
         <div className="relative overflow-hidden" style={{ background: "#141310" }}>
           <div className="relative aspect-[3/4] max-h-[62vh] lg:max-h-[70vh] w-full">
+            {/* Poster underlay: keeps a real frame on screen while the video
+                loads or before autoplay starts, so the player is never black. */}
+            <img
+              src={asset(poster)}
+              alt=""
+              aria-hidden="true"
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${started ? "opacity-0" : "opacity-100"}`}
+            />
             <video
               ref={videoRef}
               poster={asset(poster)}
@@ -144,12 +153,13 @@ export default function BrandFilm({ poster, src, srcSmall, className = "", label
               playsInline
               preload="metadata"
               onTimeUpdate={onTime}
+              onPlaying={() => setStarted(true)}
               onLoadedMetadata={(e) => {
                 setDuration(e.currentTarget.duration || 0);
                 setReady(true);
               }}
               onClick={toggle}
-              className="h-full w-full cursor-pointer object-cover will-change-transform"
+              className={`relative h-full w-full cursor-pointer object-cover will-change-transform transition-opacity duration-300 ${started ? "opacity-100" : "opacity-0"}`}
             />
             {!playing && ready && (
               <button

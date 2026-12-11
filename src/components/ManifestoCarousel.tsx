@@ -117,11 +117,14 @@ export default function ManifestoCarousel({
                 <source src={asset(`/motion/${slide.name}.mp4`)} type="video/mp4" />
               </video>
             )}
-            <div className="mf-caption">
-              <span className="display">{slide.caption}</span>
-            </div>
           </div>
         ))}
+      </div>
+
+      {/* Caption sits below the image, never over it — the poster's own
+          wordmark and the dog's legs stay whole. */}
+      <div className="mf-caption">
+        <span className="display">{slides[active]?.caption ?? ""}</span>
       </div>
 
       <div className="mf-controls">

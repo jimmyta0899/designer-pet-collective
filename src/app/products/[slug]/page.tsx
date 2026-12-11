@@ -10,6 +10,7 @@ import UsageFilm from "@/components/UsageFilm";
 import MagneticSquares from "@/components/MagneticSquares";
 import GiftProgress from "@/components/GiftProgress";
 import BuyerPhotos from "@/components/BuyerPhotos";
+import { SizeGuideButton } from "@/components/SizeGuide";
 
 export function generateStaticParams() {
   return LISTED_PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -42,6 +43,20 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const related = LISTED_PRODUCTS.filter((p) => p.slug !== slug && (
     p.collections.some((c) => product.collections.includes(c))
   )).slice(0, 3);
+
+  // Size & fit: bowls use their own published dimensions; wearables use the
+  // site's Measure Guide plus any size chart the brand actually publishes.
+  // Nothing is invented where the brand has no numbers.
+  const isBowl = Boolean(product.capacity);
+  const fitRows = isBowl
+    ? cleanSpecs.filter((s) => ["Dimensions", "Capacity", "For"].includes(s.label))
+    : [];
+  const hasSizes = (product.sizes?.length ?? 0) > 0;
+  const isWearable = product.collections.some((c) =>
+    ["designer-dog-clothes", "crystal-dog-collars", "designer-dog-collars", "matching-dog-and-owner-outfits"].includes(c),
+  );
+  const showMeasure = isWearable;
+  const showFit = fitRows.length > 0 || hasSizes || showMeasure;
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -198,12 +213,63 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </div>
           </section></Reveal>
 
-          {/* 5 · specs table (+ size chart for clothes) — omitted entirely when there is nothing verified to show */}
-          {(cleanSpecs.length > 0 || (product.sizeGuide && (product.sizes?.length ?? 0) > 0)) && (
+          {/* 4b · size & fit — bowls by published dimensions, wearables by the
+              site's Measure Guide. No numbers are invented where none exist. */}
+          {showFit && (
+          <Reveal><section className="section-sm" id="size-fit">
+            <div className="micro-label mb-6">Size &amp; fit</div>
+            <div className="max-w-3xl">
+              {fitRows.length > 0 && (
+                <table className="w-full text-sm border-collapse">
+                  <tbody>
+                    {fitRows.map((s) => (
+                      <tr key={s.label} className="border-b hairline">
+                        <td className="py-4 w-1/3" style={{ color: "var(--stone)" }}>{s.label}</td>
+                        <td className="py-4">{s.value}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+
+              {hasSizes && (
+                <div className={fitRows.length > 0 ? "mt-8" : ""}>
+                  <table className="w-full text-sm border-collapse">
+                    <thead><tr className="border-b hairline text-left"><th className="py-2">Size</th><th>Chest</th><th>Neck</th><th>Back</th></tr></thead>
+                    <tbody>
+                      {(product.sizes ?? []).map((s) => (
+                        <tr key={s.size} className="border-b hairline"><td className="py-3">{s.size}</td><td>{s.chest}</td><td>{s.neck}</td><td>{s.back}</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <p className="text-xs mt-3" style={{ color: "var(--stone)" }}>Garment measurements, hand-taken — allow about 1/2″–3/4″ between pieces.</p>
+                </div>
+              )}
+
+              {showMeasure && (
+                <div className="mt-6 flex flex-col sm:flex-row sm:items-baseline gap-3">
+                  <SizeGuideButton />
+                  <p className="text-sm" style={{ color: "var(--stone)" }}>
+                    Measure chest girth, neck girth and back length, then compare with the measurements above.
+                    Between sizes? Size up.
+                  </p>
+                </div>
+              )}
+
+              {isBowl && (
+                <p className="text-sm mt-5" style={{ color: "var(--stone)" }}>
+                  Every Landform bowl shares one Magnet Square base — check the dimensions above before you add a second bowl.
+                </p>
+              )}
+            </div>
+          </section></Reveal>
+          )}
+
+          {/* 5 · specs table — omitted entirely when there is nothing verified to show */}
+          {(cleanSpecs.length > 0) && (
           <Reveal><section className="section-sm">
             <div className="micro-label mb-6">Specifications</div>
             <div className="max-w-3xl">
-              {cleanSpecs.length > 0 && (
               <table className="w-full text-sm border-collapse">
                 <tbody>
                   {cleanSpecs.map((s) => (
@@ -214,21 +280,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   ))}
                 </tbody>
               </table>
-              )}
-              {product.sizeGuide && (product.sizes?.length ?? 0) > 0 && (
-                <details className="mt-8">
-                  <summary className="display text-2xl cursor-pointer">Full size chart</summary>
-                  <table className="w-full text-sm border-collapse mt-5">
-                    <thead><tr className="border-b hairline text-left"><th className="py-2">Size</th><th>Chest</th><th>Neck</th><th>Back</th></tr></thead>
-                    <tbody>
-                      {(product.sizes ?? []).map((s) => (
-                        <tr key={s.size} className="border-b hairline"><td className="py-3">{s.size}</td><td>{s.chest}</td><td>{s.neck}</td><td>{s.back}</td></tr>
-                      ))}
-                    </tbody>
-                  </table>
-                  <p className="text-xs mt-3" style={{ color: "var(--stone)" }}>Garment measurements, hand-taken — allow about 1/2″–3/4″ between pieces.</p>
-                </details>
-              )}
             </div>
           </section></Reveal>
           )}

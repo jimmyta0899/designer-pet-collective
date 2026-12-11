@@ -47,7 +47,7 @@ export default function Home() {
             <p className="micro-label mt-6">Free shipping on 2+ items over $89</p>
           </div>
           <div className="relative aspect-[4/5] max-h-[620px]">
-            <img src={asset("/products/wind-erosion-1.webp")} alt="Magnetic Wind Erosion Bowl on its Magnet Square base — RowRowland's signature piece"
+            <img src={asset("/reviews/R01.webp")} alt="A white dog with the green Volcano slow-feeder bowl — real customer photo"
               loading="eager" fetchPriority="high" className="w-full h-full object-cover" style={{ background: "var(--paper)" }} />
           </div>
         </div>
@@ -69,6 +69,21 @@ export default function Home() {
               return p ? <ProductCard key={s} product={p} index={i} /> : null;
             },
           )}
+        </div>
+      </section>
+
+      {/* 2b · PRESS — only outlets we can link to. RowRowland's Pentawards
+          feature has no verifiable URL yet, so it is left out rather than
+          claimed without a source. */}
+      <section className="content-wrap pb-10">
+        <div className="flex flex-wrap items-baseline gap-x-8 gap-y-3 border-t hairline pt-6">
+          <span className="micro-label">In the press</span>
+          <p className="text-sm" style={{ color: "var(--stone)" }}>
+            MMCHOKK — featured in{" "}
+            <a className="underline underline-offset-4" href="https://chinagrazia.com/article/177386.html" rel="noopener noreferrer" target="_blank">Grazia</a>{" "}
+            and{" "}
+            <a className="underline underline-offset-4" href="https://m.ellechina.com/elleone/1/1304/0a48dbafb29a210dcce37b9e3558202d" rel="noopener noreferrer" target="_blank">ELLE</a>.
+          </p>
         </div>
       </section>
 

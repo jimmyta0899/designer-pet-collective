@@ -10,6 +10,9 @@ import { asset } from "@/lib/assets";
 export default function UsageFilm({ label = "How to use · 91 sec" }: { label?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
+  // Landscape poster on desktop, portrait on mobile — each fills its frame,
+  // so the top of the player never sits empty.
+  const [poster, setPoster] = useState("/videos/rowrowland-live-91s-poster.jpg");
 
   useEffect(() => {
     const v = ref.current;
@@ -20,6 +23,11 @@ export default function UsageFilm({ label = "How to use · 91 sec" }: { label?: 
         mq.matches
           ? "/videos/rowrowland-live-portrait-91s.mp4"
           : "/videos/rowrowland-live-landscape-91s.mp4",
+      );
+      setPoster(
+        mq.matches
+          ? "/videos/rowrowland-live-91s-poster-portrait.jpg"
+          : "/videos/rowrowland-live-91s-poster.jpg",
       );
       if (v.getAttribute("src") !== src) {
         v.src = src;
@@ -71,12 +79,12 @@ export default function UsageFilm({ label = "How to use · 91 sec" }: { label?: 
         </button>
       </div>
       <div
-        className="aspect-[9/16] md:aspect-video overflow-hidden"
+        className="aspect-[3/4] md:aspect-video overflow-hidden"
         style={{ background: "var(--sand)" }}
       >
         <video
           ref={ref}
-          poster={asset("/videos/rowrowland-live-91s-poster.jpg")}
+          poster={asset(poster)}
           muted
           controls
           playsInline
