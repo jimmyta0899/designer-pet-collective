@@ -1,34 +1,21 @@
-# INBOX v105 — Pet：今天撤掉圣诞区，活动按今天收尾
+# INBOX v106 — deploy §A real accounts (Clerk + own system)
 
-Date: 2026-12-11 15:1x CST. From Muse. Jimmy 决定：不延到 1 月 31 日，圣诞区今天撤，10 单目标按今天收尾（0/10）。
+## Context
+Jimmy has pasted the production Clerk keys into Vercel Production env vars (NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY = pk_live_…, CLERK_SECRET_KEY = sk_live_…). The §A code from v102 is in the executor's working tree, uncommitted. DATABASE_URL is NOT set yet — that is a separate step, do not block on it and do not invent one.
 
-## 背景
+## Tasks
+1. Merge the §A working-tree code onto current source head (749cbe5, post-v105). The tree is from v102, before v103/v104/v105 landed — rebase/merge carefully. Keep all shipped behaviour intact: v103 taglines / 91s label / carousel / C3 / WebMs, v104 hero volcano-1 (buyer-photo red line: no buyer photo as hero/main image), v105 Christmas removal. Resolve conflicts without changing any of it.
+2. §A scope is unchanged from v102: Clerk first (signup / login / password reset / email verification, free tier, ClerkProvider/AuthProvider, sign-in/sign-up routes, middleware, env placeholders as named above) + own system in parallel (Neon/Postgres free tier, pg lazy, scrypt hashing, user/order/session schema, Clerk-ID-to-own-user mapping, account/login/signup/forgot/reset, auth/orders APIs, order history). Guest checkout stays. Create-account at checkout added. Stripe/PayPal both paths. No real charges.
+3. Commit to source; Vercel production deploy; build must pass. Source → Vercel production only.
+4. Live-verify Clerk on thecomplexion.com: sign-up a test account, email verification, login, logout, password reset, account page loads. Guest checkout still works end to end. Homepage / product / cart / checkout no regression.
+5. Own system without DATABASE_URL must degrade gracefully (no crash, no fake data, no invented order history). Report own-system order history as PENDING DATABASE_URL.
+6. Never register anything for Jimmy, never ask him for a password, never put any key in repo/chat/files.
 
-- 圣诞活动 2026-12-05–12-11，今天是最后一天。Jimmy 15:18 定：今天撤掉，不延。
-- 上一轮 INBOX v104（hero 换品牌官方图）已闭环，REVIEW v68 = PASS。
-- 五页对标汇总轮顺延为 v106，等 v105 闭环后再派，不在本轮。
+## Do NOT change
+No price changes, no payment-config changes, no shipping/returns changes, no §B/v103/v104/v105 behaviour changes, no new features beyond §A.
 
-## 任务：撤圣诞区（只撤圣诞，不动别的）
+## Acceptance
+Production deploy Ready; live signup → verification → login → logout works; delivery reports new source commit + deploy status + per-step live verification + what is still pending (DATABASE_URL).
 
-1. **首页圣诞横幅撤掉**：删 "Order by Dec 11 for the best chance before Christmas" 及首页一切圣诞活动文案/横幅/入口。
-2. **礼品档位块撤掉**：$89 海绵 / $139 替换件 / $189 水晶项圈三档圣诞礼品档位，首页、产品页、购物车/结账页出现的地方全部撤掉。注意：这只是撤圣诞档位展示，不改任何价格、不改免邮规则、不改退货规则。
-3. **结账页圣诞礼盒文案撤掉**：删圣诞礼盒/圣诞包装提示。注意：免费手写贺卡留言框是常驻功能，留着不动，只删圣诞那句提示。
-4. **首页到圣诞礼物指南的圣诞区链接撤掉**（随圣诞区一起撤）。
-
-## 绝不动
-
-- 圣诞礼物指南博客本身（/blogs/guides/christmas-gifts-dogs-cats-2026/）**留着上线**，Jimmy 之前定的：留着、不推。只撤圣诞区指过去的链接，不删文章、不改文章内容。
-- 价格、产品、运费、退货规则一个字不改；不改支付配置；不碰 §A（Clerk/自建账户，等 Jimmy 给密钥，还没到做的时候）。
-- 不发明任何新文案：撤掉就是删，不用替代文案补位。
-
-## 验收/部署
-
-- 改完先做完整顾客走查再交：首页、一个产品页、购物车、结账页，全站无圣诞文案残留；圣诞礼物指南文章本身仍返回 200（活着，只是不再从圣诞区链过去）。
-- source 分支 → Vercel 生产；build 必须通过；交货报 source 新 commit + 各页核验结果。
-- 只走 source → Vercel，不动 main，不动 loop 分支以外的文件。
-
-## 还排着队的（本轮不做，只记着别丢）
-
-- v106：五页对标（首页/产品页/品牌页/分类页/结账页）差距汇总修复轮，修法和要 Jimmy 拍板的决定分开。
-- §A 真账户：等 Jimmy 给 Clerk 密钥 + DATABASE_URL。
-- C3 表 ¥ 价：等 Jimmy 在淘宝 App 里核。
+## Note
+The benchmark consolidation round moves to v107 (this deploy takes v106 because Jimmy's keys just unblocked it). Do not start benchmarks in this round.
