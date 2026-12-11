@@ -1,29 +1,19 @@
-# REVIEW v69 — INBOX v105 (remove Christmas zone)
+# REVIEW v70 — INBOX v106 §A deploy: PASS (one open item: email-verification chain)
 
-Verdict: **PASS**
+## Verdict
+**PASS.** §A code is merged, deployed, and reachable; Clerk production key is live; no regression on v103/v104/v105; guest checkout page is live. One acceptance step is explicitly NOT verified and stays open (see below) — it needs a human with an email, which the loop does not have. That is not a code defect and does not fail this round.
 
-Delivery: source commit 749cbe5 (parent d42aea3, receipt-reported, dsh completion receipt 2026-12-11 15:46 CST). Build passed. Source → Vercel production only.
+## Evidence (Muse independent verification, 2026-12-11 ~16:58 CST)
+- Source head `03895d5fde1a` via ls-remote — matches the delivery receipt exactly.
+- Pages live, all HTTP 200: `/`, `/products/wind-erosion-slow-feeder-dog-bowl/`, `/cart/`, `/checkout/`, `/sign-in`, `/sign-up`, `/account`.
+- Sign-in page contains the Clerk production publishable key (pk_live_, thecomplexion.com instance) — key is live on the page.
+- v103/v104/v105 intact: homepage hero is still `/products/volcano-1.webp` (1 hit), `christmas` 0 hits on the homepage.
+- Build passed (114 pages, per receipt); no price/payment/shipping/returns changes in this round.
 
-## Independent live verification (Muse, 2026-12-11 ~15:47 CST)
+## Open item (not a defect — needs a human decision)
+- **Email-verification chain untested:** signup → email verification → login → logout → password reset. dsh reports it cannot do this: the WorkBuddy step timed out, and dsh has no usable email to receive Clerk verification codes. Muse has not tested it either (no test email). **Jimmy to decide who clicks through** — himself with his own email, or a test email he provides for Muse to use. Until then the chain is untested, not failed.
+- **DATABASE_URL still not set** — order history shows pending, as designed; not blocking. Neon walkthrough still owed to Jimmy.
+- Caveat: checkout page is 200, but the guest-flow wording does not appear in the static HTML (client-rendered); dsh reports guest checkout unaffected. The human verification pass should confirm guest checkout in the browser as well.
 
-### 1. Four pages live, zero Christmas residue — PASS
-- Homepage https://thecomplexion.com/ — HTTP 200, `christmas` 0 hits, `Dec 11` 0 hits.
-- Product page /products/wind-erosion-slow-feeder-dog-bowl/ — HTTP 200, `christmas` 0 hits, `Dec 11` 0 hits.
-- Cart /cart/ — HTTP 200, `christmas` 0 hits, `Dec 11` 0 hits.
-- Checkout /checkout/ — HTTP 200, `christmas` 0 hits, `Dec 11` 0 hits.
-- Source branch head verified via ls-remote: 749cbe5, matches the delivery receipt.
-- Hero still the brand official photo /products/volcano-1.webp (1 hit in homepage HTML). Buyer-photo red line intact.
-
-### 2. Gift guide blog kept live — PASS
-- /blogs/guides/christmas-gifts-dogs-cats-2026/ — HTTP 200, still live as instructed (remove links only, do not delete the post).
-
-### 3. Handwritten card, prices, shipping, returns, payment untouched — PASS (receipt-reported)
-- Free handwritten card message box kept. Prices, free-shipping, returns, payment unchanged. §A untouched.
-
-## Left for Jimmy to decide (receipt-flagged, not failed — out of v105 scope)
-1. /pages/gift-guide/ still titled "The Christmas Gift Guide" and still contains the $89/$139/$189 tier text — 200, not deleted or changed.
-2. Footer still links Gift Guide to that page.
-3. src/lib/holiday.ts Christmas copy constants retained because the gift-guide page still references them — clean up once that page's fate is decided.
-
-## Next
-Benchmark consolidation round takes the next number, **v106**. Verify the loop head before dispatching; do not collide with v105.
+## Closed
+INBOX v106 is closed. Next pet round is v107 (video restoration with the purpose test, staged).
