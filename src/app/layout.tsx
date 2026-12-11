@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
 import Analytics from "@/components/Analytics";
 import { SITE } from "@/lib/site";
+import { clerkKeyLooksValid } from "@/lib/clerk-key";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -77,7 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <AuthProvider>
           <CartProvider>
             <Analytics />
-            <Header clerkEnabled={Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY)} />
+            <Header clerkEnabled={clerkKeyLooksValid(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY)} />
             <main className="flex-1">{children}</main>
             <Footer />
             <CartDrawer />
