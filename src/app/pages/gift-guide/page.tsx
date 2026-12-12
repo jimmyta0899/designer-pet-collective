@@ -80,17 +80,6 @@ export default function GiftGuidePage() {
           </section>
         ))}
 
-        <section id="christmas-gifts" className="mb-12 scroll-mt-28" style={{ background: "var(--paper)", padding: "28px" }}>
-          <h2 className="display text-3xl mb-4">Gifts with your order</h2>
-          <p className="text-sm mb-3" style={{ color: "var(--stone)" }}>
-            Spend $89, $139 or $189 during {HOLIDAY.dates} and we add a free gift: a free sponge over $89,
-            a free replacement set over $139, or a free crystal collar over $189.
-          </p>
-          <p className="text-sm mb-3" style={{ color: "var(--stone)" }}>{HOLIDAY.rule}</p>
-          <p className="text-sm mb-3" style={{ color: "var(--stone)" }}>{HOLIDAY.giftBox}</p>
-          <p className="text-sm" style={{ color: "var(--stone)" }}>{HOLIDAY.delivery}</p>
-        </section>
-
         <div className="flex flex-wrap gap-4">
           <Link href="/collections/designer-dog-bowls" className="btn-ink">Shop the bowls</Link>
           <Link href="/collections/designer-dog-clothes" className="btn-ink">Shop the fashion</Link>

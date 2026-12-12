@@ -25,7 +25,7 @@ export const HOLIDAY = {
       threshold: FREE_SHIPPING_THRESHOLD,
       gift: "sponge",
       value: "$14.99",
-      detail: "One RowRowland wool-felt sponge — the same one we sell on its own.",
+      detail: "One RowRowland RRL Signature Sponge — the same one we sell on its own.",
     },
     {
       threshold: 139,

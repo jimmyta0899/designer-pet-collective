@@ -637,7 +637,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         "heading": "Shipping, which is part of the price",
         "blocks": [
-          "Standard shipping is free on 2+ items over $89. Orders of tees and sponges only ship for $5.99; all other orders below the threshold ship for $9.99. The felt sponge does not count toward the $89, though it does count toward the two-item minimum.",
+          "Standard shipping is free on 2+ items over $89. Orders of tees and sponges only ship for $5.99; all other orders below the threshold ship for $9.99. The RRL Signature Sponge does not count toward the $89, though it does count toward the two-item minimum.",
           "That matters at this price point: two bowls cross the threshold, one bowl does not."
         ]
       },
@@ -1186,7 +1186,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         "heading": "Shipping, which changes the effective price",
         "blocks": [
-          "Standard shipping is free on 2+ items over $89. Orders of tees and sponges only ship for $5.99; all other orders below the threshold ship for $9.99. The felt sponge does not count toward the $89 but does count toward the two items.",
+          "Standard shipping is free on 2+ items over $89. Orders of tees and sponges only ship for $5.99; all other orders below the threshold ship for $9.99. The RRL Signature Sponge does not count toward the $89 but does count toward the two items.",
           "At these prices, one bowl does not cross the threshold and two do. If you are buying food and water bowls together, the shipping is free and the effective price per bowl drops.",
           "Delivery is 2–4 weeks. Returns run 30 days from delivery, unused and in the original packaging."
         ]

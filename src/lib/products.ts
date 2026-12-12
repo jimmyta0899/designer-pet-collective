@@ -548,8 +548,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "rrl-wool-felt-sponge",
     name: "RRL Sponge",
-    metaTitle: "RRL Wool-Felt Sponge — Standalone | RowRowland",
-    metaDescription: "RRL wool-felt sponge, $14.99. A standalone cleaning piece. Orders of tees and sponges only ship for $5.99; free shipping starts at $89 with 2+ items.",
+    metaTitle: "RRL Signature Sponge — Standalone | RowRowland",
+    metaDescription: "RRL Signature Sponge, $14.99. A standalone cleaning piece. Orders of tees and sponges only ship for $5.99; free shipping starts at $89 with 2+ items.",
     brand: "RowRowland",
     series: "Care",
     price: 14.99,
@@ -576,7 +576,7 @@ export const PRODUCTS: Product[] = [
       { label: "Use", value: "Bowl and counter cleaning" },
     ],
 
-    copy: "The RRL wool-felt sponge is a standalone accessory, sold on its own. It is a small, letter-form piece from RowRowland's studio line — not part of the bowl set.",
+    copy: "The RRL Signature Sponge is a standalone accessory, sold on its own. It is a small, letter-form piece from RowRowland's studio line — not part of the bowl set.",
     faq: [
       { q: "Is it safe on the bowl?", a: "Yes — the wood-pulp fibre is soft enough for everyday cleaning of the bowl and counter." },
       { q: "How does the Magnet Square base work?", a: "Every Landform bowl snaps onto one Magnet Square base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
