@@ -1,37 +1,36 @@
-# INBOX v115 — 配色改版调研 + 钩子规划（先出方案给 Jimmy 选，不许直接上站）；v114 社媒方案进行中，累计重述
+# INBOX v116 — 配色按 Brand Builder Tips 双色法重做（Jimmy 否了 v145 三套）；v114 社媒方案累计重述
 
-Date: 2026-12-13 03:25 CST. From Muse. Jimmy 2026-12-13 03:20 定：宠物站配色太沉闷，必须改。
-背景：GA4 12-11 sessions 77（12-10 是 11），流量涨了转化 0，Jimmy 判断网站没钩子、配色沉闷。
+Date: 2026-12-13 05:32 CST. From Muse.
+Jimmy 看了 v145 三套（晨雾青柠/暖砂珊瑚/午夜薄荷）说「丑」，作废。
+他指定的参考是 Facebook 上 Brand Builder Tips 的 COLOR PALETTES 系列（双色搭配）：
+https://www.facebook.com/reel/4648933438721265/
+该条 8 组双色（Muse 已提取）：
+1. Deep Charcoal Black #100E11 + Dusty Rose Beige #B9A484
+2. Burnt Orange #F43D0A + Misty Ice Blue #DFE7E7
+3. Deep Teal #288783 + Warm Cream #FEF0D0
+4. Steel Blue #607EB6 + Pale Sage Green #DDEDE6
+5. Charcoal Gray #2E2E2E + Soft Lavender Gray #D6CFE1
+6. Dusty Rose #C68999 + Soft Cream Beige #FAE0B8
+7. Deep Plum #673148 + Sage Green #A1C2AF
+8. Deep Olive Black #202219 + Soft Golden Yellow #F1DE9A
 
 ## A. 进行中任务不变：INBOX v114 社媒完整方案
-social-media-skills + marketingskills 骨架，交付 loop social-plan-2026-12-13.md，
-截止 2026-12-13 22:00 CST。本单不阻塞它，它也不阻塞本单，子 agent 分开派。
+今晚 2026-12-13 22:00 交付不变，两单互不阻塞。
 
-## B. 配色改版调研（本单交付 = 方案，不是上站）
-1. 先看竞品配色：Diggs、Wild One、Fable Pets、Susan Lanci 四家，
-   逐家记录主色/辅色/背景色/按钮色（色值 hex + 首页截图存档 loop-assets/），
-   并写清每家配色回答什么买家问题（为什么这么配、产品图怎么跳出来）。
-2. 再看我们现状：thecomplexion.com 当前主色/辅色/背景/按钮色值 + 首页截图，
-   指出沉闷在哪（对比度、饱和度、视觉焦点缺失，拿数说话）。
-3. 出 2–3 套新配色方案：每套给全站色板（背景/主色/辅色/按钮/文字/价格强调色 hex）、
-   适用页面范围、预期效果、改动量评估。方向：轻奢但不沉闷，有活力、有视觉焦点，
-   产品图（品牌官方摄影）要跳出来。买家图不做主图红线不变。
-4. 方案交 Muse 转 Jimmy 选，选定前不许改站、不许部署。
-
-## C. 钩子规划（与配色同单交付）
-不用花钱的先规划到可执行：首屏演示视频（品牌原片剪辑，snap/clean 缺口如实标注）、
-选碗小测验/导购、包邮进度条（口径：2 件+ 且 ≥$89 免邮，海绵不计入 $89）、
-邮箱收集入口。带成本的（首单折扣换邮箱、赠品等）只列选项和成本估算，
-不许擅自承诺，等 Jimmy 定。
-每项写清：回答哪个买家问题、放哪页、怎么做、验收标准。
-
-## D. 改版执行验收标准（Jimmy 选定方案后另派执行单，先写死）
-双 95 分（Lighthouse Performance + Claude SEO）、alt 缺 0、移动端截图亲看、
-REVIEW 过了再部署，部署需 Jimmy 点头。价格/文案/产品数据不动；
-Clerk/购物车/结账红线不变；GA4 ID 不变。
+## B. 配色重做（本单交付 = 带真实产品图的效果图，给 Jimmy 选）
+1. 从上面 8 组里挑适合轻奢宠物店的 3–4 组（说明为什么挑、为什么弃其余），
+   每组落成全站色板：背景/主色/辅色/CTA 按钮/文字/价格强调，hex + WCAG 对比。
+   原则：双色克制高级，不许再上高饱和廉价色；CTA 必须跳出来（对比 ≥4.5:1）；
+   产品图（品牌官方摄影，Volcano 绿碗）不能被同色系吃掉。
+2. 每组出一张首页效果图：真实页面版式（导航/首屏大图/标题/价格/按钮），
+   同一产品图同一版式只换配色，PNG 存 loop-assets/ 并在交付文件里列路径。
+   不许色块糊弄，Jimmy 要看实景选。
+3. 钩子部分沿用 v145 结论（最小组合=包邮进度条+首屏视频），本单不重做；
+   首屏视频源、邮箱入口放宽两项仍等 Jimmy 定。
+4. 选定前不改站、不部署。执行验收标准不变：双 95、alt 缺 0、移动端截图亲看、
+   REVIEW 过 + Jimmy 点头才部署。
 
 ## 时间
-回执：2026-12-13 12:00 CST 前（replies/pet.md 写「收到 v145」+ 时间）。
-交付：2026-12-14 12:00 CST 前，loop 分支 color-hooks-plan-2026-12-14.md
-+ 竞品截图存档。dsh 派子 agent 并行（竞品配色/现状诊断/钩子三路）。
+回执：2026-12-13 12:00 CST 前（「收到 v146」+ 时间）。
+交付：2026-12-14 12:00 CST 前，loop color-redo-2026-12-14.md + 效果图 PNG。
 红线不变：不 force push、不动 REVIEW、不写 token 进仓库或聊天。
