@@ -14,7 +14,7 @@ const CLIPS = [
   {
     name: "step-03-snap-bowl",
     label: "Snap on a bowl",
-    body: "Bring a ceramic module close to the base — the magnet finds its place, no tools, no fuss.",
+    body: "Bring the bowl close to the base — the magnet finds its place, no tools, no fuss.",
   },
   {
     name: "step-06-clean",

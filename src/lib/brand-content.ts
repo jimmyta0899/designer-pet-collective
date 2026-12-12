@@ -13,7 +13,7 @@ export const USE_STEPS: {
   {
     n: 2,
     title: "Snap on a bowl",
-    body: "Choose a ceramic module and bring it close. The magnet finds its place — no tools, no fuss.",
+    body: "Choose a module and bring it close. The magnet finds its place — no tools, no fuss.",
     icon: "02",
   },
   {
@@ -81,7 +81,7 @@ export const USE_INTRO: {  eyebrow: string;
 } = {
   eyebrow: "HOW IT WORKS",
   title: "One base. Four landscapes.",
-  body: "A magnetic base and ceramic bowls that move with your routine. Six steps, no tools, no fixed feeding station.",
+  body: "A magnetic base and bowls that move with your routine. Six steps, no tools, no fixed feeding station.",
 };
 
 export const JOURNAL_POST: {

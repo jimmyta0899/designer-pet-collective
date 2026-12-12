@@ -11,7 +11,7 @@ function ModuleDiagram({ className = "" }: { className?: string }) {
       fill="none"
       className={className}
       role="img"
-      aria-label="One magnetic base with four ceramic bowls"
+      aria-label="One magnetic base with four Landform bowls"
     >
       <g stroke="currentColor" strokeWidth="1.2" strokeLinecap="round">
         <path d="M26 108c0-22 7-34 19-34s19 12 19 34" />
