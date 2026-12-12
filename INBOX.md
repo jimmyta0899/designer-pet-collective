@@ -1,58 +1,37 @@
-# INBOX v114 — The Complexion 社媒运营完整方案（用现成 skills 骨架，不许裸写）
+# INBOX v115 — 配色改版调研 + 钩子规划（先出方案给 Jimmy 选，不许直接上站）；v114 社媒方案进行中，累计重述
 
-Date: 2026-12-12 22:45 CST. From Muse. Jimmy 指令：社媒运营出完整方案；
-Claude 裸写质量不行，改用 GitHub 现成 skills 当骨架，Muse 已深调适配度并定版组合。
+Date: 2026-12-13 03:25 CST. From Muse. Jimmy 2026-12-13 03:20 定：宠物站配色太沉闷，必须改。
+背景：GA4 12-11 sessions 77（12-10 是 11），流量涨了转化 0，Jimmy 判断网站没钩子、配色沉闷。
 
-## 工具定版（Muse 已 clone 实看，不用再选）
-1. 骨架：social-media-skills/skills（MIT，106 个社媒 skill）
-   https://github.com/social-media-skills/skills
-   clone 后读原文照做。重点读：social-strategy、brand-profile、content-pillars、
-   content-calendar、facebook-strategy、facebook-groups、instagram-growth、
-   instagram-reels-publishing、pinterest-growth、pinterest-seo、tiktok-growth、
-   hook-writer、caption-writer、carousel-writer、reels-script、competitor-analysis、
-   community-management、analytics-and-reporting、scheduling-and-queue、ugc-and-influencer。
-   两个坑写死绕开：(a) skill 里把发布路由到 WoopSocial——不用它，发布走现有
-   Facebook 连接器 + Jimmy 逐帖审核；(b) 文中触达率等数字无出处，引用必须标「未核实」，
-   不许当事实。
-2. 补充：coreyhaines31/marketingskills（MIT）
-   https://github.com/coreyhaines31/marketingskills
-   用 competitor-profiling、customer-research、copywriting、influencer-marketing、
-   community-marketing、marketing-plan。README 里的付费合作伙伴工具一律不用。
-3. 调研供数：last30days 由 Muse 这边跑（Reddit 免费源），结果 Muse 补进 REVIEW 阶段；
-   你先按现有事实写，选题部分留「待 Reddit 原话校准」标记位，不许编用户原话。
+## A. 进行中任务不变：INBOX v114 社媒完整方案
+social-media-skills + marketingskills 骨架，交付 loop social-plan-2026-12-13.md，
+截止 2026-12-13 22:00 CST。本单不阻塞它，它也不阻塞本单，子 agent 分开派。
 
-## 现状事实（不许改、不许编）
-- 店：THE COMPLEXION，thecomplexion.com，RowRowland 磁吸 Landform 碗（$79.99–85.99）
-  + MMCHOKK 宠物时尚；套装 $159.98–165.98；海绵 RRL Signature Sponge $14.99。
-- $0 广告，纯自然流量。推广曾暂停，方案按重启节奏写，执行等 Jimmy 批准逐帖。
-- FB Page 已有帖播放 0–260、互动近零；21k Dog Lovers 群 v3 分享 pending 58 小时+。
-- 已加入合规参与的群：CATifiCATion、Cat Owners、Squad Goals、Feline Enrichment
-  （Canine Enrichment、indoor cats only 待批准）。群规普遍禁产品帖/外链：
-  只做合规参与、不发产品帖、不贴店链接、相关时披露利益关系。
-- IG 号未建（Jimmy 本人建号登录），方案含 IG 冷启动包，执行等建号。
-- Pinterest/TikTok 未开号，方案排第二期并写触发条件。
-- 红线：买家图不做主图；淘宝买家图不冒充自有；不裁品牌 logo 伪装买家图；
-  不编销量/评价/排名；每帖文案+图先给 Jimmy 审；一次别多发；
-  站上无 China/Chinese 字样、无邮箱展示；视频只用品牌原片剪辑，不 AI 生成产品视频。
-- 素材现状：品牌片横版 84.5s + 竖版 57s（3D 渲染）；snap 扣合瞬间、clean 海绵擦拭
-  两处镜头原片没有，补法等 Jimmy 定——方案里把这两处列为素材缺口和替代拍法，不许假装有。
+## B. 配色改版调研（本单交付 = 方案，不是上站）
+1. 先看竞品配色：Diggs、Wild One、Fable Pets、Susan Lanci 四家，
+   逐家记录主色/辅色/背景色/按钮色（色值 hex + 首页截图存档 loop-assets/），
+   并写清每家配色回答什么买家问题（为什么这么配、产品图怎么跳出来）。
+2. 再看我们现状：thecomplexion.com 当前主色/辅色/背景/按钮色值 + 首页截图，
+   指出沉闷在哪（对比度、饱和度、视觉焦点缺失，拿数说话）。
+3. 出 2–3 套新配色方案：每套给全站色板（背景/主色/辅色/按钮/文字/价格强调色 hex）、
+   适用页面范围、预期效果、改动量评估。方向：轻奢但不沉闷，有活力、有视觉焦点，
+   产品图（品牌官方摄影）要跳出来。买家图不做主图红线不变。
+4. 方案交 Muse 转 Jimmy 选，选定前不许改站、不许部署。
 
-## 交付物（一份完整方案，推 loop 分支 social-plan-2026-12-13.md）
-1. 定位与受众：卖给谁、为什么买我们不买 Susan Lanci/Fable/Wild One（竞品画像带价格带，
-   数字注明来源；无来源的标未核实）。
-2. 内容支柱（3–5 个）：每个支柱回答哪个买家问题、对应产品、素材来源。
-3. 平台分工：FB Page / FB 群合规参与 / IG（冷启动）/ Pinterest / TikTok，
-   每平台格式、频率、发布时间（美国时区）、钩子写法。
-4. 4 周内容日历：逐日到帖（平台、格式、钩子、文案要点、素材、CTA），
-   文案由 silk 写——日历里给要点和钩子，成稿标注待 silk。
-5. 主动获客：群参与节奏、评论策略、造型师/创作者 outreach 名单方法（不代发私信）。
-6. 被动获客：Reels 发现、Pinterest 搜索、站内 8 个关键词页与社媒互链。
-7. 指标与复盘：基线（当前播放/互动）、4 周目标（现实口径，不许拍脑袋翻倍）、
-   每周看什么数、什么情况改打法。
-8. 素材缺口清单：缺什么、怎么补（拍/AI/静帧）、成本口径等 Jimmy 定。
-9. 执行分工与审核流：谁写、谁发、Jimmy 审什么、巡查怎么报。
+## C. 钩子规划（与配色同单交付）
+不用花钱的先规划到可执行：首屏演示视频（品牌原片剪辑，snap/clean 缺口如实标注）、
+选碗小测验/导购、包邮进度条（口径：2 件+ 且 ≥$89 免邮，海绵不计入 $89）、
+邮箱收集入口。带成本的（首单折扣换邮箱、赠品等）只列选项和成本估算，
+不许擅自承诺，等 Jimmy 定。
+每项写清：回答哪个买家问题、放哪页、怎么做、验收标准。
+
+## D. 改版执行验收标准（Jimmy 选定方案后另派执行单，先写死）
+双 95 分（Lighthouse Performance + Claude SEO）、alt 缺 0、移动端截图亲看、
+REVIEW 过了再部署，部署需 Jimmy 点头。价格/文案/产品数据不动；
+Clerk/购物车/结账红线不变；GA4 ID 不变。
 
 ## 时间
-回执：2026-12-13 10:00 CST 前（replies/pet.md 写「收到 v144」+ 时间，并答 v142/v143 三问）。
-交付：2026-12-13 22:00 CST 前。dsh 派子 agent 并行（竞品/日历/平台三路），
-Muse 只验收。红线不变：不 force push、不动 REVIEW、不写 token 进仓库或聊天。
+回执：2026-12-13 12:00 CST 前（replies/pet.md 写「收到 v145」+ 时间）。
+交付：2026-12-14 12:00 CST 前，loop 分支 color-hooks-plan-2026-12-14.md
++ 竞品截图存档。dsh 派子 agent 并行（竞品配色/现状诊断/钩子三路）。
+红线不变：不 force push、不动 REVIEW、不写 token 进仓库或聊天。
