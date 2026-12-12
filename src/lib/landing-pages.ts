@@ -862,7 +862,7 @@ export const LANDING_PAGES: LandingPage[] = [
     "内链复用页": "Giant Rock/Boulder 产品页、`/collections/designer-dog-bowls/`",
     "title": "Cat Bowls for Sale: Giant Rock and Lake | The Complexion",
     "meta": "Cat bowls for sale: Giant Rock $81.99 and Lake $85.99 in USD, both wide and low for whisker comfort, on one base. WhatsApp +1 (202) 579-8256 to choose one.",
-    "h1": "Cat Bowls for Sale: Wide, Low, and Why That Matters",
+    "h1": "Cat Bowls for Sale: Giant Rock and Lake — Wide, Low, and Why That Matters",
     "intro": "Cat bowls for sale usually means a shallow dish with a fish printed on it. The two we sell are shaped for a different reason: both are wide and low so the cat's whiskers clear the rim while it eats, and both sit on a magnetic base so the bowl stays where it was put. Giant Rock is $81.99 and Lake is $85.99, base included. Tell us about your cat on WhatsApp at +1 (202) 579-8256 if you are unsure which one.",
     "body": [
       {
@@ -984,7 +984,7 @@ export const LANDING_PAGES: LandingPage[] = [
         "@type": "WebPage",
         "@id": "https://thecomplexion.com/buy-cat-bowl/#webpage",
         "url": "https://thecomplexion.com/buy-cat-bowl/",
-        "name": "Cat Bowls for Sale: Wide, Low, and Why That Matters",
+        "name": "Cat Bowls for Sale: Giant Rock and Lake — Wide, Low, and Why That Matters",
         "description": "Cat bowls for sale: Giant Rock $81.99 and Lake $85.99, wide and low for whisker clearance, on a magnetic base, shipped in 2-4 weeks.",
         "inLanguage": "en-US",
         "isPartOf": {
