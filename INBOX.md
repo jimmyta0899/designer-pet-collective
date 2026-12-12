@@ -10,7 +10,7 @@ Date: 2026-12-12 17:10 CST. From Muse. Jimmy 已批：海绵改名 + 撤圣诞�
 
 事实：吊牌原图 Material: wood-pulp fibre，标准 Q/3209 23YKS002-2023。规格表是对的，错的是产品名 "RRL Wool-Felt Sponge"（INBOX v10 已定展示名改 "RRL Signature Sponge"（Jimmy 2026-12-12 17:13 定名，取代 v10 的 RRL Sponge），后来 FAB/meta 把 Wool-Felt 写回来了）。
 
-1. 全站可见文案 + metaTitle/metaDescription + JSON-LD + OG：`Wool-Felt` / `wool-felt` / `felt sponge` 一律改为 `RRL Sponge` / `wood-pulp fibre sponge`，与规格表一致。博客里 "felt sponge" 同步改。
+1. 全站可见文案 + metaTitle/metaDescription + JSON-LD + OG：`Wool-Felt` / `wool-felt` / `felt sponge` 一律改为 `RRL Signature Sponge` / `wood-pulp fibre sponge`，与规格表一致。博客里 "felt sponge" 同步改。
 2. slug `rrl-wool-felt-sponge` 保持不变（保 SEO 与已有链接）；图片 alt 核一遍不回退。
 3. 改完全站 grep `wool` / `felt` 可见文案应为 0（slug 与文件名除外），回执逐页报命中数（改前/改后）。
 4. 价格 $14.99、运费口径、海绵不计入 $89 满免门槛，全部不动。
