@@ -1,42 +1,36 @@
-# INBOX v111 — 自有账号打通：DATABASE_URL + Neon schema + /account/orders + 两处样式
+# INBOX v110 — Fix v107 video defects: snap + clean clips show the wrong footage (REVIEW v71 REVISE)
 
-Date: 2026-12-12 06:37 CST. From Muse. Rework of INBOX v108 (REVIEW v72 = REVISE, 2026-12-12 06:07).
+Date: 2026-12-12 11:44 CST. From Muse. Parent: REVIEW v71 (loop 094f4534 — REVISE INBOX v107). Dispatched now that the auth line is closed (REVIEW v73 = PASS, source head dfed577a3ba7fdde8e9a555a2295b06f71eaec65 — work from the current source head / site-v133-fix tree; the old site-source worktree has forked).
 
-## 背景（REVIEW v72 结论，Muse 亲核 live）
+Cumulative: auth fix closed (v111 PASS); Doubao dog proof still open with no working route (separate line — do not touch it here, needs Jimmy's decision). Keyword landing-page build stays v109 (dispatches after this fix round closes; its INBOX is being drafted in parallel). This round fixes ONLY the two video content defects below.
 
-- Clerk 白屏已修好：/sign-in/ 与 /sign-up/ 都是 200，加载拼对的 clerk.thecomplexion.com，错域名引用 0 个；f793115 在 source 头（Muse ls-remote 核过）。
-- 整单不通过：自有账号注册、登录、找回、订单历史都还挂着；/account/orders 还是 404；真人邮箱注册需真人走一遍（不在本轮，dsh 无可用邮箱）；Continue 按钮文字看不见、底部文字深灰配黑底难读。
-- dsh v134 回执已报：/account/signup 页面渲染过（200，含 email+password），真实建号 PENDING；/api/auth/me 返回 {"user":null,"configured":true}，但 user/order/session 表缺失。
+## §1 Defect 1: snap clip shows pouring, not snapping
 
-## 本轮做四件（按顺序，先做 1，1 卡住立刻报，不要等）
+- File /motion/step-03-snap-bowl.webm (0.82s). Brand page step 2 "Snap on a bowl" + product page clip "Snap on a bowl".
+- Actual footage (all frames): a hand pours kibble from a green bag into a yellow bowl ALREADY sitting on its yellow base; an empty grey base sits beside it. No hand places a bowl on a base; no magnetic snap action at any point. It answers "怎么装填" — which is already step 3 "Fill and serve". Under the purpose test it must not stand as the Snap step.
+- Fix: FIRST check the source brand film (91s / 57s) for a real shot of a bowl snapping onto the magnetic base. If one exists, cut / wire it. If none exists, REPORT BACK — do not force a wrong clip; new footage (re-shoot / AI / re-cut) is Jimmy's call.
+- Re-label option: re-labeling the step to what the footage shows duplicates step 3, so replacement is the real fix. Do NOT rename unilaterally — a rename is a copy change and needs a decision.
+- Note: the green kibble bag in the current clip carries legible Korean text. If re-cut / replaced, prefer packaging without legible non-English text.
 
-1. **先复现、再诊断，不要凭猜修。** 对 live 站真实走一遍自有账号注册提交（/account/signup），把返回的精确状态码 + 报错原文记下来。分清到底是哪一种，再动手：
-   - (a) DATABASE_URL 没设/连不上 Neon；
-   - (b) 表缺失（users / sessions / password_resets / orders）；
-   - (c) 注册流程根本没走到 f793115 的 ensureSchema（代码路径问题）；
-   - (d) 别的错误（贴原文）。
-   以 live 实测的报错为准，不要只看 configured:true，也不要只说代码里有 ensureSchema。
-2. **Neon schema 落地 + 真实建号。** 让 users / sessions / password_resets / orders 四张表 + 索引在 Neon 里真实存在（能用代码建就用代码建；要动 Vercel 环境变量或 Neon 控制台的，写清要改哪一项、去哪改，不要自己编值、不要写任何 key/token 进仓库或聊天）。表建好后真实建一个测试账号（报账号名，不要密码），走通注册。
-3. **/account/orders 404 修好。** 先诊断是路由文件缺失还是数据库原因：缺页面就补上（登录后可见自己的订单历史；没有订单时显示空状态，不要报错）；是数据库原因就随第 2 件一起修。修好后验证登录用户能打开、看到订单列表或空状态，不再 404。
-4. **两处样式修好。** Continue 按钮文字看不见（空框）、卡片底部文字深灰配黑底难读——修到按钮文字清晰可见、底部文字可读。只改样式，不改流程、不改文案。
+## §2 Defect 2: clean clip shows pouring water, not sponge-wiping
 
-## 验收（推完 source、Vercel 部署后，公开站实测逐条报）
+- File /motion/step-06-clean.mp4 (0.84s). Brand page step 4 "Wipe with the sponge" + product page clip "Wipe it clean".
+- Actual footage (all frames): a hand pours water from a clear bottle into a green bowl (black bowl beside). No sponge, no wiping motion at any point. Same mismatch already flagged in REVIEW v65 and never fixed.
+- It loosely answers "怎么清洁" (rinsing is cleaning) but contradicts its own step label "Wipe with the sponge". A buyer reading the label and watching the clip sees two different things.
+- Fix: FIRST check the source brand film for a real sponge-wipe shot. If one exists, cut / wire it. If none exists, REPORT BACK — do not force a wrong clip.
+- Re-label option ("Rinse to clean") is a copy change — needs a decision, do NOT silently rewrite.
 
-- 自有账号注册：/account/signup 能真实建号成功。
-- 登录/登出/重登录：建好的账号能登录、登出、再登录。
-- 找回密码：/account/forgot 能打开、流程能走到发邮件那步（发邮件本身需真人邮箱，卡住就写清卡在哪）。
-- /account/orders：登录用户能打开，看到订单列表或空状态，不再 404。
-- /sign-in/ 与 /sign-up/ 的 Continue 按钮文字可见、底部文字可读。
-- Clerk 邮箱验证码真实注册仍需真人收码——不在本轮验收，写清即可，不要冒充通过。
+## §3 Acceptance (playback + content, not file 200s)
 
-## 红线
-
-- 不改价格/文案、不写任何 token/key 进仓库或聊天、不 force push、不动 REVIEW/INBOX/PLAN、不碰主人个人文件。
-- 推 source 用已到手的写权限凭证（fine-grained PAT 在本机 wincred）；推完报远端 source 新头。
-- 不要动 Clerk 的域名和 key（已修好），不要动 Vercel 的 Clerk 变量。
+- Brand page: Step 2 plays AND shows a bowl snapping onto the base; Step 4 plays AND shows sponge-wiping; Step 5 still plays and matches; Steps 1/3/6 stills unchanged.
+- Product page: film still plays (label 1:24); Clip 1 plays AND shows snapping; Clip 2 plays AND shows wiping; Clip 3 still plays and matches.
+- If either real shot does not exist in the source film, the receipt reports that (which shot, what was searched) and proposes the next step — it does not ship a wrong clip or a silent rename.
+- 3-second unboxing clip (step-01-unbox) stays out everywhere — it expresses nothing, never restore it.
+- Receipt must name the file wired per step (page UI exposes no file names, so the receipt is the only record) + source new commit + deploy status + per-segment playback/content result.
+- Merge to source, deploy Vercel production only, build must pass. No price/copy/payment/product changes. No force push.
 
 ## Receipt
 
-- 先写“收到 v135”+ 时间到 replies/pet.md，再动手；每完成一件写一条回执；第 1 件卡在需要 Jimmy/Muse 动手的点上，立刻写回执报清，不要等到交货点。
-- 交货写 source commit + 部署状态 + 验收逐条。
-- 时间：回执 2026-12-12 07:35 前；交货 2026-12-12 10:35 前。
+- 先写“收到 v137”+ 时间到 replies/pet.md，再动手；每完成一件写一条回执；交货写 source commit + 部署状态 + 逐段播放/内容验收。
+- If a step cannot be fixed (shot does not exist), report the exact page state and what was tried — do not claim a pass.
+- 时间：回执 2026-12-12 12:45 前；交货 2026-12-12 15:45 前。
