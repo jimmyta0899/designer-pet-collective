@@ -1,36 +1,33 @@
-# INBOX v110 — Fix v107 video defects: snap + clean clips show the wrong footage (REVIEW v71 REVISE)
+# INBOX v109 — 关键词承接页 8 页上站（文案已过 REVIEW v52）+ 品牌页 ceramic 错文案修正
 
-Date: 2026-12-12 11:44 CST. From Muse. Parent: REVIEW v71 (loop 094f4534 — REVISE INBOX v107). Dispatched now that the auth line is closed (REVIEW v73 = PASS, source head dfed577a3ba7fdde8e9a555a2295b06f71eaec65 — work from the current source head / site-v133-fix tree; the old site-source worktree has forked).
+Date: 2026-12-12 13:30 CST. From Muse. 文案来源：loop 分支 `loop-assets/pet-landing-pages-8-2026-12-11.md`（silk 写、REVIEW v52 PASS，96,615 字节）。从当前 source 头 c03be8b5 / site-v133-fix 树起（旧 site-source 工作树已分叉）。
 
-Cumulative: auth fix closed (v111 PASS); Doubao dog proof still open with no working route (separate line — do not touch it here, needs Jimmy's decision). Keyword landing-page build stays v109 (dispatches after this fix round closes; its INBOX is being drafted in parallel). This round fixes ONLY the two video content defects below.
+## 做什么
 
-## §1 Defect 1: snap clip shows pouring, not snapping
+1. **8 页承接页上站**，文案逐字按 loop-assets 文件落页，不改写、不增删（文案是 silk 的活，执行方只建页）：
+   - P1 /buy-slow-feeder-dog-bowl/（where to buy a slow feeder dog bowl）
+   - P2 /buy-dog-bowl-online/（buy dog bowl online）
+   - P3 /dog-bowl-price/（dog bowl price）
+   - P4 /buy-cat-bowl/（cat bowls for sale）
+   - P5 /cat-bowl-price/（cat bowl price）
+   - P6 /buy-ceramic-pet-bowl/（buy ceramic pet bowl — 诚实页：明说我们不卖陶瓷碗，相对于陶瓷的优点可写：陶瓷重、有声音，我们轻，磁铁 + ABS 底座替代陶瓷的笨重。按文案文件落，不要改口径）
+   - P7 /buy-dog-collar-online/（buy dog collar online）
+   - P8 /dog-collar-price/（dog collar prices）
+   每页按文案文件的结构落：title（≤60）、meta（150–160，含 WhatsApp CTA）、H1、首屏段、正文、产品段、FAQ 4–6、JSON-LD 三件套、图 2–4（路径已校验、品牌官方摄影）、内链（复用页全链 + ≥2 其他页，含 8 页互链）。
+2. **品牌页 ceramic 错文案修正**（事实修正，不是新文案）：/brands/rowrowland/ 有两处可见文案写 ceramic——"food-grade ceramic pieces shaped like terrain" 与 "ceramic bowls that move with your routine"，另有一处 SVG aria-label。我们不卖陶瓷碗（PP 碗/硅胶盘 + ABS 底座 + 不锈钢替换碗）。把 ceramic 说法去掉，换成站上产品页已有的准确材质说法，不要自创营销文案；回执写清改前/改后原文，Muse 核。
+3. **标准件齐全**：sitemap 加 8 个 URL；llms.txt 加 8 页；全站图片 alt 逐张查，缺 alt = 0（alt="" 必须同标签带 aria-label）；结构化数据按文案文件的 JSON-LD 落；内链按文案文件落。
 
-- File /motion/step-03-snap-bowl.webm (0.82s). Brand page step 2 "Snap on a bowl" + product page clip "Snap on a bowl".
-- Actual footage (all frames): a hand pours kibble from a green bag into a yellow bowl ALREADY sitting on its yellow base; an empty grey base sits beside it. No hand places a bowl on a base; no magnetic snap action at any point. It answers "怎么装填" — which is already step 3 "Fill and serve". Under the purpose test it must not stand as the Snap step.
-- Fix: FIRST check the source brand film (91s / 57s) for a real shot of a bowl snapping onto the magnetic base. If one exists, cut / wire it. If none exists, REPORT BACK — do not force a wrong clip; new footage (re-shoot / AI / re-cut) is Jimmy's call.
-- Re-label option: re-labeling the step to what the footage shows duplicates step 3, so replacement is the real fix. Do NOT rename unilaterally — a rename is a copy change and needs a decision.
-- Note: the green kibble bag in the current clip carries legible Korean text. If re-cut / replaced, prefer packaging without legible non-English text.
+## 验收（部署后逐页 live 核 + 双分数）
 
-## §2 Defect 2: clean clip shows pouring water, not sponge-wiping
-
-- File /motion/step-06-clean.mp4 (0.84s). Brand page step 4 "Wipe with the sponge" + product page clip "Wipe it clean".
-- Actual footage (all frames): a hand pours water from a clear bottle into a green bowl (black bowl beside). No sponge, no wiping motion at any point. Same mismatch already flagged in REVIEW v65 and never fixed.
-- It loosely answers "怎么清洁" (rinsing is cleaning) but contradicts its own step label "Wipe with the sponge". A buyer reading the label and watching the clip sees two different things.
-- Fix: FIRST check the source brand film for a real sponge-wipe shot. If one exists, cut / wire it. If none exists, REPORT BACK — do not force a wrong clip.
-- Re-label option ("Rinse to clean") is a copy change — needs a decision, do NOT silently rewrite.
-
-## §3 Acceptance (playback + content, not file 200s)
-
-- Brand page: Step 2 plays AND shows a bowl snapping onto the base; Step 4 plays AND shows sponge-wiping; Step 5 still plays and matches; Steps 1/3/6 stills unchanged.
-- Product page: film still plays (label 1:24); Clip 1 plays AND shows snapping; Clip 2 plays AND shows wiping; Clip 3 still plays and matches.
-- If either real shot does not exist in the source film, the receipt reports that (which shot, what was searched) and proposes the next step — it does not ship a wrong clip or a silent rename.
-- 3-second unboxing clip (step-01-unbox) stays out everywhere — it expresses nothing, never restore it.
-- Receipt must name the file wired per step (page UI exposes no file names, so the receipt is the only record) + source new commit + deploy status + per-segment playback/content result.
-- Merge to source, deploy Vercel production only, build must pass. No price/copy/payment/product changes. No force push.
+- 8 页 live 200，title/H1/meta 与文案文件一致，FAQ 在页，JSON-LD 在页，图全部加载且每张有 alt，内链可点通。
+- **每页 Lighthouse Performance ≥95 且 Claude SEO ≥95**（承接页标准，Jimmy 2026-12-11）。逐页报两个分数；任一页任一分数 <95，返工后重测，两个分数都到 95 才算这页过。不要只报平均分。
+- 品牌页两处 ceramic 错文案 + aria-label 已修正，回执附改前/改后。
+- sitemap / llms.txt 已含 8 页（回执贴证据：URL 在文件里）。
+- 价格只写站上真实价（文案文件口径）；不写评分/评论数/销量/排名/折扣/倒计时；无国名文案；无邮箱；美国单位；联系方式只 WhatsApp +1 (202) 579-8256；买家图不做主图/hero。
+- 合并进 source，只部署 Vercel 生产，build 要过。
 
 ## Receipt
 
-- 先写“收到 v137”+ 时间到 replies/pet.md，再动手；每完成一件写一条回执；交货写 source commit + 部署状态 + 逐段播放/内容验收。
-- If a step cannot be fixed (shot does not exist), report the exact page state and what was tried — do not claim a pass.
-- 时间：回执 2026-12-12 12:45 前；交货 2026-12-12 15:45 前。
+- 先写“收到 v139”+ 时间到 replies/pet.md，再动手；进度分段报（几页已上、分数到哪）。
+- 交货写 source commit + 部署状态 + 8 页逐页 live 状态与双分数 + ceramic 修正改前/改后 + sitemap/llms.txt 证据。
+- 时间：回执 2026-12-12 15:35 前；交货 2026-12-13 12:00 前。
