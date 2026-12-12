@@ -28,3 +28,15 @@ export function clerkKeyLooksValid(key: string | undefined | null): boolean {
   // case) matches neither and is treated as if Clerk were simply not wired.
   return decoded.includes("thecomplexion.com") || decoded.includes(".clerk.accounts.dev");
 }
+
+/**
+ * Only auth-facing routes need Clerk. Public landing / product / cart / checkout
+ * pages run on the custom account system and must not download clerk.browser.js.
+ * Shared by the client AuthProvider and Header so the mount verdict is identical.
+ */
+export function routeNeedsClerk(pathname: string | null | undefined): boolean {
+  if (!pathname) return false;
+  return ["/sign-in", "/sign-up", "/account"].some(
+    (p) => pathname === p || pathname.startsWith(p + "/"),
+  );
+}

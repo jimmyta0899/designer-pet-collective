@@ -66,11 +66,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`h-full ${cormorant.variable} ${jost.variable}`}>
       <head>
-        {/* GA4 — server-rendered so the tag is present in the HTML, not only after JS. */}
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+        {/* GA4 config queued inline so the tag/ID is present in HTML; the gtag.js
+            library itself is fetched at idle by Analytics (measurement preserved,
+            first paint no longer competes with the 182KB download). ID unchanged. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `window.dataLayer=window.dataLayer||[];window.__gaLoaded=true;function gtag(){window.dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`,
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`,
           }}
         />
       </head>

@@ -7,18 +7,21 @@ export default function Analytics() {
   useEffect(() => {
     const ga = process.env.NEXT_PUBLIC_GA_ID ?? "G-Y0HC8PK7GX";
     const fb = process.env.NEXT_PUBLIC_FB_PIXEL_ID;
-    if (ga && !(window as any).__gaLoaded) {
-      (window as any).__gaLoaded = true;
-      const s = document.createElement("script");
-      s.async = true;
-      s.src = `https://www.googletagmanager.com/gtag/js?id=${ga}`;
-      document.head.appendChild(s);
-      const w = window as any;
-      w.dataLayer = w.dataLayer || [];
-      const gtag = (...args: any[]) => w.dataLayer.push(args);
-      w.gtag = gtag;
-      gtag("js", new Date());
-      gtag("config", ga);
+    // Defer the 182KB gtag.js library to idle; the inline config in <head>
+    // already queued the pageview, so nothing is lost — it flushes on load.
+    const loadGa = () => {
+      if (ga && !document.querySelector('script[data-ga-defer]')) {
+        const s = document.createElement("script");
+        s.async = true;
+        s.dataset.gaDefer = "1";
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${ga}`;
+        document.head.appendChild(s);
+      }
+    };
+    if ("requestIdleCallback" in window) {
+      (window as any).requestIdleCallback(loadGa, { timeout: 3000 });
+    } else {
+      setTimeout(loadGa, 1500);
     }
     if (fb && !(window as any).__fbLoaded) {
       (window as any).__fbLoaded = true;
