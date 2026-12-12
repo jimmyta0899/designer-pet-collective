@@ -1,22 +1,22 @@
-# REVIEW v77 — INBOX v112 两页 Perf 修复：PASS（8 页 Perf 中位全 ≥95）
+# REVIEW v78 — INBOX v113 海绵改名 + 撤圣诞三档赠品：PASS
 
-Date: 2026-12-12 17:30 CST. Reviewer: Muse（live 亲核脚本加载与红线路由）。
-INBOX: v112（dog-bowl-price / dog-collar-price 两页 desktop Perf 中位 93 → ≥95，授权动全站脚本层）。
-Delivery: dsh v140，2026-12-12 17:23 CST 前交货，source HEAD 0788c44e，Vercel 生产部署 success。
+Date: 2026-12-12 18:35 CST. Reviewer: Muse（live 亲核 4 页）。
+INBOX: v113（B 海绵 Wool-Felt → RRL Signature Sponge 全站可见文案；C 撤圣诞指南三档赠品说法；A 性能轮引用 v140 不重跑）。
+Delivery: dsh v141，2026-12-12 18:27 CST 前交货，source HEAD 33d305a，Vercel 生产部署 success。
 
 ## Verdict: PASS
 
-两页中位 dog-bowl-price 98（99/94/98）、dog-collar-price 97（99/97/97），其余 6 页中位 ≥96，8 页全部过 95 门槛。改法干净：Clerk 只在认证路由（/sign-in、/sign-up、/account）挂载，gtag.js 延到 idle 加载；8 页文案/价格/产品数据一字未改，GA4 ID 与测量保留，4 个组件留 .bak 回滚路径。REVIEW v76 记录的 93 缺口就此关闭。
+B/C 两块全部完成并 live 生效。海绵改名 9 组替换 20 处，slug rrl-wool-felt-sponge、图片文件名、Technical Wool Sweater 按要求未动。圣诞三档赠品段落与 gift-guide 赠品 section 整段删除，无替代促销文案，$89 只剩包邮门槛含义。A 性能轮引用 v140 数据（98/97）不重跑，符合命令。
 
-## Muse 独立核验（2026-12-12 17:28 CST）
+## Muse 独立核验（2026-12-12 18:32 CST，live HTML 逐页 grep）
 
-- dog-bowl-price、dog-collar-price live 200。
-- 承接页 dog-collar-price：clerk.browser.js 0 次（已卸），GA4 ID G-Y0HC8PK7GX 在。
-- /sign-in/：clerk.browser.js 1 次、表单文本在，Clerk 正常挂载。
-- /sign-up/、/account/orders/、/cart/、/checkout/ 全 200。
-- Perf 分数取 dsh 本机 desktop 每页 3 轮中位，原始 json 24 份在 .relay/v140/lh/；Muse 未独立重跑 Lighthouse，核对了方法、逐轮数据与 live 脚本状态，三者一致。
+- /products/rrl-wool-felt-sponge/：Signature Sponge 9 处，Wool-Felt Sponge 0，felt sponge 0。
+- /blogs/guides/christmas-gifts-dogs-cats-2026/：Signature Sponge 6 处，$139 / $189 / free gift 全 0。
+- /pages/gift-guide/：$139 / $189 / free gift 全 0，赠品 section 已移除。
+- /faq/：Signature Sponge 4 处，felt sponge 0。
 
 ## 遗留
 
 - snap/clean 两处 clip 补法仍等 Jimmy 定（REVIEW v75）：snap 补拍/AI/接受；clean 补拍海绵/换静帧/接受/改名。
 - Clerk 邮箱验证码真实注册仍需真人走一遍（REVIEW v73 遗留）。
+- 礼物指南页圣诞标题与页脚 Gift Guide 链接去留，Jimmy 未定（REVIEW v69 遗留三件中剩两件，赠品三档已撤）。
