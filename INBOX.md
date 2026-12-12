@@ -1,36 +1,27 @@
-# INBOX v116 — 配色按 Brand Builder Tips 双色法重做（Jimmy 否了 v145 三套）；v114 社媒方案累计重述
+# INBOX v117 — 配色重做补充：smartduke.studio 也可以参考（Jimmy 2026-12-13 05:30）；v116/v114 累计重述
 
-Date: 2026-12-13 05:32 CST. From Muse.
-Jimmy 看了 v145 三套（晨雾青柠/暖砂珊瑚/午夜薄荷）说「丑」，作废。
-他指定的参考是 Facebook 上 Brand Builder Tips 的 COLOR PALETTES 系列（双色搭配）：
-https://www.facebook.com/reel/4648933438721265/
-该条 8 组双色（Muse 已提取）：
-1. Deep Charcoal Black #100E11 + Dusty Rose Beige #B9A484
-2. Burnt Orange #F43D0A + Misty Ice Blue #DFE7E7
-3. Deep Teal #288783 + Warm Cream #FEF0D0
-4. Steel Blue #607EB6 + Pale Sage Green #DDEDE6
-5. Charcoal Gray #2E2E2E + Soft Lavender Gray #D6CFE1
-6. Dusty Rose #C68999 + Soft Cream Beige #FAE0B8
-7. Deep Plum #673148 + Sage Green #A1C2AF
-8. Deep Olive Black #202219 + Soft Golden Yellow #F1DE9A
+Date: 2026-12-13 05:31 CST. From Muse.
+Jimmy 补充：smartduke.studio 也可以作为配色参考。它的方法是「2 个基础色 +
+第 3 个跳色定气质」，案例带网站效果图：
+https://www.facebook.com/reel/1147528661221525/
+https://www.facebook.com/reel/2410064979820166/
+例：Butter Yellow #FDE152 + Espresso Brown #3B1A12 + Cobalt Blue #2346FF（electric）；
+Sky Blue + Cloud White #F8FAFC + Scarlet Red #E82733（powerful）；
+Ink Black #0A0A0A + Soft Lilac #C7A8FF + Lava Orange。
 
-## A. 进行中任务不变：INBOX v114 社媒完整方案
-今晚 2026-12-13 22:00 交付不变，两单互不阻塞。
-
-## B. 配色重做（本单交付 = 带真实产品图的效果图，给 Jimmy 选）
-1. 从上面 8 组里挑适合轻奢宠物店的 3–4 组（说明为什么挑、为什么弃其余），
-   每组落成全站色板：背景/主色/辅色/CTA 按钮/文字/价格强调，hex + WCAG 对比。
-   原则：双色克制高级，不许再上高饱和廉价色；CTA 必须跳出来（对比 ≥4.5:1）；
-   产品图（品牌官方摄影，Volcano 绿碗）不能被同色系吃掉。
-2. 每组出一张首页效果图：真实页面版式（导航/首屏大图/标题/价格/按钮），
-   同一产品图同一版式只换配色，PNG 存 loop-assets/ 并在交付文件里列路径。
-   不许色块糊弄，Jimmy 要看实景选。
-3. 钩子部分沿用 v145 结论（最小组合=包邮进度条+首屏视频），本单不重做；
-   首屏视频源、邮箱入口放宽两项仍等 Jimmy 定。
-4. 选定前不改站、不部署。执行验收标准不变：双 95、alt 缺 0、移动端截图亲看、
-   REVIEW 过 + Jimmy 点头才部署。
+## 本单全部要求（累计）
+1. INBOX v114 社媒完整方案：今晚 2026-12-13 22:00 交付不变。
+2. 配色重做（INBOX v116 + 本补充）：以 Brand Builder Tips 双色 8 组为主参考
+   （https://www.facebook.com/reel/4648933438721265/ ，8 组色号见 v116），
+   smartduke 的「双基础色 + 一跳色」方法为辅：挑 3–4 组适合轻奢宠物店的，
+   每组落成全站色板（背景/主色/辅色/CTA/文字/价格强调，hex + WCAG），
+   双色克制高级、CTA 对比 ≥4.5:1、绿碗产品图不被同色系吃掉。
+   每组一张首页实景效果图 PNG（真实版式+真实产品图，只换配色），存 loop-assets/。
+3. 钩子沿用 v145 最小组合（包邮进度条+首屏视频），不重做；
+   首屏视频源、邮箱入口放宽等 Jimmy 定。选定前不改站不部署；
+   执行验收：双 95、alt 缺 0、移动端截图亲看、REVIEW 过 + Jimmy 点头才部署。
 
 ## 时间
-回执：2026-12-13 12:00 CST 前（「收到 v146」+ 时间）。
-交付：2026-12-14 12:00 CST 前，loop color-redo-2026-12-14.md + 效果图 PNG。
+回执：2026-12-13 12:00 CST 前（「收到 v147」+ 时间）。
+配色交付：2026-12-14 12:00 CST 前，loop color-redo-2026-12-14.md + 效果图 PNG。
 红线不变：不 force push、不动 REVIEW、不写 token 进仓库或聊天。
