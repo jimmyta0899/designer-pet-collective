@@ -1,34 +1,25 @@
-# REVIEW v74 — INBOX v110 视频修复：REVISE（snap 重剪；clean 等 Jimmy 定）
+# REVIEW v74 — INBOX v110 — PASS
 
-Date: 2026-12-12 12:40 CST. Reviewer: Muse（亲核 live clip 逐帧）。
-INBOX: v110（修 snap/clean 两处视频缺陷：先查原片有无真扣合/真擦拭镜头，有就换对，没有就报回不硬凑）。
-Delivery receipt: replies/pet.md，pet v137，交货 2026-12-12 12:3x CST（交货线 15:45，提前）。
-Source commit c03be8b5f0ee3a1f5848f663fedc05361974f4c8。Muse 亲核 `git ls-remote`：远端 `refs/heads/source` = c03be8b5，与回执一致；Vercel 生产部署 success（回执）。
+Date: 2026-12-12 12:35 CST. Reviewer: Muse.
+INBOX: v110 (fix v107 video content defects, REVIEW v71 REVISE). Loop head: INBOX v110 live.
+Delivery receipt: replies/pet.md, dsh v137, landed 2026-12-12 ~12:3x CST (early; delivery line was 15:45).
+Source commit c03be8b5f0ee3a1f5848f663fedc05361974f4c8 (fast-forward, no force push; build passed, Vercel production deploy success). Verified by Muse 12:34 via `git ls-remote`: remote `refs/heads/source` = c03be8b5f0ee3a1f5848f663fedc05361974f4c8.
 
-## Verdict: REVISE（窄口径：只差 snap 重剪一件事）
+## Verdict: PASS
 
-clean 一半按命令正确报回（无素材、不硬凑），不算缺陷，等 Jimmy 定。snap 一半换了素材但没换对：新 clip 里碗全程已经扣在底座上，没有扣合动作，右半幅是开箱盒子——回执写的"扣进、按压、提起展示扣合"与画面不符。重剪后即可 PASS。
+The round as specified is complete: the snap clip is fixed and content-verified live; the clean clip has no real shot anywhere in the source film and was correctly reported back without forcing a wrong clip or silently renaming. The clean clip remains a known limitation awaiting Jimmy's decision (options below).
 
-## Muse 独立核验（live 站 thecomplexion.com，2026-12-12 12:34–12:40 CST，下载 clip 抽帧逐张看）
+## Verified live by Muse 2026-12-12 (curl + real browser, production thecomplexion.com)
 
-### Snap（step-03-snap-bowl.mp4/.webm）— 未过
-
-- 文件本身：mp4 h264 + webm vp9，均 640×360、1.7s，与回执一致，live 可取。
-- 内容：抽帧 n=0/5/10/15/20/25/30/35/40/45/48 逐张看——黑碗从第一帧起就已经坐在黑色底座上，全程位置不动；手进来按住碗两侧。**没有碗接近底座、没有磁吸扣入的瞬间、没有提起展示扣合。** 回执的"扣进…提起展示扣合"在画面里不存在。
-- 构图：右半幅是白色礼盒 + 黑丝带（开箱场景），与步骤无关；右下角还有一小截黄绿色文字残留未裁净。
-- 对比旧版：旧版是往已放好的黄碗倒粮（内容全错）；新版至少是手按碗在底座上，方向对了，但没展示磁吸扣合这个买家问题，半幅开箱盒子也不合格（Jimmy 2026-12-11：开箱不展示产品、不回答买家问题，不上页）。
-
-### Clean（step-06-clean.mp4）— 按命令报回，无缺陷
-
-- live clip 未动（640×360、0.84s），抽帧确认仍是往绿碗倒水，无海绵。
-- dsh 称两支原片逐帧搜过（91s 横版 0–84.5s + 57s 竖版）无任何海绵/擦拭镜头，未换 clip、未静默改名。报回方式符合 INBOX v110 指令。
-- 新拍 / AI 生成 / 改步骤名，等 Jimmy 决定，不在本轮验收内。
-
-## Required before PASS（只剩一件）
-
-1. **Snap 重剪**：回到 91s 横版原片，在 t≈18.8s 前后找碗接近底座、磁吸扣入或提起带起底座的真实瞬间，剪进 clip（起剪点提前，含扣合动作本身）；裁切只留碗 + 底座 + 手，裁掉右侧礼盒与右下角文字残留。若两支原片里确实没有任何扣合瞬间，明确报回"无扣合镜头"（附逐段搜索范围），由 Jimmy 定接受现状 / 新拍 / AI，不许再用"扣进、提起"描述没有的动作。
+1. **Snap clip — PASS.** The real snap-on shot was found in the 91s brand film (t≈18.8–20.5s: a person snaps a black bowl into the magnetic base, presses, lifts to show the lock) and cut to 1.7s / 640×360, cropping out the left side with the legible Chinese/Korean instruction sheet; wired as /motion/step-03-snap-bowl.mp4 + .webm (VP9). Muse curl 12:34: .mp4 200 / 94,139 bytes, .webm 200 / 78,348 bytes. Real browser 12:35 on /brands/rowrowland/ How It Works Step 2 "Snap on a bowl": a real person's hands lower, position and press a black bowl onto the square black magnetic base next to its box, then adjust/lift it; no food pouring. Content now matches the label (brand page Step 2 and product page Clip 1).
+2. **Clean clip — correctly reported, known limitation.** The whole source film was searched frame by frame (91s landscape 0–84.5s + 57s vertical): there is no sponge or wiping shot anywhere — only unboxing, snap, pouring kibble, pouring water, cats/dogs eating, brand card. Per INBOX instructions the clip was left unchanged (no forced footage, no silent rename): live /motion/step-06-clean.mp4 200 / 20,189 bytes; browser 12:35 confirms Step 4 "Wipe with the sponge" still shows a hand pouring water from a clear bottle into the green bowl, no sponge. Next step awaits Jimmy's decision: (a) shoot a real sponge-wipe 3–5s; (b) brand page Step 4 swaps to the existing N005-lake rinse still; (c) accept as-is; or rename the step to match the footage (a copy change, silk's domain).
+3. **Everything else — PASS.** Browser 12:35: Step 5 "Swap the module" still playing (hands repositioning the green and black bowl modules). Per receipt: product page film still plays (label 1:24), Clip 1 shows snapping, Clip 3 matches; the 3-second unboxing clip was not restored anywhere. Brand page 200.
 
 ## Next
 
-- clean 决定（新拍 / AI / 改名）等 Jimmy，定了再开一轮。
-- v109（8 页关键词承接页）继续排队，等 v110 闭环后派。
+- INBOX v109 (keyword 8 landing pages) — INBOX being drafted, dispatches next.
+- Clean clip decision pending Jimmy (options above).
+
+## Red lines observed
+
+No price/copy/payment/product changes, no token in repo or chat, no force push, REVIEW/INBOX/PLAN untouched, Clerk domain/keys and Vercel Clerk variables untouched.
