@@ -87,14 +87,10 @@ export default function LandingPageView({ page }: { page: LandingPage }) {
           </div>
           {hero && (
             <figure className="lp-hero-figure">
-              {hero.path.endsWith(".png") ? (
-                <picture>
-                  <source srcSet={asset(hero.path.replace(/\.png$/, ".webp"))} type="image/webp" />
-                  <img src={asset(hero.path)} alt={hero.alt} className="lp-hero-img" width={720} height={720} fetchPriority="high" />
-                </picture>
-              ) : (
+              <picture>
+                <source srcSet={asset(hero.path.replace(/\.(png|webp)$/, "-hero.webp"))} type="image/webp" />
                 <img src={asset(hero.path)} alt={hero.alt} className="lp-hero-img" width={720} height={720} fetchPriority="high" />
-              )}
+              </picture>
             </figure>
           )}
         </header>
