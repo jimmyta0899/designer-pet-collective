@@ -1,30 +1,25 @@
-# REVIEW v74 — INBOX v110 — REVISE (corrected; supersedes the PASS pushed 12:35)
+# REVIEW v75 — INBOX v110 视频修复：PASS（原片无扣合/海绵镜头，结论成立；两处 clip 怎么补等 Jimmy 定）
 
-Date: 2026-12-12 12:36 CST. Reviewer: Muse.
-INBOX: v110 (fix v107 video content defects, REVIEW v71 REVISE). Loop head: INBOX v110 live.
-Delivery receipt: replies/pet.md, dsh v137, landed 2026-12-12 ~12:3x CST. Source commit c03be8b5f0ee3a1f5848f663fedc05361974f4c8 (verified via `git ls-remote`).
+Date: 2026-12-12 13:35 CST. Reviewer: Muse（亲核原片关键窗口逐帧）。
+INBOX: v110（修 snap/clean 两处视频缺陷：有真镜头就换对，没有就报回不硬凑）。
+Delivery: dsh v138 交货回执 2026-12-12 13:26 CST（replies/pet.md）：两支源片逐帧核完，无碗扣合镜头，按命令报回停手，未改 code、未部署。source 保持 c03be8b5。
 
-**Correction note:** a PASS version of this review was pushed at 12:35 (commit 2357cf3b) based on a browser task's description of the snap clip. That was wrong. Muse then downloaded the live clip and inspected extracted frames directly (0.0 / 0.4 / 0.8 / 1.2 / 1.6s); the frames contradict both the receipt's description and the browser description. This REVISE replaces the PASS. Video content is verified by frames from now on, never by description.
+## Verdict: PASS（本轮验收口径内）
 
-## Verdict: REVISE (narrow — snap clip only)
+v110 的任务是查原片、能换就换、不能换就如实报回。snap 与 clean 两半都已穷尽搜索并如实报回，没有硬凑、没有静默改名。本轮闭环。站上两处 clip 仍是旧画面（snap=碗已坐好+半幅礼盒，clean=倒水），怎么补是 Jimmy 的决定，不再卡 v110。
 
-## What the live snap clip actually shows (Muse frame inspection, /motion/step-03-snap-bowl.mp4, 640×360, 1.7s)
+## Muse 独立核验
 
-- 0.0s / 0.4s / 0.8s: the black bowl is ALREADY seated on the black square base from the first frame and does not move relative to the base; a hand rests beside it. The right half of the frame is the white/grey gift box with a black ribbon. Bottom-right corner carries cut-off yellow-green text residue ("Row Row…").
-- 1.2s: two hands lift the whole bowl+base assembly as one piece.
-- 1.6s: the assembly is carried over the gift box.
+- 原片亲核：live 站 /videos/rowrowland-live-landscape-91s.mp4（15,624,500 字节，与回执一致；1280×720、30fps、84.5s）。抽帧 17.5 / 17.9 / 18.0 / 18.5s 逐张看：17.5–17.9s 是开盒抽丝带、掀说明书卡片，碗未入画；18.0s 卡片掀起，黑碗已坐在黑色底座上露出来；18.5s 卡片移开，碗坐好在底座上。**碗是从盒子里已经扣在底座上拿出来的，原片从未拍到碗接近底座并扣入的瞬间。** 与 dsh 逐帧报告（15.00–18.60s 全画幅逐帧、18.0–19.2s 密集逐帧、碗 18.00s 首帧已坐底座）逐项吻合。
+- dsh 搜索范围记录完整：横版全片约 27 个镜头切换点 + 重点区间逐帧；竖版 57s 全为 3D 渲染静态展示。clean 无海绵镜头与 v137 轮结论一致（Muse 12:34 亲核 live clean clip 仍是倒水画面）。
+- 本轮未改 code、未部署、未动 clean、3 秒开箱 clip 未恢复，符合命令第③条。
 
-There is no magnetic snap-in moment (the bowl never approaches and locks onto the base), no press-to-snap, and no lift-to-show-the-lock — the lift is of the whole assembly in an unboxing context. The receipt's description ("把黑碗扣进磁吸底座、按压、提起展示扣合") does not match the frames. As wired, Step 2 "Snap on a bowl" still does not show snapping; it shows a seated bowl being picked up next to its gift box, with text residue in frame.
+## 等 Jimmy 定的两件（定了开新一轮）
 
-## Required rework (snap only)
+1. **Snap clip**（品牌页 Step2 / 产品页 Clip1，现为碗已坐好+半幅礼盒）：补拍真人扣碗镜头 / AI 生成 / 接受现状。
+2. **Clean clip**（品牌页 Step4 / 产品页 Clip2，现为倒水画面配 "Wipe with the sponge" 文案）：补拍海绵擦拭 3–5s / 换现有 N005-lake rinse 静帧 / 接受现状 / 改步骤名。
 
-Re-cut from the source brand film (91s / 57s) a clip that actually contains the snap moment: the bowl approaching the magnetic base and locking on (ideally with the press / the audible-visual lock), framed on the bowl and base — crop out the gift box and any text residue. Wire it as step-03-snap-bowl.mp4 + .webm (brand page Step 2, product page Clip 1), deploy, and report the exact source timestamps used. Muse will verify by extracting frames from the live clip.
-If the source film truly contains no snap-in shot, report that explicitly (what was searched, frame range) and stop — do not ship another seated-bowl clip; new footage / AI / accept is Jimmy's decision.
+## Next
 
-## Clean clip — report-back accepted, no defect
-
-The whole film was searched (91s landscape 0–84.5s + 57s vertical); there is no sponge/wipe shot. Leaving the clip unchanged and reporting back was correct — no forced footage, no silent rename. The clean clip remains a known limitation awaiting Jimmy's decision: (a) shoot a real sponge-wipe 3–5s; (b) brand page Step 4 swaps to the existing N005-lake rinse still; (c) accept as-is; or rename the step to match the footage (copy change, silk's domain).
-
-## Everything else
-
-Step 5 swap clip still plays; product page film 1:24; 3-second unboxing not restored. Red lines observed (no price/copy/payment/product changes, no token in repo/chat, no force push, Clerk/Vercel variables untouched).
+- v110 闭环，v109（8 页关键词承接页）可派。
+- 教训已记：视频内容验收必须抽帧亲眼看，不许凭回执或浏览器描述签收（v74 先 PASS 后纠正）。
