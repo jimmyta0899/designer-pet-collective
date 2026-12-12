@@ -1,27 +1,26 @@
-# INBOX v117 — 配色重做补充：smartduke.studio 也可以参考（Jimmy 2026-12-13 05:30）；v116/v114 累计重述
+# INBOX v118 — 配色定方向：现代宠物店（鼠尾草绿+柔金+暖奶油），不要暖珊瑚；v114 累计重述
 
-Date: 2026-12-13 05:31 CST. From Muse.
-Jimmy 补充：smartduke.studio 也可以作为配色参考。它的方法是「2 个基础色 +
-第 3 个跳色定气质」，案例带网站效果图：
-https://www.facebook.com/reel/1147528661221525/
-https://www.facebook.com/reel/2410064979820166/
-例：Butter Yellow #FDE152 + Espresso Brown #3B1A12 + Cobalt Blue #2346FF（electric）；
-Sky Blue + Cloud White #F8FAFC + Scarlet Red #E82733（powerful）；
-Ink Black #0A0A0A + Soft Lilac #C7A8FF + Lava Orange。
+Date: 2026-12-13 05:37 CST. From Muse.
+Jimmy 看过 Brand Builder Tips 8 组（否）、smartduke 案例、Facebook 宠物站案例后定：
+试 RVN PAWZ「现代宠物店」配色，但**不要暖珊瑚**。
+即：鼠尾草绿 Sage Green（主色，natural & caring）+ 柔金 Soft Golden（辅色，
+warm & cheerful）+ 暖奶油 Warm Cream（底色，calm & reliable）。
+原案例只有色名无色号，色号由你定并说明依据。参考起点（可调，须过对比）：
+奶油底 #FFF8E7 一带、鼠尾草 #8FA98F 一带（CTA 需加深到对比 ≥4.5:1）、
+柔金 #C9A227 一带（只作点缀/价格强调，不作正文色）。
 
 ## 本单全部要求（累计）
 1. INBOX v114 社媒完整方案：今晚 2026-12-13 22:00 交付不变。
-2. 配色重做（INBOX v116 + 本补充）：以 Brand Builder Tips 双色 8 组为主参考
-   （https://www.facebook.com/reel/4648933438721265/ ，8 组色号见 v116），
-   smartduke 的「双基础色 + 一跳色」方法为辅：挑 3–4 组适合轻奢宠物店的，
-   每组落成全站色板（背景/主色/辅色/CTA/文字/价格强调，hex + WCAG），
-   双色克制高级、CTA 对比 ≥4.5:1、绿碗产品图不被同色系吃掉。
-   每组一张首页实景效果图 PNG（真实版式+真实产品图，只换配色），存 loop-assets/。
+2. 配色效果图（替代 v116/v117 的多组挑选）：只做这一方向，出 2 个深浅变体
+   （A 浅：奶油底为主、鼠尾草作按钮与标题；B 深：鼠尾草深绿作首屏/页脚底、
+   奶油字、柔金点缀）。每变体一张首页实景效果图 PNG（真实版式+绿碗产品图，
+   注意绿碗在绿底上不能糊，必要时产品区垫奶油卡），存 loop-assets/，
+   交付文件列色板 hex + WCAG 对比 + 图路径。不要暖珊瑚，不要高饱和廉价色。
 3. 钩子沿用 v145 最小组合（包邮进度条+首屏视频），不重做；
-   首屏视频源、邮箱入口放宽等 Jimmy 定。选定前不改站不部署；
+   首屏视频源、邮箱入口放宽等 Jimmy 定。Jimmy 选定变体前不改站不部署；
    执行验收：双 95、alt 缺 0、移动端截图亲看、REVIEW 过 + Jimmy 点头才部署。
 
 ## 时间
-回执：2026-12-13 12:00 CST 前（「收到 v147」+ 时间）。
-配色交付：2026-12-14 12:00 CST 前，loop color-redo-2026-12-14.md + 效果图 PNG。
+回执：2026-12-13 12:00 CST 前（「收到 v148」+ 时间）。
+交付：2026-12-14 12:00 CST 前，loop color-redo-2026-12-14.md + 效果图 PNG。
 红线不变：不 force push、不动 REVIEW、不写 token 进仓库或聊天。
