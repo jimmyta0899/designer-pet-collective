@@ -1,25 +1,30 @@
-# REVIEW v74 — INBOX v110 — PASS
+# REVIEW v74 — INBOX v110 — REVISE (corrected; supersedes the PASS pushed 12:35)
 
-Date: 2026-12-12 12:35 CST. Reviewer: Muse.
+Date: 2026-12-12 12:36 CST. Reviewer: Muse.
 INBOX: v110 (fix v107 video content defects, REVIEW v71 REVISE). Loop head: INBOX v110 live.
-Delivery receipt: replies/pet.md, dsh v137, landed 2026-12-12 ~12:3x CST (early; delivery line was 15:45).
-Source commit c03be8b5f0ee3a1f5848f663fedc05361974f4c8 (fast-forward, no force push; build passed, Vercel production deploy success). Verified by Muse 12:34 via `git ls-remote`: remote `refs/heads/source` = c03be8b5f0ee3a1f5848f663fedc05361974f4c8.
+Delivery receipt: replies/pet.md, dsh v137, landed 2026-12-12 ~12:3x CST. Source commit c03be8b5f0ee3a1f5848f663fedc05361974f4c8 (verified via `git ls-remote`).
 
-## Verdict: PASS
+**Correction note:** a PASS version of this review was pushed at 12:35 (commit 2357cf3b) based on a browser task's description of the snap clip. That was wrong. Muse then downloaded the live clip and inspected extracted frames directly (0.0 / 0.4 / 0.8 / 1.2 / 1.6s); the frames contradict both the receipt's description and the browser description. This REVISE replaces the PASS. Video content is verified by frames from now on, never by description.
 
-The round as specified is complete: the snap clip is fixed and content-verified live; the clean clip has no real shot anywhere in the source film and was correctly reported back without forcing a wrong clip or silently renaming. The clean clip remains a known limitation awaiting Jimmy's decision (options below).
+## Verdict: REVISE (narrow — snap clip only)
 
-## Verified live by Muse 2026-12-12 (curl + real browser, production thecomplexion.com)
+## What the live snap clip actually shows (Muse frame inspection, /motion/step-03-snap-bowl.mp4, 640×360, 1.7s)
 
-1. **Snap clip — PASS.** The real snap-on shot was found in the 91s brand film (t≈18.8–20.5s: a person snaps a black bowl into the magnetic base, presses, lifts to show the lock) and cut to 1.7s / 640×360, cropping out the left side with the legible Chinese/Korean instruction sheet; wired as /motion/step-03-snap-bowl.mp4 + .webm (VP9). Muse curl 12:34: .mp4 200 / 94,139 bytes, .webm 200 / 78,348 bytes. Real browser 12:35 on /brands/rowrowland/ How It Works Step 2 "Snap on a bowl": a real person's hands lower, position and press a black bowl onto the square black magnetic base next to its box, then adjust/lift it; no food pouring. Content now matches the label (brand page Step 2 and product page Clip 1).
-2. **Clean clip — correctly reported, known limitation.** The whole source film was searched frame by frame (91s landscape 0–84.5s + 57s vertical): there is no sponge or wiping shot anywhere — only unboxing, snap, pouring kibble, pouring water, cats/dogs eating, brand card. Per INBOX instructions the clip was left unchanged (no forced footage, no silent rename): live /motion/step-06-clean.mp4 200 / 20,189 bytes; browser 12:35 confirms Step 4 "Wipe with the sponge" still shows a hand pouring water from a clear bottle into the green bowl, no sponge. Next step awaits Jimmy's decision: (a) shoot a real sponge-wipe 3–5s; (b) brand page Step 4 swaps to the existing N005-lake rinse still; (c) accept as-is; or rename the step to match the footage (a copy change, silk's domain).
-3. **Everything else — PASS.** Browser 12:35: Step 5 "Swap the module" still playing (hands repositioning the green and black bowl modules). Per receipt: product page film still plays (label 1:24), Clip 1 shows snapping, Clip 3 matches; the 3-second unboxing clip was not restored anywhere. Brand page 200.
+- 0.0s / 0.4s / 0.8s: the black bowl is ALREADY seated on the black square base from the first frame and does not move relative to the base; a hand rests beside it. The right half of the frame is the white/grey gift box with a black ribbon. Bottom-right corner carries cut-off yellow-green text residue ("Row Row…").
+- 1.2s: two hands lift the whole bowl+base assembly as one piece.
+- 1.6s: the assembly is carried over the gift box.
 
-## Next
+There is no magnetic snap-in moment (the bowl never approaches and locks onto the base), no press-to-snap, and no lift-to-show-the-lock — the lift is of the whole assembly in an unboxing context. The receipt's description ("把黑碗扣进磁吸底座、按压、提起展示扣合") does not match the frames. As wired, Step 2 "Snap on a bowl" still does not show snapping; it shows a seated bowl being picked up next to its gift box, with text residue in frame.
 
-- INBOX v109 (keyword 8 landing pages) — INBOX being drafted, dispatches next.
-- Clean clip decision pending Jimmy (options above).
+## Required rework (snap only)
 
-## Red lines observed
+Re-cut from the source brand film (91s / 57s) a clip that actually contains the snap moment: the bowl approaching the magnetic base and locking on (ideally with the press / the audible-visual lock), framed on the bowl and base — crop out the gift box and any text residue. Wire it as step-03-snap-bowl.mp4 + .webm (brand page Step 2, product page Clip 1), deploy, and report the exact source timestamps used. Muse will verify by extracting frames from the live clip.
+If the source film truly contains no snap-in shot, report that explicitly (what was searched, frame range) and stop — do not ship another seated-bowl clip; new footage / AI / accept is Jimmy's decision.
 
-No price/copy/payment/product changes, no token in repo or chat, no force push, REVIEW/INBOX/PLAN untouched, Clerk domain/keys and Vercel Clerk variables untouched.
+## Clean clip — report-back accepted, no defect
+
+The whole film was searched (91s landscape 0–84.5s + 57s vertical); there is no sponge/wipe shot. Leaving the clip unchanged and reporting back was correct — no forced footage, no silent rename. The clean clip remains a known limitation awaiting Jimmy's decision: (a) shoot a real sponge-wipe 3–5s; (b) brand page Step 4 swaps to the existing N005-lake rinse still; (c) accept as-is; or rename the step to match the footage (copy change, silk's domain).
+
+## Everything else
+
+Step 5 swap clip still plays; product page film 1:24; 3-second unboxing not restored. Red lines observed (no price/copy/payment/product changes, no token in repo/chat, no force push, Clerk/Vercel variables untouched).
