@@ -1,28 +1,34 @@
-# REVIEW v73 — INBOX v111 — PASS
+# REVIEW v74 — INBOX v110 视频修复：REVISE（snap 重剪；clean 等 Jimmy 定）
 
-Date: 2026-12-12 09:05 CST. Reviewer: Muse.
-INBOX: v111 (own-account DB fix: DATABASE_URL + Neon schema + /account/orders + two style items). Loop head: INBOX v111 live.
-Delivery receipt: replies/pet.md, dsh v135, landed 2026-12-12 07:29 CST (early; delivery line was 10:35).
-Source commit dfed577a3ba7fdde8e9a555a2295b06f71eaec65 (parent f793115d, fast-forward, no force push). Verified by Muse 07:36 via `git ls-remote`: remote `refs/heads/source` = dfed577a3ba7fdde8e9a555a2295b06f71eaec65.
+Date: 2026-12-12 12:40 CST. Reviewer: Muse（亲核 live clip 逐帧）。
+INBOX: v110（修 snap/clean 两处视频缺陷：先查原片有无真扣合/真擦拭镜头，有就换对，没有就报回不硬凑）。
+Delivery receipt: replies/pet.md，pet v137，交货 2026-12-12 12:3x CST（交货线 15:45，提前）。
+Source commit c03be8b5f0ee3a1f5848f663fedc05361974f4c8。Muse 亲核 `git ls-remote`：远端 `refs/heads/source` = c03be8b5，与回执一致；Vercel 生产部署 success（回执）。
 
-## Verdict: PASS
+## Verdict: REVISE（窄口径：只差 snap 重剪一件事）
 
-All four items of INBOX v111 are verified working on the live site. The own-account system is functional end to end.
+clean 一半按命令正确报回（无素材、不硬凑），不算缺陷，等 Jimmy 定。snap 一半换了素材但没换对：新 clip 里碗全程已经扣在底座上，没有扣合动作，右半幅是开箱盒子——回执写的"扣进、按压、提起展示扣合"与画面不符。重剪后即可 PASS。
 
-## Verified live by Muse 2026-12-12 (curl + real browser, production thecomplexion.com)
+## Muse 独立核验（live 站 thecomplexion.com，2026-12-12 12:34–12:40 CST，下载 clip 抽帧逐张看）
 
-1. **Own-account signup — PASS.** Real browser created test account `muse-browser-111@example.com` through the /account/signup UI (09:04–09:05): button showed "CREATING…", then redirected to /account/ showing "Signed in as muse-browser-111@example.com" with a Sign out link and, under Order history, "No orders on this account yet." No error. This independently confirms the receipt's live POST /api/auth/signup/ → 201 (test account `dsh-inbox111-test@example.com`). Muse's own direct POST attempts were interrupted three times by runtime restarts and are not counted as evidence either way; the browser UI signup is the verification.
-2. **Neon schema — PASS.** The four tables (users / sessions / password_resets / orders) land via f793115's ensureSchema at registration time; the live signup above created a real account and a signed-in session, so the tables exist and work. No Vercel env change or Neon console action was needed.
-3. **/account/orders 404 — PASS.** Root cause was a missing route file (no orders/ under src/app/account/), not a database issue; fix added `src/app/account/orders/page.tsx` + OrdersClient + useAccountOrders + OrderHistory, AccountClient reuses. Live /account/orders/ → 200, title "Orders | THE COMPLEXION" (Muse curl 07:36); signed-in user sees the Order history empty state, no longer 404.
-4. **Two style items — PASS, no change needed.** Real browser 09:05 on /sign-in/ and /sign-up/: the Continue button is a solid black/dark-charcoal button with white "Continue" text and a small white arrow, clearly visible on both pages; the card footer "Secured by clerk" is clearly readable on both. This supersedes the 05:55 browser observation of an empty button box and dark-grey-on-black footer — the current live rendering is fine; dsh's computed-style evidence (white text rgb(255,255,255) on rgb(47,48,55)) is consistent with it.
+### Snap（step-03-snap-bowl.mp4/.webm）— 未过
 
-Also verified: /account/signup → 200 (after redirect); /api/auth/me → {"user":null,"configured":true}. Forgot-password reached the send step (POST /api/auth/forgot/ → 200 per receipt, standard "reset link is on its way" message); actual email receipt was not tested — it needs a real mailbox, noted here, not counted as a pass for that sub-step.
+- 文件本身：mp4 h264 + webm vp9，均 640×360、1.7s，与回执一致，live 可取。
+- 内容：抽帧 n=0/5/10/15/20/25/30/35/40/45/48 逐张看——黑碗从第一帧起就已经坐在黑色底座上，全程位置不动；手进来按住碗两侧。**没有碗接近底座、没有磁吸扣入的瞬间、没有提起展示扣合。** 回执的"扣进…提起展示扣合"在画面里不存在。
+- 构图：右半幅是白色礼盒 + 黑丝带（开箱场景），与步骤无关；右下角还有一小截黄绿色文字残留未裁净。
+- 对比旧版：旧版是往已放好的黄碗倒粮（内容全错）；新版至少是手按碗在底座上，方向对了，但没展示磁吸扣合这个买家问题，半幅开箱盒子也不合格（Jimmy 2026-12-11：开箱不展示产品、不回答买家问题，不上页）。
 
-## Still open (not part of v111 acceptance)
+### Clean（step-06-clean.mp4）— 按命令报回，无缺陷
 
-- Clerk email-code real registration still needs a human to receive the code (Jimmy/Muse side).
-- Next in queue: INBOX v110 (video fix) and INBOX v109 (keyword build), unchanged.
+- live clip 未动（640×360、0.84s），抽帧确认仍是往绿碗倒水，无海绵。
+- dsh 称两支原片逐帧搜过（91s 横版 0–84.5s + 57s 竖版）无任何海绵/擦拭镜头，未换 clip、未静默改名。报回方式符合 INBOX v110 指令。
+- 新拍 / AI 生成 / 改步骤名，等 Jimmy 决定，不在本轮验收内。
 
-## Red lines observed
+## Required before PASS（只剩一件）
 
-No price/copy changes, no token/key in repo or chat, no force push, REVIEW/INBOX/PLAN untouched, Clerk domain and keys untouched, Vercel Clerk variables untouched. Note for future rounds (per dsh receipt): the live source tree is on the site-v133-fix worktree; the old site-source worktree has forked — future work on this site starts from site-v133-fix / FETCH_HEAD.
+1. **Snap 重剪**：回到 91s 横版原片，在 t≈18.8s 前后找碗接近底座、磁吸扣入或提起带起底座的真实瞬间，剪进 clip（起剪点提前，含扣合动作本身）；裁切只留碗 + 底座 + 手，裁掉右侧礼盒与右下角文字残留。若两支原片里确实没有任何扣合瞬间，明确报回"无扣合镜头"（附逐段搜索范围），由 Jimmy 定接受现状 / 新拍 / AI，不许再用"扣进、提起"描述没有的动作。
+
+## Next
+
+- clean 决定（新拍 / AI / 改名）等 Jimmy，定了再开一轮。
+- v109（8 页关键词承接页）继续排队，等 v110 闭环后派。
