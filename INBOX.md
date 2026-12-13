@@ -1,8 +1,7 @@
-# INBOX v133 — 鼠尾草绿要实实在在能看到（Jimmy 2026-12-13 21:42）；v132 累计
+# INBOX v134 — 补缺失 alt（Jimmy 2026-12-13 21:43）；v133 累计
 
-Date: 2026-12-13 21:43 CST. From Muse.
-Jimmy 定：鼠尾草绿要实实在在能看到。现在 hero 1px 边框太淡，看不见。
-加粗加深 sage 边框，Impeccable 定位置用量，标准是截图里一眼能看到绿，
-不铺满全站。和轮播一起交移动端截图。
-回执立即「收到 v164」+ 时间。部署等 Jimmy 点头。
+Date: 2026-12-13 21:45 CST. From Muse.
+巡检亲核：/brands/rowrowland/ 30 张图 1 张缺 alt，全站 701 张仅此 1 处。
+补产品级 alt，验收全站 alt 缺失=0，交复跑证据。6 小时内交。
+回执立即「收到 v165」+ 时间。部署等 Jimmy 点头。
 红线不变：不 force push、不动 REVIEW、不写 token 进仓库或聊天。
