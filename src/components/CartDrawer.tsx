@@ -11,6 +11,7 @@ export default function CartDrawer() {
   const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - thresholdSubtotal);
   const shipping = shippingFor(lines);
   const total = subtotal + shipping.amount;
+  const shipPct = Math.min(100, Math.max(0, (thresholdSubtotal / FREE_SHIPPING_THRESHOLD) * 100));
 
   return (
     <div className="fixed inset-0 z-[60] flex justify-end" role="dialog" aria-label="Shopping bag">
@@ -20,8 +21,14 @@ export default function CartDrawer() {
           <span className="display text-2xl">Your Bag</span>
           <button onClick={() => setOpen(false)} className="text-xs tracking-widest">CLOSE</button>
         </div>
-        <div className="px-6 py-3 text-sm" style={{ color: "var(--stone)" }}>
-          {remaining > 0 ? `You're $${remaining.toFixed(2)} away from free shipping.` : "You've unlocked free shipping."}
+        <div className="px-6 py-3 text-sm" style={{ color: "var(--text-secondary)" }}>
+          <p>{remaining > 0 ? `You're $${remaining.toFixed(2)} away from free shipping.` : "You've unlocked free shipping."}</p>
+          <div className="ship-progress mt-2" role="progressbar"
+            aria-valuemin={0} aria-valuemax={FREE_SHIPPING_THRESHOLD}
+            aria-valuenow={Math.min(thresholdSubtotal, FREE_SHIPPING_THRESHOLD)}
+            aria-label={remaining > 0 ? `$${remaining.toFixed(2)} away from free shipping` : "Free shipping unlocked"}>
+            <div className="ship-progress-fill" style={{ width: `${shipPct}%` }} />
+          </div>
         </div>
         <div className="flex-1 overflow-auto px-6">
           {lines.length === 0 && (

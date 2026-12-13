@@ -87,6 +87,16 @@ const PAGES: Record<string, { title: string; intro: string; blocks: Block[] }> =
   },
 };
 
+const SEO: Record<string, { title: string; description: string }> = {
+  shipping: { title: "Shipping & Returns | THE COMPLEXION", description: "Free standard shipping on 2+ items over $89. We ship directly from our brand partners in 2-4 weeks. Delivery times are estimates, not guarantees." },
+  returns: { title: "Returns & Refunds | THE COMPLEXION", description: "30 days from delivery to ask for returns on unused items in original packaging. Refunds go back to the original payment method within 5-10 days." },
+  "size-guide": { title: "Size Guide & Pet Fit | THE COMPLEXION", description: "Size guide for pet clothing: measure chest, neck and back snug but not tight. Between sizes choose the larger one. Tables show inches when the brand publishes them." },
+  about: { title: "About Us & Our Brands | THE COMPLEXION", description: "Two designer brands, now in the US. RowRowland magnetic bowls and MMCHOKK PETA-certified pet fashion in one store, imported direct. Design first, reachable prices." },
+  contact: { title: "Contact & Support | THE COMPLEXION", description: "Questions about sizing, an order, or a piece? Contact us through this form and we reply within one business day. Include your order number or pet measurements." },
+  privacy: { title: "Privacy Policy & Data | THE COMPLEXION", description: "This privacy policy explains how we handle your data. Checkout delivers orders; Google Analytics and Meta Pixel improve the store. We never sell personal data." },
+  terms: { title: "Terms of Service & Orders | THE COMPLEXION", description: "Terms of service: orders are offers we confirm before shipping, prices are in USD, colours vary by screen. Our Shipping and Returns pages are part of these terms." },
+};
+
 export function generateStaticParams() {
   return Object.keys(PAGES).map((slug) => ({ slug }));
 }
@@ -94,15 +104,30 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = PAGES[slug];
-  return p ? { title: p.title, description: p.intro, alternates: { canonical: `/pages/${slug}/` } } : {};
+  const seo = SEO[slug];
+  return p ? {
+    title: { absolute: seo.title },
+    description: seo.description,
+    alternates: { canonical: `/pages/${slug}/` },
+  } : {};
 }
 
 export default async function InfoPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = PAGES[slug];
   if (!p) return null;
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: p.blocks.map((b) => ({
+      "@type": "Question",
+      name: b.h,
+      acceptedAnswer: { "@type": "Answer", text: b.p },
+    })),
+  };
   return (
     <div className="content-wrap py-16 min-h-[70vh]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <div className="max-w-3xl mx-auto">
         <div className="micro-label mb-4">THE COMPLEXION</div>
         <h1 className="display text-6xl mb-6">{p.title}</h1>

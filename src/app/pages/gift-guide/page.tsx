@@ -3,9 +3,8 @@ import Link from "next/link";
 import { HOLIDAY } from "@/lib/holiday";
 
 export const metadata: Metadata = {
-  title: "Christmas Gift Guide",
-  description:
-    "Five kinds of pet, five places to start. A short Christmas gift guide to RowRowland bowls and MMCHOKK pet fashion.",
+  title: { absolute: "Christmas Gift Guide | THE COMPLEXION" },
+  description: "A Christmas gift guide to RowRowland magnetic bowls and MMCHOKK pet fashion. Five kinds of pet, five places to start, from crystal collars to matching outfits.",
   alternates: { canonical: "/pages/gift-guide/" },
 };
 
@@ -54,8 +53,18 @@ const PEOPLE: {
 ];
 
 export default function GiftGuidePage() {
+  const postSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: "The Christmas Gift Guide",
+    description: "A Christmas gift guide to RowRowland magnetic bowls and MMCHOKK pet fashion. Five kinds of pet, five places to start, from crystal collars to matching outfits.",
+    author: { "@type": "Organization", name: "THE COMPLEXION", url: "https://thecomplexion.com" },
+    publisher: { "@type": "Organization", name: "THE COMPLEXION" },
+    mainEntityOfPage: { "@type": "WebPage", "@id": "https://thecomplexion.com/pages/gift-guide/" },
+  };
   return (
     <div className="content-wrap py-16 min-h-[70vh]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(postSchema) }} />
       <div className="max-w-3xl mx-auto">
         <div className="micro-label mb-4">{HOLIDAY.kicker} · {HOLIDAY.dates}</div>
         <h1 className="display text-6xl mb-6">The Christmas Gift Guide</h1>
