@@ -1,8 +1,8 @@
-# INBOX v131 — 首图用 Jimmy 指定图（2026-12-13 21:13）；v130 累计
+# INBOX v132 — 首图两张轮播（Jimmy 2026-12-13 21:18）；v131 累计
 
-Date: 2026-12-13 21:14 CST. From Muse.
-Jimmy 指定首图：猫+黄色火山碗+灰色湖碗白底图，文件在 muse-control
-data/pet-hero/hero-cat-bowls.jpg。立即换首页 hero（preload+img+alt），
-交移动端截图。回执立即「收到 v162」+ 时间。
-今晚 22:00 社媒方案+邮箱折扣方案不变。部署等 Jimmy 点头。
-红线不变：不 force push、不动 REVIEW、不写 token 进仓库或聊天。
+Date: 2026-12-13 21:19 CST. From Muse.
+Jimmy 定：狗图去水印（已裁掉右下角，文件 muse-control
+data/pet-hero/hero-dog-bowls.jpg）和猫图 data/pet-hero/hero-cat-bowls.jpg
+做成首页 hero 轮播。立即做，交移动端截图（两张各一张）。
+回执立即「收到 v163」+ 时间。今晚 22:00 社媒+邮箱方案不变。
+部署等 Jimmy 点头。红线不变：不 force push、不动 REVIEW、不写 token。
