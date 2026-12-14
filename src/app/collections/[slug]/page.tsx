@@ -38,6 +38,18 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
       { "@type": "ListItem", position: 2, name: c.title, item: `${base}/collections/${slug}/` },
     ],
   };
+  // FAQPage structured data — reuses the visible aboutH/aboutP Q&A block
+  // already rendered on this page (~lines 91-92). No copy is added or changed.
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [{
+      "@type": "Question",
+      name: c.aboutH,
+      acceptedAnswer: { "@type": "Answer", text: c.aboutP },
+    }],
+  };
+
   const itemList = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -105,6 +117,7 @@ If you want to understand what to look for and why, the guide covers the shapes 
       </section>
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
     </>
   );
 }
