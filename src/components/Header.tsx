@@ -47,7 +47,7 @@ export default function Header({ clerkEnabled = false }: { clerkEnabled?: boolea
         style={{ background: "var(--surface)" }}>
         <nav className="content-wrap flex items-center justify-between">
           <Link href="/" aria-label="THE COMPLEXION home" className="wordmark">
-            <img src={asset("/logo-complexion.jpg")} alt="The Complexion" className="h-7 w-auto" />
+            <img src={asset("/logo-complexion-tight.jpg")} alt="The Complexion" className="h-10 w-auto md:h-12" />
           </Link>
 
           <div className="hidden md:flex items-center gap-9">
@@ -74,7 +74,7 @@ export default function Header({ clerkEnabled = false }: { clerkEnabled?: boolea
       {menu && (
         <div className="fixed inset-0 z-50 flex flex-col p-8" style={{ background: "var(--surface)" }}>
           <div className="flex justify-between items-center">
-            <span className="wordmark"><img src={asset("/logo-complexion.jpg")} alt="The Complexion" className="h-7 w-auto" /></span>
+            <span className="wordmark"><img src={asset("/logo-complexion-tight.jpg")} alt="The Complexion" className="h-10 w-auto md:h-12" /></span>
             <button onClick={() => setMenu(false)} className="text-sm tracking-widest touch-target px-3 -mr-3">CLOSE</button>
           </div>
           <div className="flex flex-col gap-4 mt-16 overflow-y-auto">
