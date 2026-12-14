@@ -67,11 +67,13 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
           <div className="p-10 grid md:grid-cols-2 gap-8 items-center" style={{ background: "var(--sand)" }}>
             <div>
               <div className="micro-label mb-3">Editor&apos;s note</div>
-              <h2 className="display text-3xl mb-4">Structure, not gimmicks.</h2>
-              <p className="text-sm mb-5" style={{ color: "var(--stone)" }}>
-                A slow feeder works because its shape makes a dog work for each bite — cone ridges,
-                ripple surfaces, a base that stays put. We&apos;ll show you what to look for and why.
-              </p>
+              <h2 className="display text-3xl mb-4">Why Does Shape Beat Gadgets in a Slow Feeder Bowl?</h2>
+              <p className="text-sm mb-5" style={{ color: "var(--stone)" }}>Because the slowing comes from geometry, and geometry has no parts to lose, jam or chew. A slow feeder works because its shape makes a dog work for each bite: cone ridges, ripple surfaces, and a base that stays put. There is no insert to remove, no timer, no moving mechanism that a determined dog can defeat on the second meal.
+Look at what the shape is doing. Cone ridges divide the basin into channels, so food sits in narrow runs between raised points and the dog has to trace each run with its tongue instead of sweeping a mouthful forward. A ripple surface does the opposite in the same spirit: it spreads the food thin across shallow waves, so a single pass yields very little. Both are the same idea at different scales, and both keep working after a hundred washes because the structure is the bowl.
+Gadgets fail for a duller reason. Anything that sits loose inside a bowl can be lifted out, pushed aside or chewed, and anything with a joint collects food in the joint. A dog that has learned to flip an insert has effectively been given a flat bowl again. A moulded interior cannot be flipped.
+The base belongs to the same argument. A bowl that moves while the dog works cancels the ridges, because the dog spends the meal repositioning rather than eating. Seating the bowl on a magnetic base keeps the pattern where it was designed to be, which is the quiet half of the engineering.
+This is also why the shape has to suit the dog. A deep cone in front of a flat-faced dog is a gadget in the bad sense: it looks like a solution and functions as an obstacle. The whisker-friendly opening exists so the animal can actually reach the channels it is being asked to work.
+If you want to understand what to look for and why, the guide covers the shapes in more detail. Start with the interior, then the base, then the colour.</p>
               <Link href="/blogs/guides/slow-feeder-bowl-for-fast-eating-dogs" className="text-sm underline underline-offset-4">Read the guide →</Link>
             </div>
             <div className="aspect-[16/10] overflow-hidden">
@@ -86,9 +88,8 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
         {/* Collection description — under 200 words, keyword planted */}
         <Reveal>
           <div className="max-w-2xl mx-auto mt-20 text-center">
-            <h2 className="display text-3xl mb-5">About {c.title}</h2>
-            <p style={{ color: "var(--stone)" }}>{c.intro} Every piece here is chosen from two real designer
-              brands — RowRowland and MMCHOKK — with official stores and a design point of view. Delivery typically takes 2–4 weeks. Tracking provided once shipped. Design first, always.</p>
+            <h2 className="display text-3xl mb-5">{c.aboutH}</h2>
+            <p style={{ color: "var(--stone)" }}>{c.aboutP}</p>
           </div>
         </Reveal>
 

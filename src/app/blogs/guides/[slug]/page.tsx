@@ -185,6 +185,15 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
     publisher: { "@type": "Organization", name: "THE COMPLEXION", url: "https://thecomplexion.com" },
   };
 
+  const steps = post.steps ?? [];
+  const howToSchema = steps.length > 0 ? {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: post.title,
+    description: post.intro,
+    step: steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.name, text: s.text })),
+  } : null;
+
   return (
     <>
       <article className="content-wrap py-16 min-h-[70vh]">
@@ -210,6 +219,20 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
               </section>
             ))}
           </div>
+
+          {steps.length > 0 && (
+            <section className="mt-14 pt-10 border-t hairline">
+              <h2 className="display text-3xl mb-6">Steps</h2>
+              <ol className="space-y-6 list-decimal pl-6">
+                {steps.map((s, i) => (
+                  <li key={i} className="pl-1">
+                    <h3 className="text-lg font-medium mb-2">{s.name}</h3>
+                    <p className="leading-[1.8]" style={{ color: "var(--stone)" }}>{s.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
 
           {related.length > 0 && (
             <section className="mt-16 pt-10 border-t hairline">
@@ -245,6 +268,9 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         </div>
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      {howToSchema && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
+      )}
     </>
   );
 }
