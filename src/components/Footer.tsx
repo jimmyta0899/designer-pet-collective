@@ -29,6 +29,7 @@ export default function Footer() {
               <li><Link href="/pages/size-guide" className="hover:opacity-60">Size Guide</Link></li>
               <li><Link href="/pages/about" className="hover:opacity-60">About</Link></li>
               <li><Link href="/pages/contact" className="hover:opacity-60">Contact</Link></li>
+              <li><a href="https://www.trustpilot.com/review/thecomplexion.com" target="_blank" rel="noopener noreferrer" className="hover:opacity-60">Review us</a></li>
             </ul>
           </div>
           <div>
