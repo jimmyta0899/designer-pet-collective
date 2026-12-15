@@ -68,6 +68,24 @@ export default function PurchaseArea({ product }: { product: Product }) {
           </li>
         </ul>
 
+        {/* Hard facts directly under the price: the deciding numbers, not
+            buried below the buyer photos. Values are copied from the
+            published spec sheet; nothing is invented where none exists. */}
+        {(() => {
+          const keys = ["For", "Capacity", "Dimensions", "Material"];
+          const rows = (product.specs ?? [])
+            .filter((sp: any) => keys.includes(sp.label) && sp.value && !/TBC/i.test(sp.value))
+            .slice(0, 4);
+          if (rows.length === 0) return null;
+          return (
+            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[12px] mb-6" style={{ color: "var(--stone)" }}>
+              {rows.map((sp: any) => (
+                <li key={sp.label}><span className="font-medium" style={{ color: "var(--ink)" }}>{sp.label}:</span> {sp.value}</li>
+              ))}
+            </ul>
+          );
+        })()}
+
         <ul className="space-y-3 mb-8">
           {bullets.map((b, i) => (
             <li key={i} className="flex gap-3 text-[14px] leading-relaxed">

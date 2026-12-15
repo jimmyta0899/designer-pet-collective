@@ -6,8 +6,11 @@ import PurchaseArea from "@/components/PurchaseArea";
 import ProductCard from "@/components/ProductCard";
 import Reveal from "@/components/Reveal";
 import BrandStrip from "@/components/BrandStrip";
-import UsageFilm from "@/components/UsageFilm";
-import UsageClips from "@/components/UsageClips";
+import dynamic from "next/dynamic";
+// Below-the-fold video UI: defer its client JS so first-screen hydration is
+// lighter. Content and function are unchanged; it still renders on the page.
+const UsageFilm = dynamic(() => import("@/components/UsageFilm"));
+const UsageClips = dynamic(() => import("@/components/UsageClips"));
 import MagneticSquares from "@/components/MagneticSquares";
 import BuyerPhotos from "@/components/BuyerPhotos";
 import { SizeGuideButton } from "@/components/SizeGuide";
@@ -160,7 +163,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           {/* 1 · one-line hook + big image */}
           <Reveal><section className="section-sm text-center">
             <div className="micro-label mb-4">The idea</div>
-            <h2 className="display text-5xl max-w-3xl mx-auto">{product.tagline}</h2>
+            <h2 className="display text-5xl max-w-3xl mx-auto">{product.name}: {product.tagline}</h2>
             {product.facts && product.facts.length > 0 && (
               <p className="max-w-2xl mx-auto mt-6 text-sm" style={{ color: "var(--stone)" }}>
                 {product.facts.join(" · ")}
@@ -178,7 +181,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </div>
             <div className="order-1 md:order-2">
               <div className="micro-label mb-4">The problem</div>
-              <h3 className="display text-4xl mb-4">Why it matters.</h3>
+              <h3 className="display text-4xl mb-4">Why {product.name} matters.</h3>
               <p style={{ color: "var(--stone)" }}>{product.question? `Ever dealt with ${product.question}? You're not alone — and the right design makes a real difference.` : "The right design makes a real difference."}</p>
             </div>
           </section></Reveal>
@@ -187,7 +190,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <section className="section-sm" style={{ background: "var(--paper)", maxWidth: "none", marginInline: "calc(50% - 50vw)", paddingInline: "max(24px, calc((100vw - 1280px)/2))" }}>
             <Reveal>
               <div className="micro-label mb-4">The solution</div>
-              <h3 className="display text-4xl mb-8">Designed to work.</h3>
+              <h3 className="display text-4xl mb-8">How {product.name} works.</h3>
               <div className="grid md:grid-cols-3 gap-8">
                 {product.bullets.filter((b) => !isTbc(b)).map((b, i) => (
                   <div key={i}>
@@ -203,7 +206,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <Reveal><section className="section-sm grid md:grid-cols-2 gap-12 items-center">
             <div>
               <div className="micro-label mb-4">The design</div>
-              <h3 className="display text-4xl mb-4">A designer's hand.</h3>
+              <h3 className="display text-4xl mb-4">The design behind {product.name}.</h3>
               <p style={{ color: "var(--stone)" }}>
                 {product.brand === "RowRowland"
                   ? "Part of the Landform Series by designer Wang Yuan — four terrains, one magnetic system. Recognised by Pentawards. This is a designed object for your home, not a pet product hiding in a corner."

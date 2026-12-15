@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Reveal from "@/components/Reveal";
 import CollectionBrowser from "@/components/CollectionBrowser";
 import { COLLECTIONS } from "@/lib/site";
-import { anyByCollection, collectionHasProducts } from "@/lib/products";
+import { anyByCollection, collectionHasProducts, getAnyProduct } from "@/lib/products";
 
 export function generateStaticParams() {
   return COLLECTIONS.map((c) => ({ slug: c.slug }));
@@ -69,6 +69,41 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
         <div className="micro-label mb-4">Collection · {products.length} pieces</div>
         <h1 className="display text-6xl mb-5">{c.title}</h1>
         <p className="max-w-2xl mx-auto" style={{ color: "var(--stone)" }}>{c.intro}</p>
+        {slug === "designer-dog-bowls" && (
+          <div className="max-w-4xl mx-auto mt-10 text-left">
+            <h2 className="display text-3xl mb-5">Four bowls, four eating problems.</h2>
+            <table className="w-full text-sm border-collapse">
+              <thead>
+                <tr className="border-b hairline text-left">
+                  <th className="py-3">Bowl</th><th>For</th><th>Capacity</th><th>Dimensions</th><th>Shape</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  { slug: "wind-erosion-slow-feeder-dog-bowl", label: "Wind Erosion" },
+                  { slug: "volcano-dog-bowl", label: "Volcano" },
+                  { slug: "giant-rock-cat-bowl", label: "Giant Rock" },
+                  { slug: "lake-slow-feeder-cat-bowl", label: "Lake" },
+                ].map((b) => {
+                  const p = getAnyProduct(b.slug);
+                  const spec = (label: string) => p?.specs?.find((x: any) => x.label === label)?.value ?? "—";
+                  return (
+                    <tr key={b.slug} className="border-b hairline">
+                      <td className="py-3"><Link href={`/products/${b.slug}/`} className="underline underline-offset-4">{b.label}</Link></td>
+                      <td className="py-3">{spec("For")}</td>
+                      <td className="py-3">{p?.capacity ?? spec("Capacity")}</td>
+                      <td className="py-3">{p?.dimensions ?? spec("Dimensions")}</td>
+                      <td className="py-3">{spec("Shape")}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+            <p className="text-xs mt-3" style={{ color: "var(--stone)" }}>
+              Values are the published spec sheet for each bowl. Where a spec is not published, the cell shows a dash rather than an estimate.
+            </p>
+          </div>
+        )}
       </section>
 
       {/* Filters + product grid (Brand / Price / Sort all functional) */}
