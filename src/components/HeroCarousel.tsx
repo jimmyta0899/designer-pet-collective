@@ -4,18 +4,19 @@ import { useCallback, useState } from "react";
 import { asset } from "@/lib/assets";
 
 /**
- * Home hero carousel — two real customer photos (cat + dog) from Jimmy's
- * specified, watermark-free assets. Manual only: no autoplay, per DESIGN.md
- * ("no autoplay carousel"). Nothing here touches copy, price, data, Clerk or GA4.
+ * Home hero carousel — two images (cat + dog) supplied by Jimmy. Manual only:
+ * no autoplay, per DESIGN.md ("no autoplay carousel"). Nothing here touches
+ * copy, price, data, Clerk or GA4. Alt text is descriptive only; no provenance
+ * claim is made in the alt copy (see IMAGE-PROVENANCE.csv).
  */
 const SLIDES = [
   {
-    src: "/hero/hero-cat-bowls.jpg",
-    alt: "A cat with the landform slow-feeder bowl — real customer photo",
+    src: "/hero/hero-cat-bowls.webp",
+    alt: "A cat with the landform slow-feeder bowl",
   },
   {
     src: "/hero/hero-dog-bowls.jpg",
-    alt: "A dog with the landform slow-feeder bowl — real customer photo",
+    alt: "A dog with the landform slow-feeder bowl",
   },
 ];
 
@@ -45,7 +46,7 @@ export default function HeroCarousel() {
     <div
       role="region"
       aria-roledescription="carousel"
-      aria-label="Featured customer photos"
+      aria-label="Featured photos"
       tabIndex={0}
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }

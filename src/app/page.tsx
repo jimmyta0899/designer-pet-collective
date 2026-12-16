@@ -65,7 +65,7 @@ export default function Home() {
   return (
     <>
       {/* LCP: preload the hero image at high priority (React hoists <link> into <head>). */}
-      <link rel="preload" as="image" href={asset("/hero/hero-cat-bowls.jpg")} fetchPriority="high" />
+      <link rel="preload" as="image" href={asset("/hero/hero-cat-bowls.webp")} fetchPriority="high" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqSchema) }} />
       {/* 1 · HERO — one button only, no brand ultimatum */}
       <section className="relative overflow-hidden" style={{ background: "var(--surface-sunken)" }}>
