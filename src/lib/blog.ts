@@ -670,7 +670,7 @@ export const POSTS: Post[] = [
     slug: "how-to-choose-the-right-bowl-shape-for-your-dog-or-cat",
     title: "How to Choose the Right Bowl Shape for Your Dog or Cat",
     metaTitle: "Choose the Right Bowl Shape for Dog or Cat",
-    metaDescription: "Four shapes, one base. Match the bowl to how the animal eats: gulping, leaning, eating low, or eating carefully. Watch one meal, then decide.",
+    metaDescription: "Four shapes, one Magnetic Square Base. Match the bowl to how the animal eats: gulping, leaning, eating low, or eating carefully. Watch one meal, then decide.",
     category: "FEEDING",
     keyword: "how to choose the right bowl shape",
     date: "2026-12-14", readMin: 6,
@@ -862,5 +862,27 @@ export const POSTS: Post[] = [
       { label: "Slow feeder bowl: does it work?", href: "/blogs/guides/slow-feeder-bowl-for-fast-eating-dogs/" },
     ],
   },
-
+  {
+    slug: "best-dog-bowl-to-buy",
+    title: "The Best Dog Bowl to Buy: How to Choose by How Your Dog Eats",
+    metaTitle: "Best Dog Bowl to Buy: Choose by How Your Dog Eats",
+    metaDescription: "The best dog bowl to buy is the one that fits how your dog eats. Four Landform bowls, $79.99 to $85.99, one square magnetic base. Match the shape before the price.",
+    category: "FEEDING",
+    keyword: "best dog bowl to buy",
+    date: "2026-12-17", readMin: 6,
+    intro: "The best dog bowl to buy is not the one with the most reviews. It is the one whose shape matches the way your dog actually eats. Four Landform bowls share a single square magnetic base, so the decision is which bowl to seat on it, not which whole set to commit to.",
+    products: ["wind-erosion-slow-feeder-dog-bowl", "volcano-dog-bowl", "giant-rock-cat-bowl", "lake-slow-feeder-cat-bowl"],
+    sections: [
+      { h: "Why buy by eater, not by ranking", p: "A bowl that is best for a dog that gulps is the wrong bowl for a dog that eats carefully, because the two shapes solve different problems. [Wind Erosion](/products/wind-erosion-slow-feeder-dog-bowl) has ridges that slow a fast eater; [Lake](/products/lake-slow-feeder-cat-bowl) is a shallow ripple plate for a cat or a careful dog. Neither is better on its own. Buy by watching one meal: speed points to the slow feeder, a dog that leans on the rim points to the deep bowl, a short muzzle points to the low plate. The [full range](/collections/designer-dog-bowls) is built so that the second shape costs a bowl, not a new base." },
+      { h: "What you are actually buying", p: "Every Landform bowl seats on the same square base, which has magnets inside and is made of ABS. The bowl on top is PP, silicone or stainless steel depending on the model, and lifts straight off for washing. That is the whole system: a heavier base that stays put during a normal meal, and a bowl you can remove with one hand. A determined pet can still lift the bowl off, and that limit is deliberate, because a bowl you can actually wash is a bowl that gets washed twice a day." },
+      { h: "The four bowls and their prices", p: "The bowls run $79.99 for Wind Erosion, $81.99 for Giant Rock, $83.99 for Volcano and $85.99 for Lake. The spread is six dollars, so price is a poor way to choose. A replacement bowl is $24.99 in PP and $29.99 in silicone or stainless steel, which is why the base is the part worth buying once. If you also want a collar in the same order, the bowl-and-collar sets run from $159.98. Read the numbers as a range rather than a ranking: the shape that suits your dog is worth more than the cheapest shape." },
+      { h: "Where to buy, and what delivery costs", p: "You can [buy a dog bowl online](/buy-dog-bowl-online/) from our own store, and the current prices are set out on the [dog bowl price](/dog-bowl-price/) page. Delivery runs 2-4 weeks, which is the part to plan around if the bowl is for a particular date. Two or more items totalling $89 or more ship free, with the RRL Signature Sponge excluded from that count; tees and sponges only ship for $5.99, and other orders for $9.99 below the threshold. Ask on WhatsApp at +1 (202) 579-8256 if you are unsure which shape fits." },
+      { h: "A note on materials and cleaning", p: "Plastic covers more than one material, and the difference matters in a dishwasher. PP and ABS are not the same as silicone or stainless steel, and each has its own care limit. Check which material the bowl you are buying is made from rather than trusting a listing that only says plastic. A bowl with a smooth, reachable surface is easier to keep clean than a deep labyrinth, and a slow feeder that is hard to wash ends up unused." },
+    ],
+    readNext: [
+      { label: "Buy a dog bowl online", href: "/buy-dog-bowl-online/" },
+      { label: "Dog bowl price", href: "/dog-bowl-price/" },
+      { label: "All four Landform bowls", href: "/collections/designer-dog-bowls" },
+    ],
+  },
 ];
