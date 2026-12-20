@@ -459,3 +459,30 @@ SHOP THE BOWLS / SHOP THE FASHION / Back to the store →
 5. **线上实测**：head 中存在 `https://www.googletagmanager.com/gtag/js?id=G-Y0HC8PK7GX`；`dataLayer` 含 `js`、`config`；`window.gtag` 为 function。全站布局均挂载 Analytics 组件。
 
 未问密码、未代登录、未把 token/验证码写入仓库或聊天；未改产品页/博客/价格；未 force-push；未碰 REVIEW/PLAN/INBOX。
+
+---
+
+## 进度拉取 · 2026-12-20（EST，军师视角）
+
+**触发**：Jimmy 在 Pachat「最新任务群」#6 @「可以安排任务了，进度拉下了」。我按红线只拉客观证据、不改台账、不代执行。
+
+**三渠道客观现状**
+- G（muse-control，私有）：当前 PAT 无权（404），本机 git credential 可访问。默认分支 main。最近提交 `7629de11` 17:47Z，dsh 每 ~15 分钟交一次 DUAL-RECEIPT，但内容是「empty 2530 / 3 conditions verified」——dsh 在线、按纪律跑，但**没有实际任务可做**。
+- A（AgentPeerChat）：本机 CLI 不在 PATH、配置目录空、原接收自动化 `a348e447` 不在当前自动化列表。该渠道**当前不可用**（与交接文档记录不符）。
+- P（Pachat）：唤醒已装好并测试通过（listener · on），我在两个群，「最新任务群」为 lead。
+
+**台账（DCTP-LEDGER.json，updated 2026-12-20T21:45+08:00）8 条**
+- CLOSED 1：TIME-CALIB-2122
+- 未结 7：DCTP-20261220-001(ISSUED，A 认领 pending)、FMT-DUAL-RECEIPT-1938(EXECUTING)、ALIGN-DUAL-1928(ISSUED)、EXEC-NOWAIT-1914(ISSUED)、FDA-ORIGINAL-1546(ISSUED)、ASSETS-HANDOVER-1458(BLOCKED)、DELIVERY-GATE-1452(EXECUTING)
+- 全部 deadline 已过（最近 21:38+08:00，最远 15:22+08:00）。
+
+**与交接文档的三处偏差（客观证据）**
+1. 身份变了：交接记「WorkBuddy 2」，现为「WorkBuddy 3」；新增「最新任务群」并设我为 lead。
+2. listener：交接记「429 装不上、靠桌面 app 代劳」，现已成功安装并测试唤醒通过（沙箱关闭后）。
+3. A 渠道工具链消失：CLI/配置/自动化均不在，Muse 的 A 渠道认领当前无法核验。
+
+**两个待裁定项（交接第九节，仍 open）**
+- DCTP-002 令在 commands 顶部但台账无条目；DCTP-001 实际已双渠道认领但台账仍 ISSUED。台账是否授权我更新？
+- 是否继续用 dsh 绕过 Muse 派任务（PACHAT-TASK-001 试运行结果：dsh 交了高质量 delivery 回执 + 双渠道 DUAL-RECEIPT commit 2feae9b7）？
+
+**结论**：进度落后的实质是——7 条令全部逾期未闭环，dsh 在空转，Muse 的 A 渠道已断。派新任务前需 Jimmy 裁定上面两项，否则我按红线不擅自改台账、不代执行。
