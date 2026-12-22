@@ -336,6 +336,26 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </section></Reveal>
           )}
 
+          {product.guideTables && product.guideTables.length > 0 && (
+            <Reveal><section className="section">
+              {product.guideTables.map((tb, ti) => (
+                <div key={ti} className="max-w-4xl mb-10 overflow-x-auto">
+                  {tb.title && <h2 className="display text-3xl mb-4">{tb.title}</h2>}
+                  <table className="w-full text-left text-sm border-collapse">
+                    <thead>
+                      <tr>{tb.head.map((h, hi) => <th key={hi} className="py-3 pr-4 border-b hairline font-medium align-bottom">{h}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {tb.rows.map((r, ri) => (
+                        <tr key={ri}>{r.map((c, ci) => <td key={ci} className="py-3 pr-4 border-b hairline align-top" style={{ color: "var(--stone)" }}>{c}</td>)}</tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ))}
+            </section></Reveal>
+          )}
+
           {/* 7 · FAQ + Complete the Look */}
           <Reveal><section className="section">
             <div className="micro-label mb-6">Questions</div>

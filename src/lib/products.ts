@@ -39,6 +39,7 @@ export type Product = {
   factBlock?: { title: string; rows: { k: string; v: string }[] }[];
   /** MD-mandated H2 answer blocks (pack1 3.1-3.5 / pack2). */
   guide?: { h: string; p: string }[];
+  guideTables?: { title?: string; head: string[]; rows: string[][] }[];
   images: { src: string; alt: string }[];
   /** SEO title (≤60 chars). Rendered as an absolute title, no store suffix added. */
   metaTitle?: string;
@@ -139,7 +140,7 @@ export const PRODUCTS: Product[] = [
       { label: "Stainless-steel replacement bowl", slug: "wind-erosion-stainless-refill", price: 29.99 },
     ],
 
-    copy: "A magnetic dog bowl that borrows its shape from eroded rock: the ridged surface is a slow feeder in the literal sense — food has to be worked out of the grooves, so a fast eater slows down without a puzzle gimmick. The bowl sits on the Magnet Square base — the square magnetic base every Landform bowl shares.",
+    copy: "When your dog pushes bowls across the floor, a magnetic base holds the bowl to its mat instead of relying on a rubber ring. The Wind Erosion bowl locks onto the centre of its magnetic base and stays where you put it on hardwood, tile and low-pile carpet, including for dogs that eat with their whole body. It does not stop a dog from dragging the whole mat, and the hold weakens on high-pile carpet.",
 
     factBlock: [
       { title: "Magnetic locking: what it fixes and what it does not", rows: [
@@ -158,6 +159,7 @@ export const PRODUCTS: Product[] = [
         { h: "Which dogs benefit most", p: "Dogs that slide the bowl across a hard floor or a flat mat, including strong eaters that use their whole body. It is not the right fix for a dog that drags the mat, or one that pushes because eating at floor level is uncomfortable." },
         { h: "Wind Erosion vs standard bowl", p: "A standard non-slip bowl adds friction with a silicone or rubber ring. A magnetic bowl changes the locking mechanism: the bowl is held to the mat by magnets rather than grip alone. For the full comparison, see [Magnetic vs heavy ceramic vs rubber-base bowl](/blogs/guides/magnetic-bowl-vs-heavy-ceramic-vs-rubber-base)." },
     ],
+    guideTables: [{"title": "Magnetic base vs standard non-slip bowl", "head": ["Dimension", "Magnetic base (Wind Erosion)", "Standard non-slip bowl"], "rows": [["Hold mechanism", "Neodymium magnets in the base lock to the steel centre of the mat", "Silicone or rubber ring adds surface friction"], ["Hardwood / tile", "Works when the mat sits flat", "Works dry; fails on wet tile under a hard push"], ["Low-pile carpet", "Works", "Average"], ["High-pile carpet", "Magnetic hold weakens with mat thickness", "Ineffective"], ["Dog drags the whole mat", "Does not stop mat movement", "Does not stop mat movement"], ["Cleaning / ageing", "Mat wipes clean; magnets do not age", "Ring ages, hardens and collects dirt"], ["Suits the push type", "Bowl slides on the mat", "Mild sliding only"], ["Not for", "Extreme chewers; mat draggers", "Strong dogs that push hard"]]}],
     faq: [
       { q: "Do magnetic bowls work on any floor?", a: "Magnetic locking works on hardwood, tile and low-pile carpet. On high-pile carpet the mat thickness weakens the hold." },
       { q: "Can a strong dog still move a magnetic bowl?", a: "The magnet holds the bowl to the mat; it is not a lock. A determined dog can lift the bowl, and no magnet stops a dog dragging the whole mat." },
@@ -244,7 +246,7 @@ export const PRODUCTS: Product[] = [
       { label: "PP replacement bowl", slug: "landform-giant-rock", price: 24.99 },
     ],
 
-    copy: "Boulder is the low, wide one — a bowl shaped like weathered stone, shallow enough for a cat to eat without pressing its whiskers against the sides. It rides on the Magnet Square base, the same base as the rest of the series, so you can swap bowls without moving it.",
+    copy: "Flat-faced cats like Persians and Exotic Shorthairs struggle with deep, narrow bowls because their short muzzle cannot reach the food without pressing its whiskers or cheeks against the sides. A wide, shallow bowl changes both problems: the muzzle reaches the food and the whiskers stay clear of the rim. The Giant Rock bowl is 22 × 14 × 9.5 cm with a 300 ml capacity, and seats on the shared Magnet Square base.",
 
     factBlock: [
       { title: "Whisker-friendly shape: what it changes", rows: [
@@ -260,6 +262,7 @@ export const PRODUCTS: Product[] = [
         { h: "A shallow, wide bowl for flat-faced cats: what the shape changes", p: "This bowl is 22 cm wide and 9.5 cm tall with a 300 ml capacity: the opening is wide and shallow rather than deep and narrow. It changes reach and whisker contact; it does not treat a medical condition." },
         { h: "Whisker-friendly bowl vs standard cat bowl", p: "A standard deep bowl puts walls close to the whiskers. A wide shallow bowl reduces rim-to-whisker contact and makes food easier to reach. See [How to choose a whisker-friendly cat bowl](/blogs/guides/how-to-choose-a-whisker-friendly-cat-bowl-for-a-flat-faced-cat)." },
     ],
+    guideTables: [{"title": "Wide shallow bowl vs standard deep cat bowl", "head": ["Dimension", "Wide shallow bowl (Giant Rock)", "Standard deep cat bowl"], "rows": [["Reach for flat-faced cats", "22 cm wide, 9.5 cm tall: the muzzle reaches the food", "Deep narrow walls push the muzzle toward the sides"], ["Whisker contact", "Low rim keeps whiskers clear of the sides", "Walls sit close to whiskers and cheeks"], ["Observable behaviour", "Some cats that leave food at the rim or drag it out eat more calmly from a shallow opening", "Cats may leave food around the rim or drag food onto the floor"], ["Capacity", "300 ml", "Depends on the bowl"], ["Cleaning", "PP bowl dishwasher-safe, top rack", "Depends on the bowl"], ["Base", "Seats on the shared Magnet Square base", "Often none"], ["Medical boundary", "Not a treatment for whisker fatigue or any medical condition", "Not applicable"]]}],
     faq: [
       { q: "What bowl shape do Persian, Exotic Shorthair and British Shorthair cats need?", a: "A wide, shallow bowl so the muzzle reaches the food without pressing the whiskers or cheeks against the sides." },
       { q: "Why does my flat-faced cat vomit after eating?", a: "Flat-faced cats may take in more air and swallow less efficiently. A wide shallow bowl can make food easier to reach, but recurring vomiting needs veterinary evaluation." },
@@ -418,7 +421,7 @@ export const PRODUCTS: Product[] = [
       { label: "Silicone replacement plate", slug: "lake-silicone-refill", price: 29.99 },
     ],
 
-    copy: "Lake is a whisker-friendly cat bowl and slow-feeder plate: a wide, ripple surface that spreads food into shallow pools and makes a fast cat work for each bite. The gentle ridges are whisker-friendly — no narrow tunnel, no pressed whiskers. It sits on the same Magnet Square base as every Landform bowl.",
+    copy: "A slow feeder bowl works by adding physical obstacles between the dog and the food: raised ridges or channels make the dog work each bite out, extending mealtime and reducing the air swallowed with gulping. The Lake bowl suits fast eaters, including large breed dogs, and flat-faced dogs that cannot reach into a deep maze, because its 22 × 22 × 3.5 cm ripple plate is shallow and wide. It is also a whisker-friendly plate, since the low rim keeps whiskers clear of the sides, and it seats on the shared Magnet Square base.",
 
     factBlock: [
       { title: "Slow feeding: who it is for and who it is not", rows: [
@@ -431,6 +434,7 @@ export const PRODUCTS: Product[] = [
       ] },
     ],
     guide: [
+        { h: "Why standard slow feeders fail flat-faced dogs — and what to use instead", p: "For Pugs, French Bulldogs, Boston Terriers, and English Bulldogs, a deep, tight maze is not a slow feeder. It is a barrier. The muzzle cannot navigate the channels, food stays in the grooves, and the dog gives up. A shallow plate with wide channels and rounded, spaced ridges puts food where the muzzle can reach, so the dog works each bite without frustration. Compare the two shapes in the table below, read the full guide [Slow feeders for flat-faced dogs](/blogs/guides/slow-feeders-for-flat-faced-dogs), and browse the [slow-feeder-bowls collection](/collections/slow-feeder-bowls)." },
         { h: "What makes a slow feeder work", p: "A slow feeder adds structure between the dog and the food: ridges, cones or channels. The dog has to work each bite out, so a meal that vanished in seconds takes minutes. A bowl the dog cannot reach into does not slow eating; it stops it." },
         { h: "Which dogs need a slow feeder", p: "Fast eaters, including large breed dogs that gulp food, and flat-faced dogs that cannot reach into a deep maze. For flat-faced dogs the structure has to be shallow, wide and reachable: deep narrow channels strand food and the dog gives up." },
         { h: "Slow feeder vs regular bowl", p: "A regular bowl allows one big mouthful per scoop. A slow feeder spreads the food across ridges so the dog takes smaller amounts and swallows less air per bite. It is not a treatment for any medical condition." },
@@ -438,6 +442,7 @@ export const PRODUCTS: Product[] = [
         { h: "Why raised bowls are not recommended for deep-chested breeds", p: "For deep-chested breeds, raised bowls have been linked to higher GDV risk. Unless your veterinarian specifically recommends a raised bowl, feed at floor level and use a slow feeder to change eating mechanics." },
         { h: "Why flat-faced dogs swallow air when they eat", p: "Short-muzzled breeds have crowded nasal and oral passages, so they take in more air while eating. A slow feeder reduces the air swallowed per bite; it is not a treatment for BOAS, and regurgitation or vomiting needs veterinary discussion." },
     ],
+    guideTables: [{"title": "Slow feeder vs a regular bowl", "head": ["Dimension", "Slow feeder (Lake)", "Regular bowl"], "rows": [["Eating pace", "Ridges spread the food; the dog works each bite out and the meal takes longer", "Larger scoops; the meal finishes quickly"], ["Air swallowed", "Smaller amounts per bite; less air swallowed per mouthful", "Larger mouthfuls; more air swallowed per bite"], ["Portion control", "Whole portion stays in view across the shallow surface", "Whole portion eaten in a few scoops"], ["Cleaning", "Wide shallow ridges; silicone plate dishwasher-safe on the top rack", "Simple bowl; rinse or top rack"], ["Suits", "Fast eaters, including large breed dogs; flat-faced dogs that cannot reach a deep maze", "Dogs that eat at a moderate pace"], ["Medical boundary", "Not a treatment for GDV, BOAS or any medical condition", "Not applicable"], ["If the dog gives up", "Leaves food or paws at the bowl: the bowl is too hard; switch to shallower, wider channels", "Not applicable"]]}, {"title": "Deep narrow maze vs wide shallow ridges", "head": ["Dimension", "Deep narrow maze", "Wide shallow ridges"], "rows": [["Reach for flat-faced dogs", "Often out of reach", "Reachable"], ["Food left behind", "Trapped in grooves", "Less residue"], ["Dog behaviour", "Gives up, paws, eats half", "Keeps eating"], ["Wet food", "Poor fit", "Better fit"], ["Cleaning", "Grooves hard to wash", "Rinses more easily"], ["Fit", "Long-muzzled dogs mostly", "Flat-faced / short-muzzled dogs"], ["Goal", "Maximum difficulty", "Reachable slowing"]]}],
     faq: [
       { q: "How does a slow feeder work?", a: "It puts ridges or channels between the dog and the food, so the dog works each bite out and eats more slowly." },
       { q: "Which dogs need a slow feeder?", a: "Fast eaters, including large breed dogs, and flat-faced dogs that cannot reach a deep maze. Flat-faced dogs need shallow, wide, reachable channels." },
