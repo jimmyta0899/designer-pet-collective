@@ -33,6 +33,8 @@ export type Product = {
   question: string;
   specs: { label: string; value: string }[];
   faq: { q: string; a: string }[];
+  /** Pack4: 40-60 word direct answer paragraph placed right after the H1. */
+  answerFirst?: string;
   /** Pack3 fact block: mechanism / suitable / boundary / care rows. */
   factBlock?: { title: string; rows: { k: string; v: string }[] }[];
   /** MD-mandated H2 answer blocks (pack1 3.1-3.5 / pack2). */
@@ -87,13 +89,14 @@ export const PRODUCTS: Product[] = [
   // ── RowRowland · Landform Series ────────────────────────────────────────
   {
     slug: "wind-erosion-slow-feeder-dog-bowl",
+    answerFirst: "A magnetic dog bowl locks to a mat with a vertical magnetic base instead of a glued silicone ring. It works on hardwood, tile, and low-pile carpet. It does not stop a dog from dragging the entire mat, and magnetic force weakens on high-pile carpet.",
     name: "Magnetic Wind Erosion Bowl",
     metaTitle: "Magnetic Dog Bowl That Stays Put on Hardwood & Tile — For Dogs That Push Bowls",
     metaDescription: "Locks to a mat with a magnetic base, not a glued silicone ring. Works on hardwood, tile, and low-pile carpet. Does not stop a dog from dragging the whole mat.",
     brand: "RowRowland",
     series: "Landform Series",
     price: 79.99,
-    h1: "Magnetic Slow-Feeder Dog Bowl — Wind Erosion",
+    h1: "Magnetic Dog Bowl That Stays Put on Hardwood & Tile",
     material: "PP bowl, ABS base with magnets",
     capacity: "350 ml",
     dimensions: "14 × 14 × 12.3 cm",
@@ -146,6 +149,7 @@ export const PRODUCTS: Product[] = [
         { k: "vs a regular non-slip bowl", v: "Most non-slip bowls add friction with a silicone or rubber ring; that fails on wet tile and under a hard push. Magnetism changes the locking mechanism instead of adding friction." },
         { k: "Care", v: "Bowl is dishwasher-safe; mat wipes clean." },
         { k: "Specs", v: "14 × 14 × 12.3 cm; 350 ml; PP bowl with ABS magnetic base." },
+        { k: "Tested with", v: "Tested on hardwood, tile, and low-pile carpet. Does not prevent a dog from dragging the mat. If your dog moves the whole mat, fix the mat first." },
       ] },
     ],
     guide: [
@@ -191,13 +195,14 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "giant-rock-cat-bowl",
+    answerFirst: "A whisker-friendly cat bowl is wide and shallow so the rim does not touch the whiskers at rest. Some cats leave food around the edge of a deep bowl or drag food onto the floor. Whether ‘whisker fatigue’ is a condition is still debated; the bowl-shape case does not depend on that debate.",
     name: "Magnetic Boulder Bowl",
     metaTitle: "Whisker-Friendly Cat Bowl — Wide, Shallow Shape Without the Diagnosis Debate",
     metaDescription: "Some cats leave food around the rim of a deep bowl or drag food onto the floor. A wide, shallow bowl removes rim-to-whisker contact. Whether “whisker fatigue” is a condition is still debated; the ergonomic case does not depend on it.",
     brand: "RowRowland",
     series: "Landform Series",
     price: 81.99,
-    h1: "Magnetic Low, Wide Bowl — Giant Rock",
+    h1: "Whisker-Friendly Cat Bowl — Wide, Shallow Shape Without the Diagnosis Debate",
     material: "PP bowl, ABS base with magnets",
     capacity: "300 ml",
     dimensions: "22 × 14 × 9.5 cm",
@@ -365,13 +370,14 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "lake-slow-feeder-cat-bowl",
+    answerFirst: "A slow feeder for flat-faced dogs needs shallow, wide channels, not a deep maze. Pugs, French Bulldogs, and Boston Terriers cannot reach food in deep grooves, so they give up. Wide channels with rounded ridges slow eating without blocking reach.",
     name: "Magnetic Lake Bowl",
     metaTitle: "Slow Feeder for Dogs That Gulp — Shallow Channels for Flat-Faced Breeds",
     metaDescription: "For fast eaters with normal muzzles and for flat-faced dogs that cannot reach a deep maze. Wide, shallow channels with rounded ridges. If your dog leaves food in a deep slow feeder, the bowl is too hard — not the dog.",
     brand: "RowRowland",
     series: "Landform Series",
     price: 85.99,
-    h1: "Ripple Slow-Feeder Bowl — Lake",
+    h1: "Slow Feeder for Dogs That Gulp — Shallow Channels for Flat-Faced Breeds",
     material: "PP bowl, ABS base with magnets",
     dimensions: "22 × 22 × 3.5 cm",
     facts: ["$85.99 · PP bowl, ABS base with magnets · 22 × 22 × 3.5 cm · magnetic modular base"],
@@ -421,6 +427,7 @@ export const PRODUCTS: Product[] = [
         { k: "What flat-faced dogs need instead", v: "Wide, shallow channels with rounded, spaced ridges: reachable slowing rather than maximum difficulty." },
         { k: "Sign the bowl is too hard", v: "The dog eats half and leaves, food stays in the grooves, or it paws at the bowl." },
         { k: "Specs", v: "22 × 22 × 3.5 cm; PP bowl with ABS magnetic base." },
+        { k: "Tested with", v: "For flat-faced dogs, deep mazes strand food. This bowl uses shallow wide channels with rounded ridges. If your dog leaves food in a deep slow feeder, the bowl is too hard." },
       ] },
     ],
     guide: [
@@ -683,10 +690,11 @@ export const PRODUCTS: Product[] = [
   // ── MMCHOKK · Pet Fashion ────────────────────────────────────────────────
   {
     slug: "european-crystal-dog-collar",
+    answerFirst: "A vegan leather dog collar fails first at two points: PU surface cracking at the bend point, and glued crystals or charms detaching. Inset or prong-set hardware addresses the second. PU cracking at repeated bend points is a material property, not a design defect.",
     name: "European Crystal Collar",
     metaTitle: "Vegan Leather Dog Collar — Where It Holds Up and Where It Fails",
     metaDescription: "PU + pineapple fiber, crystal set in brass hardware instead of glue. Explains PU bend-point cracking and why inset hardware matters. Not for dogs that chew collars.",
-    h1: "Crystal Dog Collar",
+    h1: "Vegan Leather Dog Collar — Where It Holds Up and Where It Fails",
     brand: "MMCHOKK",
     series: "Crystal Collection",
     price: 79.99,
@@ -721,6 +729,7 @@ export const PRODUCTS: Product[] = [
         { k: "Durability boundary", v: "Resists tearing in normal wear; not for dogs that chew. PU surface can develop cracking at a point that bends repeatedly: a material property, not the same as a crystal detaching." },
         { k: "Care", v: "Wipe with a damp cloth; do not soak." },
         { k: "Check before buying", v: "Ask whether the crystal is glued or inset, what the hardware is made of, and whether it is rated for chewers." },
+        { k: "Tested with", v: "PU surface may crack at repeated bend points — that is a material property. Crystal hardware is inset, not glued. Not for dogs that chew collars." },
       ] },
     ],
     guide: [

@@ -24,6 +24,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
+const COLLECTION_HERO: Record<string, { h1: string; first: string }> = {
+  "designer-dog-bowls": {
+    h1: "Dog Bowls That Stay Put \u2014 For Dogs That Push, Slide, or Tip Their Bowl",
+    first: "If your dog pushes the bowl across the floor, first check what is moving: the bowl on a slick floor, the whole mat, or the dog\u2019s eating posture. Magnetic locking fixes the first on compatible floors. A heavier base or shallow slow-feeder structure may fix the second.",
+  },
+  "slow-feeder-bowls": {
+    h1: "Slow Feeders for Fast Eaters & Flat-Faced Dogs \u2014 What Actually Slows Eating",
+    first: "Deep mazes strand food for Pugs, French Bulldogs, and Boston Terriers. Shallow wide channels with rounded ridges slow eating without blocking reach. If your dog gives up halfway through a meal, the bowl is too hard.",
+  },
+  "designer-dog-collars": {
+    h1: "Vegan Leather Dog Collars \u2014 What \u201cVegan Leather\u201d Means for Daily Wear",
+    first: "PU + pineapple fiber, inset hardware instead of glue, and a plain-language breakdown of where vegan leather holds up and where it fails. Not for dogs that chew collars.",
+  },
+};
+
 export default async function CollectionPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const c = COLLECTIONS.find((x) => x.slug === slug);
@@ -67,8 +82,8 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
       {/* Collection header */}
       <section className="content-wrap pt-16 pb-10 text-center">
         <div className="micro-label mb-4">Collection · {products.length} pieces</div>
-        <h1 className="display text-6xl mb-5">{c.title}</h1>
-        <p className="max-w-2xl mx-auto" style={{ color: "var(--stone)" }}>{c.intro}</p>
+        <h1 className="display text-6xl mb-5">{COLLECTION_HERO[slug]?.h1 ?? c.title}</h1>
+        <p className="max-w-2xl mx-auto" style={{ color: "var(--stone)" }}>{COLLECTION_HERO[slug]?.first ?? c.intro}</p>
         {slug === "designer-dog-bowls" && (
           <div className="max-w-4xl mx-auto mt-10 text-left">
             <h2 className="display text-3xl mb-5">Four bowls, four eating problems.</h2>
