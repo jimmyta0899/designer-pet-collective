@@ -265,7 +265,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
       {
         "slot": "产品",
-        "path": "/products/N097-info.png",
+        "path": "/products/N097-info.webp",
         "alt": "The four Landform bowls side by side, low to tall"
       },
       {
@@ -543,7 +543,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
       {
         "slot": "产品",
-        "path": "/products/N024-combo-set.png",
+        "path": "/products/N024-combo-set.webp",
         "alt": "Landform refill matrix, each bowl with its PP, silicone or stainless refill"
       },
       {
@@ -818,7 +818,7 @@ export const LANDING_PAGES: LandingPage[] = [
     "images": [
       {
         "slot": "首屏 hero",
-        "path": "/products/N024-combo-set.png",
+        "path": "/products/N024-combo-set.webp",
         "alt": "Landform refill matrix showing each bowl with its PP, silicone or stainless refill"
       },
       {
@@ -1603,7 +1603,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
       {
         "slot": "产品",
-        "path": "/products/N024-combo-set.png",
+        "path": "/products/N024-combo-set.webp",
         "alt": "Landform refill matrix: PP, silicone and stainless options"
       },
       {

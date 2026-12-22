@@ -53,7 +53,7 @@ export const USE_STEP_IMAGES: string[] = [
   "/videos/steps/step-1.jpg",
   "/videos/steps/step-2.jpg",
   "/videos/steps/step-3.jpg",
-  "/products/N005-lake.png",
+  "/products/N005-lake.webp",
   "/videos/steps/step-5.jpg",
   "/gallery/17.webp",
 ];
