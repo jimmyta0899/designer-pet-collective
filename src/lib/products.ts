@@ -33,6 +33,8 @@ export type Product = {
   question: string;
   specs: { label: string; value: string }[];
   faq: { q: string; a: string }[];
+  /** Pack3 fact block: mechanism / suitable / boundary / care rows. */
+  factBlock?: { title: string; rows: { k: string; v: string }[] }[];
   images: { src: string; alt: string }[];
   /** SEO title (≤60 chars). Rendered as an absolute title, no store suffix added. */
   metaTitle?: string;
@@ -133,6 +135,17 @@ export const PRODUCTS: Product[] = [
     ],
 
     copy: "A magnetic dog bowl that borrows its shape from eroded rock: the ridged surface is a slow feeder in the literal sense — food has to be worked out of the grooves, so a fast eater slows down without a puzzle gimmick. The bowl sits on the Magnet Square base — the square magnetic base every Landform bowl shares.",
+
+    factBlock: [
+      { title: "Magnetic locking: what it fixes and what it does not", rows: [
+        { k: "How it holds", v: "Neodymium magnets in the bowl base lock vertically to the centre of the mat; it does not rely on a thin silicone ring on the bowl bottom." },
+        { k: "Floors", v: "Hardwood, tile and low-pile carpet." },
+        { k: "Not for / boundary", v: "On high-pile carpet the mat thickness weakens the magnetic hold. If your dog drags the whole mat rather than sliding the bowl on it, magnets do not stop the mat." },
+        { k: "vs a regular non-slip bowl", v: "Most non-slip bowls add friction with a silicone or rubber ring; that fails on wet tile and under a hard push. Magnetism changes the locking mechanism instead of adding friction." },
+        { k: "Care", v: "Bowl is dishwasher-safe; mat wipes clean." },
+        { k: "Specs", v: "14 × 14 × 12.3 cm; 350 ml; PP bowl with ABS magnetic base." },
+      ] },
+    ],
     faq: [
       { q: "What stops the bowl from sliding?", a: "A magnetic base: neodymium magnets in the bowl base lock onto the centre of the mat. It does not rely on a thin silicone ring on the bowl bottom." },
       { q: "Which floors does it work on?", a: "Hardwood, tile and low-pile carpet. On high-pile carpet the mat thickness weakens the magnetic hold." },
@@ -215,6 +228,15 @@ export const PRODUCTS: Product[] = [
     ],
 
     copy: "Boulder is the low, wide one — a bowl shaped like weathered stone, shallow enough for a cat to eat without pressing its whiskers against the sides. It rides on the Magnet Square base, the same base as the rest of the series, so you can swap bowls without moving it.",
+
+    factBlock: [
+      { title: "Whisker-friendly shape: what it changes", rows: [
+        { k: "Observable behaviour", v: "Cat leaves food around the rim of a deep bowl, drags food out to eat it, or digs its face into the bowl." },
+        { k: "What the bowl shape does", v: "Wide, shallow opening reduces whisker and cheek contact with the walls; the muzzle reaches the food." },
+        { k: "What it does not claim", v: "It is not a treatment for whisker fatigue." },
+        { k: "Specs", v: "22 × 14 × 9.5 cm; 300 ml; PP bowl with ABS magnetic base." },
+      ] },
+    ],
     faq: [
       { q: "Why does my flat-faced cat vomit after eating?", a: "Flat-faced cats such as Persians and Exotic Shorthairs may take in more air and swallow less efficiently. A wide, shallow bowl can make food easier to reach, but recurring vomiting needs veterinary evaluation." },
       { q: "What makes a cat bowl whisker-friendly?", a: "A wide, shallow opening: the cat reaches the food without pressing its whiskers or cheeks against the sides." },
@@ -370,6 +392,16 @@ export const PRODUCTS: Product[] = [
     ],
 
     copy: "Lake is a whisker-friendly cat bowl and slow-feeder plate: a wide, ripple surface that spreads food into shallow pools and makes a fast cat work for each bite. The gentle ridges are whisker-friendly — no narrow tunnel, no pressed whiskers. It sits on the same Magnet Square base as every Landform bowl.",
+
+    factBlock: [
+      { title: "Slow feeding: who it is for and who it is not", rows: [
+        { k: "For", v: "Fast eaters with a normal muzzle, and flat-faced dogs that cannot reach a deep maze." },
+        { k: "Not for", v: "Flat-faced dogs (Pug, French Bulldog, Boston Terrier, English Bulldog) on deep narrow mazes: the muzzle cannot reach the food and food stays in the grooves." },
+        { k: "What flat-faced dogs need instead", v: "Wide, shallow channels with rounded, spaced ridges: reachable slowing rather than maximum difficulty." },
+        { k: "Sign the bowl is too hard", v: "The dog eats half and leaves, food stays in the grooves, or it paws at the bowl." },
+        { k: "Specs", v: "22 × 22 × 3.5 cm; PP bowl with ABS magnetic base." },
+      ] },
+    ],
     faq: [
       { q: "Does a slow feeder prevent GDV?", a: "No. It slows the eating rate, which is one factor discussed with veterinarians; it does not prevent GDV." },
       { q: "Should a Great Dane or other deep-chested dog use a raised bowl?", a: "Not by default. Raised bowls have been linked to higher GDV risk in large and giant breeds; feed at floor level and discuss with your veterinarian." },
@@ -645,6 +677,16 @@ export const PRODUCTS: Product[] = [
     ],
 
     copy: "Most \"crystal\" collars are plastic stones set in glue — they dull, they drop, they photograph like costume jewellery. The European Crystal Collar is MMCHOKK's crystal-set collar, shot on a dachshund for the SS26 lookbook.",
+
+    factBlock: [
+      { title: "Vegan leather: where it holds up and where it fails", rows: [
+        { k: "Outer", v: "PETA-certified vegan leather: PU base with pineapple fiber." },
+        { k: "Crystal setting", v: "Set into brass hardware or inset openings, not glued." },
+        { k: "Durability boundary", v: "Resists tearing in normal wear; not for dogs that chew. PU surface can develop cracking at a point that bends repeatedly: a material property, not the same as a crystal detaching." },
+        { k: "Care", v: "Wipe with a damp cloth; do not soak." },
+        { k: "Check before buying", v: "Ask whether the crystal is glued or inset, what the hardware is made of, and whether it is rated for chewers." },
+      ] },
+    ],
     faq: [
       { q: "What is vegan leather made of here?", a: "PETA-certified vegan leather: a PU base combined with pineapple fiber." },
       { q: "How are the crystals fixed?", a: "Set into brass hardware or inset openings rather than glued." },

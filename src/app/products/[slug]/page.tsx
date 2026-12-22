@@ -307,6 +307,24 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           {/* 6b · brand credibility strip */}
           <Reveal><BrandStrip brand={product.brand} /></Reveal>
 
+          {product.factBlock && product.factBlock.length > 0 && (
+            <Reveal><section className="section">
+              {product.factBlock.map((b) => (
+                <div key={b.title} className="max-w-3xl mb-12">
+                  <h2 className="display text-3xl mb-4">{b.title}</h2>
+                  <table className="w-full text-left"><tbody>
+                    {b.rows.map((r) => (
+                      <tr key={r.k} className="border-b hairline align-top">
+                        <th className="py-3 pr-6 font-medium w-56">{r.k}</th>
+                        <td className="py-3" style={{ color: "var(--stone)" }}>{r.v}</td>
+                      </tr>
+                    ))}
+                  </tbody></table>
+                </div>
+              ))}
+            </section></Reveal>
+          )}
+
           {/* 7 · FAQ + Complete the Look */}
           <Reveal><section className="section">
             <div className="micro-label mb-6">Questions</div>

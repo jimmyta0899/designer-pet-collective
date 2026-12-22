@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { POSTS } from "@/lib/blog";
+import { POSTS, POST_TABLES } from "@/lib/blog";
 import { JOURNAL_POST } from "@/lib/brand-content";
 import { ALL_PRODUCTS } from "@/lib/products";
 import { asset } from "@/lib/assets";
@@ -219,6 +219,24 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
               </section>
             ))}
           </div>
+
+          {(POST_TABLES[post.slug] || []).map((tb, ti) => (
+            <section key={ti} className="mt-12">
+              {tb.title && <h2 className="display text-3xl mb-4">{tb.title}</h2>}
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm border-collapse">
+                  <thead>
+                    <tr>{tb.head.map((h, hi) => <th key={hi} className="py-3 pr-4 border-b hairline font-medium align-bottom">{h}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {tb.rows.map((r, ri) => (
+                      <tr key={ri}>{r.map((c, ci) => <td key={ci} className="py-3 pr-4 border-b hairline align-top" style={{ color: "var(--stone)" }}>{c}</td>)}</tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          ))}
 
           {steps.length > 0 && (
             <section className="mt-14 pt-10 border-t hairline">
