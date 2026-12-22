@@ -35,6 +35,8 @@ export type Product = {
   faq: { q: string; a: string }[];
   /** Pack3 fact block: mechanism / suitable / boundary / care rows. */
   factBlock?: { title: string; rows: { k: string; v: string }[] }[];
+  /** MD-mandated H2 answer blocks (pack1 3.1-3.5 / pack2). */
+  guide?: { h: string; p: string }[];
   images: { src: string; alt: string }[];
   /** SEO title (≤60 chars). Rendered as an absolute title, no store suffix added. */
   metaTitle?: string;
@@ -146,7 +148,17 @@ export const PRODUCTS: Product[] = [
         { k: "Specs", v: "14 × 14 × 12.3 cm; 350 ml; PP bowl with ABS magnetic base." },
       ] },
     ],
+    guide: [
+        { h: "Why dogs push bowls", p: "Dogs push bowls because the bowl moves before the food does. On a smooth floor a light bowl slides easily; a dog that eats with its whole body keeps pushing until it reaches the wall. The floor is the first thing to check, and the bowl base is the second." },
+        { h: "How magnetic bowls stay in place", p: "A magnetic base puts magnets in the bowl base and a steel centre in the mat. The bowl locks vertically to the mat instead of relying on friction. It holds on hardwood, tile and low-pile carpet; the hold weakens on high-pile carpet, and it does not stop a dog dragging the whole mat." },
+        { h: "Which dogs benefit most", p: "Dogs that slide the bowl across a hard floor or a flat mat, including strong eaters that use their whole body. It is not the right fix for a dog that drags the mat, or one that pushes because eating at floor level is uncomfortable." },
+        { h: "Wind Erosion vs standard bowl", p: "A standard non-slip bowl adds friction with a silicone or rubber ring. A magnetic bowl changes the locking mechanism: the bowl is held to the mat by magnets rather than grip alone. For the full comparison, see [Magnetic vs heavy ceramic vs rubber-base bowl](/blogs/guides/magnetic-bowl-vs-heavy-ceramic-vs-rubber-base)." },
+    ],
     faq: [
+      { q: "Do magnetic bowls work on any floor?", a: "Magnetic locking works on hardwood, tile and low-pile carpet. On high-pile carpet the mat thickness weakens the hold." },
+      { q: "Can a strong dog still move a magnetic bowl?", a: "The magnet holds the bowl to the mat; it is not a lock. A determined dog can lift the bowl, and no magnet stops a dog dragging the whole mat." },
+      { q: "Is a magnetic bowl safe for dogs that chew?", a: "The bowl is PP and the base is ABS with magnets sealed inside. If your dog chews bowls, check the base for damage and replace it; a magnetic bowl is not a chew toy." },
+      { q: "Does the magnet affect food safety?", a: "The magnets sit in the ABS base, separate from the PP bowl that holds the food." },
       { q: "What stops the bowl from sliding?", a: "A magnetic base: neodymium magnets in the bowl base lock onto the centre of the mat. It does not rely on a thin silicone ring on the bowl bottom." },
       { q: "Which floors does it work on?", a: "Hardwood, tile and low-pile carpet. On high-pile carpet the mat thickness weakens the magnetic hold." },
       { q: "What does it not solve?", a: "It holds the bowl on the mat. If your dog drags the whole mat, or pushes because eating at floor level is uncomfortable, the magnet does not fix that." },
@@ -237,7 +249,16 @@ export const PRODUCTS: Product[] = [
         { k: "Specs", v: "22 × 14 × 9.5 cm; 300 ml; PP bowl with ABS magnetic base." },
       ] },
     ],
+    guide: [
+        { h: "What whisker fatigue actually is", p: "Whisker fatigue is often described as over-stimulation from whiskers pressing against a bowl wall. Whether it is a distinct condition is still debated. What is observable is that some cats leave food around the rim or drag it out of a deep bowl." },
+        { h: "Why flat-faced cats need a different bowl shape", p: "Persians, Exotic Shorthairs and British Shorthairs have shorter muzzles. A deep narrow bowl forces the muzzle and whiskers against the sides; a wide shallow bowl lets the cat reach the food without that contact." },
+        { h: "A shallow, wide bowl for flat-faced cats: what the shape changes", p: "This bowl is 22 cm wide and 9.5 cm tall with a 300 ml capacity: the opening is wide and shallow rather than deep and narrow. It changes reach and whisker contact; it does not treat a medical condition." },
+        { h: "Whisker-friendly bowl vs standard cat bowl", p: "A standard deep bowl puts walls close to the whiskers. A wide shallow bowl reduces rim-to-whisker contact and makes food easier to reach. See [How to choose a whisker-friendly cat bowl](/blogs/guides/how-to-choose-a-whisker-friendly-cat-bowl-for-a-flat-faced-cat)." },
+    ],
     faq: [
+      { q: "What bowl shape do Persian, Exotic Shorthair and British Shorthair cats need?", a: "A wide, shallow bowl so the muzzle reaches the food without pressing the whiskers or cheeks against the sides." },
+      { q: "Why does my flat-faced cat vomit after eating?", a: "Flat-faced cats may take in more air and swallow less efficiently. A wide shallow bowl can make food easier to reach, but recurring vomiting needs veterinary evaluation." },
+      { q: "Is whisker fatigue a diagnosed condition?", a: "Whether whisker fatigue is a distinct condition is still debated. What is observable is that some cats leave food around the rim of a deep bowl or drag it onto the floor; a wide, shallow bowl reduces rim-to-whisker contact." },
       { q: "Why does my flat-faced cat vomit after eating?", a: "Flat-faced cats such as Persians and Exotic Shorthairs may take in more air and swallow less efficiently. A wide, shallow bowl can make food easier to reach, but recurring vomiting needs veterinary evaluation." },
       { q: "What makes a cat bowl whisker-friendly?", a: "A wide, shallow opening: the cat reaches the food without pressing its whiskers or cheeks against the sides." },
       { q: "Is whisker fatigue a diagnosed condition?", a: "Whether whisker fatigue is a distinct condition is still debated. What is observable is that some cats leave food around the rim of a deep bowl or drag it onto the floor; a wide, shallow bowl reduces rim-to-whisker contact." },
@@ -402,7 +423,22 @@ export const PRODUCTS: Product[] = [
         { k: "Specs", v: "22 × 22 × 3.5 cm; PP bowl with ABS magnetic base." },
       ] },
     ],
+    guide: [
+        { h: "What makes a slow feeder work", p: "A slow feeder adds structure between the dog and the food: ridges, cones or channels. The dog has to work each bite out, so a meal that vanished in seconds takes minutes. A bowl the dog cannot reach into does not slow eating; it stops it." },
+        { h: "Which dogs need a slow feeder", p: "Fast eaters, including large breed dogs that gulp food, and flat-faced dogs that cannot reach into a deep maze. For flat-faced dogs the structure has to be shallow, wide and reachable: deep narrow channels strand food and the dog gives up." },
+        { h: "Slow feeder vs regular bowl", p: "A regular bowl allows one big mouthful per scoop. A slow feeder spreads the food across ridges so the dog takes smaller amounts and swallows less air per bite. It is not a treatment for any medical condition." },
+        { h: "How to introduce a slow feeder", p: "Start with a thin layer of food so the dog gets an easy win. Give it several days, feed the same amount and only spread it out. If the dog leaves food or paws at the bowl, the bowl is too hard; switch to a shallower, wider pattern." },
+        { h: "Why raised bowls are not recommended for deep-chested breeds", p: "For deep-chested breeds, raised bowls have been linked to higher GDV risk. Unless your veterinarian specifically recommends a raised bowl, feed at floor level and use a slow feeder to change eating mechanics." },
+        { h: "Why flat-faced dogs swallow air when they eat", p: "Short-muzzled breeds have crowded nasal and oral passages, so they take in more air while eating. A slow feeder reduces the air swallowed per bite; it is not a treatment for BOAS, and regurgitation or vomiting needs veterinary discussion." },
+    ],
     faq: [
+      { q: "How does a slow feeder work?", a: "It puts ridges or channels between the dog and the food, so the dog works each bite out and eats more slowly." },
+      { q: "Which dogs need a slow feeder?", a: "Fast eaters, including large breed dogs, and flat-faced dogs that cannot reach a deep maze. Flat-faced dogs need shallow, wide, reachable channels." },
+      { q: "Does a slow feeder prevent GDV?", a: "No. It slows eating rate, which is one factor discussed with veterinarians; it does not prevent GDV." },
+      { q: "Is a slow feeder enough for a Pug with BOAS?", a: "No. It changes eating mechanics by reducing how much air is swallowed per bite; BOAS management needs veterinary care." },
+      { q: "Why does my French Bulldog regurgitate after eating?", a: "Flat-faced breeds may swallow more air and have less coordinated swallowing. A slow feeder reduces the volume swallowed at once, as part of a plan discussed with your veterinarian." },
+      { q: "Is a slow feeder safe for a Dachshund or Corgi?", a: "A slow feeder at floor level changes eating mechanics without raising the neck. It does not treat IVDD; if your dog has back problems, follow your veterinarian's advice." },
+      { q: "Does a raised bowl help with degenerative myelopathy or hip dysplasia?", a: "There is no evidence that a raised bowl treats either condition. A raised bowl may reduce repeated joint flexion during meals for some dogs with diagnosed joint disease; height should be individualized. Ask your veterinarian." },
       { q: "Does a slow feeder prevent GDV?", a: "No. It slows the eating rate, which is one factor discussed with veterinarians; it does not prevent GDV." },
       { q: "Should a Great Dane or other deep-chested dog use a raised bowl?", a: "Not by default. Raised bowls have been linked to higher GDV risk in large and giant breeds; feed at floor level and discuss with your veterinarian." },
       { q: "Why does my French Bulldog regurgitate after eating?", a: "Flat-faced breeds may swallow more air and have less coordinated swallowing. A slow feeder reduces the volume swallowed at once, as part of a plan discussed with your veterinarian." },
@@ -687,7 +723,17 @@ export const PRODUCTS: Product[] = [
         { k: "Check before buying", v: "Ask whether the crystal is glued or inset, what the hardware is made of, and whether it is rated for chewers." },
       ] },
     ],
+    guide: [
+        { h: "What PETA certification means for a pet collar", p: "PETA-certified means the collar uses no animal materials. Here the band is vegan leather: a PU base combined with pineapple fiber. It says what the collar is made of, not that it is indestructible." },
+        { h: "PU synthetic leather vs genuine leather for dogs", p: "PU is a synthetic surface on a backing. It can develop fine cracking at a point that bends repeatedly, such as around the buckle. That is a material property; a crystal that detaches is a separate design failure." },
+        { h: "Czech Preciosa crystal: why it is used and how it is secured", p: "Czech Preciosa crystal is cut glass with sharp light return. The crystals here are set into brass hardware or inset openings rather than glued, so the fixing is mechanical." },
+        { h: "Pineapple fiber: what it is and why it is used in pet accessories", p: "Pineapple fiber is a plant fiber used in the vegan leather blend with PU. It adds texture to the surface. It does not make the collar chew-proof." },
+    ],
     faq: [
+      { q: "What is vegan leather made of here?", a: "PETA-certified vegan leather: a PU base combined with pineapple fiber." },
+      { q: "Is vegan leather safe for dogs?", a: "The band is made without animal materials. It is not for dogs that chew collars; check the band and hardware regularly." },
+      { q: "How are the crystals fixed?", a: "Set into brass hardware or inset openings rather than glued." },
+      { q: "Where can it fail?", a: "PU can develop surface cracking at a spot that bends repeatedly, which is a material property. A crystal that detaches is a design failure." },
       { q: "What is vegan leather made of here?", a: "PETA-certified vegan leather: a PU base combined with pineapple fiber." },
       { q: "How are the crystals fixed?", a: "Set into brass hardware or inset openings rather than glued." },
       { q: "Where can it fail?", a: "PU can develop surface cracking at a spot that bends repeatedly — that is a material property. A crystal that detaches is a design failure. It is not for dogs that chew collars." },

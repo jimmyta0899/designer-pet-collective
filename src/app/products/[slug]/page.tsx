@@ -325,6 +325,17 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             </section></Reveal>
           )}
 
+          {product.guide && product.guide.length > 0 && (
+            <Reveal><section className="section">
+              {product.guide.map((g) => (
+                <div key={g.h} className="max-w-3xl mb-10">
+                  <h2 className="display text-3xl mb-3">{g.h}</h2>
+                  <p className="leading-[1.8]" style={{ color: "var(--stone)" }}>{g.p}</p>
+                </div>
+              ))}
+            </section></Reveal>
+          )}
+
           {/* 7 · FAQ + Complete the Look */}
           <Reveal><section className="section">
             <div className="micro-label mb-6">Questions</div>
