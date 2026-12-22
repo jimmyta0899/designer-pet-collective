@@ -84,8 +84,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "wind-erosion-slow-feeder-dog-bowl",
     name: "Magnetic Wind Erosion Bowl",
-    metaTitle: "Magnetic Wind Erosion Bowl — Slow Feeder | RowRowland",
-    metaDescription: "Magnetic Wind Erosion Bowl, $79.99. Eroded ridges slow fast eaters; wide and shallow, whisker-friendly. One Magnet Square base, swap the bowl.",
+    metaTitle: "Magnetic Dog Bowl That Stays Put on Hardwood & Tile — For Dogs That Push Bowls",
+    metaDescription: "Locks to a mat with a magnetic base, not a glued silicone ring. Works on hardwood, tile, and low-pile carpet. Does not stop a dog from dragging the whole mat.",
     brand: "RowRowland",
     series: "Landform Series",
     price: 79.99,
@@ -134,6 +134,9 @@ export const PRODUCTS: Product[] = [
 
     copy: "A magnetic dog bowl that borrows its shape from eroded rock: the ridged surface is a slow feeder in the literal sense — food has to be worked out of the grooves, so a fast eater slows down without a puzzle gimmick. The bowl sits on the Magnet Square base — the square magnetic base every Landform bowl shares.",
     faq: [
+      { q: "What stops the bowl from sliding?", a: "A magnetic base: neodymium magnets in the bowl base lock onto the centre of the mat. It does not rely on a thin silicone ring on the bowl bottom." },
+      { q: "Which floors does it work on?", a: "Hardwood, tile and low-pile carpet. On high-pile carpet the mat thickness weakens the magnetic hold." },
+      { q: "What does it not solve?", a: "It holds the bowl on the mat. If your dog drags the whole mat, or pushes because eating at floor level is uncomfortable, the magnet does not fix that." },
       { q: "How does this bowl help with whisker fatigue?", a: "It is wide and shallow, so a cat's whiskers do not press against the sides while eating — unlike a deep, narrow bowl." },
       { q: "Does it fit the other Landform bowls?", a: "Yes. Every Landform bowl shares one Magnet Square base. Swap Wind Erosion for Boulder, Volcano or Lake without buying a new base." },
       { q: "Is the bowl replaceable?", a: "Yes. One Magnet Square base takes multiple bowls — snap on the food bowl, or swap in a water bowl. Buyers note a water bowl is included." },
@@ -164,8 +167,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "giant-rock-cat-bowl",
     name: "Magnetic Boulder Bowl",
-    metaTitle: "Magnetic Boulder Bowl — Low, Wide | RowRowland",
-    metaDescription: "Magnetic Boulder Bowl, $81.99. Low and wide, whisker-friendly, on the Magnet Square magnetic base. Swap the bowl, keep the base.",
+    metaTitle: "Whisker-Friendly Cat Bowl — Wide, Shallow Shape Without the Diagnosis Debate",
+    metaDescription: "Some cats leave food around the rim of a deep bowl or drag food onto the floor. A wide, shallow bowl removes rim-to-whisker contact. Whether “whisker fatigue” is a condition is still debated; the ergonomic case does not depend on it.",
     brand: "RowRowland",
     series: "Landform Series",
     price: 81.99,
@@ -213,6 +216,8 @@ export const PRODUCTS: Product[] = [
 
     copy: "Boulder is the low, wide one — a bowl shaped like weathered stone, shallow enough for a cat to eat without pressing its whiskers against the sides. It rides on the Magnet Square base, the same base as the rest of the series, so you can swap bowls without moving it.",
     faq: [
+      { q: "What makes a cat bowl whisker-friendly?", a: "A wide, shallow opening: the cat reaches the food without pressing its whiskers or cheeks against the sides." },
+      { q: "Is whisker fatigue a diagnosed condition?", a: "Whether whisker fatigue is a distinct condition is still debated. What is observable is that some cats leave food around the rim of a deep bowl or drag it onto the floor; a wide, shallow bowl reduces rim-to-whisker contact." },
       { q: "What is Boulder?", a: "A piece of the RowRowland Landform Series — a magnetic, modular feeding system by designer Wang Yuan." },
       { q: "Is it a slow feeder?", a: "No. The Landform bowls are wide and shallow by design, not a slow feeder." },
       { q: "How does the Magnet Square base work?", a: "Every Landform bowl snaps onto one Magnet Square base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
@@ -317,8 +322,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "lake-slow-feeder-cat-bowl",
     name: "Magnetic Lake Bowl",
-    metaTitle: "Slow Feeder Cat Bowl — Whisker-Friendly | RowRowland",
-    metaDescription: "Slow feeder cat bowl, $85.99: a whisker-friendly bowl with a wide ripple plate, on the Magnet Square magnetic base. Swap the bowl, keep the base.",
+    metaTitle: "Slow Feeder for Dogs That Gulp — Shallow Channels for Flat-Faced Breeds",
+    metaDescription: "For fast eaters with normal muzzles and for flat-faced dogs that cannot reach a deep maze. Wide, shallow channels with rounded ridges. If your dog leaves food in a deep slow feeder, the bowl is too hard — not the dog.",
     brand: "RowRowland",
     series: "Landform Series",
     price: 85.99,
@@ -365,6 +370,8 @@ export const PRODUCTS: Product[] = [
 
     copy: "Lake is a whisker-friendly cat bowl and slow-feeder plate: a wide, ripple surface that spreads food into shallow pools and makes a fast cat work for each bite. The gentle ridges are whisker-friendly — no narrow tunnel, no pressed whiskers. It sits on the same Magnet Square base as every Landform bowl.",
     faq: [
+      { q: "Which dogs is this slow feeder for?", a: "Fast eaters with a normal muzzle, and flat-faced dogs such as Pugs, French Bulldogs, Boston Terriers and English Bulldogs that cannot reach into a deep maze." },
+      { q: "Why do flat-faced dogs fail with deep maze bowls?", a: "Their muzzle cannot navigate deep, narrow channels; food stays in the grooves and the dog gives up. Wide shallow channels with rounded, spaced ridges make the food reachable so eating slows without frustration." },
       { q: "What is Lake?", a: "The Magnetic Lake Bowl — a magnetic modular slow-feeder plate in the RowRowland Landform Series, made for cats and dogs." },
       { q: "Does it work for dogs too?", a: "Yes — the store listing describes it as a cat-and-dog magnetic modular slow-feeder plate." },
       { q: "How does the Magnet Square base work?", a: "Every Landform bowl snaps onto one Magnet Square base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
@@ -602,8 +609,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "european-crystal-dog-collar",
     name: "European Crystal Collar",
-    metaTitle: "Crystal Dog Collar — PETA-Certified | MMCHOKK",
-    metaDescription: "Crystal dog collar — a PETA-certified dog collar in hand-set European crystal, vegan, no animal materials. Triple-electroplated hardware.",
+    metaTitle: "Vegan Leather Dog Collar — Where It Holds Up and Where It Fails",
+    metaDescription: "PU + pineapple fiber, crystal set in brass hardware instead of glue. Explains PU bend-point cracking and why inset hardware matters. Not for dogs that chew collars.",
     h1: "Crystal Dog Collar",
     brand: "MMCHOKK",
     series: "Crystal Collection",
@@ -632,6 +639,9 @@ export const PRODUCTS: Product[] = [
 
     copy: "Most \"crystal\" collars are plastic stones set in glue — they dull, they drop, they photograph like costume jewellery. The European Crystal Collar is MMCHOKK's crystal-set collar, shot on a dachshund for the SS26 lookbook.",
     faq: [
+      { q: "What is vegan leather made of here?", a: "PETA-certified vegan leather: a PU base combined with pineapple fiber." },
+      { q: "How are the crystals fixed?", a: "Set into brass hardware or inset openings rather than glued." },
+      { q: "Where can it fail?", a: "PU can develop surface cracking at a spot that bends repeatedly — that is a material property. A crystal that detaches is a design failure. It is not for dogs that chew collars." },
       { q: "What is the European Crystal Collar?", a: "A crystal-set collar from MMCHOKK's Crystal Collection, shown in the brand's Spring Summer 2026 lookbook." },
       { q: "Is it for dogs or cats?", a: "It is photographed on both a dachshund and an Abyssinian cat." },
       { q: "What are the stones?", a: "The brand's source copy does not state stone type or setting, so we don't claim \"hand-set\" or a crystal grade." },

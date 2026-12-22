@@ -15,11 +15,10 @@ const LANDING_SLUGS = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://thecomplexion.com";
-  const now = new Date();
 
-  const entry = (path: string, priority: number) => ({
+  const entry = (path: string, priority: number, lastModified?: string) => ({
     url: `${base}${path}`,
-    lastModified: now,
+    ...(lastModified ? { lastModified } : {}),
     priority,
   });
 
@@ -31,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...LISTED_PRODUCTS.map((p) => entry(`/products/${p.slug}/`, 0.8)),
     ...COLLECTIONS.filter((c) => collectionHasProducts(c.slug)).map((c) => entry(`/collections/${c.slug}/`, 0.7)),
     ...BRAND_SLUGS.map((b) => entry(`/brands/${b}/`, 0.7)),
-    ...POSTS.map((p) => entry(`/blogs/guides/${p.slug}/`, 0.5)),
+    ...POSTS.map((p) => entry(`/blogs/guides/${p.slug}/`, 0.5, p.date)),
     ...PAGE_SLUGS.map((p) => entry(`/pages/${p}/`, 0.4)),
     ...LANDING_SLUGS.map((p) => entry(`/${p}/`, 0.6)),
   ];
