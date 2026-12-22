@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import type { Product } from "@/lib/products";
+import { imgDims } from "@/lib/image-dims";
 
 export default function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
   return (
     <Link href={`/products/${product.slug}`} className="group block" data-reveal-child={index}>
       <div className="relative aspect-[4/5] overflow-hidden" style={{ background: "var(--surface-alt)" }}>
         <img
+          {...imgDims(product.images[0].src)}
           src={product.images[0].src}
           alt={product.images[0].alt}
           loading="lazy"

@@ -8,6 +8,7 @@ import { ALL_PRODUCTS } from "@/lib/products";
 import { asset } from "@/lib/assets";
 import ProductCard from "@/components/ProductCard";
 import Reveal from "@/components/Reveal";
+import { imgDims } from "@/lib/image-dims";
 
 const FIELD_NOTE_SLUG = "energy-island-with-lululemon";
 const IMAGE_ALT = "Field note photograph from the collaboration";
@@ -101,7 +102,7 @@ function FieldNote() {
           {images[0] && (
             <Reveal>
               <figure className="fn-figure mb-12">
-                <img src={asset(images[0].src)} alt={images[0].alt} className="fn-image" />
+                <img {...imgDims(images[0].src)} src={asset(images[0].src)} alt={images[0].alt} className="fn-image" />
                 <figcaption className="micro-label mt-3">Energy Island, 2026</figcaption>
               </figure>
             </Reveal>
@@ -124,7 +125,7 @@ function FieldNote() {
           {images.slice(1).map((im, i) => (
             <Reveal key={i}>
               <figure className="fn-figure mt-12">
-                <img src={asset(im.src)} alt={im.alt} className="fn-image" />
+                <img {...imgDims(im.src)} src={asset(im.src)} alt={im.alt} className="fn-image" />
               </figure>
             </Reveal>
           ))}
@@ -207,7 +208,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
           {post.hero && (
             <figure className="mb-12">
-              <img src={asset(post.hero.src)} alt={post.hero.alt} className="w-full h-auto" loading="eager" />
+              <img {...imgDims(post.hero.src)} src={asset(post.hero.src)} alt={post.hero.alt} className="w-full h-auto" loading="eager" />
             </figure>
           )}
 

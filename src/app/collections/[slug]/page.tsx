@@ -5,6 +5,7 @@ import Reveal from "@/components/Reveal";
 import CollectionBrowser from "@/components/CollectionBrowser";
 import { COLLECTIONS } from "@/lib/site";
 import { anyByCollection, collectionHasProducts, getAnyProduct } from "@/lib/products";
+import { imgDims } from "@/lib/image-dims";
 
 export function generateStaticParams() {
   return COLLECTIONS.map((c) => ({ slug: c.slug }));
@@ -143,7 +144,7 @@ If you want to understand what to look for and why, the guide covers the shapes 
               <Link href="/blogs/guides/slow-feeder-bowl-for-fast-eating-dogs" className="text-sm underline underline-offset-4">Read the guide →</Link>
             </div>
             <div className="aspect-[16/10] overflow-hidden">
-              <img src={products[0].images[0].src} alt={`${products[0].name} detail`} loading="lazy" className="w-full h-full object-cover" />
+              <img {...imgDims(products[0].images[0].src)} src={products[0].images[0].src} alt={`${products[0].name} detail`} loading="lazy" className="w-full h-full object-cover" />
             </div>
           </div>
         </div>

@@ -14,6 +14,7 @@ const UsageClips = dynamic(() => import("@/components/UsageClips"));
 import MagneticSquares from "@/components/MagneticSquares";
 import BuyerPhotos from "@/components/BuyerPhotos";
 import { SizeGuideButton } from "@/components/SizeGuide";
+import { imgDims } from "@/lib/image-dims";
 
 export function generateStaticParams() {
   return LISTED_PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -120,7 +121,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <div className="grid md:grid-cols-2 gap-10 md:gap-16">
           <div>
             <div className="aspect-[4/5] overflow-hidden" style={{ background: "var(--sand)" }}>
-              <img src={product.images[0].src} alt={product.images[0].alt} loading="eager" fetchPriority="high" className="w-full h-full object-cover" />
+              <img {...imgDims(product.images[0].src)} src={product.images[0].src} alt={product.images[0].alt} loading="eager" fetchPriority="high" className="w-full h-full object-cover" />
             </div>
             {product.images.length > 1 && (
               <div className="gallery-rail">
@@ -130,7 +131,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                     desktop keeps the 3-column grid. */}
                 {product.images.slice(1).map((im, i) => (
                   <div key={i} className="gallery-thumb aspect-square overflow-hidden" style={{ background: "var(--sand)" }}>
-                    <img src={im.src} alt={im.alt} loading="lazy" className="w-full h-full object-cover" />
+                    <img {...imgDims(im.src)} src={im.src} alt={im.alt} loading="lazy" className="w-full h-full object-cover" />
                   </div>
                 ))}
               </div>
@@ -153,7 +154,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   you can actually reach. Sparkle that holds, made for real walks.</p>
               </div>
               <div className="aspect-[4/5] max-h-[480px]">
-                <img src={product.images[0].src} alt={`${product.name} crystal detail`} className="w-full h-full object-cover" style={{ background: "#2A2621" }} />
+                <img {...imgDims(product.images[0].src)} src={product.images[0].src} alt={`${product.name} crystal detail`} className="w-full h-full object-cover" style={{ background: "#2A2621" }} />
               </div>
             </div>
           </section>
@@ -190,7 +191,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           {/* 2 · pain point */}
           <Reveal><section className="section-sm grid md:grid-cols-2 gap-12 items-center">
             <div className="aspect-[16/10] overflow-hidden order-2 md:order-1" style={{ background: "var(--sand)" }}>
-              <img src={product.images[0].src} alt={`${product.name} in use`} loading="lazy" className="w-full h-full object-cover" />
+              <img {...imgDims(product.images[0].src)} src={product.images[0].src} alt={`${product.name} in use`} loading="lazy" className="w-full h-full object-cover" />
             </div>
             <div className="order-1 md:order-2">
               <div className="micro-label mb-4">The problem</div>
@@ -227,7 +228,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               </p>
             </div>
             <div className="aspect-[16/10] overflow-hidden" style={{ background: "var(--sand)" }}>
-              <img src={product.images[0].src} alt={`${product.name} design detail`} loading="lazy" className="w-full h-full object-cover" />
+              <img {...imgDims(product.images[0].src)} src={product.images[0].src} alt={`${product.name} design detail`} loading="lazy" className="w-full h-full object-cover" />
             </div>
           </section></Reveal>
 
