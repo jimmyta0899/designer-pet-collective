@@ -37,6 +37,10 @@ const COLLECTION_HERO: Record<string, { h1: string; first: string }> = {
     h1: "Vegan Leather Dog Collars \u2014 What \u201cVegan Leather\u201d Means for Daily Wear",
     first: "PU + pineapple fiber, inset hardware instead of glue, and a plain-language breakdown of where vegan leather holds up and where it fails. Not for dogs that chew collars.",
   },
+  "designer-cat-bowls": {
+    h1: "Whisker-Friendly & Flat-Faced Cat Bowls \u2014 What Bowl Shape Changes",
+    first: "Wide, shallow bowls reduce rim-to-whisker contact and make food easier to reach for flat-faced cats. Whether \u201cwhisker fatigue\u201d is a distinct condition is still debated; the ergonomic case for bowl shape does not depend on that debate.",
+  },
 };
 
 export default async function CollectionPage({ params }: { params: Promise<{ slug: string }> }) {

@@ -407,7 +407,7 @@ export const PRODUCTS: Product[] = [
       { name: "Purple", hex: "#9B8EC4" },
       { name: "Black", hex: "#262626" },
     ],
-    collections: ["designer-dog-bowls", "slow-feeder-bowls"],
+    collections: ["designer-dog-bowls", "slow-feeder-bowls", "designer-cat-bowls"],
     keyword: "whisker friendly cat bowl",
     question: "cat eats too fast",
     specs: [

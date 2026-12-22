@@ -85,6 +85,19 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           additionalProperty: [
             ...(product.capacity ? [{ "@type": "PropertyValue", name: "Capacity", value: product.capacity }] : []),
             ...(product.dimensions ? [{ "@type": "PropertyValue", name: "Dimensions", value: product.dimensions }] : []),
+            ...(product.slug === "wind-erosion-slow-feeder-dog-bowl"
+              ? [
+                  { "@type": "PropertyValue", name: "Base", value: "Magnetic base (ABS base with magnets)" },
+                  { "@type": "PropertyValue", name: "Opening", value: "14 cm" },
+                  { "@type": "PropertyValue", name: "Height", value: "12.3 cm" },
+                ]
+              : []),
+            ...(product.slug === "lake-slow-feeder-cat-bowl"
+              ? [
+                  { "@type": "PropertyValue", name: "Function", value: "Slow feeder" },
+                  { "@type": "PropertyValue", name: "Ridge design", value: "Shallow wide channels with rounded ridges" },
+                ]
+              : []),
           ],
         }
       : {}),

@@ -42,8 +42,9 @@ export const POSTS: Post[] = [
     ],
     products: ["wind-erosion-slow-feeder-dog-bowl", "lake-slow-feeder-cat-bowl"],
     readNext: [
-      { label: "Magnetic vs heavy ceramic vs rubber-base bowl", href: "/blogs/guides/magnetic-bowl-vs-heavy-ceramic-vs-rubber-base" },
-      { label: "How to pick a bowl that won't slide", href: "/blogs/guides/how-to-pick-a-bowl-that-wont-slide-across-the-floor" },
+      { label: "Magnetic dog bowls collection", href: "/collections/designer-dog-bowls" },
+      { label: "Wind Erosion magnetic bowl", href: "/products/wind-erosion-slow-feeder-dog-bowl" },
+      { label: "Magnetic vs Heavy Ceramic vs Rubber-Base Dog Bowl", href: "/blogs/guides/magnetic-bowl-vs-heavy-ceramic-vs-rubber-base" },
     ],
   },
   {
@@ -66,8 +67,9 @@ export const POSTS: Post[] = [
     ],
     products: ["lake-slow-feeder-cat-bowl"],
     readNext: [
-      { label: "Slow feeders for flat-faced dogs", href: "/blogs/guides/slow-feeders-for-flat-faced-dogs" },
-      { label: "How to slow down a dog that eats too fast", href: "/blogs/guides/how-to-slow-down-a-dog-that-eats-too-fast-step-by-step" },
+      { label: "Slow feeder bowls collection", href: "/collections/slow-feeder-bowls" },
+      { label: "Lake shallow-channel slow feeder", href: "/products/lake-slow-feeder-cat-bowl" },
+      { label: "Slow Feeders for Flat-Faced Dogs", href: "/blogs/guides/slow-feeders-for-flat-faced-dogs" },
     ],
   },
   {
@@ -89,8 +91,9 @@ export const POSTS: Post[] = [
     ],
     products: ["giant-rock-cat-bowl", "lake-slow-feeder-cat-bowl"],
     readNext: [
-      { label: "Whisker fatigue in cats", href: "/blogs/guides/whisker-fatigue-in-cats" },
-      { label: "How to choose a wide, low bowl for a cat", href: "/blogs/guides/how-to-choose-a-wide-low-bowl-for-a-cat-with-whisker-fatigue" },
+      { label: "Whisker-friendly cat bowls collection", href: "/collections/designer-cat-bowls" },
+      { label: "Giant Rock cat bowl", href: "/products/giant-rock-cat-bowl" },
+      { label: "How to Help a Flat-Faced Cat Eat Slower", href: "/blogs/guides/how-to-help-a-flat-faced-cat-eat-slower" },
     ],
   },
   {
@@ -112,8 +115,9 @@ export const POSTS: Post[] = [
     ],
     products: ["european-crystal-dog-collar"],
     readNext: [
-      { label: "Vegan leather dog collar durability", href: "/blogs/guides/vegan-leather-dog-collar-durability" },
-      { label: "Czech crystal dog collar", href: "/blogs/guides/czech-crystal-dog-collar" },
+      { label: "Vegan leather dog collars collection", href: "/collections/designer-dog-collars" },
+      { label: "European Crystal Collar", href: "/products/european-crystal-dog-collar" },
+      { label: "Vegan Leather Dog Collar Durability", href: "/blogs/guides/vegan-leather-dog-collar-durability" },
     ],
   },
   {
@@ -135,8 +139,9 @@ export const POSTS: Post[] = [
     ],
     products: ["lake-slow-feeder-cat-bowl", "wind-erosion-slow-feeder-dog-bowl"],
     readNext: [
-      { label: "Slow feeders for flat-faced dogs", href: "/blogs/guides/slow-feeders-for-flat-faced-dogs" },
-      { label: "How to slow down a dog that eats too fast", href: "/blogs/guides/how-to-slow-down-a-dog-that-eats-too-fast-step-by-step" },
+      { label: "Slow feeder bowls collection", href: "/collections/slow-feeder-bowls" },
+      { label: "Lake shallow-channel slow feeder", href: "/products/lake-slow-feeder-cat-bowl" },
+      { label: "How to Slow Down a Dog That Eats Too Fast", href: "/blogs/guides/how-to-slow-down-a-dog-that-eats-too-fast" },
     ],
   },
   {
@@ -158,8 +163,9 @@ export const POSTS: Post[] = [
     ],
     products: ["wind-erosion-slow-feeder-dog-bowl"],
     readNext: [
-      { label: "Slow feeders for flat-faced dogs", href: "/blogs/guides/slow-feeders-for-flat-faced-dogs" },
-      { label: "How to pick a bowl that won’t slide", href: "/blogs/guides/how-to-pick-a-bowl-that-wont-slide-across-the-floor" },
+      { label: "Magnetic dog bowls collection", href: "/collections/designer-dog-bowls" },
+      { label: "Wind Erosion magnetic bowl", href: "/products/wind-erosion-slow-feeder-dog-bowl" },
+      { label: "How to Stop a Dog Pushing Its Bowl", href: "/blogs/guides/how-to-stop-a-dog-pushing-its-bowl" },
     ],
   },
   {
@@ -181,8 +187,9 @@ export const POSTS: Post[] = [
     ],
     products: ["lake-slow-feeder-cat-bowl"],
     readNext: [
-      { label: "Magnetic vs heavy ceramic vs rubber-base bowl", href: "/blogs/guides/magnetic-bowl-vs-heavy-ceramic-vs-rubber-base" },
-      { label: "Slow feeder bowl for fast-eating dogs", href: "/blogs/guides/slow-feeder-bowl-for-fast-eating-dogs" },
+      { label: "Slow feeder bowls collection", href: "/collections/slow-feeder-bowls" },
+      { label: "Lake shallow-channel slow feeder", href: "/products/lake-slow-feeder-cat-bowl" },
+      { label: "How to Transition a Flat-Faced Dog to a Slow Feeder", href: "/blogs/guides/how-to-transition-a-flat-faced-dog-to-a-slow-feeder" },
     ],
   },
   {
@@ -203,8 +210,9 @@ export const POSTS: Post[] = [
     ],
     products: ["european-crystal-dog-collar"],
     readNext: [
-      { label: "Czech crystal dog collar", href: "/blogs/guides/czech-crystal-dog-collar" },
-      { label: "How to style and clean a crystal dog collar", href: "/blogs/guides/crystal-dog-collar-how-to-style-and-clean" },
+      { label: "Vegan leather dog collars collection", href: "/collections/designer-dog-collars" },
+      { label: "European Crystal Collar", href: "/products/european-crystal-dog-collar" },
+      { label: "How to Check a Vegan Leather Dog Collar Before Buying", href: "/blogs/guides/how-to-check-vegan-leather-dog-collar-before-buying" },
     ],
   },
   {
