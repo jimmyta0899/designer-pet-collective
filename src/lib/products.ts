@@ -216,6 +216,7 @@ export const PRODUCTS: Product[] = [
 
     copy: "Boulder is the low, wide one — a bowl shaped like weathered stone, shallow enough for a cat to eat without pressing its whiskers against the sides. It rides on the Magnet Square base, the same base as the rest of the series, so you can swap bowls without moving it.",
     faq: [
+      { q: "Why does my flat-faced cat vomit after eating?", a: "Flat-faced cats such as Persians and Exotic Shorthairs may take in more air and swallow less efficiently. A wide, shallow bowl can make food easier to reach, but recurring vomiting needs veterinary evaluation." },
       { q: "What makes a cat bowl whisker-friendly?", a: "A wide, shallow opening: the cat reaches the food without pressing its whiskers or cheeks against the sides." },
       { q: "Is whisker fatigue a diagnosed condition?", a: "Whether whisker fatigue is a distinct condition is still debated. What is observable is that some cats leave food around the rim of a deep bowl or drag it onto the floor; a wide, shallow bowl reduces rim-to-whisker contact." },
       { q: "What is Boulder?", a: "A piece of the RowRowland Landform Series — a magnetic, modular feeding system by designer Wang Yuan." },
@@ -370,6 +371,12 @@ export const PRODUCTS: Product[] = [
 
     copy: "Lake is a whisker-friendly cat bowl and slow-feeder plate: a wide, ripple surface that spreads food into shallow pools and makes a fast cat work for each bite. The gentle ridges are whisker-friendly — no narrow tunnel, no pressed whiskers. It sits on the same Magnet Square base as every Landform bowl.",
     faq: [
+      { q: "Does a slow feeder prevent GDV?", a: "No. It slows the eating rate, which is one factor discussed with veterinarians; it does not prevent GDV." },
+      { q: "Should a Great Dane or other deep-chested dog use a raised bowl?", a: "Not by default. Raised bowls have been linked to higher GDV risk in large and giant breeds; feed at floor level and discuss with your veterinarian." },
+      { q: "Why does my French Bulldog regurgitate after eating?", a: "Flat-faced breeds may swallow more air and have less coordinated swallowing. A slow feeder reduces the volume swallowed at once, as part of a plan discussed with your veterinarian." },
+      { q: "Is a slow feeder enough for a Pug with BOAS?", a: "No. It changes eating mechanics by reducing how much air is swallowed per bite; BOAS management needs veterinary care." },
+      { q: "Does a raised bowl help with degenerative myelopathy or hip dysplasia?", a: "There is no evidence that a raised bowl treats either condition. It is not a medical treatment; ask your veterinarian about your dog's specific needs." },
+      { q: "Is a slow feeder safe for a Dachshund or Corgi?", a: "A slow feeder at floor level changes eating mechanics without raising the neck. It does not treat IVDD; if your dog has back problems, follow your veterinarian's advice." },
       { q: "Which dogs is this slow feeder for?", a: "Fast eaters with a normal muzzle, and flat-faced dogs such as Pugs, French Bulldogs, Boston Terriers and English Bulldogs that cannot reach into a deep maze." },
       { q: "Why do flat-faced dogs fail with deep maze bowls?", a: "Their muzzle cannot navigate deep, narrow channels; food stays in the grooves and the dog gives up. Wide shallow channels with rounded, spaced ridges make the food reachable so eating slows without frustration." },
       { q: "What is Lake?", a: "The Magnetic Lake Bowl — a magnetic modular slow-feeder plate in the RowRowland Landform Series, made for cats and dogs." },
