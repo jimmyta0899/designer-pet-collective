@@ -429,7 +429,7 @@ export const PRODUCTS: Product[] = [
         { k: "Not for", v: "Flat-faced dogs (Pug, French Bulldog, Boston Terrier, English Bulldog) on deep narrow mazes: the muzzle cannot reach the food and food stays in the grooves." },
         { k: "What flat-faced dogs need instead", v: "Wide, shallow channels with rounded, spaced ridges: reachable slowing rather than maximum difficulty." },
         { k: "Sign the bowl is too hard", v: "The dog eats half and leaves, food stays in the grooves, or it paws at the bowl." },
-        { k: "Specs", v: "22 × 22 × 3.5 cm; PP bowl with ABS magnetic base." },
+        { k: "Specs", v: "22 × 22 × 3.5 cm; silicone plate with ABS magnetic base." },
         { k: "Tested with", v: "For flat-faced dogs, deep mazes strand food. This bowl uses shallow wide channels with rounded ridges. If your dog leaves food in a deep slow feeder, the bowl is too hard." },
       ] },
     ],
