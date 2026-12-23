@@ -1,3 +1,5 @@
+import { imgDims } from "@/lib/image-dims";
+
 type BuyerPhoto = { src: string; alt: string; caption: string };
 
 /**
@@ -14,7 +16,7 @@ export default function BuyerPhotos({ photos }: { photos: BuyerPhoto[] }) {
         {photos.map((p) => (
           <figure key={p.src}>
             <div className="aspect-[7/6] overflow-hidden" style={{ background: "var(--sand)" }}>
-              <img src={p.src} alt={p.alt} className="w-full h-full object-cover" />
+              <img {...imgDims(p.src)} src={p.src} alt={p.alt} className="w-full h-full object-cover" />
             </div>
             <figcaption className="text-xs mt-2 leading-relaxed" style={{ color: "var(--stone)" }}>
               {p.caption}
