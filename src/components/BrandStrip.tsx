@@ -21,9 +21,9 @@ export default function BrandStrip({ brand }: { brand: "RowRowland" | "MMCHOKK" 
           <div>
             <dt className="micro-label mb-2">Designer</dt>
             <dd style={{ color: "var(--stone)" }}>
-              Patrick Kong — Master&rsquo;s in Shoe and Bag Design, POLIMODA (Florence); Professional
-              Fashion Styling, Central Saint Martins (UK). 16+ years in design and product development;
-              worked with NINE WEST, MARIA LUISA, SHARON WAUCHON and CERRUTI 1881; former Head of Design
+              The brand describes Patrick Kong as trained in shoe and bag design at POLIMODA (Florence)
+              and in fashion styling at Central Saint Martins (UK), with design and product development
+              experience including roles cited at NINE WEST and CERRUTI 1881, and former Head of Design
               at JOY &amp; PEACE and DISSONA.
             </dd>
           </div>
@@ -44,8 +44,7 @@ export default function BrandStrip({ brand }: { brand: "RowRowland" | "MMCHOKK" 
           <div>
             <dt className="micro-label mb-2">Where you&rsquo;ll find us</dt>
             <dd style={{ color: "var(--stone)" }}>
-              Stocked in the UK and Japan, plus 23 shops in its home market and
-              Seibu Shibuya in Tokyo and others. Follow{" "}
+              The brand says it is stocked in the UK and Japan, including Seibu Shibuya in Tokyo, and in its home market. Follow{" "}
               <a className="underline" href="https://www.instagram.com/mmchokk/" rel="noopener">@mmchokk</a> on Instagram.
             </dd>
           </div>
@@ -70,7 +69,7 @@ export default function BrandStrip({ brand }: { brand: "RowRowland" | "MMCHOKK" 
         </div>
         <div>
           <dt className="micro-label mb-2">Recognition</dt>
-          <dd style={{ color: "var(--stone)" }}>The Landform Series is <b>Pentawards-featured</b> — a design showcase, not a product certification.</dd>
+          <dd style={{ color: "var(--stone)" }}>The brand says the Landform Series is <b>Pentawards-featured</b> — a design showcase, not a product certification.</dd>
         </div>
         <div>
           <dt className="micro-label mb-2">The system</dt>

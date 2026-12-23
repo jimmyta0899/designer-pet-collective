@@ -1164,7 +1164,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         "heading": "Is $85.99 reasonable for a cat bowl?",
         "blocks": [
-          "For a bowl that a cat uses twice a day for years, the price per use is small. The base is bought once and outlives several bowls; a replacement plate is $29.99 when the surface wears.",
+          "For a bowl a cat uses daily, the base is bought once and a replacement plate is $29.99 when the surface wears; how long the plate lasts depends on use and care.",
           "The honest framing is that this is a designed object, not a commodity dish. If you want a commodity dish, a pet store sells one for a few dollars and it will hold food. If you want the whisker clearance and the bowl to stay put, that is what the price is for."
         ]
       },
@@ -1939,7 +1939,7 @@ export const LANDING_PAGES: LandingPage[] = [
         "blocks": [
           "When buyers type price dog collar, dog collar cheap price or dog collars for sale cheap, they are usually asking one of two different questions, and the two deserve different answers.",
           "**If the collar is for daily walking and the look does not matter**, buy a plain webbing collar from a pet store. It will do the job, and $79.99 is the wrong spend.",
-          "**If the collar is for the look**, then a cheap version does not deliver it. A rhinestone collar at a low price looks right for a month, sheds stones, and ends up in a drawer. The cost per wear of the expensive one is lower precisely because it is still wearable in year two.",
+          "**If the collar is for the look**, then a cheap version does not deliver it. A low-priced rhinestone collar may shed stones or lose its finish depending on how the stones are fixed and how the piece is worn. How long either collar stays wearable depends on care and wear, so we do not project a second-year cost per wear.",
           "There is no third answer where a $20 collar has crystal set into brass hardware. If a listing claims that at that price, ask how the stones are fixed.",
         ]
       },
