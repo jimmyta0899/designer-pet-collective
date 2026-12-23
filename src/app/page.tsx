@@ -229,7 +229,7 @@ export default function Home() {
                 <h2 className="display text-5xl">Crystal &amp; Coast</h2>
               </div>
               <p className="max-w-sm mt-4 md:mt-0 text-sm opacity-80">
-                Hand-set European crystal and the three colours of Cinque Terre. Sparkle that holds,
+                European crystal set into brass hardware and the three colors of Cinque Terre. Sparkle that holds,
                 at a price you can actually reach.
               </p>
             </div>

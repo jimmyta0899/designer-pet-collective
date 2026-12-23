@@ -644,7 +644,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         "heading": "Next step",
         "blocks": [
-          "Tell us the dog, the habit and the budget on WhatsApp at +1 (202) 579-8256, and we will tell you which bowl is the cheapest one that actually solves it. That is a shorter conversation than buying the wrong one twice."
+          "Tell us the dog, the habit and the budget on WhatsApp at +1 (202) 579-8256, and we will tell you which bowl is the cheapest one that actually addresses it. That is a shorter conversation than buying the wrong one twice."
         ]
       }
     ],
@@ -885,7 +885,7 @@ export const LANDING_PAGES: LandingPage[] = [
         "heading": "Lake, $85.99: the shallow ripple plate",
         "blocks": [
           "Lake is the flattest piece in the range and the one with a ripple surface. The ripples spread food into shallow pools, so a fast eater has to work around them, and the plate's low profile keeps whiskers clear at the same time.",
-          "That makes Lake the one bowl in the range that solves both problems at once, which is why it is also the one we suggest for a mixed household: a cat and a dog can use the same plate, one after the other.",
+          "That makes Lake the one bowl in the range that addresses both problems at once, which is why it is also the one we suggest for a mixed household: a cat and a dog can use the same plate, one after the other.",
           "The plate is silicone, dishwasher safe and microwave safe, and it is the heaviest in the range, which is the other half of why it stays put."
         ]
       },
@@ -1156,7 +1156,7 @@ export const LANDING_PAGES: LandingPage[] = [
         "blocks": [
           "Three things get cheaper, and each has a visible consequence.",
           "**A thinner bowl.** PP at a lower wall thickness flexes, scratches and eventually cracks. It also holds odor, which is the reason a water bowl starts to smell.",
-          "**No base, or a rubber ring.** A ring grips until the floor is wet or the cat shoves hard, then the bowl travels. The magnet base is the part that costs money and the part that solves the problem.",
+          "**No base, or a rubber ring.** A ring grips until the floor is wet or the cat shoves hard, then the bowl travels. The magnet base is the part that costs money and the part that does the work.",
           "**A high rim.** The cheapest cat dishes are deep, because deep is easy to mold. Deep is also the shape that puts whiskers against the side, which is the problem a cat bowl is supposed to solve.",
           "None of those is a scam at $8. They are simply a different product, and the cat behaves accordingly."
         ]
@@ -1640,17 +1640,17 @@ export const LANDING_PAGES: LandingPage[] = [
     "主目标词": "buy dog collar online",
     "URL": "https://thecomplexion.com/buy-dog-collar-online/",
     "内链复用页": "`/products/european-crystal-dog-collar/`、`/collections/designer-dog-bowls/`",
-    "title": "Buy Dog Collar Online: Crystal, Hand-Set | The Complexion",
-    "meta": "Buy dog collar online: hand-set European crystal on a reinforced buckle, $79.99, six colourways. WhatsApp +1 (202) 579-8256 for sizing help before you order.",
+    "title": "Buy Dog Collar Online: Crystal, Set in Brass Hardware | The Complexion",
+    "meta": "Buy dog collar online: European crystal set into brass hardware on a reinforced buckle, $79.99, six colorways. WhatsApp +1 (202) 579-8256 for sizing help before you order.",
     "h1": "Buy Dog Collar Online: What $79.99 Buys",
-    "intro": "To buy a dog collar online is to judge a piece you cannot touch, and on a crystal collar that is a real risk: most of what is sold as crystal is plastic set in glue, and it looks right in a photo for about a month. The European Crystal Collar is $79.99, hand-set crystal on a sturdy buckle with reinforced stitching, in six colourways. Ask about sizing on WhatsApp at +1 (202) 579-8256 before you order.",
+    "intro": "To buy a dog collar online is to judge a piece you cannot touch, and on a crystal collar that is a real risk: most of what is sold as crystal is plastic set in glue, and it looks right in a photo for about a month. The European Crystal Collar is $79.99, crystal set into brass hardware or inset openings on a sturdy buckle with reinforced stitching, in six colorways. Ask about sizing on WhatsApp at +1 (202) 579-8256 before you order.",
     "body": [
       {
         "heading": "What separates this collar from a rhinestone one",
         "blocks": [
           "The stones are the difference, and so is how they are held.",
           "Cheap crystal collars are plastic stones glued onto a strap. The glue fails at the flex points, the stones dull, and within weeks the collar looks like costume jewellery that has been worn. The photographs on those listings are taken before any of that happens.",
-          "This collar is hand-set European crystal on a sturdy buckle, with reinforced stitching on the strap. The claim is not that it is indestructible; it is that the stones are set rather than stuck, so ordinary wear does not take them off."
+          "This collar is European crystal set into brass hardware or inset openings on a sturdy buckle, with reinforced stitching on the strap. The claim is not that it is indestructible; it is that the stones are set rather than stuck, so ordinary wear does not take them off."
         ]
       },
       {
@@ -1722,7 +1722,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         "name": "European Crystal Collar",
         "price": "$79.99",
-        "pitch": "Hand-set European crystal, reinforced buckle and stitching, six colourways",
+        "pitch": "European crystal set into brass hardware, reinforced buckle and stitching, six colorways",
         "link": "/products/european-crystal-dog-collar/"
       },
       {
@@ -1747,7 +1747,7 @@ export const LANDING_PAGES: LandingPage[] = [
     "faqs": [
       {
         "q": "Is the crystal glass or plastic?",
-        "a": "It is hand-set European crystal. The distinction that matters is that the stones are set into the piece rather than glued on, which is what keeps them in place through ordinary wear."
+        "a": "It is European crystal set into brass hardware or inset openings rather than glued on, which is what keeps the stones in place through ordinary wear."
       },
       {
         "q": "Can my dog wear this on every walk?",
@@ -1773,7 +1773,7 @@ export const LANDING_PAGES: LandingPage[] = [
         "@id": "https://thecomplexion.com/buy-dog-collar-online/#webpage",
         "url": "https://thecomplexion.com/buy-dog-collar-online/",
         "name": "Buy Dog Collar Online: What $79.99 Buys",
-        "description": "Buy dog collar online with the material stated: hand-set European crystal on a reinforced buckle, $79.99, six colourways, made for dressing up.",
+        "description": "Buy dog collar online with the material stated: European crystal set into brass hardware on a reinforced buckle, $79.99, six colorways, made for dressing up.",
         "inLanguage": "en-US",
         "isPartOf": {
           "@type": "WebSite",
@@ -1799,7 +1799,7 @@ export const LANDING_PAGES: LandingPage[] = [
             "name": "Is the crystal glass or plastic?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It is hand-set European crystal. The distinction that matters is that the stones are set into the piece rather than glued on, which is what keeps them in place through ordinary wear."
+              "text": "It is European crystal set into brass hardware or inset openings rather than glued on, which is what keeps the stones in place through ordinary wear."
             }
           },
           {
@@ -1865,7 +1865,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         "slot": "首屏 hero",
         "path": "/products/795360795627_3.webp",
-        "alt": "European Crystal Collar with hand-set crystal on the strap"
+        "alt": "European Crystal Collar with crystal set into brass hardware on the strap"
       },
       {
         "slot": "产品",
@@ -1911,7 +1911,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         "heading": "The numbers",
         "blocks": [
-          "| Piece | Price | What it is |\n|---|---|---|\n| European Crystal Collar | $79.99 | Hand-set crystal on a reinforced buckle, six colourways |\n| European Crystal Harness | $119.99 | Same crystal set into the straps, for cats and small-to-medium dogs |\n| Bowl and collar set | $159.98–$165.98 | A Landform bowl paired with the crystal collar |",
+          "| Piece | Price | What it is |\n|---|---|---|\n| European Crystal Collar | $79.99 | Crystal set into brass hardware on a reinforced buckle, six colorways |\n| European Crystal Harness | $119.99 | Same crystal set into the straps, for cats and small-to-medium dogs |\n| Bowl and collar set | $159.98–$165.98 | A Landform bowl paired with the crystal collar |",
           "All prices are in USD and charged in USD. Shipping is free on 2+ items over $89; $9.99 for most orders below that; $5.99 for orders of tees and sponges only."
         ]
       },
@@ -1919,9 +1919,9 @@ export const LANDING_PAGES: LandingPage[] = [
         "heading": "What the collar price actually pays for",
         "blocks": [
           "Four things, and the fourth is the one people underestimate.",
-          "**The crystal.** Hand-set European crystal, drawn on a 300-year Czech tradition. That is a material cost, not a story.",
+          "**The crystal.** Czech glass crystal set into brass hardware or inset openings. That is a material cost, not a story.",
           "**The setting.** Set stones, not glued stones. Glue fails at the flex points first, which is why a cheap rhinestone collar sheds stones at the buckle end within weeks.",
-          "**The hardware.** Triple-plated hardware, so it does not pit at the D-ring where the leash clips on. A collar is handled by that ring every single walk.",
+          "**The hardware.** Brass hardware carries the settings, and the D-ring takes the wear of clipping the leash on every walk. Check the fittings when you wipe the collar.",
           "**The stitching.** Reinforced stitching on the strap, because a decorated collar that splits at the seam is a lost collar.",
           "The collar is made for dressing up rather than as a working collar. That is not a defect; it is the product's stated use, and it is why the build is aimed at surviving ordinary wear rather than at anchoring a pulling dog."
         ]
@@ -1940,7 +1940,7 @@ export const LANDING_PAGES: LandingPage[] = [
           "When buyers type price dog collar, dog collar cheap price or dog collars for sale cheap, they are usually asking one of two different questions, and the two deserve different answers.",
           "**If the collar is for daily walking and the look does not matter**, buy a plain webbing collar from a pet store. It will do the job, and $79.99 is the wrong spend.",
           "**If the collar is for the look**, then a cheap version does not deliver it. A rhinestone collar at a low price looks right for a month, sheds stones, and ends up in a drawer. The cost per wear of the expensive one is lower precisely because it is still wearable in year two.",
-          "There is no third answer where a $20 collar has hand-set crystal. If a listing claims that, the stones are plastic."
+          "There is no third answer where a $20 collar has crystal set into brass hardware. If a listing claims that at that price, ask how the stones are fixed.",
         ]
       },
       {
@@ -1976,7 +1976,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         "name": "European Crystal Collar",
         "price": "$79.99",
-        "pitch": "Hand-set European crystal, triple-plated hardware, six colourways",
+        "pitch": "European crystal set into brass hardware, six colorways",
         "link": "/products/european-crystal-dog-collar/"
       },
       {
@@ -2001,7 +2001,7 @@ export const LANDING_PAGES: LandingPage[] = [
     "faqs": [
       {
         "q": "Why is the collar $79.99?",
-        "a": "The price is hand-set European crystal, set rather than glued, triple-plated hardware and reinforced stitching, on a piece made for dressing up."
+        "a": "The price is European crystal set into brass hardware or inset openings, reinforced stitching, and a piece made for dressing up."
       },
       {
         "q": "Is there a cheaper crystal collar?",
@@ -2053,7 +2053,7 @@ export const LANDING_PAGES: LandingPage[] = [
             "name": "Why is the collar $79.99?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The price is hand-set European crystal, set rather than glued, triple-plated hardware and reinforced stitching, on a piece made for dressing up."
+              "text": "The price is European crystal set into brass hardware or inset openings, reinforced stitching, and a piece made for dressing up."
             }
           },
           {

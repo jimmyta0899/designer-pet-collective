@@ -150,7 +150,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <div>
                 <div className="micro-label mb-4" style={{ color: "var(--brass)" }}>The crystal line</div>
                 <h2 className="display text-5xl mb-5">Reachable luxury.</h2>
-                <p className="opacity-75">Hand-set European crystal, the atmosphere of a luxury house — at a price
+                <p className="opacity-75">European crystal set into brass hardware or inset openings, the atmosphere of a luxury house — at a price
                   you can actually reach. Sparkle that holds, made for real walks.</p>
               </div>
               <div className="aspect-[4/5] max-h-[480px]">
