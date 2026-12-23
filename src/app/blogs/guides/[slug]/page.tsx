@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { POSTS, POST_TABLES } from "@/lib/blog";
+import { POSTS, POST_TABLES, POST_FAQS } from "@/lib/blog";
 import { JOURNAL_POST } from "@/lib/brand-content";
 import { ALL_PRODUCTS } from "@/lib/products";
 import { asset } from "@/lib/assets";
@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return { title: JOURNAL_POST.title, description: JOURNAL_POST.excerpt, alternates: { canonical: `/blogs/guides/${FIELD_NOTE_SLUG}/` } };
   }
   const p = POSTS.find((x) => x.slug === slug);
-  return p ? { title: p.metaTitle ?? p.title, description: p.metaDescription ?? p.intro, alternates: { canonical: `/blogs/guides/${p.slug}/` } } : {};
+  return p ? { title: p.metaTitle ?? p.title, description: p.metaDescription ?? p.intro, alternates: { canonical: `/blogs/guides/${p.canonical ?? p.slug}/` } } : {};
 }
 
 function FieldNote() {
@@ -186,6 +186,12 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
     publisher: { "@type": "Organization", name: "THE COMPLEXION", url: "https://thecomplexion.com" },
   };
 
+  const faqs = POST_FAQS[post.slug] ?? [];
+  const faqSchema = faqs.length > 0 ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  } : null;
   const steps = post.steps ?? [];
   const howToSchema = steps.length > 0 ? {
     "@context": "https://schema.org",
@@ -286,7 +292,23 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           ))}
         </div>
       </section>
+      {faqs.length > 0 && (
+        <section className="mt-14 pt-10 border-t hairline">
+          <h2 className="display text-3xl mb-6">FAQ</h2>
+          <div className="space-y-6">
+            {faqs.map((f, i) => (
+              <div key={i}>
+                <h3 className="display text-xl mb-2">{f.q}</h3>
+                <p style={{ color: "var(--stone)" }}>{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      {faqSchema && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      )}
       {howToSchema && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       )}
