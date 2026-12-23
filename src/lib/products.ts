@@ -299,12 +299,12 @@ export const PRODUCTS: Product[] = [
   {
     slug: "volcano-dog-bowl",
     name: "Magnetic Volcano Bowl",
-    metaTitle: "Tip-Proof Dog Bowl — Magnetic Volcano | RowRowland",
-    metaDescription: "Tip-proof dog bowl, $83.99 — the deep Volcano bowl for enthusiastic eaters, on the Magnet Square magnetic base. Swap the bowl, keep the base.",
+    metaTitle: "Magnetic Deep Dog Bowl — Volcano | RowRowland",
+    metaDescription: "Magnetic deep dog bowl, $83.99 — Volcano on the Magnet Square base, for enthusiastic eaters. Holds on hard floors; not a lock. Swap the bowl, keep the base.",
     brand: "RowRowland",
     series: "Landform Series",
     price: 83.99,
-    h1: "Tip-Proof Deep Bowl — Volcano",
+    h1: "Magnetic Deep Bowl — Volcano",
     material: "PP bowl, ABS base with magnets",
     capacity: "600 ml",
     dimensions: "22 × 22 × 6 cm",
@@ -347,7 +347,7 @@ export const PRODUCTS: Product[] = [
       { label: "Stainless-steel replacement bowl", slug: "volcano-stainless-refill", price: 29.99 },
     ],
 
-    copy: "Volcano is the deep one — a tall, tip-proof bowl for a dog that eats with enthusiasm. The weight sits low and the Magnet Square base keeps it from sliding, so dinner stays where you put it.",
+    copy: "Volcano is the deep one — a tall bowl for a dog that eats with enthusiasm. The weight sits low and the Magnet Square base holds it steady on hardwood, tile and low-pile carpet during normal eating. It is not a lock: a determined dog can still lift the bowl off, no magnet stops a dog dragging the whole mat, and the hold weakens on high-pile carpet.",
     faq: [
       { q: "What is Volcano?", a: "A piece of the RowRowland Landform Series — a magnetic, modular feeding system by designer Wang Yuan." },
       { q: "Is it a slow feeder?", a: "No. The Landform bowls are wide and shallow by design, not a slow feeder." },
@@ -586,7 +586,7 @@ export const PRODUCTS: Product[] = [
       { label: "Set includes", value: "1 × Magnetic Volcano Bowl, 1 × European Crystal Collar" },
       { label: "Set price", value: "$163.98 — the two pieces at their own prices, no discount" },
     ],
-    copy: "The deep, tip-proof Volcano bowl and the European Crystal Collar, paired. The set is the two pieces at their own prices — $83.99 and $79.99 — with nothing added on top.",
+    copy: "The deep Volcano bowl on its Magnet Square base and the European Crystal Collar, paired. The bowl holds steady on hard, flat floors during normal eating, though it is not a lock. The set is the two pieces at their own prices — $83.99 and $79.99 — with nothing added on top.",
     faq: [
       { q: "What exactly is in the set?", a: "One Magnetic Volcano Bowl and one European Crystal Collar. The set price is the two pieces at their own prices, $83.99 and $79.99 — no bundle discount." },
       { q: "How does it get added to my bag?", a: "One click adds both pieces. Your bag shows them as two lines, so you can change or remove either one on its own." },

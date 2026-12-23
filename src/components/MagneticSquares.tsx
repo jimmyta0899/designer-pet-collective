@@ -15,9 +15,10 @@ export default function MagneticSquares({ compact = false }: { compact?: boolean
           <div>
             <div className="micro-label mb-2">How it works</div>
             <p className="text-sm leading-relaxed" style={{ color: "var(--stone)" }}>
-              Square base + ABS + magnet = stable, tip-proof, won&apos;t slide. Bases join as needed,
-              as many as wanted. An original design philosophy running through the whole line, not a
-              feature added on.
+              Square base + ABS + magnet holds the bowl steady on a hard, flat floor during normal
+              eating. It is not a lock: a determined pet can still lift the bowl off, and the hold
+              weakens on high-pile carpet. Bases join as needed, as many as wanted. An original
+              design philosophy running through the whole line, not a feature added on.
             </p>
           </div>
         </div>
@@ -34,8 +35,11 @@ export default function MagneticSquares({ compact = false }: { compact?: boolean
           Square magnetic bases connect infinitely. Build any configuration you want.
         </p>
         <p className="text-sm leading-relaxed" style={{ color: "var(--stone)" }}>
-          Square base + ABS + magnet = stable, tip-proof, won&apos;t slide. The design language behind
-          every RowRowland piece — from the bowls to the bases to the sets. Not a feature we added later.
+          Square base + ABS + magnet holds the bowl steady on hardwood, tile and low-pile carpet
+          during normal eating. It is not a lock: a determined pet can still lift the bowl off, no
+          magnet stops a pet dragging the whole mat, and the hold weakens on high-pile carpet. The
+          design language behind every RowRowland piece — from the bowls to the bases to the sets.
+          Not a feature we added later.
         </p>
       </div>
     </section>
