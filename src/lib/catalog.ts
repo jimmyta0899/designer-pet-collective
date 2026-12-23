@@ -465,7 +465,7 @@ export const CATALOG: NewProduct[] = [
       "/products/1010934684362_4.webp",
       "/products/1010934684362_5.webp",
       "/products/1010934684362_6.webp",
-      "/products/1010934684362_7.webp",
+      "/products/1010934684362_7.avif",
     ],
   },
   {

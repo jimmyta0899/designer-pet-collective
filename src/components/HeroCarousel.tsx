@@ -15,7 +15,7 @@ const SLIDES = [
     alt: "A cat with the landform slow-feeder bowl",
   },
   {
-    src: "/hero/hero-dog-bowls.jpg",
+    src: "/hero/hero-dog-bowls.jpg.webp",
     alt: "A dog with the landform slow-feeder bowl",
   },
 ];
