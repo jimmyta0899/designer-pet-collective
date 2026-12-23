@@ -400,7 +400,7 @@ export const CATALOG: NewProduct[] = [
     bullets: [
       "Ribbed knit long-sleeve for pets",
       "Designed by Patrick Kong for MMCHOKK",
-      "PETA-certified — 'ANIMALS ARE NOT OURS TO WEAR'",
+      "Described by the brand as PETA-certified — 'ANIMALS ARE NOT OURS TO WEAR'",
     ],
     collections: ["designer-dog-clothes"],
     category: "Clothing",
@@ -427,7 +427,7 @@ export const CATALOG: NewProduct[] = [
     bullets: [
       "Technical knit sweater for outdoor wear",
       "Designed by Patrick Kong for MMCHOKK",
-      "PETA-certified — 'ANIMALS ARE NOT OURS TO WEAR'",
+      "Described by the brand as PETA-certified — 'ANIMALS ARE NOT OURS TO WEAR'",
     ],
     collections: ["designer-dog-clothes"],
     category: "Clothing",
@@ -454,7 +454,7 @@ export const CATALOG: NewProduct[] = [
     bullets: [
       "Hardshell jacket for dogs",
       "Designed by Patrick Kong for MMCHOKK",
-      "PETA-certified — 'ANIMALS ARE NOT OURS TO WEAR'",
+      "Described by the brand as PETA-certified — 'ANIMALS ARE NOT OURS TO WEAR'",
     ],
     collections: ["designer-dog-clothes"],
     category: "Clothing",

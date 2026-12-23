@@ -34,11 +34,11 @@ const BRANDS = {
       "MMCHOKK treats pets the way a fashion house treats a muse. Knitwear, outerwear, European crystal and the three coastal colours of Cinque Terre — each piece built to be seen and photographed.",
       "The through-line is the human-pet connection: matching tees, matching collars and charms, the couple's-shirt logic applied to the person and their dog.",
       "A new brand with a clear point of view. Now in the US for the first time.",
-      "The European Crystal Collar is a PETA-certified dog collar: vegan, with no animal materials, and the crystal is set by hand.",
+      "The European Crystal Collar is described by the brand as a PETA-certified dog collar: vegan, with no animal materials, and the crystal is set into brass hardware or inset openings rather than glued.",
     ],
     series: "Pet Fashion",
-    metaTitle: "MMCHOKK — PETA-Certified Pet Fashion | THE COMPLEXION",
-    metaDescription: "MMCHOKK is a PETA-certified designer pet-fashion brand by Patrick Kong. Crystal collars, matching human-pet outfits, biodegradable PU.",
+    metaTitle: "MMCHOKK — Pet Fashion, Described as PETA-Certified | THE COMPLEXION",
+    metaDescription: "MMCHOKK is a designer pet-fashion brand by Patrick Kong, described by the brand as PETA-certified. Crystal collars, matching human-pet outfits, biodegradable PU per the brand.",
   },
 } as const;
 

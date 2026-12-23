@@ -917,7 +917,7 @@ export const PRODUCTS: Product[] = [
     slug: "cinque-terre-dog-harness",
     name: "Cinque Terre Harness",
     metaTitle: "Cinque Terre Dog Harness — Striped, No-Pull | MMCHOKK",
-    metaDescription: "Striped no-pull dog harness in Cinque Terre colours. 47.2″ leash sold separately. Designed by MMCHOKK, PETA-certified.",
+    metaDescription: "Striped no-pull dog harness in Cinque Terre colours. 47.2″ leash sold separately. Designed by MMCHOKK, described by the brand as PETA-certified.",
     brand: "MMCHOKK",
     series: "Cinque Terre",
     price: 64.99,

@@ -3,10 +3,10 @@
 const fs = require("fs");
 const path = require("path");
 
-const BASE = "https://jimmyta0899.github.io/designer-pet-collective";
+const BASE = "https://thecomplexion.com";
 const PRODUCTS = [
   "wind-erosion-slow-feeder-dog-bowl","giant-rock-cat-bowl","volcano-dog-bowl",
-  "lake-slow-feeder-cat-bowl","landform-magnetic-bowl-set","rrl-wool-felt-sponge",
+  "lake-slow-feeder-cat-bowl","rrl-wool-felt-sponge",
   "european-crystal-dog-collar","european-crystal-dog-harness","striped-dog-sweater",
   "dog-hoodie","cinque-terre-dog-harness","cat-vest","matching-dog-and-owner-tee",
 ];

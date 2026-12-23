@@ -25,16 +25,16 @@ const more = [
     ["Why sets look better", "A matched harness and leash reads as considered, not thrown together. The Cinque Terre set uses one coastal palette across both pieces."],
     ["The practical upside", "Matching hardware and attachment points are designed to work together — no mismatched D-rings or awkward lengths."],
     ["Colour coordination", "Sea blue, mint green and lemon yellow are meant to be mixed across the set. Pick one as your base and echo it."],
-    ["Value consideration", "Buying the set usually costs less than two premium singles, and it guarantees the look actually matches."],
+    ["Value consideration", "Buying the set usually costs less than two premium singles, and it keeps the look matched."],
   ]],
   ["luxury-dog-harness-what-youre-paying-for", "Luxury Dog Harness: What You're Paying For", "STYLE", "luxury dog harness", "2026-11-08", ["european-crystal-dog-harness", "cinque-terre-dog-harness"], [
     ["Materials and finish", "A luxury harness uses better hardware, reinforced stitching and materials that hold their shape. The difference shows in how it sits and how long it lasts."],
-    ["Design intention", "Unlike a generic harness, a designer piece is cut and coloured with a point of view — hand-set crystal, a coastal palette, a detail you don't see everywhere."],
-    ["Comfort engineering", "Neoprene neck guards and adjustable straps prevent chafing. A beautiful harness that rubs is a false economy."],
+    ["Design intention", "Unlike a generic harness, a designer piece is cut and coloured with a point of view — crystal set into brass hardware or inset openings, a coastal palette, a detail you don't see everywhere."],
+    ["Comfort engineering", "Neoprene neck guards and adjustable straps help reduce chafing. A beautiful harness that rubs is a false economy."],
     ["Is it worth it", "If you walk daily and value how your dog looks, a well-made designer harness earns its price. Our crystal harness sits at an reachable $89.99."],
   ]],
   ["how-to-measure-a-dog-harness", "How to Measure a Dog Harness So It Doesn't Chafe", "FIT", "how to measure a dog harness", "2026-11-07", ["cinque-terre-dog-harness", "european-crystal-dog-harness"], [
-    ["Where chafing comes from", "A harness that's too tight or poorly positioned rubs at the neck and armpits. Correct measurement prevents almost all of it."],
+    ["Where chafing comes from", "A harness that's too tight or poorly positioned rubs at the neck and armpits. Correct measurement avoids most of it."],
     ["Measure chest and neck", "Wrap a soft tape around the widest part of the chest and around the neck where the strap sits. Record both."],
     ["Check the neck guard", "A high-density neoprene guard, like the one on our Cinque Terre harness, spreads pressure and protects the neck."],
     ["Final fit check", "You should slide two fingers under each strap. Adjust evenly on both sides and recheck after your dog moves."],
@@ -43,7 +43,7 @@ const more = [
     ["Worth it: the everyday objects", "Things your dog uses daily — a bowl, a collar, a leash — are worth investing in. Better design and materials show up every single day."],
     ["Worth it: the modular system", "A magnetic bowl set that grows with your pets keeps paying off. One base, multiple bowls, no repurchase of the whole set."],
     ["Skip the gimmicks", "Novelty items that serve no real function are where designer pricing stops making sense. Buy the piece, not the novelty."],
-    ["The test", "Ask: will I use this weekly, and does it solve something or just look cute? If both, it's worth it."],
+    ["The test", "Ask: will I use this weekly, and does it answer a real need or just look cute? If both, it's worth it."],
   ]],
   ["modern-pet-bowl-matches-your-home", "Modern Pet Bowl: How to Pick One That Matches Your Home", "LIFESTYLE", "modern pet bowl", "2026-11-05", ["wind-erosion-slow-feeder-dog-bowl", "giant-rock-cat-bowl"], [
     ["Treat it as an object", "A pet bowl sits in your home. Choosing one with a considered shape and colour means it belongs, rather than hiding in a corner."],
@@ -72,8 +72,8 @@ const more = [
   ["best-gifts-cat-owners-hate-ugly-pet-stuff", "Best Gifts for Cat Owners Who Hate Ugly Pet Stuff", "GIFTS", "gifts for cat owners", "2026-11-01", ["giant-rock-cat-bowl", "lake-slow-feeder-cat-bowl"], [
     ["A bowl that belongs", "Cats with discerning owners deserve a bowl that doesn't look like it came from a supermarket. Giant Rock is wide, low and quietly sculptural."],
     ["For the fast eater", "The Lake plate adds gentle ripples that pace a cat's eating — useful and beautiful at once."],
-    ["Whisker-friendly by design", "Shallow, wide profiles prevent whisker fatigue. That's a real welfare improvement disguised as good taste."],
-    ["Why it's a good gift", "It solves a problem and improves a room. The rare gift that's both thoughtful and useful."],
+    ["Whisker-friendly by design", "Wide, shallow profiles keep the rim clear of the whiskers, which is a practical improvement disguised as good taste."],
+    ["Why it's a good gift", "It answers a problem and improves a room. The rare gift that's both thoughtful and useful."],
   ]],
   ["new-puppy-checklist-feeding-walking-dressing", "New Puppy Checklist: Feeding, Walking, Dressing", "GIFTS", "new puppy checklist", "2026-10-30", ["volcano-dog-bowl", "cinque-terre-dog-harness", "dog-hoodie"], [
     ["The bowl", "A stable, easy-to-clean bowl matters from day one. Volcano's deep, tip-resistant form suits an enthusiastic puppy."],

@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: { absolute: "Christmas Gift Guide | THE COMPLEXION" },
   description: "A Christmas gift guide to RowRowland magnetic bowls and MMCHOKK pet fashion. Five kinds of pet, five places to start, from crystal collars to matching outfits.",
   alternates: { canonical: "/pages/gift-guide/" },
+  robots: { index: false, follow: true },
 };
 
 const PEOPLE: {

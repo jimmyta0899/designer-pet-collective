@@ -7,7 +7,8 @@ export const dynamic = "force-static";
 
 /** Must stay in sync with the static params in brands/[slug]/page.tsx and pages/[slug]/page.tsx */
 const BRAND_SLUGS = ["rowrowland", "mmchokk"];
-const PAGE_SLUGS = ["shipping", "returns", "size-guide", "about", "contact", "privacy", "terms", "gift-guide"];
+// gift-guide is an expired seasonal page: kept live but noindex and kept out of the sitemap.
+const PAGE_SLUGS = ["shipping", "returns", "size-guide", "about", "contact", "privacy", "terms"];
 const LANDING_SLUGS = [
   "buy-slow-feeder-dog-bowl", "buy-dog-bowl-online", "dog-bowl-price", "buy-cat-bowl",
   "cat-bowl-price", "buy-ceramic-pet-bowl", "buy-dog-collar-online", "dog-collar-price",

@@ -14,7 +14,7 @@ export default function BrandStrip({ brand }: { brand: "RowRowland" | "MMCHOKK" 
         <h2 className="display text-4xl mb-5">Be yourself, love the world.</h2>
         <p className="max-w-2xl mb-8" style={{ color: "var(--stone)" }}>
           MMCHOKK is a design-led brand founded in <b>2022</b> by <b>Patrick Kong</b>, a designer born in
-          Hong Kong. It is a <b>PETA-certified</b> brand: no animal testing, plant-based, and no
+          Hong Kong. The brand describes itself as <b>PETA-certified</b>: no animal testing, plant-based, and no
           leather, fur or silk.
         </p>
         <dl className="grid sm:grid-cols-2 gap-x-10 gap-y-6 max-w-3xl text-sm">
