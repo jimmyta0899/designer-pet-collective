@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return { title: JOURNAL_POST.title, description: JOURNAL_POST.excerpt, alternates: { canonical: `/blogs/guides/${FIELD_NOTE_SLUG}/` } };
   }
   const p = POSTS.find((x) => x.slug === slug);
-  return p ? { title: p.metaTitle ?? p.title, description: p.metaDescription ?? p.intro, alternates: { canonical: `/blogs/guides/${p.canonical ?? p.slug}/` } } : {};
+  return p ? { title: p.metaTitle ?? p.title, description: p.metaDescription ?? p.intro, alternates: { canonical: p.canonical ?? `/blogs/guides/${p.slug}/` } } : {};
 }
 
 function FieldNote() {
