@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HOLIDAY } from "@/lib/holiday";
 
 export const metadata: Metadata = {
   title: { absolute: "Christmas Gift Guide | THE COMPLEXION" },
@@ -67,10 +66,13 @@ export default function GiftGuidePage() {
     <div className="content-wrap py-16 min-h-[70vh]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(postSchema) }} />
       <div className="max-w-3xl mx-auto">
-        <div className="micro-label mb-4">{HOLIDAY.kicker} · {HOLIDAY.dates}</div>
+        <div className="micro-label mb-4">Pet Gift Guide · Archived holiday edition</div>
         <h1 className="display text-6xl mb-6">The Christmas Gift Guide</h1>
-        <p className="text-lg mb-12" style={{ color: "var(--stone)" }}>
+        <p className="text-lg mb-6" style={{ color: "var(--stone)" }}>
           Five kinds of pet, five places to start. Pick the personality — then the piece.
+        </p>
+        <p className="text-base mb-12" style={{ color: "var(--stone)" }}>
+          Archived holiday guide. This page was written for the 2026 Christmas season. The Dec 5–11 gift-with-purchase promotion has ended and no seasonal offer applies; product links and listed prices are kept for reference.
         </p>
 
         {PEOPLE.map((p) => (

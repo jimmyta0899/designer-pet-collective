@@ -94,7 +94,7 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
                 </a>
               </div>
               <dl className="mt-8 lg:mt-12 grid grid-cols-3 gap-4 lg:gap-6 max-w-md">
-                {[["Origin", "Hangzhou, CN"], ["Award", "Pentawards"], ["Modules", "Magnetic, 1 base"]].map(([k, v]) => (
+                {[["Origin", "Hangzhou, CN"], ["Recognition (brand)", "Pentawards"], ["Modules", "Magnetic, 1 base"]].map(([k, v]) => (
                   <div key={k}>
                     <dt className="text-[9px] tracking-[0.22em] uppercase mb-2" style={{ color: "rgba(247,243,236,0.42)" }}>{k}</dt>
                     <dd className="text-xs" style={{ color: "rgba(247,243,236,0.82)" }}>{v}</dd>

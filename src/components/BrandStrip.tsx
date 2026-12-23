@@ -30,8 +30,7 @@ export default function BrandStrip({ brand }: { brand: "RowRowland" | "MMCHOKK" 
           <div>
             <dt className="micro-label mb-2">Materials &amp; standards</dt>
             <dd style={{ color: "var(--stone)" }}>
-              The brand describes its materials as biodegradable PU and recycled pineapple fiber, made to EU environmental standards —
-              recycled, biodegradable, naturally decomposable materials.
+              The brand describes its materials as biodegradable PU and recycled pineapple fiber and cites EU environmental standards; we have not published a test report or certificate for these claims.
             </dd>
           </div>
           <div>

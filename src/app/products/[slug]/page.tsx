@@ -223,7 +223,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <h3 className="display text-4xl mb-4">The design behind {product.name}.</h3>
               <p style={{ color: "var(--stone)" }}>
                 {product.brand === "RowRowland"
-                  ? "Part of the Landform Series by designer Wang Yuan — four terrains, one magnetic system. Recognised by Pentawards. This is a designed object for your home, not a pet product hiding in a corner."
+                  ? "Part of the Landform Series by designer Wang Yuan — four terrains, one magnetic system. The brand describes it as Pentawards-featured. This is a designed object for your home, not a pet product hiding in a corner."
                   : "MMCHOKK treats pets as a fashion muse. Each piece — the knitwear, the crystal, the Cinque Terre palette — is built to be seen and photographed, with the human-pet bond at its centre."}
               </p>
             </div>

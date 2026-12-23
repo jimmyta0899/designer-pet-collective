@@ -206,7 +206,7 @@ export default function Home() {
               </h2>
               <p className="mb-5" style={{ color: "var(--text-secondary)" }}>
                 RowRowland handles dinner — sculptural landform bowls designed by Wang Yuan,
-                recognised by Pentawards. MMCHOKK handles the wardrobe — pet fashion and European crystal,
+                described by the brand as Pentawards-featured. MMCHOKK handles the wardrobe — pet fashion and European crystal,
                 built to be noticed and photographed.
               </p>
               <p className="mb-8" style={{ color: "var(--text-secondary)" }}>
