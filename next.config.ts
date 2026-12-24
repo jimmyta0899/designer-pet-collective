@@ -13,6 +13,19 @@ const nextConfig: NextConfig = {
     // The $44.99 "Magnetic Combo Set" was never a real SKU at that price.
     // Retire the URL and send any old link to the bowls collection.
     return [
+      // Domain migration (2026-12-24): old domain -> guapopet.com, same path.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "thecomplexion.com" }],
+        destination: "https://guapopet.com/:path*",
+        statusCode: 301,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.thecomplexion.com" }],
+        destination: "https://guapopet.com/:path*",
+        statusCode: 301,
+      },
       {
         source: "/products/landform-magnetic-bowl-set",
         destination: "/collections/designer-dog-bowls",
