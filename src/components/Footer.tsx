@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="content-wrap">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-12 pb-14">
           <div className="col-span-2 md:col-span-1">
-            <div className="wordmark text-2xl mb-4">THE COMPLEXION</div>
+            <div className="wordmark text-2xl mb-4">GuapoPet</div>
             <p className="text-sm leading-relaxed opacity-70 max-w-xs">{SITE.tagline}</p>
           </div>
           <div>
@@ -44,7 +44,7 @@ export default function Footer() {
         </div>
         <div className="border-t pt-6 flex flex-col md:flex-row justify-between gap-3 text-xs opacity-60"
           style={{ borderColor: "var(--line-v2)" }}>
-          <span>© {new Date().getFullYear()} THE COMPLEXION. Two designer brands, now in the US.</span>
+          <span>© {new Date().getFullYear()} GuapoPet. Two designer brands, now in the US.</span>
           <div className="flex flex-wrap gap-5">
             <Link href="/pages/shipping">Shipping</Link>
             <Link href="/pages/returns">Returns</Link>

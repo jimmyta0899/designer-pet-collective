@@ -60,7 +60,7 @@ export default function PurchaseArea({ product }: { product: Product }) {
           style={{ color: "var(--stone)" }}>
           <li>Free shipping on 2+ items over $89</li>
           <li aria-hidden="true" style={{ color: "var(--line)" }}>·</li>
-          <li>30-day returns</li>
+          <li>15+15 returns</li>
           <li aria-hidden="true" style={{ color: "var(--line)" }}>·</li>
           <li>
             <a className="underline underline-offset-4" href="https://wa.me/12025798256" target="_blank" rel="noopener noreferrer">

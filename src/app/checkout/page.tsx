@@ -159,7 +159,7 @@ export default function CheckoutPage() {
               : `Free shipping on 2+ items over $89. ${shipping.smallOnly ? "Tees and sponges only: $5.99." : "Flat $9.99."} Duties may apply.`}
           </p>
           <p className="text-[11px] text-center" style={{ color: "var(--stone)" }}>
-            Pay by card or PayPal. The charge appears as THE COMPLEXION on your statement.
+            Pay by card or PayPal. The charge appears as GuapoPet on your statement.
           </p>
         </aside>
       </div>

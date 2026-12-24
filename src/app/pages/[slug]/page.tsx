@@ -24,7 +24,7 @@ const PAGES: Record<string, { title: string; intro: string; blocks: Block[] }> =
     title: "Returns",
     intro: "What you can return, how long you have, and where the refund goes.",
     blocks: [
-      { h: "30-day window", p: "You have 30 days from the day your order is delivered to ask for a return. The window runs from the delivery date, not the order date." },
+      { h: "15+15 window", p: "Request a return within 15 days of delivery, then ship it back within 15 days of approval. Both windows run from delivery and approval, not the order date." },
       { h: "Condition", p: "Items must be unused, in the condition you received them, and in the original packaging." },
       { h: "Refunds", p: "Refunds are processed manually and returned to the original payment method within 5–10 business days after the return arrives and passes inspection." },
       { h: "Where returns go", p: "Returns go to our US address below, not back to where the parcel shipped from. For defective or incorrect items, we'll arrange a replacement or refund without asking you to ship anything back." },
@@ -48,7 +48,7 @@ const PAGES: Record<string, { title: string; intro: string; blocks: Block[] }> =
     title: "About",
     intro: "Two designer brands, now in the US. Designer pet goods, reachable prices.",
     blocks: [
-      { h: "What THE COMPLEXION is", p: "THE COMPLEXION is a US store for two designer pet brands: RowRowland and MMCHOKK. It sells designer pet goods at reachable prices — feeding bowls from one brand, pet fashion from the other — in a single place." },
+      { h: "What GuapoPet is", p: "GuapoPet is a US store for two designer pet brands: RowRowland and MMCHOKK. It sells designer pet goods at reachable prices — feeding bowls from one brand, pet fashion from the other — in a single place." },
       { h: "RowRowland — the bowls", p: "RowRowland designs magnetic landform pet bowls. Its Landform Series, by designer Wang Yuan, is shaped like terrain — Lake, Volcano, Boulder and Wind Erosion — and every bowl snaps onto one Magnet Square base, so you can swap the bowl and keep the base. The brand describes the series as Pentawards-featured." },
       { h: "MMCHOKK — the fashion", p: "MMCHOKK is a designer pet-fashion brand founded in 2022 by Patrick Kong, who studied at POLIMODA in Florence and Central Saint Martins in the UK. It makes crystal collars and harnesses, matching human-pet outfits, and knitwear. The brand describes itself as PETA-certified and its materials as biodegradable PU and recycled pineapple fiber; it is featured in Grazia and ELLE." },
       { h: "Why we import them", p: "Both brands were not previously sold in the US. We bring them in directly from the brands, so the pieces you buy here are the same ones their own customers get — not private-label copies." },
@@ -77,7 +77,7 @@ const PAGES: Record<string, { title: string; intro: string; blocks: Block[] }> =
   },
   terms: {
     title: "Terms of Service",
-    intro: "The basics of shopping with THE COMPLEXION.",
+    intro: "The basics of shopping with GuapoPet.",
     blocks: [
       { h: "Orders", p: "Placing an order is an offer to buy. We confirm every order before it ships. Prices are in USD and may change without notice." },
       { h: "Products", p: "We describe each piece as accurately as we can. Colors may appear slightly different on different screens." },
@@ -88,13 +88,13 @@ const PAGES: Record<string, { title: string; intro: string; blocks: Block[] }> =
 };
 
 const SEO: Record<string, { title: string; description: string }> = {
-  shipping: { title: "Shipping & Returns | THE COMPLEXION", description: "Free standard shipping on 2+ items over $89. We ship directly from our brand partners in 2-4 weeks. Delivery times are estimates, not guarantees." },
-  returns: { title: "Returns & Refunds | THE COMPLEXION", description: "30 days from delivery to ask for returns on unused items in original packaging. Refunds go back to the original payment method within 5-10 days." },
-  "size-guide": { title: "Size Guide & Pet Fit | THE COMPLEXION", description: "Size guide for pet clothing: measure chest, neck and back snug but not tight. Between sizes choose the larger one. Tables show inches when the brand publishes them." },
-  about: { title: "About Us & Our Brands | THE COMPLEXION", description: "Two designer brands, now in the US. RowRowland magnetic bowls and MMCHOKK pet fashion (described by the brand as PETA-certified) in one store, imported direct. Design first, reachable prices." },
-  contact: { title: "Contact & Support | THE COMPLEXION", description: "Questions about sizing, an order, or a piece? Contact us through this form and we reply within one business day. Include your order number or pet measurements." },
-  privacy: { title: "Privacy Policy & Data | THE COMPLEXION", description: "This privacy policy explains how we handle your data. Checkout delivers orders; Google Analytics and Meta Pixel improve the store. We never sell personal data." },
-  terms: { title: "Terms of Service & Orders | THE COMPLEXION", description: "Terms of service: orders are offers we confirm before shipping, prices are in USD, colours vary by screen. Our Shipping and Returns pages are part of these terms." },
+  shipping: { title: "Shipping & Returns | GuapoPet", description: "Free standard shipping on 2+ items over $89. We ship directly from our brand partners in 2-4 weeks. Delivery times are estimates, not guarantees." },
+  returns: { title: "Returns & Refunds | GuapoPet", description: "15+15 returns: request within 15 days of delivery, ship back within 15 days of approval, on unused items in original packaging. Refunds go back to the original payment method within 5-10 days." },
+  "size-guide": { title: "Size Guide & Pet Fit | GuapoPet", description: "Size guide for pet clothing: measure chest, neck and back snug but not tight. Between sizes choose the larger one. Tables show inches when the brand publishes them." },
+  about: { title: "About Us & Our Brands | GuapoPet", description: "Two designer brands, now in the US. RowRowland magnetic bowls and MMCHOKK pet fashion (described by the brand as PETA-certified) in one store, imported direct. Design first, reachable prices." },
+  contact: { title: "Contact & Support | GuapoPet", description: "Questions about sizing, an order, or a piece? Contact us through this form and we reply within one business day. Include your order number or pet measurements." },
+  privacy: { title: "Privacy Policy & Data | GuapoPet", description: "This privacy policy explains how we handle your data. Checkout delivers orders; Google Analytics and Meta Pixel improve the store. We never sell personal data." },
+  terms: { title: "Terms of Service & Orders | GuapoPet", description: "Terms of service: orders are offers we confirm before shipping, prices are in USD, colours vary by screen. Our Shipping and Returns pages are part of these terms." },
 };
 
 export function generateStaticParams() {
@@ -129,7 +129,7 @@ export default async function InfoPage({ params }: { params: Promise<{ slug: str
     <div className="content-wrap py-16 min-h-[70vh]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <div className="max-w-3xl mx-auto">
-        <div className="micro-label mb-4">THE COMPLEXION</div>
+        <div className="micro-label mb-4">GuapoPet</div>
         <h1 className="display text-6xl mb-6">{p.title}</h1>
         <p className="text-lg mb-12" style={{ color: "var(--stone)" }}>{p.intro}</p>
         {p.blocks.map((b, i) => (

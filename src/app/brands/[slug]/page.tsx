@@ -23,7 +23,7 @@ const BRANDS = {
       "The brand says it has been recognized by Pentawards and that its landform bowls are its own bestsellers. This is their first collection in the US.",
     ],
     series: "Landform Series",
-    metaTitle: "RowRowland — Magnetic Landform Pet Bowls | THE COMPLEXION",
+    metaTitle: "RowRowland — Magnetic Landform Pet Bowls | GuapoPet",
     metaDescription: "RowRowland designs magnetic landform pet bowls — Lake, Volcano, Boulder, Wind Erosion — by Wang Yuan. One base, swap the bowl.",
   },
   mmchokk: {
@@ -37,7 +37,7 @@ const BRANDS = {
       "The European Crystal Collar is described by the brand as a PETA-certified dog collar: vegan, with no animal materials, and the crystal is set into brass hardware or inset openings rather than glued.",
     ],
     series: "Pet Fashion",
-    metaTitle: "MMCHOKK — Pet Fashion, Described as PETA-Certified | THE COMPLEXION",
+    metaTitle: "MMCHOKK — Pet Fashion, Described as PETA-Certified | GuapoPet",
     metaDescription: "MMCHOKK is a designer pet-fashion brand by Patrick Kong, described by the brand as PETA-certified. Crystal collars, matching human-pet outfits, biodegradable PU per the brand.",
   },
 } as const;
@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!b) return {};
   const meta = b as { metaTitle?: string; metaDescription?: string };
   return {
-    title: { absolute: meta.metaTitle ?? `${b.name} | THE COMPLEXION` },
+    title: { absolute: meta.metaTitle ?? `${b.name} | GuapoPet` },
     description: meta.metaDescription ?? b.line,
     alternates: { canonical: `/brands/${slug}/` },
   };

@@ -1,6 +1,6 @@
-# THE COMPLEXION — Designer Pet Goods
+# GuapoPet — Designer Pet Goods
 
-> THE COMPLEXION is a US store for two designer pet brands: RowRowland (magnetic landform feeding bowls) and MMCHOKK (designer pet fashion). Feed + fashion, one store. Design first.
+> GuapoPet is a US store for two designer pet brands: RowRowland (magnetic landform feeding bowls) and MMCHOKK (designer pet fashion). Feed + fashion, one store. Design first.
 
 ## What is Magnet Square
 - Magnet Square is the square magnetic base that every RowRowland Landform bowl snaps onto. Buy one base, swap the bowl — Wind Erosion, Boulder, Volcano or Lake.
@@ -49,4 +49,4 @@
 - No star rating, review count or sales figure is published. Buyer photos are shown with captions that describe the photo only.
 
 ## Returns
-- 30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method.
+- Request a return within 15 days of delivery; ship it back within 15 days of approval. Unused items in their original packaging only. Refunds go back to the original payment method.

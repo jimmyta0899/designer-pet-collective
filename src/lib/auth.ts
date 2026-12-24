@@ -146,14 +146,14 @@ export async function emailResetLink(to: string, link: string): Promise<boolean>
     console.info(`[auth] password reset link for ${to}: ${link}`);
     return false;
   }
-  const from = process.env.AUTH_EMAIL_FROM ?? "THE COMPLEXION <info@guapopet.com>";
+  const from = process.env.AUTH_EMAIL_FROM ?? "GuapoPet <info@guapopet.com>";
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from,
       to,
-      subject: "Reset your THE COMPLEXION password",
+      subject: "Reset your GuapoPet password",
       text: `Use this link within 60 minutes to set a new password:\n\n${link}\n\nIf you did not ask for this, ignore the email.`,
     }),
   });

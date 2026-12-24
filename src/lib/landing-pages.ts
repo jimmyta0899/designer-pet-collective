@@ -22,7 +22,7 @@ export const LANDING_PAGES: LandingPage[] = [
     "主目标词": "where to buy a slow feeder dog bowl",
     "URL": "https://guapopet.com/buy-slow-feeder-dog-bowl/",
     "内链复用页": "四只碗产品页、`/collections/designer-dog-bowls/`",
-    "title": "Where to Buy a Slow Feeder Dog Bowl | The Complexion",
+    "title": "Where to Buy a Slow Feeder Dog Bowl | GuapoPet",
     "meta": "Where to buy a slow feeder dog bowl: the four Landform bowls, real prices from $79.99, and what the ridges do. WhatsApp +1 (202) 579-8256 for help choosing.",
     "h1": "Where to Buy a Slow Feeder Dog Bowl",
     "intro": "If you are looking for where to buy a slow feeder dog bowl, the shortest answer is our own store: four Landform bowls by RowRowland, priced from $79.99, shipped from the brand partner in 2–4 weeks. The longer answer is that \"slow feeder\" covers a range of designs, and the one that works for your dog depends on how it eats, not on how the bowl photographs. Tell us how your dog eats on WhatsApp at +1 (202) 579-8256 and we will point at the right one.",
@@ -146,7 +146,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
       {
         "q": "Can I return the bowl if my dog will not use it?",
-        "a": "Returns run 30 days from delivery: request within 15 days, send it back within 15 days of the request. Items must be unused and in the original packaging."
+        "a": "Returns are 15+15: request within 15 days of delivery, ship back within 15 days of approval. Items must be unused and in the original packaging."
       }
     ],
     "jsonld": [
@@ -162,11 +162,11 @@ export const LANDING_PAGES: LandingPage[] = [
           "@type": "WebSite",
           "@id": "https://guapopet.com/#website",
           "url": "https://guapopet.com/",
-          "name": "THE COMPLEXION"
+          "name": "GuapoPet"
         },
         "publisher": {
           "@type": "Organization",
-          "name": "THE COMPLEXION",
+          "name": "GuapoPet",
           "url": "https://guapopet.com/",
           "telephone": "+1-202-579-8256"
         },
@@ -222,7 +222,7 @@ export const LANDING_PAGES: LandingPage[] = [
             "name": "Can I return the bowl if my dog will not use it?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Returns run 30 days from delivery: request within 15 days, send it back within 15 days of the request. Items must be unused and in the original packaging."
+              "text": "Returns are 15+15: request within 15 days of delivery, ship back within 15 days of approval. Items must be unused and in the original packaging."
             }
           }
         ]
@@ -302,7 +302,7 @@ export const LANDING_PAGES: LandingPage[] = [
     "主目标词": "buy dog bowl online",
     "URL": "https://guapopet.com/buy-dog-bowl-online/",
     "内链复用页": "四只碗产品页、`/collections/designer-dog-bowls/`",
-    "title": "Buy Dog Bowl Online: What to Check | The Complexion",
+    "title": "Buy Dog Bowl Online: What to Check | GuapoPet",
     "meta": "Buy dog bowl online without guessing: four Landform bowls, ABS bases, $79.99 to $85.99, delivery 2–4 weeks in the US. WhatsApp +1 (202) 579-8256 with questions.",
     "h1": "Buy Dog Bowl Online: What the Photos Cannot Tell You",
     "intro": "To buy a dog bowl online is to make a decision about weight, grip and material from pictures, and pictures are bad at all three. The four Landform bowls are the exception where the specification does the work: an ABS base with magnets, a PP or silicone or stainless bowl on top, and a stated price from $79.99. If you know which part you are unsure about, ask on WhatsApp at +1 (202) 579-8256 before you order.",
@@ -359,7 +359,7 @@ export const LANDING_PAGES: LandingPage[] = [
         "heading": "Shipping, returns and the total",
         "blocks": [
           "Standard shipping is free on 2+ items over $89. Orders of tees and sponges only ship for $5.99; all other orders below the threshold ship for $9.99. The fee is shown in the bag and at checkout.",
-          "Delivery is 2–4 weeks, because the order goes to the brand partner who ships it directly and sends back tracking. Returns run 30 days from delivery: request within 15 days, send it back within 15 days of the request, unused and in the original packaging. Refunds are processed in 5–10 business days after the return arrives and passes inspection."
+          "Delivery is 2–4 weeks, because the order goes to the brand partner who ships it directly and sends back tracking. Returns are 15+15: request within 15 days of delivery, ship back within 15 days of approval, unused and in the original packaging. Refunds are processed in 5–10 business days after the return arrives and passes inspection."
         ]
       },
       {
@@ -424,7 +424,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
       {
         "q": "What if the bowl is the wrong size for my dog?",
-        "a": "Returns run 30 days from delivery, unused and in the original packaging. Contact us on WhatsApp before sending anything back and we will confirm the return first."
+        "a": "Returns are 15+15 (request within 15 days of delivery, ship back within 15 days of approval), unused and in the original packaging. Contact us on WhatsApp before sending anything back and we will confirm the return first."
       }
     ],
     "jsonld": [
@@ -440,11 +440,11 @@ export const LANDING_PAGES: LandingPage[] = [
           "@type": "WebSite",
           "@id": "https://guapopet.com/#website",
           "url": "https://guapopet.com/",
-          "name": "THE COMPLEXION"
+          "name": "GuapoPet"
         },
         "publisher": {
           "@type": "Organization",
-          "name": "THE COMPLEXION",
+          "name": "GuapoPet",
           "url": "https://guapopet.com/",
           "telephone": "+1-202-579-8256"
         },
@@ -500,7 +500,7 @@ export const LANDING_PAGES: LandingPage[] = [
             "name": "What if the bowl is the wrong size for my dog?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Returns run 30 days from delivery, unused and in the original packaging. Contact us on WhatsApp before sending anything back and we will confirm the return first."
+              "text": "Returns are 15+15 (request within 15 days of delivery, ship back within 15 days of approval), unused and in the original packaging. Contact us on WhatsApp before sending anything back and we will confirm the return first."
             }
           }
         ]
@@ -580,7 +580,7 @@ export const LANDING_PAGES: LandingPage[] = [
     "主目标词": "dog bowl price",
     "URL": "https://guapopet.com/dog-bowl-price/",
     "内链复用页": "四只碗产品页、`/collections/designer-dog-bowls/`",
-    "title": "Dog Bowl Price: What the Four Bowls Cost | The Complexion",
+    "title": "Dog Bowl Price: What the Four Bowls Cost | GuapoPet",
     "meta": "Dog bowl price, stated plainly: $79.99 to $85.99 in USD for a bowl and its base, replacements $24.99 to $29.99. WhatsApp +1 (202) 579-8256 with questions.",
     "h1": "Dog Bowl Price: What Each Bowl Costs and What the Money Buys",
     "intro": "The dog bowl price on this store runs from $79.99 to $85.99, and it is worth saying at the top that these are not cheap bowls. Each price buys a bowl and a magnet square base together, in materials that are named and washable. If you are comparing against a $12 bowl, the comparison is not like for like, and this page explains exactly why before you decide. Questions go to WhatsApp at +1 (202) 579-8256.",
@@ -725,11 +725,11 @@ export const LANDING_PAGES: LandingPage[] = [
           "@type": "WebSite",
           "@id": "https://guapopet.com/#website",
           "url": "https://guapopet.com/",
-          "name": "THE COMPLEXION"
+          "name": "GuapoPet"
         },
         "publisher": {
           "@type": "Organization",
-          "name": "THE COMPLEXION",
+          "name": "GuapoPet",
           "url": "https://guapopet.com/",
           "telephone": "+1-202-579-8256"
         },
@@ -860,7 +860,7 @@ export const LANDING_PAGES: LandingPage[] = [
     "主目标词": "cat bowls for sale",
     "URL": "https://guapopet.com/buy-cat-bowl/",
     "内链复用页": "Giant Rock/Boulder 产品页、`/collections/designer-dog-bowls/`",
-    "title": "Cat Bowls for Sale: Giant Rock and Lake | The Complexion",
+    "title": "Cat Bowls for Sale: Giant Rock and Lake | GuapoPet",
     "meta": "Cat bowls for sale: Giant Rock $81.99 and Lake $85.99 in USD, both wide and low for whisker comfort, on one base. WhatsApp +1 (202) 579-8256 to choose one.",
     "h1": "Cat Bowls for Sale: Giant Rock and Lake — Wide, Low, and Why That Matters",
     "intro": "Cat bowls for sale usually means a shallow dish with a fish printed on it. The two we sell are shaped for a different reason: both are wide and low so the cat's whiskers clear the rim while it eats, and both sit on a magnetic base so the bowl stays where it was put. Giant Rock is $81.99 and Lake is $85.99, base included. Tell us about your cat on WhatsApp at +1 (202) 579-8256 if you are unsure which one.",
@@ -916,7 +916,7 @@ export const LANDING_PAGES: LandingPage[] = [
         "heading": "Shipping and returns",
         "blocks": [
           "Standard shipping is free on 2+ items over $89. Orders of tees and sponges only ship for $5.99; all other orders below the threshold ship for $9.99. Delivery is 2–4 weeks.",
-          "Returns run 30 days from delivery: request within 15 days, send the item back within 15 days of the request, unused and in the original packaging. Refunds are processed in 5–10 business days after the return arrives and passes inspection."
+          "Returns are 15+15: request within 15 days of delivery, ship back within 15 days of approval, unused and in the original packaging. Refunds are processed in 5–10 business days after the return arrives and passes inspection."
         ]
       },
       {
@@ -975,7 +975,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
       {
         "q": "What if my cat will not use it?",
-        "a": "Returns run 30 days from delivery, unused and in the original packaging. Contact us first on WhatsApp and we will confirm the return before you ship anything."
+        "a": "Returns are 15+15 (request within 15 days of delivery, ship back within 15 days of approval), unused and in the original packaging. Contact us first on WhatsApp and we will confirm the return before you ship anything."
       }
     ],
     "jsonld": [
@@ -991,11 +991,11 @@ export const LANDING_PAGES: LandingPage[] = [
           "@type": "WebSite",
           "@id": "https://guapopet.com/#website",
           "url": "https://guapopet.com/",
-          "name": "THE COMPLEXION"
+          "name": "GuapoPet"
         },
         "publisher": {
           "@type": "Organization",
-          "name": "THE COMPLEXION",
+          "name": "GuapoPet",
           "url": "https://guapopet.com/",
           "telephone": "+1-202-579-8256"
         },
@@ -1051,7 +1051,7 @@ export const LANDING_PAGES: LandingPage[] = [
             "name": "What if my cat will not use it?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Returns run 30 days from delivery, unused and in the original packaging. Contact us first on WhatsApp and we will confirm the return before you ship anything."
+              "text": "Returns are 15+15 (request within 15 days of delivery, ship back within 15 days of approval), unused and in the original packaging. Contact us first on WhatsApp and we will confirm the return before you ship anything."
             }
           }
         ]
@@ -1123,7 +1123,7 @@ export const LANDING_PAGES: LandingPage[] = [
     "主目标词": "cat bowl price",
     "URL": "https://guapopet.com/cat-bowl-price/",
     "内链复用页": "Giant Rock/Boulder 产品页",
-    "title": "Cat Bowl Price: $81.99 and $85.99 | The Complexion",
+    "title": "Cat Bowl Price: $81.99 and $85.99 | GuapoPet",
     "meta": "Cat bowl price: Giant Rock $81.99, Lake $85.99 in USD, both including the base. Water bowls from $24.99. WhatsApp +1 (202) 579-8256 for the breakdown.",
     "h1": "Cat Bowl Price: Two Shapes, Two Numbers, One Base",
     "intro": "The cat bowl price on this store is $81.99 or $85.99, depending on which shape you choose, and both include the magnet square base. There is no cheaper ceramic dish in the range and we are not going to pretend there is: what you are buying is a wide, low bowl that clears a cat's whiskers and a base that keeps it in place. If you want the numbers broken down before you choose, ask on WhatsApp at +1 (202) 579-8256.",
@@ -1188,7 +1188,7 @@ export const LANDING_PAGES: LandingPage[] = [
         "blocks": [
           "Standard shipping is free on 2+ items over $89. Orders of tees and sponges only ship for $5.99; all other orders below the threshold ship for $9.99. The RRL Signature Sponge does not count toward the $89 but does count toward the two items.",
           "At these prices, one bowl does not cross the threshold and two do. If you are buying food and water bowls together, the shipping is free and the effective price per bowl drops.",
-          "Delivery is 2–4 weeks. Returns run 30 days from delivery, unused and in the original packaging."
+          "Delivery is 2–4 weeks. Returns are 15+15 (request within 15 days of delivery, ship back within 15 days of approval), unused and in the original packaging."
         ]
       },
       {
@@ -1259,11 +1259,11 @@ export const LANDING_PAGES: LandingPage[] = [
           "@type": "WebSite",
           "@id": "https://guapopet.com/#website",
           "url": "https://guapopet.com/",
-          "name": "THE COMPLEXION"
+          "name": "GuapoPet"
         },
         "publisher": {
           "@type": "Organization",
-          "name": "THE COMPLEXION",
+          "name": "GuapoPet",
           "url": "https://guapopet.com/",
           "telephone": "+1-202-579-8256"
         },
@@ -1382,7 +1382,7 @@ export const LANDING_PAGES: LandingPage[] = [
     "主目标词": "buy ceramic pet bowl",
     "URL": "https://guapopet.com/buy-ceramic-pet-bowl/",
     "内链复用页": "四只碗产品页、`/brands/rowrowland/`",
-    "title": "Buy Ceramic Pet Bowl: Read This First | The Complexion",
+    "title": "Buy Ceramic Pet Bowl: Read This First | GuapoPet",
     "meta": "Buy ceramic pet bowl, or buy something better: what ceramic gives you, what it costs you, and the ABS and PP bowls we make instead. WhatsApp +1 (202) 579-8256.",
     "h1": "Buy Ceramic Pet Bowl: What Ceramic Gives You, and What It Costs",
     "intro": "If you want to buy a ceramic pet bowl, read the next sentence before you do: we do not sell one. The bowls on this store are PP, silicone or stainless steel on an ABS base with magnets, because that combination is lighter, dishwasher safe, and able to hold a magnet. Ceramic has real advantages, and this page is honest about both sides so you can choose the material rather than the photo. Questions go to WhatsApp at +1 (202) 579-8256.",
@@ -1442,7 +1442,7 @@ export const LANDING_PAGES: LandingPage[] = [
         "heading": "Shipping and returns",
         "blocks": [
           "Standard shipping is free on 2+ items over $89. Orders of tees and sponges only ship for $5.99; all other orders below the threshold ship for $9.99.",
-          "Delivery is 2–4 weeks. Returns run 30 days from delivery, unused and in the original packaging, with the request inside 15 days and the parcel back within 15 days of the request."
+          "Delivery is 2–4 weeks. Returns are 15+15 (request within 15 days of delivery, ship back within 15 days of approval), unused and in the original packaging, with the request inside 15 days and the parcel back within 15 days of the request."
         ]
       },
       {
@@ -1513,11 +1513,11 @@ export const LANDING_PAGES: LandingPage[] = [
           "@type": "WebSite",
           "@id": "https://guapopet.com/#website",
           "url": "https://guapopet.com/",
-          "name": "THE COMPLEXION"
+          "name": "GuapoPet"
         },
         "publisher": {
           "@type": "Organization",
-          "name": "THE COMPLEXION",
+          "name": "GuapoPet",
           "url": "https://guapopet.com/",
           "telephone": "+1-202-579-8256"
         },
@@ -1640,7 +1640,7 @@ export const LANDING_PAGES: LandingPage[] = [
     "主目标词": "buy dog collar online",
     "URL": "https://guapopet.com/buy-dog-collar-online/",
     "内链复用页": "`/products/european-crystal-dog-collar/`、`/collections/designer-dog-bowls/`",
-    "title": "Buy Dog Collar Online: Crystal, Set in Brass Hardware | The Complexion",
+    "title": "Buy Dog Collar Online: Crystal, Set in Brass Hardware | GuapoPet",
     "meta": "Buy dog collar online: European crystal set into brass hardware on a reinforced buckle, $79.99, six colorways. WhatsApp +1 (202) 579-8256 for sizing help before you order.",
     "h1": "Buy Dog Collar Online: What $79.99 Buys",
     "intro": "To buy a dog collar online is to judge a piece you cannot touch, and on a crystal collar that is a real risk: most of what is sold as crystal is plastic set in glue, and it looks right in a photo for about a month. The European Crystal Collar is $79.99, crystal set into brass hardware or inset openings on a sturdy buckle with reinforced stitching, in six colorways. Ask about sizing on WhatsApp at +1 (202) 579-8256 before you order.",
@@ -1708,7 +1708,7 @@ export const LANDING_PAGES: LandingPage[] = [
         "heading": "Shipping and returns",
         "blocks": [
           "Standard shipping is free on 2+ items over $89. Orders of tees and sponges only ship for $5.99; all other orders below the threshold ship for $9.99.",
-          "Delivery is 2–4 weeks, shipped by the brand partner with tracking. Returns run 30 days from delivery, unused and in the original packaging, request inside 15 days and parcel back within 15 days of the request."
+          "Delivery is 2–4 weeks, shipped by the brand partner with tracking. Returns are 15+15 (request within 15 days of delivery, ship back within 15 days of approval), unused and in the original packaging, request inside 15 days and parcel back within 15 days of the request."
         ]
       },
       {
@@ -1779,11 +1779,11 @@ export const LANDING_PAGES: LandingPage[] = [
           "@type": "WebSite",
           "@id": "https://guapopet.com/#website",
           "url": "https://guapopet.com/",
-          "name": "THE COMPLEXION"
+          "name": "GuapoPet"
         },
         "publisher": {
           "@type": "Organization",
-          "name": "THE COMPLEXION",
+          "name": "GuapoPet",
           "url": "https://guapopet.com/",
           "telephone": "+1-202-579-8256"
         },
@@ -1903,7 +1903,7 @@ export const LANDING_PAGES: LandingPage[] = [
     "主目标词": "dog collar prices",
     "URL": "https://guapopet.com/dog-collar-price/",
     "内链复用页": "`/products/european-crystal-dog-collar/`、`/products/european-crystal-dog-harness/`",
-    "title": "Dog Collar Prices: $79.99 Crystal Collar | The Complexion",
+    "title": "Dog Collar Prices: $79.99 Crystal Collar | GuapoPet",
     "meta": "Dog collar prices in USD: $79.99 crystal collar, $119.99 crystal harness, sets from $159.98, and what the money pays for. WhatsApp +1 (202) 579-8256 for advice.",
     "h1": "Dog Collar Prices: $79.99, $119.99, and What the Money Pays For",
     "intro": "Dog collar prices on this store are $79.99 for the European Crystal Collar, $119.99 for the matching harness, and $159.98 to $165.98 for a bowl-and-collar set. These are not cheap collars and this page does not pretend they are: the price is the crystal, the setting, the hardware and the stitching. If you are comparing against a $15 collar, the comparison is worth doing properly. Questions go to WhatsApp at +1 (202) 579-8256.",
@@ -1961,7 +1961,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         "heading": "Returns, which change the risk of spending this much",
         "blocks": [
-          "Returns run 30 days from delivery: request within 15 days, send the piece back within 15 days of the request, unused and in the original packaging. Refunds are processed in 5–10 business days after the return arrives and passes inspection.",
+          "Returns are 15+15: request within 15 days of delivery, ship back within 15 days of approval, unused and in the original packaging. Refunds are processed in 5–10 business days after the return arrives and passes inspection.",
           "For a piece at this price, that window is the thing that makes an online purchase reasonable. Use it if the colour is wrong for the coat; do not use it as a way to try three collars and keep one."
         ]
       },
@@ -2017,7 +2017,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
       {
         "q": "Can I return a collar that does not suit the coat?",
-        "a": "Yes, within 30 days of delivery, unused and in the original packaging: request inside 15 days, parcel back within 15 days of the request."
+        "a": "Yes — 15+15: request within 15 days of delivery, parcel back within 15 days of approval, unused and in the original packaging."
       }
     ],
     "jsonld": [
@@ -2033,11 +2033,11 @@ export const LANDING_PAGES: LandingPage[] = [
           "@type": "WebSite",
           "@id": "https://guapopet.com/#website",
           "url": "https://guapopet.com/",
-          "name": "THE COMPLEXION"
+          "name": "GuapoPet"
         },
         "publisher": {
           "@type": "Organization",
-          "name": "THE COMPLEXION",
+          "name": "GuapoPet",
           "url": "https://guapopet.com/",
           "telephone": "+1-202-579-8256"
         },
@@ -2085,7 +2085,7 @@ export const LANDING_PAGES: LandingPage[] = [
             "name": "Can I return a collar that does not suit the coat?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, within 30 days of delivery, unused and in the original packaging: request inside 15 days, parcel back within 15 days of the request."
+              "text": "Yes — 15+15: request within 15 days of delivery, parcel back within 15 days of approval, unused and in the original packaging."
             }
           }
         ]

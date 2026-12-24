@@ -32,7 +32,7 @@ const journal = [
 ];
 
 export const metadata: Metadata = {
-  title: { absolute: "Feed Well, Dress Well — Designer Pet Goods | THE COMPLEXION" },
+  title: { absolute: "Feed Well, Dress Well — Designer Pet Goods | GuapoPet" },
   description:
     "Designer pet goods from two brands, now in the US. RowRowland magnetic bowls and MMCHOKK pet fashion — crystal, matching outfits. Feed + fashion.",
   alternates: { canonical: "/" },
@@ -45,7 +45,7 @@ const homeFaqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "Which designer brands does THE COMPLEXION sell?",
+      name: "Which designer brands does GuapoPet sell?",
       acceptedAnswer: { "@type": "Answer", text: "RowRowland landform feeding bowls and MMCHOKK pet fashion — crystal collars, harnesses and matching human-pet outfits. One store, now in the US." },
     },
     {

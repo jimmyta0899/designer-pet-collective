@@ -675,7 +675,7 @@ export const PRODUCTS: Product[] = [
       { q: "Is it safe on the bowl?", a: "Yes — the wood-pulp fibre is soft enough for everyday cleaning of the bowl and counter." },
       { q: "How does the Magnet Square base work?", a: "Every Landform bowl snaps onto one Magnet Square base. Swap the bowl for another landform and keep the same base; the magnet holds it in place while your pet eats." },
       { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." },
-      { q: "What is the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method. If something arrives damaged or incorrect, contact us and we'll sort it out." }
+      { q: "What is the returns policy?", a: "Request within 15 days of delivery and ship back within 15 days of approval, on unused items in their original packaging. Refunds go back to the original payment method. If something arrives damaged or incorrect, contact us and we'll sort it out." }
     ],
     buyerPhotos: [
       buyer("R10", "A buyer holding a blue RRL sponge", "A buyer holding the blue sponge."),
@@ -801,7 +801,7 @@ export const PRODUCTS: Product[] = [
       { q: "What colours are available?", a: "Four colourways appear in the brand's imagery: pink, blue, mint and white. Those are plain colour descriptions, not the brand's names." },
       { q: "How do I clean it?", a: "Wipe the strap with a damp cloth. Keep the crystal and the metal fittings away from water and perfume." },
       { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." },
-      { q: "What's the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method." },
+      { q: "What's the returns policy?", a: "Request within 15 days of delivery and ship back within 15 days of approval, on unused items in their original packaging. Refunds go back to the original payment method." },
     ],
     images: [
       photo("crystal-harness-blue", "Blue European Crystal Harness, flat lay"),
@@ -857,7 +857,7 @@ export const PRODUCTS: Product[] = [
       { q: "What colours are available?", a: "Several stripe colourways appear across the brand’s photos: blue-and-yellow, green-and-pink, wine-red-and-blue, red-white-and-blue and green. Those are plain colour descriptions, not the brand’s names." },
       { q: "How do I wash it?", a: "Treat it as a delicate knit: cool wash, lay flat to dry." },
       { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." },
-      { q: "What's the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method." },
+      { q: "What's the returns policy?", a: "Request within 15 days of delivery and ship back within 15 days of approval, on unused items in their original packaging. Refunds go back to the original payment method." },
     ],
     images: [
       photo("1053272719003", "Schnauzer wearing the blue-and-white striped MMCHOKK dog sweater on yellow steps"),
@@ -1002,7 +1002,7 @@ export const PRODUCTS: Product[] = [
       { q: "What colours are available?", a: "One colourway is shown — purple with green trim." },
       { q: "How do I wash it?", a: "Hand-wash cool and lay flat to dry." },
       { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." },
-      { q: "What's the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method." },
+      { q: "What's the returns policy?", a: "Request within 15 days of delivery and ship back within 15 days of approval, on unused items in their original packaging. Refunds go back to the original payment method." },
     ],
     images: [
       photo("sleeveless-vest-tent", "White dog wearing the purple-and-green sleeveless vest beside a small white tent"),
@@ -1082,7 +1082,7 @@ export const PRODUCTS: Product[] = [
       { q: "How does it get added to my bag?", a: "One click on this page adds both pieces. Your bag shows them as two lines, so you can change or remove either one on its own." },
       { q: "Do the sizes match?", a: "The dog tee and the human tee are sized separately, and neither size chart is published for this print — the Measure Guide shows where to put the tape." },
       { q: "How long does shipping take?", a: "Delivery typically takes 2–4 weeks. Tracking provided once shipped." },
-      { q: "What\'s the returns policy?", a: "30 days from delivery, on unused items in their original packaging. Refunds go back to the original payment method." },
+      { q: "What\'s the returns policy?", a: "Request within 15 days of delivery and ship back within 15 days of approval, on unused items in their original packaging. Refunds go back to the original payment method." },
     ],
     images: [
       photo("matching-tee-family-main", "A man, a woman and a grey dog, seen from behind, all wearing the same light-blue top with a red Ciao Ciao Ciao print"),
@@ -1156,7 +1156,7 @@ function catalogToProduct(c: (typeof CATALOG)[number]): Product {
       },
       {
         q: "What if the size is wrong?",
-        a: "Check the Measure Guide before ordering. Between sizes, size up — returns accepted within 30 days.",
+        a: "Check the Measure Guide before ordering. Between sizes, size up — returns: request within 15 days of delivery, ship back within 15 days of approval.",
       },
     ],
     images: [

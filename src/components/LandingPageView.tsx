@@ -75,7 +75,7 @@ export default function LandingPageView({ page }: { page: LandingPage }) {
       <article className="content-wrap lp-root">
         <header className="lp-hero">
           <div className="lp-hero-copy">
-            <div className="micro-label" style={{ color: "var(--brass)" }}>THE COMPLEXION · SHOPPING GUIDE</div>
+            <div className="micro-label" style={{ color: "var(--brass)" }}>GuapoPet · SHOPPING GUIDE</div>
             <h1 className="display text-4xl sm:text-6xl leading-tight mt-4">{page.h1}</h1>
             {hero && (
               <p className="lp-intro">{renderInline(page.intro, "intro")}</p>

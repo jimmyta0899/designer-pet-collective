@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!p) return {};
   return {
     // Absolute: the draft titles already carry the brand suffix, so the
-    // layout's "%s | THE COMPLEXION" template must not add a second one.
+    // layout's "%s | GuapoPet" template must not add a second one.
     title: { absolute: p.metaTitle ?? `${p.name} — ${p.brand}` },
     description: p.metaDescription ?? `${p.tagline} ${p.bullets[0]}`,
     alternates: { canonical: `/products/${p.slug}/` },
@@ -314,7 +314,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <div className="grid md:grid-cols-3 gap-8">
               <div><h4 className="display text-2xl mb-2">Ships from our brands</h4><p className="text-sm" style={{ color: "var(--stone)" }}>Delivery typically takes 2–4 weeks. Tracking provided once shipped.</p></div>
               <div><h4 className="display text-2xl mb-2">Free over $89 on 2+ items</h4><p className="text-sm" style={{ color: "var(--stone)" }}>Tees and sponges only ship for $5.99; other orders below the threshold ship for $9.99. Shown in the bag and at checkout.</p></div>
-              <div><h4 className="display text-2xl mb-2">30-day returns</h4><p className="text-sm" style={{ color: "var(--stone)" }}>See our returns policy for cross-border details.</p></div>
+              <div><h4 className="display text-2xl mb-2">15+15 returns</h4><p className="text-sm" style={{ color: "var(--stone)" }}>See our returns policy for cross-border details.</p></div>
             </div>
           </section></Reveal>
 

@@ -28,11 +28,11 @@ const jost = Jost({
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-Y0HC8PK7GX";
 
 export const metadata: Metadata = {
-  title: { default: "THE COMPLEXION — Designer Pet Goods", template: "%s | THE COMPLEXION" },
+  title: { default: "GuapoPet — Designer Pet Goods", template: "%s | GuapoPet" },
   description: SITE.description,
   metadataBase: new URL(SITE.url),
   openGraph: {
-    title: "THE COMPLEXION — Designer Pet Goods",
+    title: "GuapoPet — Designer Pet Goods",
     description: SITE.description,
     type: "website",
     images: [{ url: `${SITE.url}/og-image.png`, width: 1200, height: 630 }],
@@ -48,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   const orgSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "THE COMPLEXION",
+    name: "GuapoPet",
     description: SITE.description,
     url: SITE.url,
     // Only real, verified profiles — no placeholder socials.

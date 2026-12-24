@@ -7,7 +7,6 @@ import { NAV } from "@/lib/site";
 import { useCart } from "./CartProvider";
 import ClerkHeader from "./ClerkHeader";
 import { routeNeedsClerk } from "@/lib/clerk-key";
-import { asset } from "@/lib/assets";
 
 /** F8: one authored 1.5px-stroke icon language (no glyphs, no emoji). */
 function Icon({ name, className = "" }: { name: "search" | "user" | "bag" | "menu"; className?: string }) {
@@ -46,8 +45,8 @@ export default function Header({ clerkEnabled = false }: { clerkEnabled?: boolea
       <header className={`sticky top-0 z-40 transition-all ${scrolled ? "py-2 shy-shadow" : "py-5"}`}
         style={{ background: "var(--surface)" }}>
         <nav className="content-wrap flex items-center justify-between">
-          <Link href="/" aria-label="THE COMPLEXION home" className="wordmark">
-            <img width="1816" height="590" src={asset("/logo-complexion-tight.jpg.webp")} alt="The Complexion" className="h-10 w-auto md:h-12" />
+          <Link href="/" aria-label="GuapoPet home" className="wordmark">
+            <span className="text-xl md:text-2xl">GuapoPet</span>
           </Link>
 
           <div className="hidden md:flex items-center gap-9">
@@ -74,7 +73,7 @@ export default function Header({ clerkEnabled = false }: { clerkEnabled?: boolea
       {menu && (
         <div className="fixed inset-0 z-50 flex flex-col p-8" style={{ background: "var(--surface)" }}>
           <div className="flex justify-between items-center">
-            <span className="wordmark"><img width="1816" height="590" src={asset("/logo-complexion-tight.jpg.webp")} alt="The Complexion" className="h-10 w-auto md:h-12" /></span>
+            <span className="wordmark"><span className="text-xl md:text-2xl">GuapoPet</span></span>
             <button onClick={() => setMenu(false)} className="text-sm tracking-widest touch-target px-3 -mr-3">CLOSE</button>
           </div>
           <div className="flex flex-col gap-4 mt-16 overflow-y-auto">

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: { absolute: "Christmas Gift Guide | THE COMPLEXION" },
+  title: { absolute: "Christmas Gift Guide | GuapoPet" },
   description: "A Christmas gift guide to RowRowland magnetic bowls and MMCHOKK pet fashion. Five kinds of pet, five places to start, from crystal collars to matching outfits.",
   alternates: { canonical: "/pages/gift-guide/" },
   robots: { index: false, follow: true },
@@ -58,8 +58,8 @@ export default function GiftGuidePage() {
     "@type": "BlogPosting",
     headline: "The Christmas Gift Guide",
     description: "A Christmas gift guide to RowRowland magnetic bowls and MMCHOKK pet fashion. Five kinds of pet, five places to start, from crystal collars to matching outfits.",
-    author: { "@type": "Organization", name: "THE COMPLEXION", url: "https://guapopet.com" },
-    publisher: { "@type": "Organization", name: "THE COMPLEXION" },
+    author: { "@type": "Organization", name: "GuapoPet", url: "https://guapopet.com" },
+    publisher: { "@type": "Organization", name: "GuapoPet" },
     mainEntityOfPage: { "@type": "WebPage", "@id": "https://guapopet.com/pages/gift-guide/" },
   };
   return (

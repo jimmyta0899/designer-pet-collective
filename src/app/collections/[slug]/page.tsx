@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // collections carry them); fall back to the display title/intro.
   const meta = c as { metaTitle?: string; metaDescription?: string };
   return {
-    title: { absolute: meta.metaTitle ?? `${c.title} | THE COMPLEXION` },
+    title: { absolute: meta.metaTitle ?? `${c.title} | GuapoPet` },
     description: meta.metaDescription ?? c.intro,
     alternates: { canonical: `/collections/${c.slug}/` },
   };
