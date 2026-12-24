@@ -46,7 +46,7 @@ export default function Header({ clerkEnabled = false }: { clerkEnabled?: boolea
         style={{ background: "var(--surface)" }}>
         <nav className="content-wrap flex items-center justify-between">
           <Link href="/" aria-label="GuapoPet home" className="wordmark">
-            <span className="text-xl md:text-2xl">GuapoPet</span>
+            <img src="/logo-guapopet.webp" alt="GuapoPet" width={720} height={280} className="h-10 md:h-12 w-auto" />
           </Link>
 
           <div className="hidden md:flex items-center gap-9">
@@ -73,7 +73,7 @@ export default function Header({ clerkEnabled = false }: { clerkEnabled?: boolea
       {menu && (
         <div className="fixed inset-0 z-50 flex flex-col p-8" style={{ background: "var(--surface)" }}>
           <div className="flex justify-between items-center">
-            <span className="wordmark"><span className="text-xl md:text-2xl">GuapoPet</span></span>
+            <span className="wordmark"><img src="/logo-guapopet.webp" alt="GuapoPet" width={720} height={280} className="h-10 md:h-12 w-auto" /></span>
             <button onClick={() => setMenu(false)} className="text-sm tracking-widest touch-target px-3 -mr-3">CLOSE</button>
           </div>
           <div className="flex flex-col gap-4 mt-16 overflow-y-auto">
