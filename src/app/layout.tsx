@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     images: [{ url: `${SITE.url}/og-image.png`, width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image", images: [`${SITE.url}/og-image.png`] },
-  icons: { icon: `${SITE.url}/favicon.ico` },
+  icons: { icon: { url: `${SITE.url}/logo-guapopet.webp`, type: "image/webp" } },
   // Search Console: set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION at build time.
   // No token, no tag — nothing is invented.
   verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION },
