@@ -30,7 +30,7 @@
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
-    "@opennextjs/cloudflare": "latest",
-    "wrangler": "latest"
+    "@opennextjs/cloudflare": "1.21.0",
+    "wrangler": "4.177.0"
   }
 }
