@@ -97,7 +97,7 @@ export const JOURNAL_POST: {
 } = {
   slug: "energy-island-with-lululemon",
   title: "Feel Good, Together: RowRowland at Energy Island",
-  date: "2026.05",
+  date: "2026-05-01",
   category: "FIELD NOTES",
   excerpt:
     "RowRowland joined lululemon at Energy Island for a pet-friendly gathering — a slow afternoon of good company, small rituals and bowls designed to be seen, not hidden.",
