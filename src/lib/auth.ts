@@ -146,7 +146,7 @@ export async function emailResetLink(to: string, link: string): Promise<boolean>
     console.info(`[auth] password reset link for ${to}: ${link}`);
     return false;
   }
-  const from = process.env.AUTH_EMAIL_FROM ?? "THE COMPLEXION <accounts@thecomplexion.com>";
+  const from = process.env.AUTH_EMAIL_FROM ?? "THE COMPLEXION <info@guapopet.com>";
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },

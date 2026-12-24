@@ -3,7 +3,7 @@ export const SITE = {
   tagline: "Two designer brands, now in the US.",
   description:
     "A curated store for RowRowland landform feeding bowls and MMCHOKK designer pet fashion. Feed + fashion, one store. Design first.",
-  url: "https://thecomplexion.com",
+  url: "https://guapopet.com",
   currency: "USD",
   freeShippingThreshold: 89,
   shipsFrom: "Delivery typically takes 2–4 weeks. Tracking provided once shipped.",

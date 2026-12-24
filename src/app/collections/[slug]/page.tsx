@@ -49,7 +49,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
   const c = COLLECTIONS.find((x) => x.slug === slug);
   if (!c) notFound();
   const products = anyByCollection(slug);
-  const base = "https://thecomplexion.com";
+  const base = "https://guapopet.com";
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

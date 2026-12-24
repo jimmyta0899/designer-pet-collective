@@ -80,9 +80,9 @@ function FieldNote() {
     headline: JOURNAL_POST.title,
     description: JOURNAL_POST.excerpt,
     datePublished: JOURNAL_POST.date,
-    mainEntityOfPage: `https://thecomplexion.com/blogs/guides/${FIELD_NOTE_SLUG}/`,
+    mainEntityOfPage: `https://guapopet.com/blogs/guides/${FIELD_NOTE_SLUG}/`,
     author: { "@type": "Organization", name: "THE COMPLEXION" },
-    publisher: { "@type": "Organization", name: "THE COMPLEXION", url: "https://thecomplexion.com" },
+    publisher: { "@type": "Organization", name: "THE COMPLEXION", url: "https://guapopet.com" },
   };
 
   return (
@@ -181,9 +181,9 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
     headline: post.title,
     description: post.intro,
     datePublished: post.date,
-    mainEntityOfPage: `https://thecomplexion.com/blogs/guides/${post.slug}/`,
+    mainEntityOfPage: `https://guapopet.com/blogs/guides/${post.slug}/`,
     author: { "@type": "Organization", name: "THE COMPLEXION" },
-    publisher: { "@type": "Organization", name: "THE COMPLEXION", url: "https://thecomplexion.com" },
+    publisher: { "@type": "Organization", name: "THE COMPLEXION", url: "https://guapopet.com" },
   };
 
   const faqs = POST_FAQS[post.slug] ?? [];

@@ -66,7 +66,7 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
   // Show only SKUs with real photography; early illustrated placeholders stay off the brand page.
   const products = anyByBrand(b.name).filter((p) => /\.(webp|jpg|png)$/i.test(p.images[0]?.src ?? ""));
 
-  const base = "https://thecomplexion.com";
+  const base = "https://guapopet.com";
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

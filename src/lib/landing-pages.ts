@@ -18,9 +18,9 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     "n": 1,
     "slug": "buy-slow-feeder-dog-bowl",
-    "url": "https://thecomplexion.com/buy-slow-feeder-dog-bowl/",
+    "url": "https://guapopet.com/buy-slow-feeder-dog-bowl/",
     "主目标词": "where to buy a slow feeder dog bowl",
-    "URL": "https://thecomplexion.com/buy-slow-feeder-dog-bowl/",
+    "URL": "https://guapopet.com/buy-slow-feeder-dog-bowl/",
     "内链复用页": "四只碗产品页、`/collections/designer-dog-bowls/`",
     "title": "Where to Buy a Slow Feeder Dog Bowl | The Complexion",
     "meta": "Where to buy a slow feeder dog bowl: the four Landform bowls, real prices from $79.99, and what the ridges do. WhatsApp +1 (202) 579-8256 for help choosing.",
@@ -153,21 +153,21 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "@id": "https://thecomplexion.com/buy-slow-feeder-dog-bowl/#webpage",
-        "url": "https://thecomplexion.com/buy-slow-feeder-dog-bowl/",
+        "@id": "https://guapopet.com/buy-slow-feeder-dog-bowl/#webpage",
+        "url": "https://guapopet.com/buy-slow-feeder-dog-bowl/",
         "name": "Where to Buy a Slow Feeder Dog Bowl",
         "description": "Where to buy a slow feeder dog bowl: four RowRowland Landform bowls from $79.99, what the ridges do, and which shape suits which dog.",
         "inLanguage": "en-US",
         "isPartOf": {
           "@type": "WebSite",
-          "@id": "https://thecomplexion.com/#website",
-          "url": "https://thecomplexion.com/",
+          "@id": "https://guapopet.com/#website",
+          "url": "https://guapopet.com/",
           "name": "THE COMPLEXION"
         },
         "publisher": {
           "@type": "Organization",
           "name": "THE COMPLEXION",
-          "url": "https://thecomplexion.com/",
+          "url": "https://guapopet.com/",
           "telephone": "+1-202-579-8256"
         },
         "datePublished": "2026-12-11",
@@ -235,19 +235,19 @@ export const LANDING_PAGES: LandingPage[] = [
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://thecomplexion.com/"
+            "item": "https://guapopet.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Designer dog bowls",
-            "item": "https://thecomplexion.com/collections/designer-dog-bowls/"
+            "item": "https://guapopet.com/collections/designer-dog-bowls/"
           },
           {
             "@type": "ListItem",
             "position": 3,
             "name": "Where to buy a slow feeder dog bowl",
-            "item": "https://thecomplexion.com/buy-slow-feeder-dog-bowl/"
+            "item": "https://guapopet.com/buy-slow-feeder-dog-bowl/"
           }
         ]
       }
@@ -298,9 +298,9 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     "n": 2,
     "slug": "buy-dog-bowl-online",
-    "url": "https://thecomplexion.com/buy-dog-bowl-online/",
+    "url": "https://guapopet.com/buy-dog-bowl-online/",
     "主目标词": "buy dog bowl online",
-    "URL": "https://thecomplexion.com/buy-dog-bowl-online/",
+    "URL": "https://guapopet.com/buy-dog-bowl-online/",
     "内链复用页": "四只碗产品页、`/collections/designer-dog-bowls/`",
     "title": "Buy Dog Bowl Online: What to Check | The Complexion",
     "meta": "Buy dog bowl online without guessing: four Landform bowls, ABS bases, $79.99 to $85.99, delivery 2–4 weeks in the US. WhatsApp +1 (202) 579-8256 with questions.",
@@ -431,21 +431,21 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "@id": "https://thecomplexion.com/buy-dog-bowl-online/#webpage",
-        "url": "https://thecomplexion.com/buy-dog-bowl-online/",
+        "@id": "https://guapopet.com/buy-dog-bowl-online/#webpage",
+        "url": "https://guapopet.com/buy-dog-bowl-online/",
         "name": "Buy Dog Bowl Online: What the Photos Cannot Tell You",
         "description": "How to buy a dog bowl online when weight, grip and material are the things that matter: the four Landform bowls, ABS magnetic bases, $79.99 to $85.99.",
         "inLanguage": "en-US",
         "isPartOf": {
           "@type": "WebSite",
-          "@id": "https://thecomplexion.com/#website",
-          "url": "https://thecomplexion.com/",
+          "@id": "https://guapopet.com/#website",
+          "url": "https://guapopet.com/",
           "name": "THE COMPLEXION"
         },
         "publisher": {
           "@type": "Organization",
           "name": "THE COMPLEXION",
-          "url": "https://thecomplexion.com/",
+          "url": "https://guapopet.com/",
           "telephone": "+1-202-579-8256"
         },
         "datePublished": "2026-12-11",
@@ -513,19 +513,19 @@ export const LANDING_PAGES: LandingPage[] = [
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://thecomplexion.com/"
+            "item": "https://guapopet.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Designer dog bowls",
-            "item": "https://thecomplexion.com/collections/designer-dog-bowls/"
+            "item": "https://guapopet.com/collections/designer-dog-bowls/"
           },
           {
             "@type": "ListItem",
             "position": 3,
             "name": "Buy dog bowl online",
-            "item": "https://thecomplexion.com/buy-dog-bowl-online/"
+            "item": "https://guapopet.com/buy-dog-bowl-online/"
           }
         ]
       }
@@ -576,9 +576,9 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     "n": 3,
     "slug": "dog-bowl-price",
-    "url": "https://thecomplexion.com/dog-bowl-price/",
+    "url": "https://guapopet.com/dog-bowl-price/",
     "主目标词": "dog bowl price",
-    "URL": "https://thecomplexion.com/dog-bowl-price/",
+    "URL": "https://guapopet.com/dog-bowl-price/",
     "内链复用页": "四只碗产品页、`/collections/designer-dog-bowls/`",
     "title": "Dog Bowl Price: What the Four Bowls Cost | The Complexion",
     "meta": "Dog bowl price, stated plainly: $79.99 to $85.99 in USD for a bowl and its base, replacements $24.99 to $29.99. WhatsApp +1 (202) 579-8256 with questions.",
@@ -716,21 +716,21 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "@id": "https://thecomplexion.com/dog-bowl-price/#webpage",
-        "url": "https://thecomplexion.com/dog-bowl-price/",
+        "@id": "https://guapopet.com/dog-bowl-price/#webpage",
+        "url": "https://guapopet.com/dog-bowl-price/",
         "name": "Dog Bowl Price: What Each Bowl Costs and What the Money Buys",
         "description": "Dog bowl price from $79.99 to $85.99 including the magnetic base, replacement bowls $24.99 to $29.99, and why a cheap slow feeder does not work.",
         "inLanguage": "en-US",
         "isPartOf": {
           "@type": "WebSite",
-          "@id": "https://thecomplexion.com/#website",
-          "url": "https://thecomplexion.com/",
+          "@id": "https://guapopet.com/#website",
+          "url": "https://guapopet.com/",
           "name": "THE COMPLEXION"
         },
         "publisher": {
           "@type": "Organization",
           "name": "THE COMPLEXION",
-          "url": "https://thecomplexion.com/",
+          "url": "https://guapopet.com/",
           "telephone": "+1-202-579-8256"
         },
         "datePublished": "2026-12-11",
@@ -798,19 +798,19 @@ export const LANDING_PAGES: LandingPage[] = [
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://thecomplexion.com/"
+            "item": "https://guapopet.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Designer dog bowls",
-            "item": "https://thecomplexion.com/collections/designer-dog-bowls/"
+            "item": "https://guapopet.com/collections/designer-dog-bowls/"
           },
           {
             "@type": "ListItem",
             "position": 3,
             "name": "Dog bowl price",
-            "item": "https://thecomplexion.com/dog-bowl-price/"
+            "item": "https://guapopet.com/dog-bowl-price/"
           }
         ]
       }
@@ -856,9 +856,9 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     "n": 4,
     "slug": "buy-cat-bowl",
-    "url": "https://thecomplexion.com/buy-cat-bowl/",
+    "url": "https://guapopet.com/buy-cat-bowl/",
     "主目标词": "cat bowls for sale",
-    "URL": "https://thecomplexion.com/buy-cat-bowl/",
+    "URL": "https://guapopet.com/buy-cat-bowl/",
     "内链复用页": "Giant Rock/Boulder 产品页、`/collections/designer-dog-bowls/`",
     "title": "Cat Bowls for Sale: Giant Rock and Lake | The Complexion",
     "meta": "Cat bowls for sale: Giant Rock $81.99 and Lake $85.99 in USD, both wide and low for whisker comfort, on one base. WhatsApp +1 (202) 579-8256 to choose one.",
@@ -982,21 +982,21 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "@id": "https://thecomplexion.com/buy-cat-bowl/#webpage",
-        "url": "https://thecomplexion.com/buy-cat-bowl/",
+        "@id": "https://guapopet.com/buy-cat-bowl/#webpage",
+        "url": "https://guapopet.com/buy-cat-bowl/",
         "name": "Cat Bowls for Sale: Giant Rock and Lake — Wide, Low, and Why That Matters",
         "description": "Cat bowls for sale: Giant Rock $81.99 and Lake $85.99, wide and low for whisker clearance, on a magnetic base, shipped in 2-4 weeks.",
         "inLanguage": "en-US",
         "isPartOf": {
           "@type": "WebSite",
-          "@id": "https://thecomplexion.com/#website",
-          "url": "https://thecomplexion.com/",
+          "@id": "https://guapopet.com/#website",
+          "url": "https://guapopet.com/",
           "name": "THE COMPLEXION"
         },
         "publisher": {
           "@type": "Organization",
           "name": "THE COMPLEXION",
-          "url": "https://thecomplexion.com/",
+          "url": "https://guapopet.com/",
           "telephone": "+1-202-579-8256"
         },
         "datePublished": "2026-12-11",
@@ -1064,19 +1064,19 @@ export const LANDING_PAGES: LandingPage[] = [
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://thecomplexion.com/"
+            "item": "https://guapopet.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Designer dog bowls",
-            "item": "https://thecomplexion.com/collections/designer-dog-bowls/"
+            "item": "https://guapopet.com/collections/designer-dog-bowls/"
           },
           {
             "@type": "ListItem",
             "position": 3,
             "name": "Cat bowls for sale",
-            "item": "https://thecomplexion.com/buy-cat-bowl/"
+            "item": "https://guapopet.com/buy-cat-bowl/"
           }
         ]
       }
@@ -1119,9 +1119,9 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     "n": 5,
     "slug": "cat-bowl-price",
-    "url": "https://thecomplexion.com/cat-bowl-price/",
+    "url": "https://guapopet.com/cat-bowl-price/",
     "主目标词": "cat bowl price",
-    "URL": "https://thecomplexion.com/cat-bowl-price/",
+    "URL": "https://guapopet.com/cat-bowl-price/",
     "内链复用页": "Giant Rock/Boulder 产品页",
     "title": "Cat Bowl Price: $81.99 and $85.99 | The Complexion",
     "meta": "Cat bowl price: Giant Rock $81.99, Lake $85.99 in USD, both including the base. Water bowls from $24.99. WhatsApp +1 (202) 579-8256 for the breakdown.",
@@ -1250,21 +1250,21 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "@id": "https://thecomplexion.com/cat-bowl-price/#webpage",
-        "url": "https://thecomplexion.com/cat-bowl-price/",
+        "@id": "https://guapopet.com/cat-bowl-price/#webpage",
+        "url": "https://guapopet.com/cat-bowl-price/",
         "name": "Cat Bowl Price: Two Shapes, Two Numbers, One Base",
         "description": "Cat bowl price: Giant Rock $81.99 and Lake $85.99 with the magnetic base included, water bowls from $24.99, and what a lower price actually changes.",
         "inLanguage": "en-US",
         "isPartOf": {
           "@type": "WebSite",
-          "@id": "https://thecomplexion.com/#website",
-          "url": "https://thecomplexion.com/",
+          "@id": "https://guapopet.com/#website",
+          "url": "https://guapopet.com/",
           "name": "THE COMPLEXION"
         },
         "publisher": {
           "@type": "Organization",
           "name": "THE COMPLEXION",
-          "url": "https://thecomplexion.com/",
+          "url": "https://guapopet.com/",
           "telephone": "+1-202-579-8256"
         },
         "datePublished": "2026-12-11",
@@ -1324,19 +1324,19 @@ export const LANDING_PAGES: LandingPage[] = [
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://thecomplexion.com/"
+            "item": "https://guapopet.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Designer dog bowls",
-            "item": "https://thecomplexion.com/collections/designer-dog-bowls/"
+            "item": "https://guapopet.com/collections/designer-dog-bowls/"
           },
           {
             "@type": "ListItem",
             "position": 3,
             "name": "Cat bowl price",
-            "item": "https://thecomplexion.com/cat-bowl-price/"
+            "item": "https://guapopet.com/cat-bowl-price/"
           }
         ]
       }
@@ -1378,9 +1378,9 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     "n": 6,
     "slug": "buy-ceramic-pet-bowl",
-    "url": "https://thecomplexion.com/buy-ceramic-pet-bowl/",
+    "url": "https://guapopet.com/buy-ceramic-pet-bowl/",
     "主目标词": "buy ceramic pet bowl",
-    "URL": "https://thecomplexion.com/buy-ceramic-pet-bowl/",
+    "URL": "https://guapopet.com/buy-ceramic-pet-bowl/",
     "内链复用页": "四只碗产品页、`/brands/rowrowland/`",
     "title": "Buy Ceramic Pet Bowl: Read This First | The Complexion",
     "meta": "Buy ceramic pet bowl, or buy something better: what ceramic gives you, what it costs you, and the ABS and PP bowls we make instead. WhatsApp +1 (202) 579-8256.",
@@ -1504,21 +1504,21 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "@id": "https://thecomplexion.com/buy-ceramic-pet-bowl/#webpage",
-        "url": "https://thecomplexion.com/buy-ceramic-pet-bowl/",
+        "@id": "https://guapopet.com/buy-ceramic-pet-bowl/#webpage",
+        "url": "https://guapopet.com/buy-ceramic-pet-bowl/",
         "name": "Buy Ceramic Pet Bowl: What Ceramic Gives You, and What It Costs",
         "description": "An honest page for buyers searching a ceramic pet bowl: what ceramic offers, where it fails, and the PP, silicone and stainless bowls we make instead.",
         "inLanguage": "en-US",
         "isPartOf": {
           "@type": "WebSite",
-          "@id": "https://thecomplexion.com/#website",
-          "url": "https://thecomplexion.com/",
+          "@id": "https://guapopet.com/#website",
+          "url": "https://guapopet.com/",
           "name": "THE COMPLEXION"
         },
         "publisher": {
           "@type": "Organization",
           "name": "THE COMPLEXION",
-          "url": "https://thecomplexion.com/",
+          "url": "https://guapopet.com/",
           "telephone": "+1-202-579-8256"
         },
         "datePublished": "2026-12-11",
@@ -1578,19 +1578,19 @@ export const LANDING_PAGES: LandingPage[] = [
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://thecomplexion.com/"
+            "item": "https://guapopet.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Designer dog bowls",
-            "item": "https://thecomplexion.com/collections/designer-dog-bowls/"
+            "item": "https://guapopet.com/collections/designer-dog-bowls/"
           },
           {
             "@type": "ListItem",
             "position": 3,
             "name": "Buy ceramic pet bowl",
-            "item": "https://thecomplexion.com/buy-ceramic-pet-bowl/"
+            "item": "https://guapopet.com/buy-ceramic-pet-bowl/"
           }
         ]
       }
@@ -1636,9 +1636,9 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     "n": 7,
     "slug": "buy-dog-collar-online",
-    "url": "https://thecomplexion.com/buy-dog-collar-online/",
+    "url": "https://guapopet.com/buy-dog-collar-online/",
     "主目标词": "buy dog collar online",
-    "URL": "https://thecomplexion.com/buy-dog-collar-online/",
+    "URL": "https://guapopet.com/buy-dog-collar-online/",
     "内链复用页": "`/products/european-crystal-dog-collar/`、`/collections/designer-dog-bowls/`",
     "title": "Buy Dog Collar Online: Crystal, Set in Brass Hardware | The Complexion",
     "meta": "Buy dog collar online: European crystal set into brass hardware on a reinforced buckle, $79.99, six colorways. WhatsApp +1 (202) 579-8256 for sizing help before you order.",
@@ -1770,21 +1770,21 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "@id": "https://thecomplexion.com/buy-dog-collar-online/#webpage",
-        "url": "https://thecomplexion.com/buy-dog-collar-online/",
+        "@id": "https://guapopet.com/buy-dog-collar-online/#webpage",
+        "url": "https://guapopet.com/buy-dog-collar-online/",
         "name": "Buy Dog Collar Online: What $79.99 Buys",
         "description": "Buy dog collar online with the material stated: European crystal set into brass hardware on a reinforced buckle, $79.99, six colorways, made for dressing up.",
         "inLanguage": "en-US",
         "isPartOf": {
           "@type": "WebSite",
-          "@id": "https://thecomplexion.com/#website",
-          "url": "https://thecomplexion.com/",
+          "@id": "https://guapopet.com/#website",
+          "url": "https://guapopet.com/",
           "name": "THE COMPLEXION"
         },
         "publisher": {
           "@type": "Organization",
           "name": "THE COMPLEXION",
-          "url": "https://thecomplexion.com/",
+          "url": "https://guapopet.com/",
           "telephone": "+1-202-579-8256"
         },
         "datePublished": "2026-12-11",
@@ -1844,19 +1844,19 @@ export const LANDING_PAGES: LandingPage[] = [
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://thecomplexion.com/"
+            "item": "https://guapopet.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Crystal dog collars",
-            "item": "https://thecomplexion.com/collections/crystal-dog-collars/"
+            "item": "https://guapopet.com/collections/crystal-dog-collars/"
           },
           {
             "@type": "ListItem",
             "position": 3,
             "name": "Buy dog collar online",
-            "item": "https://thecomplexion.com/buy-dog-collar-online/"
+            "item": "https://guapopet.com/buy-dog-collar-online/"
           }
         ]
       }
@@ -1899,9 +1899,9 @@ export const LANDING_PAGES: LandingPage[] = [
   {
     "n": 8,
     "slug": "dog-collar-price",
-    "url": "https://thecomplexion.com/dog-collar-price/",
+    "url": "https://guapopet.com/dog-collar-price/",
     "主目标词": "dog collar prices",
-    "URL": "https://thecomplexion.com/dog-collar-price/",
+    "URL": "https://guapopet.com/dog-collar-price/",
     "内链复用页": "`/products/european-crystal-dog-collar/`、`/products/european-crystal-dog-harness/`",
     "title": "Dog Collar Prices: $79.99 Crystal Collar | The Complexion",
     "meta": "Dog collar prices in USD: $79.99 crystal collar, $119.99 crystal harness, sets from $159.98, and what the money pays for. WhatsApp +1 (202) 579-8256 for advice.",
@@ -2024,21 +2024,21 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "@id": "https://thecomplexion.com/dog-collar-price/#webpage",
-        "url": "https://thecomplexion.com/dog-collar-price/",
+        "@id": "https://guapopet.com/dog-collar-price/#webpage",
+        "url": "https://guapopet.com/dog-collar-price/",
         "name": "Dog Collar Prices: $79.99, $119.99, and What the Money Pays For",
         "description": "Dog collar prices in USD: $79.99 crystal collar, $119.99 crystal harness, bowl and collar sets $159.98 to $165.98, and what a cheap collar actually costs.",
         "inLanguage": "en-US",
         "isPartOf": {
           "@type": "WebSite",
-          "@id": "https://thecomplexion.com/#website",
-          "url": "https://thecomplexion.com/",
+          "@id": "https://guapopet.com/#website",
+          "url": "https://guapopet.com/",
           "name": "THE COMPLEXION"
         },
         "publisher": {
           "@type": "Organization",
           "name": "THE COMPLEXION",
-          "url": "https://thecomplexion.com/",
+          "url": "https://guapopet.com/",
           "telephone": "+1-202-579-8256"
         },
         "datePublished": "2026-12-11",
@@ -2098,19 +2098,19 @@ export const LANDING_PAGES: LandingPage[] = [
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
-            "item": "https://thecomplexion.com/"
+            "item": "https://guapopet.com/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Crystal dog collars",
-            "item": "https://thecomplexion.com/collections/crystal-dog-collars/"
+            "item": "https://guapopet.com/collections/crystal-dog-collars/"
           },
           {
             "@type": "ListItem",
             "position": 3,
             "name": "Dog collar prices",
-            "item": "https://thecomplexion.com/dog-collar-price/"
+            "item": "https://guapopet.com/dog-collar-price/"
           }
         ]
       }

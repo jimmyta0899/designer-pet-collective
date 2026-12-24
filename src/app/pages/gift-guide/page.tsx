@@ -58,9 +58,9 @@ export default function GiftGuidePage() {
     "@type": "BlogPosting",
     headline: "The Christmas Gift Guide",
     description: "A Christmas gift guide to RowRowland magnetic bowls and MMCHOKK pet fashion. Five kinds of pet, five places to start, from crystal collars to matching outfits.",
-    author: { "@type": "Organization", name: "THE COMPLEXION", url: "https://thecomplexion.com" },
+    author: { "@type": "Organization", name: "THE COMPLEXION", url: "https://guapopet.com" },
     publisher: { "@type": "Organization", name: "THE COMPLEXION" },
-    mainEntityOfPage: { "@type": "WebPage", "@id": "https://thecomplexion.com/pages/gift-guide/" },
+    mainEntityOfPage: { "@type": "WebPage", "@id": "https://guapopet.com/pages/gift-guide/" },
   };
   return (
     <div className="content-wrap py-16 min-h-[70vh]">

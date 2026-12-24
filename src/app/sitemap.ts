@@ -15,7 +15,7 @@ const LANDING_SLUGS = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://thecomplexion.com";
+  const base = "https://guapopet.com";
 
   const entry = (path: string, priority: number, lastModified?: string) => ({
     url: `${base}${path}`,

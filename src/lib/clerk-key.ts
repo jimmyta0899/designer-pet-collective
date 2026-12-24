@@ -26,7 +26,7 @@ export function clerkKeyLooksValid(key: string | undefined | null): boolean {
   // Trust only keys whose embedded host is this store's real domain or a
   // standard Clerk-hosted development domain. A typo'd domain (the Defect A
   // case) matches neither and is treated as if Clerk were simply not wired.
-  return decoded.includes("thecomplexion.com") || decoded.includes(".clerk.accounts.dev");
+  return decoded.includes("guapopet.com") || decoded.includes("thecomplexion.com") || decoded.includes(".clerk.accounts.dev");
 }
 
 /**

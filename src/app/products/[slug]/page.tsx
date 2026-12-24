@@ -108,9 +108,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://thecomplexion.com/" },
-      { "@type": "ListItem", position: 2, name: product.brand, item: `https://thecomplexion.com/brands/${product.brand === "MMCHOKK" ? "mmchokk" : "rowrowland"}/` },
-      { "@type": "ListItem", position: 3, name: product.name, item: `https://thecomplexion.com/products/${product.slug}/` },
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://guapopet.com/" },
+      { "@type": "ListItem", position: 2, name: product.brand, item: `https://guapopet.com/brands/${product.brand === "MMCHOKK" ? "mmchokk" : "rowrowland"}/` },
+      { "@type": "ListItem", position: 3, name: product.name, item: `https://guapopet.com/products/${product.slug}/` },
     ],
   };
 
