@@ -26,4 +26,4 @@ Disallow: /checkout/
 Disallow: /account/
 Disallow: /samples/
 
-Sitemap: https://guapopet.com/sitemap.xml
+Sitemap: https://www.guapopet.com/sitemap.xml

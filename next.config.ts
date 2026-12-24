@@ -1,3 +1,4 @@
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 import type { NextConfig } from "next";
 
 // Custom domain (guapopet.com) served from the site root.
@@ -17,13 +18,19 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         has: [{ type: "host", value: "thecomplexion.com" }],
-        destination: "https://guapopet.com/:path*",
+        destination: "https://www.guapopet.com/:path*",
         statusCode: 301,
       },
       {
         source: "/:path*",
         has: [{ type: "host", value: "www.thecomplexion.com" }],
-        destination: "https://guapopet.com/:path*",
+        destination: "https://www.guapopet.com/:path*",
+        statusCode: 301,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "guapopet.com" }],
+        destination: "https://www.guapopet.com/:path*",
         statusCode: 301,
       },
       {
@@ -53,3 +60,5 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+initOpenNextCloudflareForDev();
