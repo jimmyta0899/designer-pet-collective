@@ -19,7 +19,7 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     const cacheable =
-      request.method === "GET" &&
+      (request.method === "GET" || request.method === "HEAD") &&
       url.hostname === "www.guapopet.com" &&
       !isExcluded(url.pathname) &&
       !url.searchParams.has("_rsc") &&
@@ -31,12 +31,18 @@ export default {
     const key = new Request(url.toString(), { method: "GET" });
     const hit = await cache.match(key);
     if (hit) {
-      const res = new Response(hit.body, hit);
+      const res = new Response(request.method === "HEAD" ? null : hit.body, hit);
       res.headers.set("cf-cache-status", "HIT");
       res.headers.set("x-pet-edge-cache", "HIT");
       return res;
     }
     const response = await worker.fetch(request, env, ctx);
+    if (request.method === "HEAD") {
+      const res = new Response(null, response);
+      res.headers.set("cf-cache-status", "MISS");
+      res.headers.set("x-pet-edge-cache", "MISS");
+      return res;
+    }
     const type = response.headers.get("content-type") || "";
     if (
       response.status === 200 &&
