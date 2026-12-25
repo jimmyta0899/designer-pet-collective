@@ -14,6 +14,9 @@ const LANDING_SLUGS = [
   "cat-bowl-price", "buy-ceramic-pet-bowl", "buy-dog-collar-online", "dog-collar-price",
 ];
 
+// 2026-12-24: sitewide GuapoPet rename + www.guapopet.com cutover touched every non-post page.
+const SITE_UPDATED = "2026-12-24";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://www.guapopet.com";
 
@@ -24,15 +27,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
   return [
-    entry("/", 1.0),
+    entry("/", 1.0, SITE_UPDATED),
     // Transactional pages (/cart/, /checkout/, /account/) are noindex and stay out.
-    entry("/blogs/guides/", 0.6),
-    entry("/faq/", 0.5),
-    ...LISTED_PRODUCTS.map((p) => entry(`/products/${p.slug}/`, 0.8)),
-    ...COLLECTIONS.filter((c) => collectionHasProducts(c.slug)).map((c) => entry(`/collections/${c.slug}/`, 0.7)),
-    ...BRAND_SLUGS.map((b) => entry(`/brands/${b}/`, 0.7)),
+    entry("/blogs/guides/", 0.6, SITE_UPDATED),
+    entry("/faq/", 0.5, SITE_UPDATED),
+    ...LISTED_PRODUCTS.map((p) => entry(`/products/${p.slug}/`, 0.8, SITE_UPDATED)),
+    ...COLLECTIONS.filter((c) => collectionHasProducts(c.slug)).map((c) => entry(`/collections/${c.slug}/`, 0.7, SITE_UPDATED)),
+    ...BRAND_SLUGS.map((b) => entry(`/brands/${b}/`, 0.7, SITE_UPDATED)),
     ...POSTS.map((p) => entry(`/blogs/guides/${p.slug}/`, 0.5, p.date)),
-    ...PAGE_SLUGS.map((p) => entry(`/pages/${p}/`, 0.4)),
-    ...LANDING_SLUGS.map((p) => entry(`/${p}/`, 0.6)),
+    ...PAGE_SLUGS.map((p) => entry(`/pages/${p}/`, 0.4, SITE_UPDATED)),
+    ...LANDING_SLUGS.map((p) => entry(`/${p}/`, 0.6, SITE_UPDATED)),
   ];
 }

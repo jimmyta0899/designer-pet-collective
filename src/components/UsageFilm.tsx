@@ -30,24 +30,34 @@ export default function UsageFilm({ label = "How to use · 1:24" }: { label?: st
     if (!v) return;
     const mq = window.matchMedia("(max-width: 768px)");
     const apply = () => {
-      const src = asset(
-        mq.matches
-          ? "/videos/rowrowland-live-portrait-91s.mp4"
-          : "/videos/rowrowland-live-landscape-91s.mp4",
-      );
       setPoster(
         mq.matches
           ? "/videos/rowrowland-live-91s-poster-portrait.jpg"
           : "/videos/rowrowland-live-91s-poster.jpg",
       );
-      if (v.getAttribute("src") !== src) {
-        v.src = src;
-        v.load();
-      }
     };
     apply();
     mq.addEventListener?.("change", apply);
-    return () => mq.removeEventListener?.("change", apply);
+    // P179: 91s film (9.9-15.6MB) loads only when scrolled into view.
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting) && !v.getAttribute("src")) {
+          v.src = asset(
+            mq.matches
+              ? "/videos/rowrowland-live-portrait-91s.mp4"
+              : "/videos/rowrowland-live-landscape-91s.mp4",
+          );
+          v.load();
+          io.disconnect();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    io.observe(v);
+    return () => {
+      mq.removeEventListener?.("change", apply);
+      io.disconnect();
+    };
   }, []);
 
   const toggleSound = () => {
@@ -70,7 +80,7 @@ export default function UsageFilm({ label = "How to use · 1:24" }: { label?: st
             type="button"
             onClick={toggleSound}
             aria-pressed={!muted}
-            className="text-[10px] tracking-[0.18em] uppercase underline"
+            className="text-[10px] tracking-[0.18em] uppercase underline min-h-6 px-2 py-1"
             style={{ color: "var(--stone)" }}
           >
             {muted ? "Sound off" : "Sound on"}
@@ -87,7 +97,7 @@ export default function UsageFilm({ label = "How to use · 1:24" }: { label?: st
           muted
           controls
           playsInline
-          preload="metadata"
+          preload="none"
           className="w-full h-full object-contain"
           onTimeUpdate={(e) => setCur(e.currentTarget.currentTime)}
           onLoadedMetadata={(e) => {

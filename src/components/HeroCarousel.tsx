@@ -114,11 +114,11 @@ export default function HeroCarousel() {
               aria-current={i === active}
               onClick={() => setActive(i)}
               style={{
-                width: 10,
-                height: 10,
+                width: 24,
+                height: 24,
                 borderRadius: "50%",
-                border: "1px solid var(--accent-sage)",
-                background: i === active ? "var(--accent-sage)" : "rgba(255,255,255,0.86)",
+                border: "none",
+                background: `radial-gradient(circle, ${i === active ? "var(--accent-sage)" : "rgba(255,255,255,0.86)"} 5px, transparent 6px)`,
                 cursor: "pointer",
                 padding: 0,
               }}

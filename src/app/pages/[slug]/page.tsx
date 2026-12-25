@@ -89,7 +89,7 @@ const PAGES: Record<string, { title: string; intro: string; blocks: Block[] }> =
 
 const SEO: Record<string, { title: string; description: string }> = {
   shipping: { title: "Shipping & Returns | GuapoPet", description: "Free standard shipping on 2+ items over $89. We ship directly from our brand partners in 2-4 weeks. Delivery times are estimates, not guarantees." },
-  returns: { title: "Returns & Refunds | GuapoPet", description: "15+15 returns: request within 15 days of delivery, ship back within 15 days of approval, on unused items in original packaging. Refunds go back to the original payment method within 5-10 days." },
+  returns: { title: "Returns & Refunds | GuapoPet", description: "15+15 returns: request within 15 days of delivery, ship back within 15 days of approval, unused in original packaging. Refund in 5-10 days to original payment." },
   "size-guide": { title: "Size Guide & Pet Fit | GuapoPet", description: "Size guide for pet clothing: measure chest, neck and back snug but not tight. Between sizes choose the larger one. Tables show inches when the brand publishes them." },
   about: { title: "About Us & Our Brands | GuapoPet", description: "Two designer brands, now in the US. RowRowland magnetic bowls and MMCHOKK pet fashion (described by the brand as PETA-certified) in one store, imported direct. Design first, reachable prices." },
   contact: { title: "Contact & Support | GuapoPet", description: "Questions about sizing, an order, or a piece? Contact us through this form and we reply within one business day. Include your order number or pet measurements." },

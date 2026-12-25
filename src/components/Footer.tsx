@@ -8,11 +8,11 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-12 pb-14">
           <div className="col-span-2 md:col-span-1">
             <div className="wordmark text-2xl mb-4">GuapoPet</div>
-            <p className="text-sm leading-relaxed opacity-70 max-w-xs">{SITE.tagline}</p>
+            <p className="text-sm leading-relaxed max-w-xs" style={{ color: "var(--text-secondary)" }}>{SITE.tagline}</p>
           </div>
           <div>
             <div className="micro-label mb-5" style={{ color: "var(--action-primary)" }}>Shop</div>
-            <ul className="space-y-3 text-sm opacity-80">
+            <ul className="space-y-3 text-sm" style={{ color: "var(--text-secondary)" }}>
               <li><Link href="/brands/rowrowland" className="hover:opacity-60">RowRowland</Link></li>
               <li><Link href="/brands/mmchokk" className="hover:opacity-60">MMCHOKK</Link></li>
               <li><Link href="/collections/designer-dog-bowls" className="hover:opacity-60">Dog Bowls</Link></li>
@@ -23,7 +23,7 @@ export default function Footer() {
           </div>
           <div>
             <div className="micro-label mb-5" style={{ color: "var(--action-primary)" }}>Help</div>
-            <ul className="space-y-3 text-sm opacity-80">
+            <ul className="space-y-3 text-sm" style={{ color: "var(--text-secondary)" }}>
               <li><Link href="/pages/shipping" className="hover:opacity-60">Shipping</Link></li>
               <li><Link href="/pages/returns" className="hover:opacity-60">Returns</Link></li>
               <li><Link href="/pages/size-guide" className="hover:opacity-60">Size Guide</Link></li>
@@ -34,7 +34,7 @@ export default function Footer() {
           </div>
           <div>
             <div className="micro-label mb-5" style={{ color: "var(--action-primary)" }}>Stay close</div>
-            <p className="text-sm opacity-70 mb-4">New drops, design notes, nothing loud.</p>
+            <p className="text-sm mb-4" style={{ color: "var(--text-secondary)" }}>New drops, design notes, nothing loud.</p>
             <form className="flex border-b" style={{ borderColor: "var(--line-v2)" }}>
               <input type="email" required placeholder="Your email" aria-label="Your email"
                 className="bg-transparent outline-none text-sm py-2 flex-1 placeholder:opacity-50" />
@@ -42,7 +42,7 @@ export default function Footer() {
             </form>
           </div>
         </div>
-        <div className="border-t pt-6 flex flex-col md:flex-row justify-between gap-3 text-xs opacity-60"
+        <div className="border-t pt-6 flex flex-col md:flex-row justify-between gap-3 text-xs" style={{ color: "var(--text-secondary)" }}
           style={{ borderColor: "var(--line-v2)" }}>
           <span>© {new Date().getFullYear()} GuapoPet. Two designer brands, now in the US.</span>
           <div className="flex flex-wrap gap-5">

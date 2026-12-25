@@ -36,10 +36,11 @@ export default function BrandFilm({ poster, src, srcSmall, className = "", label
   const [started, setStarted] = useState(false);
   const [reduced, setReduced] = useState(false);
 
-  // pick the lighter encode on small screens
-  useEffect(() => {
+  // P179: video stays off the critical path — src is only attached when the
+  // film first scrolls into view (poster carries the section until then).
+  const loadSrc = useCallback(() => {
     const v = videoRef.current;
-    if (!v) return;
+    if (!v || v.getAttribute("src")) return;
     const small = window.matchMedia("(max-width: 768px)").matches;
     v.src = asset(small ? srcSmall : src);
     v.load();
@@ -58,6 +59,7 @@ export default function BrandFilm({ poster, src, srcSmall, className = "", label
       (entries) => {
         for (const e of entries) {
           if (e.isIntersecting) {
+            loadSrc();
             v.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
           } else {
             v.pause();
@@ -69,7 +71,7 @@ export default function BrandFilm({ poster, src, srcSmall, className = "", label
     );
     io.observe(v);
     return () => io.disconnect();
-  }, []);
+  }, [loadSrc]);
 
   // scroll parallax on the frame (rAF-throttled, transform only)
   useEffect(() => {
@@ -149,8 +151,7 @@ export default function BrandFilm({ poster, src, srcSmall, className = "", label
                 loads or before autoplay starts, so the player is never black. */}
             <img
               src={asset(poster)}
-              alt=""
-              aria-hidden="true"
+              alt="RowRowland brand film poster frame"
               className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${started ? "opacity-0" : "opacity-100"}`}
             />
             <video
@@ -158,7 +159,7 @@ export default function BrandFilm({ poster, src, srcSmall, className = "", label
               poster={asset(poster)}
               muted={muted}
               playsInline
-              preload="metadata"
+              preload="none"
               onTimeUpdate={onTime}
               onPlaying={() => setStarted(true)}
               onLoadedMetadata={(e) => {
