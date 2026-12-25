@@ -28,7 +28,8 @@ export default {
     if (!cacheable) return worker.fetch(request, env, ctx);
 
     const cache = caches.default;
-    const hit = await cache.match(request);
+    const key = new Request(url.toString(), { method: "GET" });
+    const hit = await cache.match(key);
     if (hit) {
       const res = new Response(hit.body, hit);
       res.headers.set("cf-cache-status", "HIT");
@@ -45,7 +46,8 @@ export default {
       const toCache = new Response(response.clone().body, response);
       toCache.headers.set("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
       toCache.headers.delete("set-cookie");
-      ctx.waitUntil(cache.put(request, toCache));
+      toCache.headers.delete("vary");
+      ctx.waitUntil(cache.put(key, toCache));
     }
     const res = new Response(response.body, response);
     res.headers.set("cf-cache-status", "MISS");
