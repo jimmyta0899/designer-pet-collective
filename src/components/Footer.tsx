@@ -42,8 +42,7 @@ export default function Footer() {
             </form>
           </div>
         </div>
-        <div className="border-t pt-6 flex flex-col md:flex-row justify-between gap-3 text-xs" style={{ color: "var(--text-secondary)" }}
-          style={{ borderColor: "var(--line-v2)" }}>
+        <div className="border-t pt-6 flex flex-col md:flex-row justify-between gap-3 text-xs" style={{ color: "var(--text-secondary)", borderColor: "var(--line-v2)" }}>
           <span>© {new Date().getFullYear()} GuapoPet. Two designer brands, now in the US.</span>
           <div className="flex flex-wrap gap-5">
             <Link href="/pages/shipping">Shipping</Link>
