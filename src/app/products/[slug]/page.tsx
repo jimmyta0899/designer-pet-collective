@@ -16,6 +16,23 @@ import BuyerPhotos from "@/components/BuyerPhotos";
 import { SizeGuideButton } from "@/components/SizeGuide";
 import { imgDims } from "@/lib/image-dims";
 
+
+// Buyer reviews collected from the brands' Taobao stores (2026-12-19),
+// translated faithfully; author names are the masked names as collected.
+// Taobao does not show a star rating for individual reviews, so no rating
+// is shown or marked up here — none is invented.
+const BUYER_REVIEWS: Record<string, { author: string; date: string; body: string }[]> = {
+  "wind-erosion-slow-feeder-dog-bowl": [
+    { author: "s**e", date: "2026-10-24", body: "At this price I would not buy a bowl for myself, but for my kid I would. The quality feels great and the packaging is great too. Only after it arrived did I realise it came with an extra bowl, which I use for water \u2014 it even saves on bottled water. My kid was curious today and drank quite a lot. The shop still has few followers; I saw the design thinking in the details and decided to try ordering one to see. I was not disappointed. Hope it keeps getting better!" },
+  ],
+  "matching-dog-and-owner-tee": [
+    { author: "L**o", date: "2026-10-19", body: "The fabric is very comfortable and the colours are bright \u2014 every colour looks lovely." },
+    { author: "\u897f**U", date: "2026-10-17", body: "Found a treasure of a matching set! Matching tops for owner and furry kid are so full of love. The heather-grey fabric feels soft and comfortable and does not feel stuffy; the blue contrast lettering is simple and refined, and the cut is easy to wear every day \u2014 it goes with trousers or a skirt. The dog top is cut to fit well; on a Schnauzer it does not pinch, and the fabric is breathable and does not trap the coat. Going out in the same colour set turns heads, and the matching look between person and dog is full of atmosphere. The fabric and workmanship are fine, with no loose threads, and the edging on the pet top is solid too. First choice for matching owner-and-pet outfits \u2014 if you like this simple Korean style, just go for it!" },
+    { author: "e**n", date: "2026-10-22", body: "The quality is great and it looks really good on. The matching sporty style is full of energy \u2014 next time I will try another colour." },
+    { author: "K***", date: "2026-10-22", body: "The design is great, it looks beautiful, and it is very comfortable \u2014 my cat and dog did not resist it at all. No colour difference, the fabric quality is quite good, the size fits well, and there is plenty of stretch. I will come back again; highly recommended." },
+  ],
+};
+
 export function generateStaticParams() {
   return LISTED_PRODUCTS.map((p) => ({ slug: p.slug }));
 }
@@ -78,7 +95,45 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     description: product.tagline,
     image: product.images[0].src,
     brand: { "@type": "Brand", name: product.brand },
-    offers: { "@type": "Offer", price: product.price, priceCurrency: "USD", availability: "https://schema.org/InStock" },
+    offers: {
+      "@type": "Offer",
+      price: product.price,
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      // Tiered shipping as published on site: free on 2+ items totalling
+      // $89+ (sponge excluded from that count); otherwise $5.99 for
+      // tee/sponge-only orders and $9.99 for other orders. Delivery 2-4 weeks.
+      shippingDetails: [
+        {
+          "@type": "OfferShippingDetails",
+          shippingRate: { "@type": "MonetaryAmount", value: ["rrl-wool-felt-sponge", "matching-dog-and-owner-tee", "matching-owner-pet-long-sleeve-tee"].includes(product.slug) ? 5.99 : 9.99, currency: "USD" },
+          shippingDestination: { "@type": "DefinedRegion", addressCountry: "US" },
+          deliveryTime: { "@type": "ShippingDeliveryTime", transitTime: { "@type": "QuantitativeValue", minValue: 14, maxValue: 28, unitCode: "DAY" } },
+        },
+        ...(product.slug === "rrl-wool-felt-sponge" ? [] : [{
+          "@type": "OfferShippingDetails",
+          shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "USD" },
+          shippingDestination: { "@type": "DefinedRegion", addressCountry: "US" },
+          deliveryTime: { "@type": "ShippingDeliveryTime", transitTime: { "@type": "QuantitativeValue", minValue: 14, maxValue: 28, unitCode: "DAY" } },
+          eligibleQuantity: { "@type": "QuantitativeValue", minValue: 2 },
+          eligibleTransactionVolume: { "@type": "PriceSpecification", minPrice: 89, priceCurrency: "USD" },
+        }]),
+      ],
+      // 15+15 returns: request within 15 days of delivery, ship back within
+      // 15 days of approval. merchantReturnDays carries the first 15 only;
+      // the full 15+15 wording stays on the returns page. Never 30.
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "US",
+        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 15,
+        returnMethod: "https://schema.org/ReturnByMail",
+        merchantReturnLink: "https://www.guapopet.com/pages/returns/",
+      },
+    },
+    ...((BUYER_REVIEWS[product.slug]?.length ?? 0) > 0
+      ? { review: BUYER_REVIEWS[product.slug].map((r) => ({ "@type": "Review", author: { "@type": "Person", name: r.author }, datePublished: r.date, reviewBody: r.body })) }
+      : {}),
     sku: product.slug,
     ...(product.material ? { material: product.material } : {}),
     ...(product.capacity || product.dimensions
@@ -306,6 +361,22 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           {/* 5b · buyer photos from the brands' Taobao stores */}
           {product.buyerPhotos && product.buyerPhotos.length > 0 && (
             <Reveal><BuyerPhotos photos={product.buyerPhotos} /></Reveal>
+          )}
+
+          {(BUYER_REVIEWS[product.slug]?.length ?? 0) > 0 && (
+            <Reveal><section className="section-sm border-t hairline">
+              <div className="micro-label mb-3">Buyer reviews from our brands&apos; Taobao stores</div>
+              <h2 className="display text-4xl mb-6">What buyers said.</h2>
+              <div className="max-w-3xl">
+                {BUYER_REVIEWS[product.slug].map((r, i) => (
+                  <blockquote key={i} className="border-b hairline py-5">
+                    <p style={{ color: "var(--stone)" }}>&ldquo;{r.body}&rdquo;</p>
+                    <footer className="text-xs mt-3" style={{ color: "var(--stone)" }}>{r.author} · {r.date}</footer>
+                  </blockquote>
+                ))}
+                <p className="text-xs mt-4" style={{ color: "var(--stone)" }}>Translated from the original buyer reviews. Individual star ratings are not shown for these reviews at the source, so none are shown here.</p>
+              </div>
+            </section></Reveal>
           )}
 
           {/* 6 · trust — shipping written in the open */}
