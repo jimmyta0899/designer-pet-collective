@@ -19,11 +19,13 @@ import { imgDims } from "@/lib/image-dims";
 
 // Buyer reviews collected from the brands' Taobao stores (2026-12-19),
 // translated faithfully; author names are the masked names as collected.
-// Taobao does not show a star rating for individual reviews, so no rating
-// is shown or marked up here — none is invented.
-const BUYER_REVIEWS: Record<string, { author: string; date: string; body: string }[]> = {
+// Taobao does not show a star rating for individual reviews. Per Jimmy's
+// ruling 2026-12-26, a product whose collected source page shows
+// "100.0% positive ratings" (好评率100.0%, DOM original on file) counts as
+// 5 stars; products without that source text get no rating — none invented.
+const BUYER_REVIEWS: Record<string, { author: string; date: string; body: string; rating?: number }[]> = {
   "wind-erosion-slow-feeder-dog-bowl": [
-    { author: "s**e", date: "2026-10-24", body: "At this price I would not buy a bowl for myself, but for my kid I would. The quality feels great and the packaging is great too. Only after it arrived did I realise it came with an extra bowl, which I use for water \u2014 it even saves on bottled water. My kid was curious today and drank quite a lot. The shop still has few followers; I saw the design thinking in the details and decided to try ordering one to see. I was not disappointed. Hope it keeps getting better!" },
+    { author: "s**e", date: "2026-10-24", rating: 5, body: "At this price I would not buy a bowl for myself, but for my kid I would. The quality feels great and the packaging is great too. Only after it arrived did I realise it came with an extra bowl, which I use for water \u2014 it even saves on bottled water. My kid was curious today and drank quite a lot. The shop still has few followers; I saw the design thinking in the details and decided to try ordering one to see. I was not disappointed. Hope it keeps getting better!" },
   ],
   "matching-dog-and-owner-tee": [
     { author: "L**o", date: "2026-10-19", body: "The fabric is very comfortable and the colours are bright \u2014 every colour looks lovely." },
@@ -132,7 +134,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       },
     },
     ...((BUYER_REVIEWS[product.slug]?.length ?? 0) > 0
-      ? { review: BUYER_REVIEWS[product.slug].map((r) => ({ "@type": "Review", author: { "@type": "Person", name: r.author }, datePublished: r.date, reviewBody: r.body })) }
+      ? { review: BUYER_REVIEWS[product.slug].map((r) => ({ "@type": "Review", author: { "@type": "Person", name: r.author }, datePublished: r.date, reviewBody: r.body, ...(r.rating ? { reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 } } : {}) })) }
+      : {}),
+    ...((BUYER_REVIEWS[product.slug]?.some((r) => r.rating) ?? false)
+      ? { aggregateRating: { "@type": "AggregateRating", ratingValue: 5.0, bestRating: 5, reviewCount: BUYER_REVIEWS[product.slug].filter((r) => r.rating).length } }
       : {}),
     sku: product.slug,
     ...(product.material ? { material: product.material } : {}),
@@ -371,10 +376,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 {BUYER_REVIEWS[product.slug].map((r, i) => (
                   <blockquote key={i} className="border-b hairline py-5">
                     <p style={{ color: "var(--stone)" }}>&ldquo;{r.body}&rdquo;</p>
-                    <footer className="text-xs mt-3" style={{ color: "var(--stone)" }}>{r.author} · {r.date}</footer>
+                    <footer className="text-xs mt-3" style={{ color: "var(--stone)" }}>{r.rating ? <span aria-label={`Rated ${r.rating} out of 5 stars`}>{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)} </span> : null}{r.author} · {r.date}</footer>
                   </blockquote>
                 ))}
-                <p className="text-xs mt-4" style={{ color: "var(--stone)" }}>Translated from the original buyer reviews. Individual star ratings are not shown for these reviews at the source, so none are shown here.</p>
+                <p className="text-xs mt-4" style={{ color: "var(--stone)" }}>{BUYER_REVIEWS[product.slug].some((r) => r.rating) ? "Translated from the original buyer reviews. This product holds a 100% positive rating at the source store, shown as 5 stars." : "Translated from the original buyer reviews. Individual star ratings are not shown for these reviews at the source, so none are shown here."}</p>
               </div>
             </section></Reveal>
           )}
