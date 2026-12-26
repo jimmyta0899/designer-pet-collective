@@ -17,7 +17,7 @@ import { SizeGuideButton } from "@/components/SizeGuide";
 import { imgDims } from "@/lib/image-dims";
 
 
-// Buyer reviews collected from the brands' Taobao stores (2026-12-19),
+// Buyer reviews collected from the brands' Taobao stores (2026-12-19 first batch + 2026-12-20 expansion, 15 text reviews; the 2 Lanro Christmas-tee reviews have no matching product page on this site yet and are not placed),
 // translated faithfully; author names are the masked names as collected.
 // Taobao does not show a star rating for individual reviews. Per Jimmy's
 // ruling 2026-12-26, a product whose collected source page shows
@@ -32,6 +32,30 @@ const BUYER_REVIEWS: Record<string, { author: string; date: string; body: string
     { author: "\u897f**U", date: "2026-10-17", body: "Found a treasure of a matching set! Matching tops for owner and furry kid are so full of love. The heather-grey fabric feels soft and comfortable and does not feel stuffy; the blue contrast lettering is simple and refined, and the cut is easy to wear every day \u2014 it goes with trousers or a skirt. The dog top is cut to fit well; on a Schnauzer it does not pinch, and the fabric is breathable and does not trap the coat. Going out in the same colour set turns heads, and the matching look between person and dog is full of atmosphere. The fabric and workmanship are fine, with no loose threads, and the edging on the pet top is solid too. First choice for matching owner-and-pet outfits \u2014 if you like this simple Korean style, just go for it!" },
     { author: "e**n", date: "2026-10-22", body: "The quality is great and it looks really good on. The matching sporty style is full of energy \u2014 next time I will try another colour." },
     { author: "K***", date: "2026-10-22", body: "The design is great, it looks beautiful, and it is very comfortable \u2014 my cat and dog did not resist it at all. No colour difference, the fabric quality is quite good, the size fits well, and there is plenty of stretch. I will come back again; highly recommended." },
+  ],
+  "european-crystal-dog-collar": [
+    { author: "\u4e2d\u56fd\u53cd\u6d3e\u53ef\u7231\u591a", date: "2026-10-03", body: "Determined to collect every colour!!! Hoping a white one comes out later \u2014 black and white together." },
+    { author: "\u533f\u540d\u4e70\u5bb6", date: "2026-10-26", body: "Very cute, considering getting more colours. The collar is quite soft." },
+  ],
+  "european-crystal-collar-leash-set": [
+    { author: "\u4e2d\u56fd\u53cd\u6d3e\u53ef\u7231\u591a", date: "2026-10-03", body: "Determined to collect every colour!!! Hoping a white one comes out later \u2014 black and white together." },
+    { author: "\u533f\u540d\u4e70\u5bb6", date: "2026-10-26", body: "Very cute, considering getting more colours. The collar is quite soft." },
+  ],
+  "striped-dog-sweater": [
+    { author: "PATKong", date: "2026-10-18", body: "Fabric feel: super soft and comfortable. Colour difference: none \u2014 the colour is exactly like the photos, very beautiful and stylish." },
+    { author: "b**\u6b20", date: "2026-10-28", body: "The sweater quality is great, with a lovely fluffy feel. Just right for wearing at home in autumn and winter." },
+  ],
+  "striped-knit-sweater": [
+    { author: "PATKong", date: "2026-10-18", body: "Fabric feel: super soft and comfortable. Colour difference: none \u2014 the colour is exactly like the photos, very beautiful and stylish." },
+    { author: "b**\u6b20", date: "2026-10-28", body: "The sweater quality is great, with a lovely fluffy feel. Just right for wearing at home in autumn and winter." },
+  ],
+  "jacquard-collar-leash": [
+    { author: "\u533f\u540d\u4e70\u5bb6", date: "2026-10-06", body: "Just received it. The real colour looks great and the fabric feels quite thick. Tried it on my cat first \u2014 the size is adjustable." },
+    { author: "\u521d\u96ea\u5f85\u6c5f\u5357ovo", date: "2026-10-08", body: "This heart collar has soft, hard-wearing fabric. With the charm we bought offline before, my dog looks really lovely in it." },
+  ],
+  "polyester-harness-leash": [
+    { author: "\u90b1\u6bd4\u7279\u5149", date: "2026-10-02", body: "The harness feels good in hand and the overall quality feels quite good. Putting it on is simple too. Great for walking the dog outside \u2014 it effectively stops the dog running off." },
+    { author: "t**6", date: "2026-10-08", body: "Just opened the parcel \u2014 the real colour scheme looks even better than the pictures! The fabric is soft, we tried it on, the adjustment range is large, and my cat does not resist it." },
   ],
 };
 
