@@ -14,6 +14,7 @@ export type NewProduct = {
   sourceId: string;
   sourceUrl: string;
   tagline: string;
+  metaDescription?: string;
   bullets: string[];
   collections: string[];
   category: string;
@@ -138,6 +139,7 @@ export const CATALOG: NewProduct[] = [
   },
   {
     slug: "gelato-collar",
+    metaDescription: "Bright enough to find in tall grass. A collar in the Gelato palette that stands out on everyday walks, with a bold color you can spot from a distance.",
     name: "Gelato Collar",
     brand: "MMCHOKK",
     series: "Gelato",
@@ -292,6 +294,7 @@ export const CATALOG: NewProduct[] = [
   },
   {
     slug: "polyester-harness-leash",
+    metaDescription: "Harness and leash, sold as one. A matching harness with leash sold as a set, so you can head out for a walk with both pieces already paired.",
     name: "Polyester Harness & Leash",
     brand: "MMCHOKK",
     series: "Essentials",
@@ -389,6 +392,7 @@ export const CATALOG: NewProduct[] = [
   },
   {
     slug: "ribbed-knit-long-sleeve",
+    metaDescription: "Ribbed knit, long sleeve. A ribbed knit long-sleeve layer for pets, made for days when a little extra coverage is easier than a full jacket.",
     name: "Ribbed Knit Long Sleeve",
     brand: "MMCHOKK",
     series: "Knitwear",
@@ -443,6 +447,7 @@ export const CATALOG: NewProduct[] = [
   },
   {
     slug: "alpine-shell-jacket",
+    metaDescription: "Built like real outerwear. A hardshell jacket for dogs that takes its cues from outdoor gear, for walks when the weather calls for a shell.",
     name: "Alpine Shell Jacket",
     brand: "MMCHOKK",
     series: "Outdoor",
@@ -470,6 +475,7 @@ export const CATALOG: NewProduct[] = [
   },
   {
     slug: "uv-cooling-vest",
+    metaDescription: "A thin mesh layer for hot days. This cooling vest uses a thin mesh build for warm weather, adding a light layer without heavy outerwear.",
     name: "UV Cooling Vest",
     brand: "MMCHOKK",
     series: "Cooling",
@@ -490,6 +496,7 @@ export const CATALOG: NewProduct[] = [
   },
   {
     slug: "hooded-dog-hoodie",
+    metaDescription: "A hood, because it is funny. A hooded dog hoodie with a playful silhouette; fabric and lining are still to be confirmed, so check the product details before ordering.",
     name: "Hooded Dog Hoodie",
     brand: "MMCHOKK",
     series: "Knitwear",
@@ -599,6 +606,7 @@ export const CATALOG: NewProduct[] = [
 
   {
     slug: "cilinpark-dog-charm",
+    metaDescription: "A little dog for your dog. A CILINPARK collaboration dog charm that adds a small character detail to your pet's everyday accessories.",
     name: "CILINPARK Dog Charm",
     brand: "MMCHOKK",
     series: "CILINPARK",
@@ -641,6 +649,7 @@ export const CATALOG: NewProduct[] = [
   // ═══════════ Bags · MMCHOKK ═══════════
   {
     slug: "canvas-tote-bag",
+    metaDescription: "Folds flat, carries everything. A canvas tote bag with a pet print that folds flat when not in use and carries daily essentials on the go.",
     name: "Canvas Pet-Print Tote",
     brand: "MMCHOKK",
     series: "Tote",
@@ -681,6 +690,7 @@ export const CATALOG: NewProduct[] = [
   },
   {
     slug: "banana-bag-white",
+    metaDescription: "Same curve, brighter. A banana shoulder bag in white that keeps the familiar curved shape and brings a cleaner, brighter look to the same silhouette.",
     name: "Banana Bag — White",
     brand: "MMCHOKK",
     series: "Banana",
@@ -721,6 +731,7 @@ export const CATALOG: NewProduct[] = [
   },
   {
     slug: "banana-bag-blazing",
+    metaDescription: "Covered in shine, made to be seen. A crystal-covered banana bag that catches the light, built for anyone who wants an accessory with presence.",
     name: "Banana Bag — Blazing",
     brand: "MMCHOKK",
     series: "Banana",
@@ -741,6 +752,7 @@ export const CATALOG: NewProduct[] = [
   },
   {
     slug: "banana-bag-limited-croc",
+    metaDescription: "Hot pink croc, for the evening. A croc-embossed banana bag in hot pink, a bold finish that fits an evening look better than a quiet daytime tone.",
     name: "Banana Bag — Limited Croc",
     brand: "MMCHOKK",
     series: "Banana",
@@ -992,6 +1004,7 @@ export const CATALOG: NewProduct[] = [
   // ═══════════ Sets ═══════════
   {
     slug: "cilinpark-four-piece-set",
+    metaDescription: "A gift box worth keeping the box for. A four-piece pet set from the CILINPARK collaboration, presented as a ready-to-give collection.",
     name: "CILINPARK Four-Piece Set",
     brand: "MMCHOKK",
     series: "CILINPARK",
