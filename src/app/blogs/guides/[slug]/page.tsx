@@ -182,7 +182,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
     description: post.intro,
     datePublished: post.date,
     mainEntityOfPage: `https://guapopet.com/blogs/guides/${post.slug}/`,
-    author: { "@type": "Organization", name: "GuapoPet" },
+    author: post.byline ? { "@type": "Person", name: post.byline } : { "@type": "Organization", name: "GuapoPet" },
     publisher: { "@type": "Organization", name: "GuapoPet", url: "https://guapopet.com" },
   };
 
@@ -211,6 +211,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           </div>
           <h1 className="display text-6xl leading-tight mb-7">{post.title}</h1>
           <p className="text-xl leading-relaxed mb-12" style={{ color: "var(--stone)" }}>{post.intro}</p>
+          {post.byline && <p className="text-xs mb-10" style={{ color: "var(--stone)" }}>{post.byline}</p>}
 
           {post.hero && (
             <figure className="mb-12">
