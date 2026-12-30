@@ -70,8 +70,8 @@ async function callAI(prompt) {
       const useGH = process.env.GH_TOKEN && attempt <= 3;
       const res = await fetch(useGH ? "https://models.github.ai/inference/chat/completions" : "https://text.pollinations.ai/openai", {
         method: "POST",
-        headers: { "Content-Type": "application/json", ...(useGH ? { Authorization: `Bearer ${process.env.GH_TOKEN}` } : {}) },
-        body: JSON.stringify({ model: useGH ? "openai/gpt-4o-mini" : "openai", temperature: 0.7, ...(useGH ? {} : { seed: Math.floor(Math.random() * 1e9) }), messages: [
+        headers: { "Content-Type": "application/json", ...(useGH ? { Authorization: `Bearer ${process.env.GH_TOKEN}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" } : {}) },
+        body: JSON.stringify({ model: useGH ? "openai/gpt-4o" : "openai", temperature: 0.7, ...(useGH ? {} : { seed: Math.floor(Math.random() * 1e9) }), messages: [
           { role: "system", content: "You write SEO guide drafts for a US pet store. Reply with valid JSON only, no markdown fences." },
           { role: "user", content: prompt },
         ] }),
