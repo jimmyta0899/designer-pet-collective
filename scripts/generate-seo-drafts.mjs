@@ -65,9 +65,9 @@ for (const t of topics) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function callAI(prompt) {
-  for (let attempt = 1; attempt <= 4; attempt++) {
+  for (let attempt = 1; attempt <= 6; attempt++) {
     try {
-      const useGH = process.env.GH_TOKEN && attempt <= 3;
+      const useGH = false;
       const res = await fetch(useGH ? "https://models.github.ai/inference/chat/completions" : "https://text.pollinations.ai/openai", {
         method: "POST",
         headers: { "Content-Type": "application/json", ...(useGH ? { Authorization: `Bearer ${process.env.GH_TOKEN}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" } : {}) },
@@ -89,8 +89,8 @@ async function callAI(prompt) {
       }
     } catch (e) {
       console.error(`AI attempt ${attempt} failed: ${e.message}`);
-      if (attempt === 4) throw e;
-      await sleep(5000 * attempt);
+      if (attempt === 6) throw e;
+      await sleep(15000 * attempt);
     }
   }
 }
@@ -122,19 +122,22 @@ Target keyword (use naturally, do not stuff): ${t.keyword}
 Audience: US pet owners. US English, US units.
 Rules:
 - No invented statistics, studies, prices, product specs or first-hand testing claims. Say plainly where evidence is limited.
-- Cite ONLY these sources, inline as markdown links [label](url), at least 2 citations: ${a.sources.map((s) => `[${s[0]}](${s[1]})`).join(" ")}
+- Cite sources with placeholders only: ${a.sources.map((s, i) => `[SOURCE${i + 1}] = ${s[0]}`).join("; ")}. Put [SOURCE1] etc. inline at least 3 times. Never write a URL yourself.
 - Internal links ONLY from: ${a.links.map((l) => `[${l[0]}](${l[1]})`).join(" ")} (use 2-3)
 - General information, not veterinary advice for a specific animal; say when to see a vet.
 - Disclosure: GuapoPet sells pet bowls and matching apparel; mention this where a product type is discussed.
-Use single quotes inside text, never unescaped double quotes. Return JSON: {"title":"...","metaTitle":"<=60 chars","metaDescription":"<=160 chars","category":"GUIDES","intro":"60-90 words","byline":"AI-assisted draft disclosure line, no first-hand testing","sections":[{"h":"...","p":"90-140 words, may use **bold** and markdown links"} x7],"faqs":[{"q":"...","a":"40-70 words"} x4],"table":{"title":"...","head":["...","...","..."],"rows":[["...","...","..."] x5]},"readNext":[{"label":"...","href":"/blogs/guides/.../"}]}`;
+Use single quotes inside text, never unescaped double quotes. Return JSON: {"title":"...","metaTitle":"<=60 chars","metaDescription":"<=160 chars","category":"GUIDES","intro":"60-90 words","byline":"AI-assisted draft disclosure line, no first-hand testing","sections":[{"h":"...","p":"130-170 words, may use **bold**, internal markdown links and [SOURCE1] placeholders"} x7],"faqs":[{"q":"...","a":"40-70 words"} x4],"table":{"title":"...","head":["...","...","..."],"rows":[["...","...","..."] x5]},"readNext":[{"label":"...","href":"/blogs/guides/.../"}]}`;
   let draft, errs = ["not run"];
   for (let round = 1; round <= 3 && errs.length; round++) {
-    draft = await callAI(round === 1 ? prompt : prompt + `\nPrevious draft failed validation: ${errs.join("; ")}. Fix all of these.`);
+    draft = await callAI(round === 1 ? prompt : prompt + `\nPrevious draft failed validation: ${errs.join("; ")}. Fix all of these. Write longer sections and include [SOURCE1] [SOURCE2] placeholders.`);
+    let dj = JSON.stringify(draft);
+    a.sources.forEach((src, i) => { dj = dj.split(`[SOURCE${i + 1}]`).join(`[${src[0]}](${src[1]})`); });
+    draft = JSON.parse(dj);
     errs = validate(draft, t);
     console.log(t.slug, "round", round, errs.length ? `invalid: ${errs.join("; ")}` : "valid");
   }
   if (errs.length) fail(`${t.slug} still invalid: ${errs.join("; ")}`);
-  const out = { slug: t.slug, topic: t.topic, keyword: t.keyword, generator: "github-actions + github-models (GITHUB_TOKEN) / pollinations anonymous fallback, no paid key", ...draft };
+  const out = { slug: t.slug, topic: t.topic, keyword: t.keyword, generator: "github-actions + pollinations anonymous free tier (no key); github-models returned OK only for this account", ...draft };
   writeFileSync(`drafts/seo/${t.slug}.json`, JSON.stringify(out, null, 2));
   const md = `# ${draft.title}\n\nSlug: ${t.slug}\nKeyword: ${t.keyword}\nMeta: ${draft.metaTitle} | ${draft.metaDescription}\n\n${draft.intro}\n\n` +
     draft.sections.map((s) => `## ${s.h}\n\n${s.p}`).join("\n\n") +
