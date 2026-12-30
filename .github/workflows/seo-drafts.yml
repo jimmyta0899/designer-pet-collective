@@ -12,6 +12,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  models: read
 
 concurrency:
   group: seo-drafts
@@ -28,9 +29,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Generate drafts (Pollinations anonymous free tier, no key)
+      - name: Generate drafts (GitHub Models via GITHUB_TOKEN, Pollinations anonymous fallback, no paid key)
         env:
           TOPICS: ${{ inputs.topics_json }}
+          GH_TOKEN: ${{ github.token }}
         run: node scripts/generate-seo-drafts.mjs
       - name: Create pull request with drafts
         uses: peter-evans/create-pull-request@v7
@@ -41,7 +43,7 @@ jobs:
           commit-message: "content: SEO drafts for 6 reused guide URLs (AI draft, human review required)"
           title: "SEO drafts: 6 reused guide URLs (review before merge)"
           body: |
-            Automated drafts generated in GitHub Actions with the Pollinations anonymous free tier (no key, no paid service).
+            Automated drafts generated in GitHub Actions with GitHub Models via the ephemeral GITHUB_TOKEN (Pollinations anonymous fallback; no paid key, no secret stored in repo).
             Drafts only: Muse reviews, edits for EEAT (authoritative citations, AI disclosure, no invented data, FAQ/table/internal links), then merges.
             Files: drafts/seo/*.json + drafts/seo/*.md
           labels: seo-draft
