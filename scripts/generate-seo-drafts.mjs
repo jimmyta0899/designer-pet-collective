@@ -71,14 +71,16 @@ async function callAI(prompt) {
       const res = await fetch(useGH ? "https://models.github.ai/inference/chat/completions" : "https://text.pollinations.ai/openai", {
         method: "POST",
         headers: { "Content-Type": "application/json", ...(useGH ? { Authorization: `Bearer ${process.env.GH_TOKEN}` } : {}) },
-        body: JSON.stringify({ model: useGH ? "openai/gpt-4o-mini" : "openai", temperature: 0.7, ...(useGH ? { response_format: { type: "json_object" } } : { seed: Math.floor(Math.random() * 1e9) }), messages: [
+        body: JSON.stringify({ model: useGH ? "openai/gpt-4o-mini" : "openai", temperature: 0.7, ...(useGH ? {} : { seed: Math.floor(Math.random() * 1e9) }), messages: [
           { role: "system", content: "You write SEO guide drafts for a US pet store. Reply with valid JSON only, no markdown fences." },
           { role: "user", content: prompt },
         ] }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
+      const raw = await res.text();
+      let data; try { data = JSON.parse(raw); } catch { throw new Error(`non-JSON response (${useGH ? "github-models" : "pollinations"}): ${raw.slice(0, 300)}`); }
       const text = data.choices?.[0]?.message?.content || "";
+      if (!text.includes("{")) throw new Error(`no JSON in content (${useGH ? "github-models" : "pollinations"}): ${JSON.stringify(data).slice(0, 400)}`);
       const cleaned = text.replace(/^```(?:json)?/m, "").replace(/```$/m, "").trim();
       let body = cleaned.slice(cleaned.indexOf("{"), cleaned.lastIndexOf("}") + 1);
       try { return JSON.parse(body); } catch {
