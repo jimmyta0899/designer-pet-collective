@@ -1,0 +1,47 @@
+name: SEO draft generator (free AI, PR review)
+
+on:
+  workflow_dispatch:
+    inputs:
+      topics_json:
+        description: "JSON array of {slug, topic, keyword}; empty is rejected by the generator"
+        required: true
+        type: string
+        default: '[{"slug":"how-to-choose-a-slow-feeder-for-a-large-dog-that-eats-too-fast","topic":"How often should a large breed dog eat? Meal frequency for large, deep-chested and fast-eating dogs","keyword":"how often should a large breed dog eat"},{"slug":"how-to-clean-a-magnetic-pet-bowl-step-by-step","topic":"How to disinfect a pet bowl after illness, step by step (clean first, dilution, contact time, rinse)","keyword":"how to disinfect a dog bowl after illness"},{"slug":"matching-dog-and-owner-outfits","topic":"Matching dog and owner outfits for a dog birthday party: looks, fit and photo tips","keyword":"matching dog and owner birthday outfits"},{"slug":"how-to-choose-a-wide-low-bowl-for-a-cat-with-whisker-fatigue","topic":"Cat water fountain vs a wide, low water bowl: what the evidence does and does not show","keyword":"cat water fountain vs bowl"},{"slug":"whisker-fatigue-wide-shallow-bowl","topic":"Bowl for a senior cat with arthritis: height, width and stability without whisker-fatigue hype","keyword":"best bowl for senior cat with arthritis"},{"slug":"how-to-slow-down-a-dog-that-eats-too-fast-step-by-step","topic":"Hand feeding vs a slow feeder bowl for a dog that eats too fast, step by step","keyword":"hand feeding vs slow feeder"}]'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: seo-drafts
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cf-www-preview
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generate drafts (Pollinations anonymous free tier, no key)
+        env:
+          TOPICS: ${{ inputs.topics_json }}
+        run: node scripts/generate-seo-drafts.mjs
+      - name: Create pull request with drafts
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: seo/drafts-${{ github.run_id }}
+          delete-branch: true
+          base: cf-www-preview
+          commit-message: "content: SEO drafts for 6 reused guide URLs (AI draft, human review required)"
+          title: "SEO drafts: 6 reused guide URLs (review before merge)"
+          body: |
+            Automated drafts generated in GitHub Actions with the Pollinations anonymous free tier (no key, no paid service).
+            Drafts only: Muse reviews, edits for EEAT (authoritative citations, AI disclosure, no invented data, FAQ/table/internal links), then merges.
+            Files: drafts/seo/*.json + drafts/seo/*.md
+          labels: seo-draft
