@@ -67,10 +67,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function callAI(prompt) {
   for (let attempt = 1; attempt <= 4; attempt++) {
     try {
-      const res = await fetch("https://text.pollinations.ai/openai", {
+      const useGH = process.env.GH_TOKEN && attempt <= 3;
+      const res = await fetch(useGH ? "https://models.github.ai/inference/chat/completions" : "https://text.pollinations.ai/openai", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ model: "openai", temperature: 0.7, messages: [
+        headers: { "Content-Type": "application/json", ...(useGH ? { Authorization: `Bearer ${process.env.GH_TOKEN}` } : {}) },
+        body: JSON.stringify({ model: useGH ? "openai/gpt-4o-mini" : "openai", temperature: 0.7, ...(useGH ? { response_format: { type: "json_object" } } : { seed: Math.floor(Math.random() * 1e9) }), messages: [
           { role: "system", content: "You write SEO guide drafts for a US pet store. Reply with valid JSON only, no markdown fences." },
           { role: "user", content: prompt },
         ] }),
@@ -79,7 +80,11 @@ async function callAI(prompt) {
       const data = await res.json();
       const text = data.choices?.[0]?.message?.content || "";
       const cleaned = text.replace(/^```(?:json)?/m, "").replace(/```$/m, "").trim();
-      return JSON.parse(cleaned.slice(cleaned.indexOf("{"), cleaned.lastIndexOf("}") + 1));
+      let body = cleaned.slice(cleaned.indexOf("{"), cleaned.lastIndexOf("}") + 1);
+      try { return JSON.parse(body); } catch {
+        body = body.replace(/,\s*([}\]])/g, "$1").replace(/[\u201c\u201d]/g, "'").replace(/\n/g, " ");
+        return JSON.parse(body);
+      }
     } catch (e) {
       console.error(`AI attempt ${attempt} failed: ${e.message}`);
       if (attempt === 4) throw e;
@@ -119,7 +124,7 @@ Rules:
 - Internal links ONLY from: ${a.links.map((l) => `[${l[0]}](${l[1]})`).join(" ")} (use 2-3)
 - General information, not veterinary advice for a specific animal; say when to see a vet.
 - Disclosure: GuapoPet sells pet bowls and matching apparel; mention this where a product type is discussed.
-Return JSON: {"title":"...","metaTitle":"<=60 chars","metaDescription":"<=160 chars","category":"GUIDES","intro":"60-90 words","byline":"AI-assisted draft disclosure line, no first-hand testing","sections":[{"h":"...","p":"90-140 words, may use **bold** and markdown links"} x7],"faqs":[{"q":"...","a":"40-70 words"} x4],"table":{"title":"...","head":["...","...","..."],"rows":[["...","...","..."] x5]},"readNext":[{"label":"...","href":"/blogs/guides/.../"}]}`;
+Use single quotes inside text, never unescaped double quotes. Return JSON: {"title":"...","metaTitle":"<=60 chars","metaDescription":"<=160 chars","category":"GUIDES","intro":"60-90 words","byline":"AI-assisted draft disclosure line, no first-hand testing","sections":[{"h":"...","p":"90-140 words, may use **bold** and markdown links"} x7],"faqs":[{"q":"...","a":"40-70 words"} x4],"table":{"title":"...","head":["...","...","..."],"rows":[["...","...","..."] x5]},"readNext":[{"label":"...","href":"/blogs/guides/.../"}]}`;
   let draft, errs = ["not run"];
   for (let round = 1; round <= 3 && errs.length; round++) {
     draft = await callAI(round === 1 ? prompt : prompt + `\nPrevious draft failed validation: ${errs.join("; ")}. Fix all of these.`);
@@ -127,7 +132,7 @@ Return JSON: {"title":"...","metaTitle":"<=60 chars","metaDescription":"<=160 ch
     console.log(t.slug, "round", round, errs.length ? `invalid: ${errs.join("; ")}` : "valid");
   }
   if (errs.length) fail(`${t.slug} still invalid: ${errs.join("; ")}`);
-  const out = { slug: t.slug, topic: t.topic, keyword: t.keyword, generator: "github-actions + pollinations anonymous (free, no key)", ...draft };
+  const out = { slug: t.slug, topic: t.topic, keyword: t.keyword, generator: "github-actions + github-models (GITHUB_TOKEN) / pollinations anonymous fallback, no paid key", ...draft };
   writeFileSync(`drafts/seo/${t.slug}.json`, JSON.stringify(out, null, 2));
   const md = `# ${draft.title}\n\nSlug: ${t.slug}\nKeyword: ${t.keyword}\nMeta: ${draft.metaTitle} | ${draft.metaDescription}\n\n${draft.intro}\n\n` +
     draft.sections.map((s) => `## ${s.h}\n\n${s.p}`).join("\n\n") +
