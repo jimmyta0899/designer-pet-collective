@@ -12,7 +12,6 @@ on:
 permissions:
   contents: write
   pull-requests: write
-  models: read
 
 concurrency:
   group: seo-drafts
@@ -22,6 +21,10 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        topic: ${{ fromJSON(inputs.topics_json) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,11 +32,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Generate drafts (GitHub Models via GITHUB_TOKEN, Pollinations anonymous fallback, no paid key)
+      - name: Generate one draft (Pollinations anonymous free tier, no key)
         env:
-          TOPICS: ${{ inputs.topics_json }}
-          GH_TOKEN: ${{ github.token }}
+          TOPICS: '[${{ toJSON(matrix.topic) }}]'
         run: node scripts/generate-seo-drafts.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: draft-${{ matrix.topic.slug }}
+          path: drafts/seo/
+          retention-days: 7
+  pull-request:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cf-www-preview
+      - uses: actions/download-artifact@v4
+        with:
+          path: drafts/seo
+          merge-multiple: true
       - name: Create pull request with drafts
         uses: peter-evans/create-pull-request@v7
         with:
@@ -43,7 +62,7 @@ jobs:
           commit-message: "content: SEO drafts for 6 reused guide URLs (AI draft, human review required)"
           title: "SEO drafts: 6 reused guide URLs (review before merge)"
           body: |
-            Automated drafts generated in GitHub Actions with GitHub Models via the ephemeral GITHUB_TOKEN (Pollinations anonymous fallback; no paid key, no secret stored in repo).
+            Automated drafts generated in GitHub Actions (one matrix job per topic) with the Pollinations anonymous free tier (no key, no paid service, no secret stored in repo).
             Drafts only: Muse reviews, edits for EEAT (authoritative citations, AI disclosure, no invented data, FAQ/table/internal links), then merges.
             Files: drafts/seo/*.json + drafts/seo/*.md
           labels: seo-draft
